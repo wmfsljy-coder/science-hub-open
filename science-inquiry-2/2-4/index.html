@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미래 사회와 첨단 과학 탐구 (2) — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../">← 과학탐구실험2</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅱ-2 · 미래 사회와 첨단 과학 탐구 (2)</div>
+      <h1 class="display">미래 사회와<br>첨단 과학 탐구</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 스마트 온실 설계</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 센서 발명품과 연구 윤리</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span> 우주 개발 사례 평가</button>
+    <button class="tab-btn" data-tab="4"><span class="num">04</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="5"><span class="num">05</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="6"><span class="num">06</span> 정리하기</button>
+    <button class="tab-btn" data-tab="7"><span class="num">07</span> 우리 반</button>
+  </nav>
+
+  <main>
+    <!-- =====================================================================
+         01 스마트 온실 설계 — 이야기 「겨울 딸기 온실」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 프로젝트 · 마이크로컨트롤러를 활용하여 스마트 온실 설계하기 · 이야기 한 편</div>
+        <h2 class="display">겨울 딸기 온실</h2>
+        <p>할머니의 딸기 온실은 새벽마다 창문을 여닫고 물을 주느라 쉴 틈이 없습니다. 손주가 되어 온실에 센서와 마이크로컨트롤러를 달아, 여러 상황에서 장치들이 스스로 옳게 움직이도록 규칙을 설계하고, 센서가 고장 나도 딸기가 무사하도록 대비합니다.</p>
+        <span class="std-chip">10과탐2-02-01</span><span class="std-chip">10과탐2-02-02</span><span class="std-chip">10과탐2-02-03</span><div class="std-note"><b>[10과탐2-02-01]</b> 첨단 과학 기술 속의 과학 원리를 찾아내는 탐구 활동을 통해 과학 지식이 활용된 사례를 추론할 수 있다.<br><b>[10과탐2-02-02]</b> 과학 원리가 적용된 첨단 과학 기술 및 탐구 산출물을 발표하고 공유하며, 이를 확산할 수 있다.<br><b>[10과탐2-02-03]</b> 탐구 활동 과정에서 지켜야 할 생명 존중, 연구 진실성, 지식 재산권 존중 등과 같은 연구 윤리와 함께, 과학기술 이용과 관련된 과학 윤리 및 안전 사항을 준수할 수 있다.</div><div class="terms"><b>스마트 온실</b><b>센서 발명품</b><b>연구 윤리</b></div>
+      </div>
+
+      <div class="episode" id="ep1">
+        <section class="scene" data-title="할머니의 새벽">
+          <div class="story narr"><div class="who">🍓</div><div class="say"><span class="name">이야기</span>겨울 딸기 온실. 할머니는 새벽 5시에 일어나 창문을 닫고, 한낮에는 다시 열고, 흙을 만져 보며 물을 줍니다. 조금만 늦어도 딸기가 얼거나 데고 맙니다.</div></div>
+          <div class="story"><div class="who">👵</div><div class="say"><span class="name">할머니</span>“이 늙은이 대신 온실이 알아서 해 주면 좋으련만. 네가 학교에서 배운다는 그 센서라는 걸로 될까?”</div></div>
+          <figure class="hero-art"><img src="img/smart-greenhouse.webp" alt="겨울 딸기 온실을 블록처럼 잘라 낸 모형. 유리 온실의 지붕 창이 열려 있고, 딸기 두둑 위로 분홍빛 LED 막대가 켜져 있다. 기둥에 온도 센서와 빛 센서가 달려 있고 흙에는 수분 센서가 꽂혀 있으며, 펌프에서 이어진 가는 관이 두둑을 따라 물을 준다. 벽의 작은 제어 상자에서 전선이 장치들로 이어지고, 바깥 땅에는 눈이 쌓여 있다." width="900" height="900" loading="lazy"><figcaption><b>센서가 재고, 제어 장치가 비교하고, 작동기가 움직입니다</b> 온도·빛·흙 수분 센서가 잰 값을 마이크로컨트롤러가 미리 정해 둔 기준값과 비교해 지붕 창·LED·펌프를 켜고 끕니다. 그 기준값은 ‘딸기가 자라기 좋은 조건’이라는 과학 지식에서 나옵니다. <span class="art-note">⚠ 장치의 크기와 배치는 보기 쉽게 꾸민 것입니다.</span></figcaption></figure>
+          <div class="gate loose" id="g1"></div>
+        </section>
+
+        <section class="scene" data-title="규칙 설계">
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">나 (온실 설계자)</span>“딸기는 28 °C를 넘으면 힘들어하고, 흐린 날에는 빛이 모자라며, 흙 수분이 30% 아래면 목말라해. 창문·LED·펌프가 켜지는 기준을 정해서, 온실에서 일어날 <b>여섯 가지 상황</b>에 모두 옳게 움직이게 해 보자.”</div></div>
+          <div class="pv" data-key="p1-2"><p class="pv-q">‘밝기가 기준보다 어두우면 LED 켜기’ 규칙에서 기준을 아주 높게(20,000 lux) 정하면 어떻게 될까요?</p><button class="pv-o" data-why="기준을 높이면 켜기 어려워질 것 같지만, 이 규칙은 ‘기준보다 어두우면 켜기’입니다. 기준이 높을수록 웬만한 밝기는 모두 ‘기준보다 어둡다’가 되어 더 자주 켜집니다.">흐린 날에도 LED가 켜지지 않는다</button><button class="pv-o" data-ok>흐린 날은 물론, 꽤 밝은 낮에도 LED가 켜진다</button><button class="pv-o" data-why="기준값은 언제 켤지를 정할 뿐, LED의 밝기를 정하지 않습니다. 켜지는 LED의 밝기는 그대로입니다.">LED가 더 밝게 빛난다</button><p class="pv-a">자동 장치는 <b>센서 값을 기준값과 비교</b>해 켜고 끕니다. 기준이 너무 높거나 낮으면 필요 없을 때 켜지거나 필요할 때 켜지지 않으므로, 작물에 맞는 과학 지식으로 기준을 정해야 합니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-c-rule" width="900" height="360"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">이 온도보다 높으면 창문 열기<span class="val" id="a-t-val">32 °C</span></div>
+                <input type="range" id="a-t" min="20" max="36" step="1" value="32">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">이 밝기보다 어두우면 LED 켜기<span class="val" id="a-l-val">1,000 lux</span></div>
+                <input type="range" id="a-l" min="1000" max="20000" step="1000" value="1000">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">흙 수분이 이 값보다 낮으면 펌프 켜기<span class="val" id="a-s-val">15%</span></div>
+                <input type="range" id="a-s" min="10" max="60" step="5" value="15">
+              </div>
+            </div>
+            <div class="info-card" id="a-rule-info"></div>
+          </div>
+          <div class="mission" id="m1-2">여섯 가지 상황에서 세 장치가 모두 옳게 움직이는 기준값을 찾으세요.</div>
+        </section>
+
+        <section class="scene" data-title="센서가 고장 나면">
+          <div class="story"><div class="who">⚠️</div><div class="say"><span class="name">나 (온실 설계자)</span>“큰일 날 뻔했어! 오늘 아침 온도 센서가 고장 나서 계속 <b>20 °C</b>만 가리켰대. 한낮 온실은 38 °C까지 올랐는데 창문이 안 열렸지 뭐야. 고장을 <b>1시간 안에</b> 알아채면서, 쓸데없이 창문을 열지도 않는 안전장치를 골라 보자.”</div></div>
+          <div class="stage-card">
+            <div data-kind="model" data-kind-pos="bl" class="canvas-wrap studio"><canvas id="a-c-fail" width="900" height="340"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="a-fail-read"></div>
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <div class="ctrl-group">
+                  <div class="ctrl-label">온도 센서 두 개 두고 서로 비교</div>
+                  <div class="seg" id="a-f1"><button class="on" data-v="0">안 씀</button><button data-v="1">씀</button></div>
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-label">3시간 동안 값이 안 변하면 경고</div>
+                  <div class="seg" id="a-f2"><button class="on" data-v="0">안 씀</button><button data-v="1">씀</button></div>
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-label">날씨와 상관없이 정오에 창문 열기</div>
+                  <div class="seg" id="a-f3"><button class="on" data-v="0">안 씀</button><button data-v="1">씀</button></div>
+                </div>
+                <button type="button" class="btn sm" id="a-fail-play">⏸ 하루 멈추기</button>
+              </div>
+            </div>
+            <div class="info-card" id="a-fail-info"></div>
+          </div>
+          <div id="a-fail-pick"></div>
+          <div class="mission" id="m1-3"><ul><li id="m1-3a">1시간 안에 고장을 알아채고, 쓸데없이 창문을 열지 않는 안전장치 고르기</li><li id="m1-3b">안전장치가 필요한 까닭 고르기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="온실의 부품들">
+          <div class="story"><div class="who">🔧</div><div class="say"><span class="name">나 (온실 설계자)</span>“할머니께 설명드리려면 부품들을 역할별로 나눠 두는 게 좋겠어. 재는 것, 판단하는 것, 움직이는 것.”</div></div>
+          <div class="stage-card"><div id="a-sort"></div></div>
+          <div class="mission" id="m1-4">여덟 가지 부품을 입력·판단·출력으로 나누세요.</div>
+        </section>
+
+        <section class="scene" data-title="결말 — 할머니의 늦잠">
+          <div class="ending">
+            <h4>🌱 재고 → 판단하고 → 움직인다</h4>
+            <p>온실은 이제 온습도·조도·토양 수분 <b>센서</b>(입력)로 상황을 재고, <b>마이크로컨트롤러</b>(판단)가 기준값과 비교해, 창문 모터·LED·펌프(출력)를 스스로 움직입니다. 기준값은 딸기가 좋아하는 조건이라는 <b>과학 지식</b>에서 나왔습니다. 센서 두 개를 비교하는 안전장치 덕분에 고장도 금방 알아챕니다. 할머니는 이번 겨울 처음으로 늦잠을 주무셨습니다. 이 설계를 마을 농가 모임에서 발표했더니, 이웃 온실 세 곳이 따라 만들기로 했습니다.</p>
+            <div class="vs" id="e1-vs"></div>
+            <span class="stamp">첨단 탐구 ① 완성</span>
+          </div>
+          <div class="info-card" style="margin:14px 0">📎 과학자의 눈: 실제 스마트 팜은 기준값에 이력(히스테리시스)을 두고, 여러 센서 값을 함께 보며, 원격으로 상태를 알려 줍니다. 딸기의 알맞은 온도·빛·수분 값은 설명을 위해 단순화한 것입니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px;margin-top:16px"><div id="wk1"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+<ul>
+<li><b>모형에서는</b> 창문·LED·펌프가 각각 센서 하나의 값을 기준값 하나와 비교해 켜지고 꺼집니다. <b>실제</b> 스마트 팜은 온도·습도·빛·바깥 날씨를 함께 보고, 켜는 기준과 끄는 기준을 따로 두어 장치가 너무 자주 켜졌다 꺼졌다 하지 않게 합니다.</li>
+<li><b>모형의</b> 온실은 공기 온도가 어디서나 같고, 하루 온도가 매끈한 곡선으로 바뀝니다. <b>실제</b> 온실은 지붕 쪽과 바닥 쪽, 햇빛 드는 곳과 그늘의 온도가 다르고, 온도 센서에 햇빛이 바로 닿으면 공기보다 높게 읽혀서 센서에 햇빛 가리개를 씌워 답니다.</li>
+<li><b>모형의</b> 센서 고장은 ‘20 °C에서 멈춤’ 한 가지입니다. <b>실제로는</b> 값이 조금씩 틀어지거나, 전선이 끊기거나, 가끔 엉뚱한 값이 튀는 등 고장 모양이 여러 가지라서 안전장치도 여러 겹으로 둡니다.</li>
+<li><b>모형의</b> 딸기에 알맞은 온도·빛·수분 값은 설명을 위해 단순하게 정한 값입니다. <b>실제로는</b> 품종과 자라는 단계에 따라 알맞은 값이 다르고, 조도계(lux)는 사람 눈에 맞춘 밝기라서 식물 연구에서는 광합성에 쓰이는 빛의 양을 재는 센서를 따로 쓰기도 합니다.</li>
+</ul>
+<p class="gap-src"><b>자료 출처</b> · 그림의 수치(기준값, 여섯 가지 상황, 하루 온도 곡선, 고장을 알아채는 시각)는 수업용으로 단순하게 정한 값입니다. 바탕 개념: 2022 개정 교육과정 과학탐구실험 교과서의 센서를 활용한 제어(입력·판단·출력).</p>
+</details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         02 센서 발명품과 연구 윤리 — 이야기 「숨 막히는 5교시」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 프로젝트 · 센서를 활용한 생활 발명품 고안과 시제품 발표 · 연구 윤리 · 이야기 한 편</div>
+        <h2 class="display">숨 막히는 5교시</h2>
+        <p>점심 뒤 5교시만 되면 반 전체가 졸립니다. 혹시 교실 공기 때문은 아닐까? 발명 동아리가 되어 이산화 탄소 센서로 환기 알림 장치를 만들고, 시제품을 시험하고 발표하는 과정에서 지켜야 할 연구 윤리를 하나씩 판단합니다.</p>
+        <span class="std-chip">10과탐2-02-02</span><span class="std-chip">10과탐2-02-03</span><div class="std-note"><b>[10과탐2-02-02]</b> 과학 원리가 적용된 첨단 과학 기술 및 탐구 산출물을 발표하고 공유하며, 이를 확산할 수 있다.<br><b>[10과탐2-02-03]</b> 탐구 활동 과정에서 지켜야 할 생명 존중, 연구 진실성, 지식 재산권 존중 등과 같은 연구 윤리와 함께, 과학기술 이용과 관련된 과학 윤리 및 안전 사항을 준수할 수 있다.</div><div class="terms"><b>이산화 탄소 농도</b><b>시제품</b><b>연구 진실성</b><b>지식 재산권</b></div>
+      </div>
+
+      <div class="episode" id="ep2">
+        <section class="scene" data-title="졸린 5교시">
+          <div class="story narr"><div class="who">😪</div><div class="say"><span class="name">이야기</span>5교시 수학 시간. 창문을 꼭 닫은 교실에서 서른 명이 하나둘 꾸벅꾸벅 좁니다. “점심을 먹어서 그래.” “아니야, 공기가 답답해서야.”</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">발명 동아리장</span>“이번 발명 대회 주제로 딱이야. 그런데 발명품 아이디어는 어디서부터 시작하면 좋을까?”</div></div>
+          <figure class="hero-art"><img src="img/co2-classroom.webp" alt="교실을 블록처럼 잘라 낸 모형. 책상마다 학생들이 앉아 있고 칠판 앞에 선생님이 서 있다. 벽에 붙은 작은 이산화 탄소 센서에 노란 알림등이 켜져 있고, 활짝 연 창문 하나로 바깥 공기가 하늘색 바람이 되어 들어온다." width="900" height="900" loading="lazy"><figcaption><b>닫힌 교실에서는 숨 쉴수록 이산화 탄소가 쌓입니다</b> 사람은 숨을 내쉴 때마다 이산화 탄소를 내보내므로, 창문을 닫은 교실에서는 농도가 계속 올라갑니다. 센서로 농도를 재어 알맞은 때에 환기를 알려 주면, 사람이 느끼기 전에 공기를 바꿀 수 있습니다. <span class="art-note">⚠ 공기의 흐름은 눈에 보이게 그린 것입니다.</span></figcaption></figure>
+          <div class="gate loose" id="g2"></div>
+        </section>
+
+        <section class="scene" data-title="환기 알림 장치">
+          <div class="story"><div class="who">🟢</div><div class="say"><span class="name">발명 동아리장</span>“이산화 탄소 센서로 재 보니 창문을 닫으면 1분에 약 25 ppm씩 오르더라. <b>1000 ppm</b>을 넘으면 환기가 부족하다는 신호라, 졸림·집중력 저하와 함께 나타나기 쉽대. 알림이 울리면 5분 동안 창문을 여는 거야. 50분 수업 동안 <b>1000 ppm을 넘지 않으면서</b>, 알림이 <b>3번 이하</b>로 울리게(너무 자주 울리면 귀찮으니까) 알림 기준을 정해 줘.”</div></div>
+          <div class="pv" data-key="p2-2"><p class="pv-q">알림 기준을 낮출수록, 50분 수업 동안 알림이 울리는 횟수와 교실의 이산화 탄소 농도는 어떻게 될까요?</p><button class="pv-o" data-ok>알림은 더 자주 울리지만, 농도는 더 낮게 유지된다</button><button class="pv-o" data-why="공기가 맑게 유지되는 것은 맞지만, 그 까닭은 낮은 농도에서도 알림이 울려 자주 환기하기 때문입니다. 창문을 닫으면 농도가 금방 다시 기준에 닿으므로 알림은 더 잦아집니다.">기준이 낮으면 공기가 맑아져 알림도 덜 울린다</button><button class="pv-o" data-why="기준이 낮으면 이산화 탄소가 조금만 쌓여도 알림이 울립니다. 환기한 뒤 다시 기준에 닿는 시간이 짧아져 횟수가 늘고, 가장 높은 농도는 낮아집니다.">기준은 알림이 울리는 때만 바꿀 뿐, 횟수와 농도는 그대로다</button><p class="pv-a">기준을 낮추면 공기는 맑게 지키지만 알림이 잦아지고, 높이면 알림은 줄지만 공기가 탁해집니다. 발명품의 기준값은 <b>과학 지식과 쓰는 사람의 편의</b>를 함께 따져 정합니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model" data-kind-pos="bl" class="canvas-wrap studio"><canvas id="b-c-co2" width="900" height="340"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="b-co2-read"></div>
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <div class="ctrl-group">
+                  <div class="ctrl-label">환기 알림 기준<span class="val" id="b-th-val">1200 ppm</span></div>
+                  <input type="range" id="b-th" min="600" max="1500" step="100" value="1200">
+                </div>
+                <button type="button" class="btn sm" id="b-co2-play">⏸ 수업 멈추기</button>
+              </div>
+            </div>
+            <div class="info-card" id="b-co2-info"></div>
+          </div>
+          <div class="mission" id="m2-2">1000 ppm을 넘지 않고 알림이 3번 이하인 기준값을 찾으세요.</div>
+        </section>
+
+        <section class="scene" data-title="시제품 시험과 윤리">
+          <div class="story"><div class="who">🧪</div><div class="say"><span class="name">발명 동아리장</span>“발명 대회 제출 직전인데 고민이 두 가지 생겼어. 네가 판단해 줘.”</div></div>
+          <div class="stage-card" style="padding:16px 18px">
+            <div class="case-file"><b class="k">고민 ①</b> 다섯 번 시험한 자료 가운데 한 번은 센서를 햇볕 드는 창가에 두어 값이 이상하게 높게 나왔다.</div>
+            <div id="b-eth1"></div>
+            <div class="case-file" style="margin-top:14px"><b class="k">고민 ②</b> 센서 값을 읽는 프로그램 일부를 인터넷의 공개 코드에서 가져왔다.</div>
+            <div id="b-eth2"></div>
+          </div>
+          <div class="mission" id="m2-3"><ul><li id="m2-3a">이상한 시험 자료의 처리 방법 판단하기</li><li id="m2-3b">가져온 코드의 사용 방법 판단하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="연구 윤리 사례 분류">
+          <div class="story"><div class="who">⚖️</div><div class="say"><span class="name">발명 대회 심사 위원</span>“연구 윤리는 크게 세 가지를 지켜야 합니다. 다음 사례들이 어떤 윤리와 관련되는지 나눠 보세요.”</div></div>
+          <div class="stage-card"><div id="b-sort"></div></div>
+          <div class="mission" id="m2-4">여덟 가지 사례를 연구 윤리의 세 영역으로 나누세요.</div>
+        </section>
+
+        <section class="scene" data-title="결말 — 발명 대회 발표">
+          <div class="ending">
+            <h4>🏅 정직하게 만들고, 출처를 밝히고, 함께 나눈다</h4>
+            <p>환기 알림 장치는 이산화 탄소 농도가 기준에 이르면 초록 불이 빨갛게 바뀌며 알립니다. 기준을 700~1000 ppm으로 정하자 수업 내내 1000 ppm을 넘지 않았고, 5교시에 조는 친구도 줄었습니다. 발표에서는 이상했던 시험 한 번의 원인과 제외한 까닭을 그대로 밝히고(<b>연구 진실성</b>), 가져온 코드의 출처와 사용 허락 조건을 표시했습니다(<b>지식 재산권 존중</b>). 심사 위원은 결과만큼 과정의 정직함을 높이 평가했습니다.</p>
+            <div class="vs" id="e2-vs"></div>
+            <span class="stamp">첨단 탐구 ② 완성</span>
+          </div>
+          <div class="info-card" style="margin:14px 0">📎 과학자의 눈: 바깥 공기의 <span data-view="owid:co2-long-term-concentration|80만 년 동안의 이산화 탄소 농도(빙하 코어 + 마우나로아 관측)" data-ask="지난 80만 년 동안 이산화 탄소 농도가 지금(약 420 ppm)만큼 높았던 적이 있을까?">이산화 탄소 농도</span>는 약 420 ppm이며, 학교보건법 시행규칙은 교실 이산화 탄소 농도를 1000 ppm 이하로 관리하도록 정하고 있습니다. 증가 속도와 환기 효과는 설명을 위해 단순화한 값입니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px;margin-top:16px"><div id="wk2"></div></div>
+        </section>
+      </div>
+      <div class="sec-more" data-tag="📏 우리 반 측정값" data-title="우리 교실의 온도 지도"><div id="measure"></div></div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+<ul>
+<li><b>모형에서는</b> 창문을 닫으면 이산화 탄소가 1분에 25 ppm씩 일정하게 오르고, 환기하면 1분에 100 ppm씩 내려가다 450 ppm에서 멈춥니다. <b>실제로는</b> 오르는 빠르기가 교실 크기·사람 수·활동·문틈으로 드나드는 공기에 따라 다르고, 환기 효과도 바람의 세기, 창문을 연 넓이, 안팎의 온도 차에 따라 크게 달라집니다.</li>
+<li><b>모형에서는</b> 교실 공기가 고르게 섞여 어디서나 농도가 같다고 둡니다. <b>실제로는</b> 사람 가까이와 창가의 농도가 달라서, 센서를 사람의 숨이 바로 닿지 않는 곳에 달고 재는 자리를 정해 두어야 비교할 수 있습니다.</li>
+<li><b>실제 실험에서는</b> 값싼 센서 가운데 이산화 탄소를 직접 재지 않고 다른 기체로 어림하는 것도 있고, 적외선으로 재는 센서도 제품에 따라 수십 ppm 정도 오차가 있으며 시간이 지나면 값이 틀어집니다. 그래서 바깥 공기(약 420 ppm)에서 영점을 맞추는 보정을 합니다.</li>
+<li><b>모형에서는</b> 1000 ppm을 넘으면 졸림이 생긴다는 흐름으로 이야기합니다. <b>실제로는</b> 이산화 탄소 자체가 집중력을 떨어뜨리는지, 환기가 부족하다는 신호일 뿐인지를 두고 연구자 사이에 의견이 갈립니다.</li>
+</ul>
+<p class="gap-src"><b>자료 출처</b> · 그림의 수치(1분에 25 ppm 증가, 환기 효과, 처음 450 ppm)는 수업용으로 단순하게 정한 값입니다. 교실 기준 1000 ppm은 학교보건법 시행규칙의 관리 기준입니다. 이 소단원의 실제 자료 카드: 미국 해양대기청(NOAA) 지구 감시 연구소 — 하와이 마우나로아 관측소(해발 3,397 m)의 달 평균 이산화 탄소 농도(1958년 3월부터).</p>
+</details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         03 우주 개발 사례 평가 — 이야기 「우주 개발 토론회」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="2" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 우주 개발 사례 조사를 통해 과학 기술의 발전 방향 평가하기 · 이야기 한 편</div>
+        <h2 class="display">우주 개발 토론회</h2>
+        <p>“우주에 돈을 쓰는 대신 지구의 문제부터 해결해야 한다!” 학교 토론회를 앞두고 과학 동아리가 우주 개발의 역사를 여러 관점에서 평가하고, 재사용 로켓의 비용을 직접 계산해 근거 있는 주장을 준비합니다.</p>
+        <span class="std-chip">10과탐2-02-01</span><div class="std-note"><b>[10과탐2-02-01]</b> 첨단 과학 기술 속의 과학 원리를 찾아내는 탐구 활동을 통해 과학 지식이 활용된 사례를 추론할 수 있다.</div><div class="terms"><b>인공위성</b><b>재사용 로켓</b><b>우주 쓰레기</b><b>평가 관점</b></div>
+      </div>
+
+      <div class="episode" id="ep3">
+        <section class="scene" data-title="토론 주제 발표">
+          <div class="story narr"><div class="who">🎤</div><div class="say"><span class="name">이야기</span>학교 토론회 주제가 발표되었습니다. ‘우주 개발에 많은 돈을 쓰는 것은 가치 있는 일인가?’ 동아리는 찬성과 반대 어느 쪽이 되더라도 근거를 갖추기로 했습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">지도 교사</span>“과학 기술의 가치를 평가할 때는 어떻게 해야 할까?”</div></div>
+          <div class="gate loose" id="g3"></div>
+        </section>
+
+        <section class="scene" data-title="관점을 바꿔 보는 우주 개발사">
+          <div class="story"><div class="who">🛰️</div><div class="say"><span class="name">지도 교사</span>“우주 개발의 다섯 사건을 세 가지 관점으로 살펴보자. <b>다섯 사건을 모두</b> 보고, <b>세 관점도 모두</b> 바꿔 보렴. 같은 사건이 관점에 따라 어떻게 달리 보이니?”</div></div>
+          <div class="stage-card">
+            <div data-kind="sketch" class="canvas-wrap studio"><canvas id="c-c-tl" width="900" height="300"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">사건<span class="val" id="c-ev-val">1957</span></div>
+                <input type="range" id="c-ev" min="0" max="4" step="1" value="0">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">평가 관점</div>
+                <div class="seg" id="c-lens"><button class="on" data-v="tech">기술 파급 효과</button><button data-v="cost">비용과 실효성</button><button data-v="coop">국제 협력</button></div>
+              </div>
+            </div>
+            <div class="info-card" id="c-tl-info"></div>
+          </div>
+          <div id="c-tl-pick"></div>
+          <div class="mission" id="m3-2"><ul><li id="m3-2a">다섯 사건과 세 관점을 모두 살펴보기</li><li id="m3-2b">관점에 따라 평가가 달라지는 까닭 고르기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="로켓을 다시 쓰면">
+          <div class="story"><div class="who">🚀</div><div class="say"><span class="name">동아리 부장</span>“‘우주 개발은 너무 비싸다’는 반론에 답하려면 숫자가 필요해. 로켓 한 번 발사에 600억 원이 드는데, 그중 1단 로켓이 360억 원이야. 1단을 회수해 다시 쓰면 한 번 정비에 36억 원이 든대. 한 개의 1단을 몇 번 쓰면 발사 한 번의 비용이 <b>330억 원 이하</b>가 될까? <b>가장 적은 횟수</b>를 찾아 줘.”</div></div>
+          <figure class="hero-art"><img src="img/rocket-recovery.webp" alt="바닷가 로켓 발사장을 블록처럼 잘라 낸 모형. 왼쪽 발사대에는 발사탑 옆에 흰 로켓이 서 있고, 지붕을 연 격납고 안에는 그을린 로켓 1단이 누워 정비를 받는다. 오른쪽 바다 위 무인 회수선에는 다리를 편 1단이 똑바로 서 있고, 앞면 단면에 땅속 지층과 바닷물이 보인다." width="900" height="900" loading="lazy"><figcaption><b>바다에 떨어지던 로켓 1단이 이제는 배 위에 다시 내려앉습니다</b> 로켓 1단은 발사 몇 분 뒤 연료를 다 쓰고 떨어져 나갑니다. 예전에는 그대로 바다에 버렸지만, 요즘은 엔진을 다시 켜 속도를 줄이고 바다 위 무인 회수선이나 땅 위 착륙장에 세워 회수하는 로켓도 있습니다. 회수한 1단을 다시 쓰면 발사 한 번의 비용이 어떻게 달라지는지는 아래 모형에서 직접 계산해 보세요. <span class="art-note">⚠ 발사장과 회수선 사이의 거리는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="pv" data-key="p3-3"><p class="pv-q">1단 로켓을 다시 쓰는 횟수를 늘려 갈수록, 발사 한 번에 드는 비용은 어떻게 변할까요?</p><button class="pv-o" data-why="1단을 만드는 비용은 여러 번에 나누어 낼수록 한 번 몫이 줄지만, 2단·연료처럼 발사할 때마다 드는 비용과 정비비는 줄지 않습니다. 그래서 비용은 어느 값 아래로는 내려가지 않습니다.">쓸 때마다 같은 금액씩 줄어, 많이 쓰면 거의 0원이 된다</button><button class="pv-o" data-why="정비비가 드는 것은 맞지만, 한 번 정비비(36억 원)가 새 1단을 만드는 비용(360억 원)보다 훨씬 쌉니다. 그래서 다시 쓸수록 발사 한 번 비용은 내려갑니다.">정비비가 쌓여, 몇 번 넘게 쓰면 처음보다 오히려 비싸진다</button><button class="pv-o" data-ok>줄어들지만, 줄어드는 폭이 점점 작아진다</button><p class="pv-a">1단을 만드는 비용을 여러 번에 나누어 내면 발사 한 번의 몫이 작아집니다. 하지만 매번 드는 비용은 그대로라 줄어드는 폭이 점점 작아집니다. 이런 <b>비용과 실효성</b>의 근거도 과학 기술을 평가하는 데 쓰입니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap" style="background:#e4eaf1"><canvas id="c-c-cost" width="900" height="660"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="c-cost-read"></div>
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <div class="ctrl-group">
+                  <div class="ctrl-label">1단 로켓 한 개를 쓰는 횟수<span class="val" id="c-n-val">1번</span></div>
+                  <input type="range" id="c-n" min="1" max="20" step="1" value="1">
+                </div>
+                <button type="button" class="btn sm" id="c-cost-play">⏸ 회수 장면 멈추기</button>
+              </div>
+            </div>
+            <div class="info-card" id="c-cost-info"></div>
+          </div>
+          <div class="mission" id="m3-3">발사 한 번의 비용이 330억 원 이하가 되는 가장 적은 재사용 횟수를 찾으세요.</div>
+        </section>
+
+        <section class="scene" data-title="토론 근거 분류">
+          <div class="story"><div class="who">🗂️</div><div class="say"><span class="name">지도 교사</span>“모은 근거들을 관점별로 정리해 두자. 네 번째 관점, 환경과 윤리도 빠뜨리지 말고.”</div></div>
+          <div class="stage-card"><div id="c-sort"></div></div>
+          <div class="mission" id="m3-4">여덟 가지 근거를 네 가지 평가 관점으로 나누세요.</div>
+        </section>
+
+        <section class="scene" data-title="결말 — 토론회 날">
+          <div class="ending">
+            <h4>🌏 한 가지 잣대로는 평가할 수 없다</h4>
+            <p>동아리는 우주 개발을 기술 파급, 비용과 실효성, 국제 협력, 환경과 윤리의 네 관점으로 나누어 근거를 준비했습니다. 스푸트니크는 냉전 경쟁의 산물이었지만 위성 산업을 열었고, 국제 우주 정거장은 비싸지만 협력의 상징이 되었으며, 재사용 로켓은 같은 1단을 6번만 써도 발사 비용을 절반 가까이 낮췄습니다. 반면 급증한 위성은 우주 쓰레기라는 새 문제를 남겼습니다. 과학 기술의 발전 방향은 <b>여러 관점의 근거를 함께 따져</b> 평가해야 합니다.</p>
+            <div class="vs" id="e3-vs"></div>
+            <span class="stamp">첨단 탐구 ③ 완성</span>
+          </div>
+          <div class="info-card" style="margin:14px 0">📎 과학자의 눈: 발사 비용은 재사용 로켓의 원리를 보이기 위해 만든 값입니다. 실제로는 회수에 실패하는 경우, 회수 선박·운영비, 회수용 연료 때문에 줄어드는 탑재량 등이 더해집니다. 우리나라는 2022년 누리호로 1톤 이상의 실용 위성을 자체 발사할 수 있는 세계 7번째 나라가 되었습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px;margin-top:16px"><div id="wk3"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+<ul>
+<li><b>모형에서는</b> 발사 한 번의 비용을 ‘1단 값 360억 원 ÷ 쓴 횟수 + 정비비 + 나머지 240억 원’으로만 계산하고, 1단을 몇 번이든 똑같이 다시 쓸 수 있다고 둡니다. <b>실제로는</b> 회수에 실패하는 경우, 회수선 운영비, 착륙용 연료를 남기느라 줄어드는 탑재량이 더해지고, 몇 번까지 안전하게 다시 쓸 수 있는지는 시험과 점검으로 확인해 가며 늘려 왔습니다.</li>
+<li><b>모형의</b> 그림에서 발사장과 회수선 사이 거리, 로켓의 크기는 실제 비율이 아닙니다. <b>실제</b> 회수선은 발사장에서 수백 km 떨어진 바다에서 1단을 기다리기도 합니다.</li>
+<li><b>모형의</b> 연표는 다섯 사건을 세 관점에서 한두 문장으로 평가합니다. <b>실제</b> 평가는 같은 사건이라도 어느 나라·어느 시대의 자료를 보느냐에 따라 달라지고, 과학 지식이나 교육 효과처럼 숫자로 비교하기 어려운 부분이 있어 의견이 갈립니다.</li>
+<li><b>실제 자료를 모을 때는</b> 기업이 발사 비용을 모두 공개하지 않아서 발표된 가격이나 추정치로 비교할 수밖에 없고, 자료마다 값이 다르므로 출처와 기준 연도를 함께 적어야 합니다.</li>
+</ul>
+<p class="gap-src"><b>자료 출처</b> · 그림의 발사 비용(600억 원, 1단 360억 원, 정비 36억 원)은 재사용 로켓의 원리를 보이기 위해 만든 값입니다. 이 소단원의 실제 자료 카드: CelesTrak 위성 목록(SATCAT) — 해마다 말에 지구 둘레에 남아 있던 물체 수(추적되는 약 10 cm 이상만, 작동을 멈춘 위성 포함).</p>
+</details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- ===================================================================== 04 수준별 문제 -->
+    <section class="tab-panel" data-panel="4" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 05 응용 실험실 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 06 정리하기 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 세 탐구를 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>세 이야기의 결과가 아래에 모입니다. 세 탐구를 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+    </section>
+
+    <!-- ===================================================================== 07 우리 반 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 완성한 첨단 탐구와 찾아낸 답을 우리 반에 올리고, 친구들은 어떤 발명품을 떠올렸는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=645d418e"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="episodes.js?v=4a98de1e"></script>
+<script src="worked.js?v=89403b94"></script>
+<script src="handoff.js?v=4c6f1837"></script>
+<script src="quiz-items.js?v=176f4a9c"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=c4f88ea8"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="scale-items.js?v=b50f25fd"></script>
+<script src="data/co2-mlo.js?v=a8a60e35"></script>
+<script src="data/satcat.js?v=1d49d1e4"></script>
+<script src="real-cases.js?v=aa1da5e5"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=bf1324dd"></script>
+<script src="../assets/measure.js?v=823b0973"></script>
+<script src="measure-items.js?v=3ff11335"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

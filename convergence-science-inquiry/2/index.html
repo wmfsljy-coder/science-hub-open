@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>융합과학 탐구의 과정 — 융합과학 탐구 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../">← 융합과학 탐구</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅱ · 융합과학 탐구의 과정</div>
+      <h1 class="display">문제 발견부터<br>발표까지</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 문제 발견과 방법 설계</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 데이터 수집과 시각화</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span> 가설과 모형의 검증</button>
+    <button class="tab-btn" data-tab="3"><span class="num">04</span> 결론 도출·평가와 과학적 의사소통</button>
+    <button class="tab-btn" data-tab="5"><span class="num">05</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="6"><span class="num">06</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="7"><span class="num">07</span> 정리하기</button>
+    <button class="tab-btn" data-tab="8"><span class="num">08</span> 우리 반</button>
+  </nav>
+
+  <main>
+    <!-- =====================================================================
+         01 문제 발견과 방법 설계 — 이야기 「필로티 2층은 왜 추울까」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 문제 발견과 방법 설계 · 이야기 한 편</div>
+        <h2 class="display">필로티 2층은 왜 추울까</h2>
+        <p>1층을 기둥만 세워 비운 필로티 건물의 2층 주민이 “우리 집만 겨울에 유난히 춥다”고 합니다. 직접 잰 데이터와 기상청의 공공 데이터를 가공해 문제를 다듬고, 검증할 수 있는 가설과 모형 실험을 설계합니다.</p>
+        <span class="std-chip">12융탐02-01</span><span class="std-chip">12융탐02-02</span><div class="std-note"><b>[12융탐02-01]</b> 실생활에서 관찰이나 경험을 통해 직접 얻은 데이터나 공개된 데이터를 가공하여 융합적 탐구 문제를 스스로 발견할 수 있다.<br><b>[12융탐02-02]</b> 융합적 탐구 문제해결을 위한 가설이나 모형을 고안하고, 문제를 해결할 수 있는 방법이나 절차 등을 설계할 수 있다.</div><div class="terms"><b>공공 데이터</b><b>데이터 가공</b><b>가설연역법</b><b>모형</b><b>변인 통제</b></div>
+      </div>
+
+      <div class="episode" id="ep1">
+        <section class="scene" data-title="2층 주민의 민원">
+          <div class="story narr"><div class="who">🏢</div><div class="say"><span class="name">이야기</span>학교 옆 필로티 빌라 2층에 사는 친구 <b>도윤</b>이가 하소연합니다. “겨울이면 바닥이 얼음장 같아. 3층 이모네는 괜찮대.” 탐구 동아리는 도윤이 방에 온도 기록계를 하루 동안 두고, 같은 날 기상청 공공 데이터로 바깥 기온을 내려받았습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">동아리 부장</span>“느낌만으로는 탐구가 안 돼. 데이터로 문제를 다듬어 보자. 먼저 짐작부터.”</div></div>
+          <div class="gate loose" id="g1"></div>
+        </section>
+
+        <section class="scene" data-title="데이터 가공 — 튀는 값 걸러 내기">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">부장</span>“기록계가 두 번 오작동해서 말도 안 되는 값이 찍혔어. 중앙값에서 너무 멀리 떨어진 값을 이상값으로 걸러 내야 해. 기준을 너무 좁히면 진짜 데이터까지 지워지고, 너무 넓히면 오류가 남아. 걸러 낸 뒤에는 기상청 바깥 기온과 비교해 보자.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-cl" width="900" height="330"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group" style="flex:1 1 100%">
+                <div class="ctrl-label">이상값 기준 — 중앙값에서 이만큼 넘게 벗어나면 제거<span class="val" id="cl-x-val">3 ℃</span></div>
+                <input type="range" id="cl-x" min="1" max="70" step="1" value="3">
+              </div>
+            </div>
+            <div class="info-card" id="cl-info"></div>
+          </div>
+          <div class="mission" id="m1-2"><span class="m-tag">미션</span>오작동 값 <b>2개만</b> 지우고 진짜 측정값 22개는 모두 남기는 기준을 찾으세요.</div>
+        </section>
+
+        <section class="scene" data-title="가설 세우기 — 검증할 수 있는 문장">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">지도 선생님</span>“가설은 <b>검증할 수 있어야</b> 하고, <b>조작 변인(바꾸는 것)</b>과 <b>종속 변인(달라지는지 보는 것)</b>의 관계가 드러나야 해요. 동아리가 쓴 문장들을 가려 봅시다.”</div></div>
+          <div class="stage-card"><div id="s1-sort"></div></div>
+          <div class="mission" id="m1-3"><span class="m-tag">미션</span>문장 8개를 ‘검증할 수 있는 가설’과 ‘가설로 쓰기 어려운 문장’으로 나누세요.</div>
+        </section>
+
+        <section class="scene" data-title="모형 실험 — 공정한 비교 설계">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">부장</span>“진짜 건물로는 실험할 수 없으니 상자 모형 A와 B를 만들자. 가설은 ‘바닥 아래가 비어 있으면(필로티) 방이 더 빨리 식는다’. 두 모형에서 <b>바닥 아래 공간만</b> 다르게 하고 나머지는 같게 해야 공정한 비교야.”</div></div>
+          <figure class="hero-art"><img src="img/piloti-villa.webp" alt="눈 내리는 밤의 4층 빌라를 땅째 블록으로 잘라 낸 모형. 1층은 벽 없이 기둥만 서 있는 주차장이고 찬 바람이 그 아래를 지나간다. 앞벽을 떼어 낸 2·3·4층 방에는 불이 켜져 있고, 2층 방 바닥 바로 아래는 바깥 공기다." width="900" height="900" loading="lazy"><figcaption><b>필로티 빌라 2층 바닥 아래에는 방이 아니라 바깥 공기가 있습니다</b> 필로티 건물은 1층을 벽 없이 기둥만 세워 주차장으로 씁니다. 그래서 2층 방은 바닥 아래가 데워진 방이 아니라 겨울바람이 드나드는 빈 공간입니다. 이 차이가 정말 방을 더 빨리 식게 하는지는 진짜 건물 대신 상자 모형으로 따져 보게 됩니다.</figcaption></figure>
+          <div class="pv" data-key="p1-4"><p class="pv-q">공정하게 설계해 두 상자를 밤새(12시간) 식히면, 두 상자의 온도는 어떻게 변할까요?</p><button class="pv-o" data-why="바닥 아래가 막힌 상자도 벽과 지붕으로 열이 빠져나가므로 식습니다. 두 상자 모두 식되 빠르기가 다를 뿐입니다.">바닥 아래가 빈 상자만 식고, 다른 상자는 처음 온도를 지킨다</button><button class="pv-o" data-ok>둘 다 바깥 기온 쪽으로 식지만, 바닥 아래가 빈 상자가 더 빨리 식는다</button><button class="pv-o" data-why="바닥도 방을 둘러싼 면입니다. 바닥 아래로 찬 바깥 공기가 드나들면 그쪽으로도 열이 빠져나가, 막힌 상자보다 더 빨리 식습니다.">바닥 아래는 방 밖이라 상관없으니 두 상자가 똑같이 식는다</button><p class="pv-a">따뜻한 물체는 둘레와의 <b>온도 차</b>가 클수록 빨리 식고, 둘레 온도에 가까워질수록 천천히 식습니다. 바닥 아래로 찬 공기가 드나들면 열이 빠져나갈 면이 하나 더 생겨 더 빨리 식습니다. 다만 작은 상자 모형의 온도 차를 실제 건물에 그대로 옮길 수는 없습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap" style="background:#e4eaf1" data-kind-pos="tl"><canvas id="c-md" width="900" height="620"></canvas></div>
+            <div class="controls" id="md-ctrl"></div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button class="btn primary" id="md-run" type="button">❄️ 밤새 식혀 보기 (12시간)</button> <button class="btn" id="md-anim" type="button">⏸ 눈·바람 멈추기</button></div>
+            <div class="info-card" id="md-info"></div>
+          </div>
+          <div class="mission" id="m1-4"><span class="m-tag">미션</span>바닥 아래 공간만 다른 공정한 실험을 설계해 실행하세요.</div>
+        </section>
+
+        <section class="scene" data-title="결말 — 탐구 계획서">
+          <div class="ending">
+            <h4>🏢 “추운 것 같다”가 “바닥 아래가 비면 더 빨리 식는다”로</h4>
+            <p>직접 잰 데이터의 오류를 걸러 내고 공공 데이터(바깥 기온)와 합치자, 막연한 불편이 <b>측정할 수 있는 탐구 문제</b>가 되었습니다. 가설은 조작 변인(바닥 아래 공간)과 종속 변인(실내 온도 변화)의 관계를 담았고, 실제 건물 대신 <b>모형</b>으로 복잡한 현상을 단순화해 안전하고 빠르게 검증할 방법을 세웠습니다. 한 변인만 다르게 한 설계여야 결과를 그 변인 탓으로 돌릴 수 있습니다.</p>
+            <div class="vs" id="e1-vs"></div>
+            <span class="stamp">사건 파일 ① 해결</span>
+          </div>
+          <div class="info-card" style="margin:14px 0">📎 과학자의 눈: 실내·바깥 기온과 모형의 냉각 속도는 원리를 보이기 위해 만든 값입니다. 모형은 실제를 단순화한 것이라, 모형 실험의 결론을 실제 건물에 적용할 때는 크기·재료의 차이를 따져야 합니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px;margin-top:16px"><div id="wk1"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형의</b> 하루 실내 기온 기록은 매끈한 곡선에 튀는 값 두 개를 일부러 넣어 만든 가상의 자료이고, 함께 그린 바깥 기온 곡선도 실제 기상청 기록이 아니라 수업용으로 만든 값입니다. <b>실제</b> 기록계 자료에서는 튀는 값이 기계의 오작동 때문인지, 창문을 연 순간처럼 실제로 일어난 일 때문인지 가리기 어려워서, 기준만으로 지우기 전에 기록할 때의 상황을 함께 확인합니다.</li>
+      <li><b>모형에서는</b> 두 상자 속 온도가 바깥 기온(−3 ℃)을 향해 한 가지 식에 따라 식고, 상자에 따라 식는 빠르기만 달라집니다. <b>실제</b> 건물에서는 바람의 세기, 햇빛, 난방, 옆집과 맞닿은 벽, 바닥 단열재의 두께 같은 여러 요인이 함께 작용합니다.</li>
+      <li><b>상자 모형은</b> 실제 건물보다 훨씬 작습니다. <b>실제로</b> 작은 물체는 부피에 비해 겉넓이가 넓어 더 빨리 식기 때문에, 모형에서 얻은 온도 차이를 그대로 실제 건물의 값으로 옮길 수는 없습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다. 이 소단원에는 실제 자료 카드가 없습니다. 바탕: 2022 개정 교육과정 융합과학 탐구 교과서.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         02 데이터 수집과 시각화 — 이야기 「커피 필터 낙하 실험」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 데이터 수집과 시각화 · 이야기 한 편</div>
+        <h2 class="display">커피 필터 낙하 실험</h2>
+        <p>종이 커피 필터는 떨어지다가 어느 순간부터 일정한 속력으로 내려옵니다. MBL 운동 센서로 1.5초의 낙하를 데이터로 붙잡고, 목적에 맞는 그래프를 골라 그 순간을 찾아냅니다.</p>
+        <span class="std-chip">12융탐02-03</span><span class="std-chip">12융탐02-04</span><div class="std-note"><b>[12융탐02-03]</b> 디지털 탐구 도구를 포함한 다양한 도구를 활용하여 데이터를 수집하고, 수집한 데이터의 타당성과 신뢰성을 평가할 수 있다.<br><b>[12융탐02-04]</b> 융합적 탐구 과정을 통해 얻은 데이터를 탐구 목적이나 맥락에 맞게 시각 자료로 표현할 수 있다.</div><div class="terms"><b>MBL</b><b>운동 센서</b><b>측정 간격</b><b>그래프·차트·다이어그램</b><b>종단 속도</b></div>
+      </div>
+
+      <div class="episode" id="ep2">
+        <section class="scene" data-title="1.5초의 낙하">
+          <div class="story narr"><div class="who">☕</div><div class="say"><span class="name">이야기</span>물리 탐구 시간. 커피 필터를 1.5 m 높이에서 떨어뜨리면 처음에는 빨라지다가 곧 일정한 속력으로 내려옵니다. 공기 저항이 중력과 같아지는 이 속력을 <b>종단 속도</b>라고 합니다. 눈으로 보기엔 너무 짧은 순간이라, 모둠은 <b>MBL</b>(센서 + 컴퓨터) 운동 센서를 꺼냈습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">모둠원 하린</span>“필터를 여러 장 겹치면 무거워지니까 종단 속도가 어떻게 될까?”</div></div>
+          <figure class="hero-art"><img src="img/filter-drop.webp" alt="학교 물리 실험대를 블록처럼 잘라 낸 모형. 높은 나무 기둥 꼭대기의 동작 감지 센서 아래로 종이 커피 필터가 떨어지고, 지나온 자리를 나타내는 흐린 필터들은 위쪽에서는 촘촘하다가 아래쪽에서는 같은 간격으로 늘어선다. 탁자 위 노트북에는 처음에 오르다가 평평해지는 그래프가 떠 있고, 학생 둘이 뒷모습으로 지켜본다." width="900" height="900" loading="lazy"><figcaption><b>떨어지는 커피 필터는 처음에 빨라지다가 곧 일정해집니다</b> 커피 필터는 떨어지기 시작하면 점점 빨라지지만, 공기 저항이 중력과 같아지면 더 빨라지지 않고 일정한 속력으로 내려옵니다. 1.5초 남짓한 이 짧은 변화를 잡으려면 센서가 1초에 몇 번 재야 하는지, 데이터를 어떤 그래프로 그려야 잘 보이는지를 이 이야기에서 정해 봅니다. <span class="art-note">⚠ 흐린 필터는 같은 시간 간격마다 지나온 자리를 겹쳐 그린 것입니다.</span></figcaption></figure>
+          <div class="gate loose" id="g2"></div>
+        </section>
+
+        <section class="scene" data-title="MBL 준비 — 연결·전송·분석·공유">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">선생님</span>“MBL로 데이터를 모으는 과정을 순서대로 떠올려 보고, 측정 간격을 정해 봅시다. 낙하는 1.5초뿐이라 간격이 너무 길면 그래프에 점이 몇 개 안 찍혀요. 속도 변화를 제대로 보려면 낙하 동안 <b>30개 이상</b>의 점이 필요해요. 대신 너무 촘촘하면 위치 차이로 계산하는 속도의 잡음이 커지고 데이터만 쓸데없이 많아져요(1초에 50번 이하).”</div></div>
+          <div class="stage-card"><div id="s2-order"></div></div>
+          <div class="stage-card" style="margin-top:14px">
+            <div class="canvas-wrap studio" data-kind-pos="tl"><canvas id="c-rate" width="900" height="240"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group" style="flex:1 1 100%">
+                <div class="ctrl-label">1초에 측정하는 횟수<span class="val" id="rt-v-val">5번</span></div>
+                <input type="range" id="rt-v" min="1" max="100" step="1" value="5">
+              </div>
+              <button type="button" class="btn sm" id="rt-play">⏸ 낙하 멈추기</button>
+            </div>
+            <div class="info-card" id="rt-info"></div>
+          </div>
+          <div class="mission" id="m2-2"><span class="m-tag">미션</span><ul><li id="m2-2a">MBL 데이터 수집 과정을 순서대로 놓기</li><li id="m2-2b">낙하 1.5초 동안 30개 이상, 1초에 50번 이하로 재는 측정 간격 정하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="어떤 그림이 알맞을까">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">선생님</span>“같은 데이터라도 목적에 맞는 그림을 골라야 해요. 시간에 따른 변화는 <b>그래프</b>, 크기 비교는 <b>차트</b>, 관계나 지리적 분포는 <b>다이어그램·지도</b>. 여러 상황에 어울리는 시각화를 골라 볼까요?”</div></div>
+          <div class="stage-card"><div id="s2-sort"></div></div>
+          <div class="mission" id="m2-3"><span class="m-tag">미션</span>상황 9가지를 알맞은 시각화로 나누세요.</div>
+        </section>
+
+        <section class="scene" data-title="그래프로 종단 속도 찾기">
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">하린</span>“모은 데이터를 그려 보자. 위치-시간 그래프, 속도-시간 그래프, 막대 차트 가운데 종단 속도가 가장 잘 보이는 건 뭘까? 필터를 몇 장 겹쳐야 종단 속도가 <b>2 m/s</b>가 될까?”</div></div>
+          <div class="pv" data-key="p2-4"><p class="pv-q">필터를 계속 겹쳐 무겁게 하면, 종단 속도는 어떻게 될까요?</p><button class="pv-o" data-why="공기 저항이 없다면 무게와 상관없이 같이 떨어지지만, 필터는 공기 저항을 크게 받습니다. 무거울수록 더 빠른 속력이 되어야 공기 저항이 무게와 같아지므로 종단 속도가 커집니다.">모양이 같으니 무게와 상관없이 종단 속도는 같다</button><button class="pv-o" data-why="무거울수록 빨라지는 것은 맞지만, 공기 저항은 속력이 빨라질수록 가파르게 커집니다. 그래서 무게를 2배로 해도 종단 속도는 2배까지 커지지 않습니다.">무게에 정비례해, 필터 수가 2배면 종단 속도도 2배가 된다</button><button class="pv-o" data-ok>커지지만, 무게가 늘어난 만큼 비례해 커지지는 않는다</button><p class="pv-a"><b>종단 속도</b>는 무게와 공기 저항이 같아져 더 빨라지지 않는 속력입니다. 공기 저항은 속력이 빠를수록 가파르게 커지므로, 무게를 늘리면 종단 속도는 커지지만 무게만큼 크게 늘지는 않습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind-pos="br"><canvas id="c-fall" width="900" height="300"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">그림의 종류</div>
+                <div class="seg" id="fl-v"><button class="on" data-v="xt">위치-시간 그래프</button><button data-v="vt">속도-시간 그래프</button><button data-v="bar">막대 차트</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">겹친 필터 수<span class="val" id="fl-n-val">1장</span></div>
+                <input type="range" id="fl-n" min="1" max="6" step="1" value="1">
+              </div>
+              <button type="button" class="btn sm" id="fl-play">⏸ 낙하 멈추기</button>
+            </div>
+            <div class="info-card" id="fl-info"></div>
+          </div>
+          <div class="mission" id="m2-4"><span class="m-tag">미션</span>속도-시간 그래프에서 종단 속도가 <b>약 2 m/s</b>(1.9~2.1)가 되는 필터 수를 찾으세요.</div>
+        </section>
+
+        <section class="scene" data-title="결말 — 실험 보고서">
+          <div class="ending">
+            <h4>☕ 1.5초의 순간을 30개의 점으로, 30개의 점을 한 장의 그래프로</h4>
+            <p>MBL은 센서 연결 → 실시간 전송 → 분석 → 공유로 이어지며, 사람 눈으로 볼 수 없는 짧은 변화를 데이터로 붙잡습니다. 측정 간격은 현상의 빠르기에 맞춰야 합니다. 모은 데이터는 목적에 맞게 그려야 합니다. 종단 속도처럼 <b>시간에 따른 변화</b>는 속도-시간 <b>그래프</b>에서 평평해지는 부분으로 한눈에 드러납니다. 필터를 4장 겹치면(무게 4배) 종단 속도는 2배가 되었습니다.</p>
+            <div class="vs" id="e2-vs"></div>
+            <span class="stamp">사건 파일 ② 해결</span>
+          </div>
+          <div class="info-card" style="margin:14px 0">📎 과학자의 눈: 낙하 그래프는 공기 저항이 속력의 제곱에 비례한다고 보고, 필터 1장의 종단 속도를 1 m/s로 둔 <b>모형</b>입니다. 이때 종단 속도는 무게의 제곱근에 비례합니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px;margin-top:16px"><div id="wk2"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 공기 저항이 속력의 제곱에 비례한다고 두고, 필터를 겹친 장수에 따라 종단 속도가 정해지게 했습니다. <b>실제</b> 필터는 떨어지면서 흔들리거나 기울고, 공기의 흐름에 따라 같은 필터라도 종단 속도가 조금씩 달라집니다.</li>
+      <li><b>모형에서는</b> 1초에 재는 횟수가 정해진 값을 넘으면 기록의 잡음이 갑자기 커지도록 정해 두었습니다. <b>실제로</b> 위치를 아주 짧은 간격으로 재서 속력을 계산하면 작은 거리 오차가 크게 부풀려지는 경향이 있지만, 그 정도는 센서의 종류와 성능에 따라 다릅니다.</li>
+      <li><b>모형의 낙하대 그림에서는</b> 같은 시간 간격마다 필터가 지나온 자리를 겹쳐 그렸습니다. <b>실제</b> 동작 감지 센서는 필터까지의 거리를 재고, 속력은 그 거리 기록으로 계산해 얻습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다. 이 소단원에는 실제 자료 카드가 없습니다. 바탕: 2022 개정 교육과정 융합과학 탐구 교과서.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         03 가설과 모형의 검증 — 이야기 「학교 자기장 지도」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="2" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 가설과 모형의 검증 · 이야기 한 편</div>
+        <h2 class="display">학교 자기장 지도</h2>
+        <p>“과학실은 실험 기구가 많아서 자기장이 더 셀 것이다.” 스마트폰 지자기 앱으로 학교 곳곳을 재어 이 가설을 검증합니다. 평균만 보면 속을 수 있습니다. 표준 편차와 측정 횟수가 결론을 어떻게 바꾸는지 직접 확인합니다.</p>
+        <span class="std-chip">12융탐02-05</span><div class="std-note"><b>[12융탐02-05]</b> 평균, 표준편차 등을 바탕으로 데이터의 특성을 파악하고, 이를 토대로 가설이나 모형을 평가할 수 있다.</div><div class="terms"><b>평균</b><b>표준 편차</b><b>표준 오차</b><b>오차 막대</b></div>
+      </div>
+
+      <div class="episode" id="ep3">
+        <section class="scene" data-title="스마트폰 나침반">
+          <div class="story narr"><div class="who">🧲</div><div class="say"><span class="name">이야기</span>스마트폰에는 방향을 알려 주는 지자기 센서가 들어 있습니다. 탐구 동아리는 앱으로 교실·과학실·복도·운동장의 자기장 세기(μT, 마이크로테슬라)를 여러 번 쟀습니다. 첫 결과는 교실 55, 과학실 68. 누군가 외칩니다. “가설이 맞았어!”</div></div>
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">지도 선생님</span>“한 번씩 잰 두 값으로 결론을 내려도 될까요?”</div></div>
+          <figure class="hero-art"><img src="img/school-magnet.webp" alt="학교 건물을 인형의 집처럼 열어 놓은 모형. 교실, 과학실, 복도, 운동장 트랙 위에 학생이 한 명씩 서서 나침반이 뜬 스마트폰을 들고 자기장을 재고 있고, 바닥에는 측정 자리를 표시한 동그란 표지가 있다." width="900" height="900" loading="lazy"><figcaption><b>같은 곳의 자기장도 잴 때마다 조금씩 다르게 나옵니다</b> 스마트폰의 지자기 센서로 교실, 과학실, 복도, 운동장의 자기장 세기를 잴 수 있습니다. 그런데 같은 곳에서도 잴 때마다 값이 조금씩 달라집니다. 한두 번 잰 값으로 ‘과학실의 자기장이 더 세다’고 말해도 되는지 이 이야기에서 따져 봅니다.</figcaption></figure>
+          <div class="gate loose" id="g3"></div>
+        </section>
+
+        <section class="scene" data-title="같은 평균, 다른 퍼짐 — 표준 편차">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">선생님</span>“두 앱으로 같은 자리를 다섯 번씩 쟀더니 평균은 둘 다 50 μT 였어요. 그런데 믿을 만한 정도는 달라요. 값이 평균 둘레에 얼마나 퍼져 있는지를 나타내는 것이 <b>표준 편차</b>입니다.”</div></div>
+          <div class="stage-card"><div id="s3-q1"></div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="s3-q2"></div></div>
+          <div class="mission" id="m3-2"><span class="m-tag">미션</span>두 앱의 데이터를 비교하는 물음 두 개에 답하세요.</div>
+        </section>
+
+        <section class="scene" data-title="측정 횟수와 오차 막대">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">선생님</span>“평균 위에 그린 오차 막대는 평균이 참값에서 벗어날 수 있는 정도(표준 오차 = 표준 편차 ÷ √n)를 보여 줘요. 측정 횟수를 늘리며 막대가 어떻게 되는지 보세요.”</div></div>
+          <div class="pv" data-key="p3-3"><p class="pv-q">측정 횟수를 늘려 가면, 장소마다 측정값들이 흩어진 정도(표준 편차)는 어떻게 될까요?</p><button class="pv-o" data-ok>거의 그대로이고, 평균의 오차 막대만 짧아진다</button><button class="pv-o" data-why="평균이 안정되는 것을 보면 값들도 모일 것 같지만, 한 번 잴 때의 흩어짐은 센서와 장소의 성질이라 횟수와 상관없이 거의 같습니다. 줄어드는 것은 평균의 불확실성(표준 오차)입니다.">많이 잴수록 값들이 서로 비슷해져 흩어짐도 줄어든다</button><button class="pv-o" data-why="잴수록 드문 값이 가끔 섞이는 것은 맞지만, 흔한 값도 그만큼 많이 쌓여 흩어진 정도는 거의 같은 수준에 머뭅니다.">많이 잴수록 튀는 값도 많이 섞여 흩어짐이 커진다</button><p class="pv-a"><b>표준 편차</b>는 한 번 잴 때 값이 얼마나 흩어지는지를, <b>표준 오차</b>는 평균이 참값에서 얼마나 벗어날 수 있는지를 나타냅니다. 여러 번 재면 측정값의 흩어짐은 거의 그대로지만, 평균은 점점 믿을 만해집니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c4" width="900" height="320"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="c4-read"></div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">장소별 측정 횟수<span class="val" id="c4-n-val">3</span></div>
+                <input type="range" id="c4-n" min="3" max="100" step="1" value="3">
+              </div>
+            </div>
+            <div class="info-card" id="c4-info"></div>
+          </div>
+          <div class="mission" id="m3-3"><span class="m-tag">미션</span>네 장소의 표준 오차가 모두 <b>1 μT 이하</b>가 되는 가장 적은 측정 횟수(여유 10번 이내)를 찾으세요.</div>
+        </section>
+
+        <section class="scene" data-title="가설 검증 — 막대가 겹치는가">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">선생님</span>“두 장소의 평균 ± 2 × 표준 오차 막대가 <b>겹치지 않으면</b> 차이가 우연이 아니라고 말할 근거가 생겨요. 겹치면 ‘차이가 있다’고 주장하기 어렵습니다.”</div></div>
+          <div class="pv" data-key="p3-4"><p class="pv-q">두 장소의 ‘평균 ± 2 × 표준 오차’ 막대가 겹친다면, 두 장소의 자기장 세기가 같다고 결론 내릴 수 있을까요?</p><button class="pv-o" data-why="막대가 겹치면 같아 보이지만, 차이가 막대 길이보다 작아서 아직 가려내지 못한 것일 수도 있습니다.">그렇다 — 막대가 겹치면 두 값은 같다</button><button class="pv-o" data-ok>아니다 — ‘차이가 있다’고 말할 근거가 부족할 뿐, 같다는 증거는 아니다</button><button class="pv-o" data-why="막대가 겹치는 것은 측정 실수가 아니라 두 평균의 불확실성 범위가 서로 맞닿아 있다는 뜻입니다. 제대로 잰 자료에서도 흔히 일어납니다.">막대가 겹친 것은 측정이 잘못되었다는 뜻이다</button><p class="pv-a">막대가 겹치면 ‘차이가 있다’고 주장할 근거가 부족하지만, 그렇다고 두 값이 같다는 증명은 아닙니다. 실제 연구에서는 막대가 조금 겹쳐도 차이가 의미 있을 수 있어, 겹침만 보지 않고 <b>통계 검정</b>을 함께 씁니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-ht" width="900" height="280"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">비교할 두 장소</div>
+                <div class="seg" id="ht-p"><button class="on" data-v="0">교실 · 과학실</button><button data-v="3">운동장 · 과학실</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">측정 횟수<span class="val" id="ht-n-val">3</span></div>
+                <input type="range" id="ht-n" min="3" max="100" step="1" value="3">
+              </div>
+            </div>
+            <div class="info-card" id="ht-info"></div>
+          </div>
+          <div class="mission" id="m3-4"><span class="m-tag">미션</span><ul><li id="m3-4a">교실·과학실의 막대가 처음으로 떨어지는 측정 횟수 찾기(여유 5번 이내)</li><li id="m3-4b">운동장·과학실은 100번 재도 막대가 겹치는 것 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 검증 보고서">
+          <div class="ending">
+            <h4>🧲 “과학실이 교실보다 세다”는 지지, “과학실이 운동장보다 세다”는 보류</h4>
+            <p>한두 번 잰 값으로는 결론을 내릴 수 없습니다. 평균은 데이터의 중심을, 표준 편차는 퍼짐을 알려 줍니다. 측정 횟수를 늘리면 표준 오차가 줄어 평균을 더 믿을 수 있게 됩니다. 두 평균의 차이가 오차보다 충분히 클 때에만 가설이 데이터로 <b>지지</b>되고, 그렇지 않으면 결론을 <b>보류</b>해야 합니다.</p>
+            <div class="vs" id="e3-vs"></div>
+            <span class="stamp">사건 파일 ③ 해결</span>
+          </div>
+          <div class="info-card" style="margin:14px 0">📎 과학자의 눈: 오차 막대가 겹치는지 보는 것은 쉬운 어림 방법입니다. 과학자들은 t 검정 같은 통계적 가설 검정으로 더 정확히 판단합니다. 자기장 값은 수업을 위해 만든 자료입니다(지구 자기장은 우리나라에서 약 50 μT).</div>
+          <div class="stage-card" style="padding:6px 0 4px;margin-top:16px"><div id="wk3"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 장소마다 자기장의 참값과 흩어진 정도를 정해 두고, 잴 때마다의 값을 무작위로 만들었습니다. <b>실제</b> 지구 자기장의 세기는 우리나라에서 약 50 μT 안팎이고, 건물 안에서는 철근·전선·전자 기기 때문에 같은 방 안에서도 자리에 따라 값이 크게 달라집니다.</li>
+      <li><b>모형에서는</b> 오차 막대를 ‘평균 ± 표준 오차의 2배’로 그리고, 막대가 겹치는지로 차이를 판단합니다. <b>실제</b> 연구에서는 막대가 조금 겹쳐도 차이가 의미 있을 수 있어서, 겹침만 보지 않고 통계 검정을 함께 씁니다.</li>
+      <li><b>모형에서는</b> 모든 측정을 같은 센서로 한다고 둡니다. <b>실제</b> 스마트폰의 지자기 센서는 기기마다 영점이 다르고 자석이 든 케이스 같은 주변 물건의 영향도 받아서, 같은 곳에서도 기기끼리 값이 다를 수 있습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 장소별 측정값은 수업용으로 정한 값입니다. 이 소단원의 실제 자료 카드: 세계 자기장 모형 WMM2025(미국 NOAA NCEI · 영국 지질조사국) — 진해 부근(북위 35.13°, 동경 128.70°) 해발 0 m 값. 실제 학교 안에서는 철근·전선·컴퓨터 때문에 값이 달라질 수 있습니다.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         04 결론 도출·평가와 과학적 의사소통 — 이야기 「선크림 보고서」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="3" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 결론 도출·평가와 과학적 의사소통 · 이야기 한 편</div>
+        <h2 class="display">선크림 보고서</h2>
+        <p>“선크림을 얼마나 발라야 할까?” 세 가지 양으로 잰 자외선 차단 데이터로 권장량에서의 효과를 예측하고, 그 결론을 스스로 평가한 뒤 발표 자료를 만듭니다. 마지막으로 전통 과학실과 지능형 과학실을 두고 토론합니다.</p>
+        <span class="std-chip">12융탐02-06</span><span class="std-chip">12융탐02-07</span><div class="std-note"><b>[12융탐02-06]</b> 데이터 분석 결과를 바탕으로 결론을 도출하고 평가할 수 있다.<br><b>[12융탐02-07]</b> 다양한 표현 방법을 활용하여 융합적 탐구 문제, 과정, 결과, 결론 등을 효과적으로 발표하고 토론할 수 있다.</div><div class="terms"><b>회귀 분석</b><b>내삽·외삽</b><b>결론의 평가</b><b>과학적 의사소통</b></div>
+      </div>
+
+      <div class="episode" id="ep4">
+        <section class="scene" data-title="얇게 바른 선크림">
+          <div class="story narr"><div class="who">☀️</div><div class="say"><span class="name">이야기</span>선크림 제품의 자외선 차단 지수(SPF)는 피부 1 cm²에 <b>2.0 mg</b>을 발랐을 때를 기준으로 잽니다. 그런데 설문해 보니 친구들은 대부분 그 절반도 안 되게 바릅니다. 탐구 모둠은 SPF 50 선크림을 <b>0.5, 1.0, 1.5 mg/cm²</b>로 발라 자외선 차단율을 쟀습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">모둠원 서하</span>“측정한 세 점을 직선으로 이어서 2.0 mg 일 때를 예측하면 되지 않을까?”</div></div>
+          <figure class="hero-art"><img src="img/sunscreen-lab.webp" alt="학교 실험대를 블록처럼 잘라 낸 모형. 보랏빛으로 빛나는 자외선 등 아래에 선크림을 얇게, 중간으로, 두껍게 바른 투명 유리판 세 장이 놓여 있고, 앞에는 자외선 측정기 세 대가 있다. 전자저울 위에는 선크림 튜브가, 공책에는 점 세 개를 지나는 휘어진 그래프가 그려져 있다. 실험복과 보안경을 쓴 학생 셋이 뒷모습으로 서 있다." width="900" height="900" loading="lazy"><figcaption><b>선크림 차단 지수는 정해진 두께로 발랐을 때의 값입니다</b> 선크림의 차단 지수는 피부 1 cm²에 2.0 mg을 발랐을 때를 기준으로 잽니다. 모둠은 더 얇게 바른 세 경우의 차단율을 재었습니다. 잰 범위 밖의 값을 어떤 모형으로 예측해야 하는지 이 이야기에서 정해 봅니다. <span class="art-note">⚠ 자외선 자체는 눈에 보이지 않습니다. 보랏빛은 등에서 함께 나오는 가시광선입니다.</span></figcaption></figure>
+          <div class="gate loose" id="g4"></div>
+        </section>
+
+        <section class="scene" data-title="안쪽 예측, 바깥 예측">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">선생님</span>“데이터 <b>범위 안</b>의 빈 곳을 예측하는 것이 <b>내삽</b>, <b>범위 밖</b>을 예측하는 것이 <b>외삽</b>이에요. 두 방법에서 불확실성(음영)이 어떻게 다른지, 측정 오차를 바꿔 가며 보세요.”</div></div>
+          <div class="pv" data-key="p4-2"><p class="pv-q">외삽에서 측정한 범위 밖으로 멀어질수록, 예측의 불확실성(음영)은 어떻게 될까요?</p><button class="pv-o" data-why="측정 범위 안에서 찾은 규칙이 범위 밖에서도 그대로 이어진다는 보장이 없습니다. 멀어질수록 관계의 모양이 바뀌었을 가능성이 커져 불확실성도 커집니다.">같은 규칙으로 이어 그리므로 범위 안과 똑같다</button><button class="pv-o" data-why="측정 오차가 작으면 음영이 좁아지는 것은 맞지만, 범위 밖으로 갈수록 넓어지는 경향은 그대로입니다. 측정을 잘해도 범위 밖의 관계는 직접 확인하지 못했기 때문입니다.">측정 오차가 작으면 얼마나 멀어지든 넓어지지 않는다</button><button class="pv-o" data-ok>멀어질수록 점점 넓어진다</button><p class="pv-a"><b>외삽</b>은 측정하지 않은 범위에서도 관계가 그대로 이어진다고 가정하므로, 범위에서 멀어질수록 불확실성이 커집니다. 범위 안의 빈 곳을 메우는 <b>내삽</b>은 양쪽 측정값이 붙잡아 주어 비교적 믿을 만합니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind-pos="tl"><canvas id="c5" width="900" height="320"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">예측 방법</div>
+                <div class="seg" id="c5-mode"><button class="on" data-m="inter">내삽 (interpolation)</button><button data-m="extra">외삽 (extrapolation)</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">측정 오차(노이즈) 정도<span class="val" id="c5-noise-val">1.0</span></div>
+                <input type="range" id="c5-noise" min="0.2" max="3" step="0.1" value="1.0">
+              </div>
+            </div>
+            <div class="info-card" id="c5-info"></div>
+          </div>
+          <div class="mission" id="m4-2"><span class="m-tag">미션</span><ul><li id="m4-2a">내삽과 외삽을 모두 보기</li><li id="m4-2b">측정 오차를 2.5 이상으로 키워 외삽의 불확실성이 얼마나 커지는지 보기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="선크림 결론 — 어떤 선으로 예측할까">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">선생님</span>“2.0 mg/cm²는 측정 범위 밖이니 외삽이에요. 직선과 ‘점점 100%에 가까워지는 곡선’ 가운데 어떤 모형으로 예측할지 골라, 권장량을 발랐을 때의 차단율을 예측해 보세요. 예측이 끝나면 실제로 2.0 mg을 발라 확인할 수 있어요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-sun" width="900" height="300"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">예측 모형</div>
+                <div class="seg" id="sn-m"><button class="on" data-v="lin">직선</button><button data-v="exp">100%에 다가가는 곡선</button></div>
+              </div>
+              <button type="button" class="btn sm" id="sn-play">⏸ 자외선 멈추기</button>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button class="btn primary" id="sn-meas" type="button">🧪 2.0 mg/cm²로 직접 재 보기</button></div>
+            <div class="info-card" id="sn-info"></div>
+          </div>
+          <div class="mission" id="m4-3"><span class="m-tag">미션</span>실제 측정값(98%)과 <b>1%p 이내</b>로 맞는 예측 모형을 찾고, 직접 재서 확인하세요.</div>
+        </section>
+
+        <section class="scene" data-title="발표와 토론">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">선생님</span>“이제 발표 자료를 만들 차례예요. 만드는 과정을 순서대로 놓고, 학기말 토론 주제인 ‘전통 과학실 vs 지능형 과학실’의 논점도 정리해 봅시다.”</div></div>
+          <div class="stage-card"><div id="s4-order"></div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="s4-sort"></div></div>
+          <div class="mission" id="m4-4"><span class="m-tag">미션</span><ul><li id="m4-4a">발표 자료 만드는 과정을 순서대로 놓기</li><li id="m4-4b">두 과학실의 장단점 8가지 나누기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 모둠 발표">
+          <div class="ending">
+            <h4>☀️ 직선을 그으면 113%, 곡선을 그으면 98% — 결론은 모형을 평가해야 믿을 수 있다</h4>
+            <p>측정 범위 밖을 예측하는 <b>외삽</b>은 모형을 잘못 고르면 차단율 100%를 넘는 말도 안 되는 결론을 냅니다. 결론을 낸 뒤에는 현상의 성질(차단율은 100%를 넘을 수 없음)과 새 측정으로 <b>평가</b>해야 합니다. 이렇게 얻은 결론은 계획 수립 → 자료 제작 → 검토·수정을 거친 발표로 나눌 때 비로소 과학 지식이 됩니다. 탐구 도구가 전통 실험이든 지능형 과학실이든, 증거에 근거한 논증이라는 핵심은 같습니다.</p>
+            <div class="vs" id="e4-vs"></div>
+            <span class="stamp">사건 파일 ④ 해결</span>
+          </div>
+          <div class="info-card" style="margin:14px 0">📎 과학자의 눈: 선크림의 차단율 곡선은 흡수가 두께에 따라 지수적으로 늘어난다는 가정(SPF 50을 2.0 mg/cm²에서 98% 차단으로 맞춤)으로 계산한 값입니다. 실제로는 바르는 방법, 땀, 시간에 따라 차단 효과가 달라집니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px;margin-top:16px"><div id="wk4"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>내삽·외삽 모형의</b> 측정점은 곡선과 직선을 섞어 만든 가상의 자료이고, 예측 범위(불확실성 띠)도 정해진 규칙에 따라 넓어집니다. <b>실제</b> 연구에서는 불확실성을 측정 오차와 고른 모형의 모양을 함께 따져 계산합니다.</li>
+      <li><b>선크림 모형에서는</b> 바른 양에 따른 차단율을 식 하나로 정해 두었습니다. <b>실제로</b> 사람이 얇게 바르면 고르게 펴지지 않는 곳이 생겨 차단 효과가 식으로 계산한 값과 달라질 수 있고, 땀이나 물에 씻기면 효과가 줄어듭니다.</li>
+      <li><b>모형에서는</b> 자외선을 한 가지로만 다룹니다. <b>실제</b> 차단 지수(SPF)는 주로 자외선 B를 막는 정도를 나타내고, 자외선 A를 막는 정도는 PA 등급처럼 따로 표시합니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다(차단 지수를 피부 1 cm²에 2.0 mg을 발라 잰다는 기준은 국제 표준 ISO 24444를 따른 것). 이 소단원에는 실제 자료 카드가 없습니다. 바탕: 2022 개정 교육과정 융합과학 탐구 교과서.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- ===================================================================== 05 수준별 문제 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 06 응용 실험실 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 07 정리하기 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 네 사건을 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>네 이야기의 결과가 아래에 모입니다. 네 사건을 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+    </section>
+
+    <!-- ===================================================================== 08 우리 반 -->
+    <section class="tab-panel" data-panel="8" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">08 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 해결한 사건과 찾아낸 답을 우리 반에 올리고, 친구들은 어떤 설계를 했는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=cfc4ac5c"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="episodes.js?v=454ef176"></script>
+<script src="worked.js?v=6d9e06c5"></script>
+<script src="handoff.js?v=65016f7b"></script>
+<script src="quiz-items.js?v=ed1901e5"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=2ce4752c"></script>
+<script src="../assets/inquiry.js?v=405fc23c"></script>
+<script src="inquiry-items.js?v=f56577a4"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="scale-items.js?v=e3ffd4dc"></script>
+<script src="data/wmm-school.js?v=94a91eeb"></script>
+<script src="real-cases.js?v=693d9cd8"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=8f8ebb36"></script>
+<script src="try-items.js?v=1e8f4624"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

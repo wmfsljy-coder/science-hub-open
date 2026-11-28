@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>별과 우주의 진화 — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../">← 지구과학</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅲ-2 · 별과 우주</div>
+      <h1 class="display">별의 진화와<br>우주의 팽창</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 별의 분광형과 물리량</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 별의 진화 과정</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span> 은하의 분류와 특이 은하</button>
+    <button class="tab-btn" data-tab="3"><span class="num">04</span> 우주의 팽창과 진화</button>
+    <button class="tab-btn" data-tab="5"><span class="num">05</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="6"><span class="num">06</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="7"><span class="num">07</span> 정리하기</button>
+    <button class="tab-btn" data-tab="8"><span class="num">08</span> 우리 반</button>
+  </nav>
+
+  <main>
+
+    <!-- =====================================================================
+         01 분광형 · 흑체 복사 · H-R도 — 이야기 「여자들의 별 목록」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 별의 분광형과 물리량 · 이야기 한 편</div>
+        <h2 class="display">여자들의 별 목록</h2>
+        <p>하버드 대학 천문대 지하 방에는 별빛을 찍은 유리 건판이 수십만 장 쌓여 있었습니다. 그 방에서 일하던 사람들이 별을 줄 세웠고, 그 줄의 이름은 지금도 O·B·A·F·G·K·M입니다. 그런데 그 줄은 알파벳 순서가 아닙니다.</p>
+        <span class="std-chip">12지구03-02</span><div class="std-note"><b>[12지구03-02]</b> 별의 분광형 결정 및 별의 분류 과정을 이해하고, 흑체복사 법칙을 이용하여 별의 물리량을 추론할 수 있다.</div><div class="terms"><b>분광형</b><b>흡수선</b><b><span data-view="law:흑체 방사">흑체 복사</span></b><b>빈의 변위 법칙</b><b>슈테판·볼츠만 법칙</b><b>H-R도</b></div>
+      </div>
+
+      <div class="episode" id="epA">
+        <section class="scene" data-title="10만 장의 유리 건판">
+          <div class="story narr"><div class="who">🔭</div><div class="say"><span class="name">이야기</span>1890년대 <span data-place=42.3814,-71.1281,17,r>하버드 대학 천문대</span>. 망원경 앞에 프리즘을 대고 찍으면 건판 한 장에 별 수백 개의 <b>스펙트럼</b>이 나란히 찍혔습니다. 건판은 수십만 장으로 불어났고, 이것을 하나하나 들여다보며 분류하는 일은 ‘계산원’이라 불리던 여성 연구원들의 몫이었습니다.</div></div>
+          <div class="story"><div class="who">👩‍💼</div><div class="say"><span class="name"><span data-view="who:윌리어미나 플레밍">윌리아미나 플레밍</span></span>“처음에는 간단했습니다. <b>수소 흡수선이 진한 순서</b>대로 A, B, C … 알파벳을 붙였지요. 선이 가장 진한 별이 A 형입니다.”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">애니 점프 캐넌</span>“그런데 이상합니다. 그 순서대로 늘어놓으면 별의 <b>색</b>이 뒤죽박죽이 돼요. 색 순서로 다시 늘어놓으면 <b>O–B–A–F–G–K–M</b>이 됩니다. 알파벳은 깨지지만 자연스럽지요. 저는 이 순서가 맞다고 봅니다. 다만 왜 이 순서인지는 아직 모르겠습니다.”</div></div>
+          <div class="case-file"><b class="k">건판이 말하는 것</b> 어떤 별은 수소 흡수선이 굵고 진하다 &nbsp;|&nbsp; 어떤 별은 수소 선이 희미한 대신 금속 선이 빽빽하다 &nbsp;|&nbsp; 가장 붉은 별에는 선이 아니라 넓은 <b>띠</b>가 여러 개 보인다 &nbsp;|&nbsp; 색이 푸른 별일수록 수소 선이 다시 약해진다</div>
+          <figure class="hero-art"><img src="img/harvard-plates.webp" alt="1890년대 천문대 사무실의 나무 책상을 블록처럼 잘라 낸 모형. 빛 상자 위 유리 건판마다 별의 스펙트럼 띠가 여러 줄 찍혀 있고, 띠마다 가는 검은 흡수선이 있다. 연구원 한 명이 돋보기를 옆에 두고 건판을 들여다보며, 책상 위에는 파란 별부터 흰 별, 노란 별, 주황 별, 붉은 별까지 일곱 개의 빛나는 구슬이 색 순서대로 떠 있다." width="900" height="900" loading="lazy"><figcaption><b>수십만 장의 건판에서 별의 줄을 세웠습니다</b> 건판 한 장에는 별 수백 개의 스펙트럼이 찍혀 있었고, 연구원들은 흡수선의 모양으로 별을 나누었습니다. 파란 별에서 붉은 별까지 색으로 늘어놓은 순서에 어떤 비밀이 숨어 있는지 따라가 봅시다. <span class="art-note">⚠ 실제 건판은 흑백 사진이었습니다. 그림에서는 스펙트럼에 색을 넣어 나타냈습니다.</span></figcaption></figure>
+          <div class="gate loose" id="a-gate"></div>
+        </section>
+
+        <section class="scene" data-title="온도가 줄을 세운다">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">애니 점프 캐넌</span>“한 가지만 바꿔 보겠습니다. 별의 <b>표면 온도</b>만 움직이고, 스펙트럼이 어떻게 달라지는지 보세요. 흡수선은 있고 없고가 아니라 <b>얼마나 깊은가</b>로 읽습니다.”</div></div>
+          <div class="pv" data-key="p1-2"><p class="pv-q">별의 표면 온도를 아주 낮은 온도에서 아주 높은 온도까지 올려 가면, 수소 흡수선의 세기는 어떻게 될까요?</p><button class="pv-o" data-why="뜨거울수록 흡수도 늘 것 같지만, 너무 뜨거우면 수소가 이온화되어 빛을 흡수할 전자가 남지 않습니다. 그래서 가장 뜨거운 별에서는 수소 선이 오히려 약합니다.">온도가 높을수록 계속 세진다</button><button class="pv-o" data-ok>세지다가 어느 온도에서 가장 세고, 더 뜨거워지면 다시 약해진다</button><button class="pv-o" data-why="선이 진하면 그 원소가 많다고 생각하기 쉽지만, 대부분 별의 대기 성분은 비슷하고 수소가 가장 많습니다. 선의 세기를 가르는 것은 양이 아니라 표면 온도입니다.">온도와 상관없이 수소가 많은 별일수록 세다</button><p class="pv-a">흡수선의 세기는 원소의 양보다 <b>표면 온도</b>가 정합니다. 수소 선은 중간쯤 온도에서 가장 세고, 더 차가우면 전자가 충분히 들뜨지 못해, 더 뜨거우면 이온화되어 약해집니다. 이 차이로 별을 <b>O B A F G K M</b> 분광형으로 나눕니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-c-spec" width="900" height="480"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">별의 표면 온도<span class="val" id="a-temp-val">5,800 K</span></div>
+                <input type="range" id="a-temp" min="2500" max="40000" step="100" value="5800">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--teal)"></span><span class="txt" id="a-spec-read">분광형: —</span></div>
+            </div>
+            <div class="info-card" id="a-spec-info"></div>
+          </div>
+          <div class="mission" id="m1-2"><span class="m-tag">미션</span>흡수선의 세기를 정하는 것이 무엇인지 찾아내세요.<ul><li id="m1-2a">수소 흡수선이 <b>가장 센</b> 표면 온도 찾기</li><li id="m1-2b"><b>O형</b> 별 만들기</li><li id="m1-2c"><b>M형</b> 별을 만들어, 선이 아닌 넓은 <b>분자 흡수띠</b>가 나타나는 것 확인하기</li><li id="m1-2d">스펙트럼 띠 위의 <b>흡수선을 눌러</b> 그 자리에 남은 빛의 세기 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="온도와 크기, 그리고 밝기">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">천문대장</span>“색을 알아냈으면 그다음은 <b>밝기</b>입니다. 별은 <b>흑체</b>에 가까워서, 표면 1 m²가 1초에 내놓는 에너지는 <b>표면 온도의 네제곱</b>에 비례합니다(<span data-view="law:슈테판-볼츠만 법칙">슈테판·볼츠만 법칙</span>). 여기에 표면적을 곱하면 별 전체가 내놓는 에너지, 곧 <b>광도</b>가 나오지요.”</div></div>
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">천문대장</span>“그리고 가장 세게 나오는 빛의 파장은 온도에 <b>반비례</b>합니다(<span data-view="law:빈 변위 법칙">빈의 변위 법칙</span>). 그래서 뜨거우면 파랗고 차가우면 붉지요. 두 법칙을 함께 쓰면, 만져 볼 수도 없는 별의 <b>반지름</b>까지 계산할 수 있습니다.”</div></div>
+          <div class="pv" data-key="p1-3"><p class="pv-q">표면 온도는 그대로 두고 별의 반지름만 키우면, 별의 광도는 어떻게 될까요?</p><button class="pv-o" data-ok>커진다</button><button class="pv-o" data-why="표면 온도가 같으면 1 m²가 내는 에너지는 같습니다. 하지만 별이 커지면 빛을 내는 넓이가 늘어나 별 전체가 내는 에너지가 많아집니다.">색(표면 온도)이 같으므로 광도도 같다</button><button class="pv-o" data-why="빛이 퍼져 흐려지는 것은 관측자에게서 멀어질 때의 겉보기 밝기 이야기입니다. 광도는 별 전체가 1초에 내는 에너지라서, 빛을 내는 표면이 넓을수록 큽니다.">별이 커지면 빛이 넓게 퍼져서 오히려 어두워진다</button><p class="pv-a">광도는 표면 온도의 네제곱과 표면적(반지름의 제곱)에 비례합니다(<b>슈테판·볼츠만 법칙</b>). 그래서 표면 온도가 낮은 붉은 별도 반지름이 아주 크면 태양보다 훨씬 밝은 <b>적색 거성·초거성</b>이 될 수 있습니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="a-c-sb" width="900" height="470"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">표면 온도<span class="val" id="a-sbt-val">5,800 K</span></div>
+                <input type="range" id="a-sbt" min="2500" max="40000" step="100" value="5800">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">반지름 (태양 = 1)<span class="val" id="a-sbr-val">1.00 배</span></div>
+                <input type="range" id="a-sbr" min="-2.5" max="3" step="0.01" value="0">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--violet)"></span><span class="txt" id="a-sb-read">광도: —</span></div>
+            </div>
+            <div class="info-card" id="a-sb-info"></div>
+          </div>
+          <div class="mission" id="m1-3"><span class="m-tag">미션</span>온도와 반지름, 둘이 광도를 어떻게 나눠 맡는지 확인하세요.<ul><li id="m1-3a">표면 온도를 태양의 <b>2배</b>로 올려, 온도가 맡은 몫이 약 <b>16배</b>가 되는 것 확인하기</li><li id="m1-3b">반지름을 태양의 <b>100배</b>로 키우기</li><li id="m1-3c">표면 온도는 <b>4,000 K 이하</b>인데 광도는 태양의 <b>1,000배가 넘는</b> 별(적색 거성) 만들기</li><li id="m1-3d">반지름을 태양의 <b>100분의 1</b>로 줄이고 온도를 <b>10,000 K 이상</b>으로 올려 백색왜성 만들기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="한 장의 그림에 다 모으면">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">천문대장</span>“이제 가로축에 <b>표면 온도</b>(왼쪽이 뜨겁게), 세로축에 <b>광도</b>를 놓고 별을 하나씩 찍어 봅시다. <span data-view="who:아이나르 헤르츠스프룽">헤르츠스프룽</span>과 <span data-view="who:헨리 노리스 러셀">러셀</span>이 그렇게 했더니, 별들이 아무 데나 흩어지지 않고 <b>몇 무리로 뭉쳤습니다.</b>”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-c-hr" width="900" height="530"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">표면 온도<span class="val" id="a-hrt-val">4,000 K</span></div>
+                <input type="range" id="a-hrt" min="2500" max="40000" step="100" value="4000">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">광도 (태양 = 1)<span class="val" id="a-hrl-val">316 배</span></div>
+                <input type="range" id="a-hrl" min="-5" max="6" step="0.1" value="2.5">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--coral)"></span><span class="txt" id="a-hr-read">이 별은 —</span></div>
+            </div>
+            <div class="info-card" id="a-hr-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="a-sort"></div></div>
+          <div class="mission" id="m1-4"><span class="m-tag">미션</span><span data-view="law:헤르츠스프룽-러셀 도표">H-R도</span> 위의 세 무리를 직접 찾아가 보세요.<ul><li id="m1-4a">점을 <b>주계열</b> 띠 위에 올려놓기</li><li id="m1-4b">점을 <b>백색왜성</b> 자리로 옮기기</li><li id="m1-4c">점을 <b>초거성</b> 자리로 옮기기</li><li id="m1-4d">아래 별 여덟 개를 세 무리로 나누기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 선이 진한 것은 많아서가 아니었다">
+          <div class="ending">
+            <h4>✨ O–B–A–F–G–K–M은 온도의 순서였다</h4>
+            <p>수소 흡수선은 <b>A형(약 9,500 K)</b>에서 가장 진합니다. 더 뜨거우면 수소 원자가 너무 많이 이온화되어 빛을 흡수할 전자가 남지 않고, 더 차가우면 전자가 바닥 상태에 머물러 가시광선을 흡수할 만큼 들뜨지 못합니다. 그래서 선의 세기가 <b>가운데가 볼록한</b> 모양이 되고, 별을 세기 순서로 늘어놓으면 알파벳이 깨질 수밖에 없었습니다. <span data-view="who:애니 점프 캐넌">캐넌</span>이 다시 세운 O–B–A–F–G–K–M은 결국 <b>표면 온도의 순서</b>였습니다.</p>
+            <p>흡수선의 세기가 <b>원소의 양</b>이 아니라 <b>온도</b>가 정한다는 것을 계산으로 못 박은 사람은 1925년의 <b><span data-view="who:세실리아 페인가포슈킨">세실리아 페인</span></b>이었습니다. 별은 어느 것이나 대부분 수소와 헬륨으로 되어 있었습니다. 온도를 알면 빈의 변위 법칙으로 색이, 슈테판·볼츠만 법칙으로 표면 1 m²의 밝기가 나오고, 거기에 광도를 견주면 <b>반지름</b>까지 나옵니다. 그렇게 얻은 온도와 광도를 한 장에 찍은 것이 <b>H-R도</b>이고, 별들은 그 위에서 <b>주계열·거성·초거성·백색왜성</b>으로 뭉쳤습니다.</p>
+            <div class="vs" id="a-vs"></div>
+            <span class="stamp">사건 파일 ① 해결</span>
+          </div>
+          <div class="miscon loose"><span class="tag">오개념 지도</span><br><b>흡수선이 검다고 빛이 0 인 것은 아니다</b><br>흡수선이 검게 보이는 것은 바로 옆 파장보다 <b>어둡기</b> 때문입니다. 별의 대기는 그 파장의 빛을 흡수했다가 다시 사방으로 내보내기도 하므로, 우리 쪽으로 오는 빛이 줄어들 뿐 아주 없어지지는 않습니다. 세기를 재 보면 대부분의 흡수선은 <b>바닥이 0보다 위에</b> 있습니다.<cite>참고: 지구과학 교사용 교과서 오개념 지도 · 문장은 새로 씀</cite></div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 분광형을 가르는 온도의 경계값은 교과서와 자료마다 조금씩 다릅니다(이 화면은 O 30,000 K 이상, B 10,000 K, A 7,500 K, F 6,000 K, G 5,000 K, K 3,500 K를 경계로 썼습니다). 흡수선 세기 곡선은 교과서 그림의 모양을 본뜬 <b>모형</b>이며, 실제 세기는 별의 중력과 화학 조성에 따라서도 달라집니다. 광도 계산에는 태양의 표면 온도를 5,800 K로 어림해 썼고(실제 약 5,778 K), 주계열 띠의 폭도 보기 좋게 정한 선입니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkA"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 흡수선의 세기가 표면 온도 하나에 따라 정해지는 곡선(교과서 그림의 모양을 본뜬 것)을 씁니다. <b>실제로는</b> 흡수선의 세기는 별 표면의 중력(대기의 압력)과 화학 조성에 따라서도 달라져서, 같은 온도라도 거성과 주계열성의 스펙트럼이 조금 다릅니다.</li>
+      <li><b>모형에서는</b> 별을 완전한 흑체로 보고 광도를 계산하며, 태양의 표면 온도를 5,800 K로 어림합니다. <b>실제로는</b> 별의 빛은 흡수선 때문에 흑체 곡선과 조금 다르고, 태양의 표면 온도는 약 5,778 K입니다. 분광형을 가르는 온도 경계값도 교과서와 자료마다 조금씩 다릅니다.</li>
+      <li><b>모형에서는</b> H-R도에 이름난 별 몇 개와 내가 옮기는 점 하나만 찍고, 주계열 띠의 폭은 보기 좋게 정했습니다. <b>실제로는</b> 별 수천 개를 찍으면 대부분이 주계열에 모이고, 가까운 별 가운데에는 어두운 적색 왜성이 가장 많습니다. 밝은 별만 고르면 거성이 실제보다 많아 보이는 치우침이 생깁니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 이 소단원의 실제 자료 카드: 유럽 우주국(ESA) 히파르코스 목록(1997, CDS VizieR I/239)의 B−V 색지수와 시차로 구한 절대 등급, 색지수 → 온도는 Ballesteros(2012) 근사식. 이야기 화면의 별 값은 대표 어림값이고, 그 밖의 수치는 수업용으로 정한 값입니다. 바탕: 2022 개정 교육과정 지구과학 교과서의 별의 분광형, 흑체 복사, H-R도.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         02 별의 탄생과 진화 — 이야기 「질량이 정한 일생」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 별의 진화 과정 · 이야기 한 편</div>
+        <h2 class="display">질량이 정한 일생</h2>
+        <p>오리온자리 한쪽에는 눈부시게 빛나는 성운이, 그 곁에는 별빛을 가려 검게 보이는 성운이 있습니다. 새 별이 태어나고 있는 곳은 어느 쪽일까요. 그리고 갓 태어난 별의 마지막 모습은 태어날 때 이미 정해져 있습니다.</p>
+        <span class="std-chip">12지구03-03</span><div class="std-note"><b>[12지구03-03]</b> 다양한 질량을 가진 별의 진화 과정을 H-R도에 나타내고 해석할 수 있다.</div><div class="terms"><b>성운의 수축</b><b>원시별</b><b>주계열성</b><b>적색 거성</b><b>초신성</b><b>백색왜성·중성자별·블랙홀</b></div>
+      </div>
+
+      <div class="episode" id="epB">
+        <section class="scene" data-title="빛나는 성운과 검은 성운">
+          <div class="story narr"><div class="who">🌌</div><div class="say"><span class="name">이야기</span><span data-view="star:Betelgeuse" data-ask="오리온자리는 오늘 밤 언제, 어느 쪽 하늘에 떠 있을까?">겨울 밤하늘 오리온자리</span>. 삼태성 아래로 뿌옇게 번지는 <b><span data-view="sky:M42|1.5" data-ask="별이 태어나고 있는 성운은 사진에서 무슨 색으로 보일까?">오리온 대성운</span></b>은 맨눈으로도 보일 만큼 밝습니다. 그 북쪽에는 뒷배경의 붉은 빛을 가로막아 말 머리 모양으로 검게 뚫려 보이는 <b>암흑 성운</b>이 있습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">관측 동아리 부장</span>“별이 태어나려면 엄청난 열이 필요하잖아요. 그럼 당연히 <b>밝고 뜨겁게 빛나는 성운</b> 쪽에서 새 별이 잘 만들어지는 거 아닌가요? 검고 차가운 쪽은 아무 일도 안 일어날 것 같은데요.”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">전파 관측 담당</span>“그 질문, 아주 좋습니다. 그런데 우리가 전파로 들여다본 결과는 조금 뜻밖이에요. 먼저 예상부터 적어 두고 시작합시다.”</div></div>
+          <div class="case-file"><b class="k">두 성운의 관측 자료</b> 밝게 빛나는 성운 — 가까운 젊은 별의 자외선을 받아 기체가 이온화됨, 온도 약 1만 K &nbsp;|&nbsp; 검은 성운 — 온도 약 10~20 K의 수소 분자, 수밀도 10³~10⁶ 개/cm³ &nbsp;|&nbsp; 검은 성운 안쪽에서 <b>적외선으로만 보이는 천체</b>들이 여럿 발견됨</div>
+          <figure class="hero-art"><img src="img/dark-cloud-nursery.webp" alt="투명한 아크릴 상자 안에 우주 한 조각을 담은 모형. 왼쪽에는 젊고 뜨거운 푸른 별 몇 개가 비추어 분홍빛과 청록빛으로 빛나는 성운이 있고, 오른쪽에는 빛을 가로막는 짙은 갈색의 차갑고 빽빽한 암흑 성운이 있다. 암흑 성운 속을 잘라 낸 창 안쪽에 붉게 빛나는 작은 원시별들이 숨어 있다." width="900" height="900" loading="lazy"><figcaption><b>별이 태어나는 곳에는 밝게 빛나는 쪽과 검게 가려진 쪽이 있습니다</b> 왼쪽 성운은 이미 태어난 뜨거운 별의 빛을 받아 환하게 빛납니다. 오른쪽의 차갑고 검은 구름 속에는 적외선으로만 보이는 작은 천체들이 숨어 있습니다. <span class="art-note">⚠ 두 성운의 크기와 거리는 실제 비율이 아니고, 안쪽을 보이려고 잘라 낸 창은 꾸민 것입니다.</span></figcaption></figure>
+          <div class="gate loose" id="b-gate"></div>
+        </section>
+
+        <section class="scene" data-title="뭉칠 수 있는가">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">전파 관측 담당</span>“성운 안에서는 두 힘이 겨룹니다. 안쪽으로 당기는 <b>중력</b>과, 기체가 퍼지려는 <b>압력</b>. 중력이 이겨야 수축이 시작되고, 그래야 별이 됩니다. 압력은 <b>온도</b>가 높을수록 세지고, 중력은 <b>밀도</b>가 높을수록 세집니다.”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">전파 관측 담당</span>“중력이 이기려면 성운이 적어도 얼마나 무거워야 하는지, 그 최소 질량을 <b><span data-view="law:진스 불안정성">진스 질량</span></b>이라고 합니다. 지금 보고 있는 성운 덩어리의 질량은 <b>태양 질량의 1,000배</b>예요. 진스 질량이 이보다 작아지면 수축이 시작됩니다.”</div></div>
+          <div class="pv" data-key="p2-2"><p class="pv-q">수밀도는 그대로 두고 성운의 온도를 낮추면, 진스 질량(수축에 필요한 최소 질량)은 어떻게 될까요?</p><button class="pv-o" data-why="별이 뜨거우니 뜨거운 성운에서 생길 것 같지만 반대입니다. 차가운 기체일수록 입자가 느려 흩어지려는 압력이 약하므로, 적은 질량으로도 중력이 이깁니다.">커진다 — 차가운 성운은 뭉치기 어렵다</button><button class="pv-o" data-why="질량도 중요하지만, 수축이 시작되려면 중력이 기체의 압력을 이겨야 합니다. 압력은 온도가 높을수록 세지므로 온도가 진스 질량을 크게 바꿉니다.">온도와는 상관없고 성운의 질량만 중요하다</button><button class="pv-o" data-ok>작아진다</button><p class="pv-a">온도가 낮을수록, 밀도가 높을수록 <b>진스 질량</b>이 작아져 성운이 쉽게 수축합니다. 그래서 별은 차갑고 빽빽한 <b>분자운</b>(암흑 성운)에서 태어나고, 중심이 뜨거워지는 것은 수축하면서 중력 에너지가 열로 바뀐 다음의 일입니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="b-c-jeans" width="900" height="460"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">성운의 온도<span class="val" id="b-jt-val">100 K</span></div>
+                <input type="range" id="b-jt" min="5" max="300" step="5" value="100">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">수소 분자 수밀도<span class="val" id="b-jn-val">10²·⁰ 개/cm³</span></div>
+                <input type="range" id="b-jn" min="1" max="7" step="0.1" value="2">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--brand)"></span><span class="txt" id="b-jeans-read">진스 질량: —</span></div>
+            </div>
+            <div class="info-card" id="b-jeans-info"></div>
+          </div>
+          <div class="mission" id="m2-2"><span class="m-tag">미션</span>어떤 성운이 별을 낳을 수 있는지 직접 찾아내세요.<ul><li id="m2-2a">진스 질량을 태양 질량의 <b>100배 아래</b>로 내리기</li><li id="m2-2b">진스 질량을 태양 질량의 <b>5,000배 위</b>로 올려, 수축이 일어나지 못하게 만들기</li><li id="m2-2c">온도가 <b>50 K 이상</b>인데도 진스 질량이 태양 질량의 <b>100배 아래</b>가 되게 만들기</li><li id="m2-2d">실제 분자운 조건(<b>온도 20 K 이하</b>, <b>수밀도 10³ 개/cm³ 이상</b>)에 맞추어 진스 질량이 태양 질량의 <b>60배 아래</b>로 내려가는 것 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="주계열에서 얼마나 버티나">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">천문대장</span>“중심 온도가 1,000만 K를 넘으면 <b>수소 핵융합</b>이 시작되고, 그때부터 별은 <b>주계열성</b>입니다. 별의 일생 가운데 가장 긴 시기이지요. 그런데 무거운 별일수록 연료도 많지만 <b>훨씬 더 헤프게</b> 씁니다.”</div></div>
+          <div class="pv" data-key="p2-3"><p class="pv-q">별의 질량을 키우면 주계열 수명은 어떻게 될까요?</p><button class="pv-o" data-ok>짧아진다</button><button class="pv-o" data-why="연료가 많으니 오래 탈 것 같지만, 무거운 별은 중심의 온도와 압력이 높아 연료를 훨씬 빨리 씁니다. 질량이 늘어나는 것보다 광도가 훨씬 더 크게 늘어납니다.">길어진다 — 무거운 별일수록 태울 수소가 많다</button><button class="pv-o" data-why="약 100억 년은 태양 질량 별의 주계열 수명입니다. 별마다 연료를 쓰는 빠르기가 달라 수명도 크게 다릅니다.">질량과 상관없이 모든 별이 약 100억 년이다</button><p class="pv-a">무거운 별은 연료가 많지만 그보다 훨씬 빨리 태우므로 <b>주계열 수명</b>이 짧습니다. 질량이 큰 별일수록 광도가 크고 일생이 짧으며, 가벼운 별은 어둡지만 아주 오래 삽니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="calc" class="canvas-wrap studio"><canvas id="b-c-life" width="900" height="460"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">별의 질량 (태양 = 1)<span class="val" id="b-m-val">4.0 배</span></div>
+                <input type="range" id="b-m" min="0.1" max="40" step="0.1" value="4">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--teal)"></span><span class="txt" id="b-life-read">주계열 수명: —</span></div>
+            </div>
+            <div class="info-card" id="b-life-info"></div>
+          </div>
+          <div class="mission" id="m2-3"><span class="m-tag">미션</span>연료의 양이 아니라 쓰는 속도가 수명을 정합니다.<ul><li id="m2-3a">태양(<b>1.0배</b>)의 주계열 수명이 약 100억 년임을 확인하기</li><li id="m2-3b">주계열 수명이 <b>우주의 나이(약 138억 년)보다 긴</b> 별 만들기</li><li id="m2-3c">주계열 수명이 <b>1,000만 년보다 짧은</b> 별 만들기</li><li id="m2-3d">중심부의 핵융합이 <span data-view="law:양성자-양성자 연쇄 반응">p-p 반응</span>에서 <b><span data-view="law:CNO 순환">CNO 순환</span></b>으로 바뀌는 경계(약 1.3배) 찾기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="갈림길 — 세 가지 마지막">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">천문대장</span>“중심의 수소가 바닥나면 별은 주계열을 떠납니다. 여기서부터 길이 갈라지는데, 갈림길을 정하는 것은 오직 하나, <b>처음에 얼마나 무겁게 태어났는가</b>입니다. 질량을 정하고 [진화 시작]을 눌러 <span data-view="law:헤르츠스프룽-러셀 도표">H-R도</span> 위의 경로를 따라가 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="b-c-path" width="900" height="500"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">태어날 때의 질량 (태양 = 1)<span class="val" id="b-pm-val">1.0 배</span></div>
+                <input type="range" id="b-pm" min="0.3" max="30" step="0.1" value="1">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">경로 보기</div>
+                <div class="toggle-row"><button type="button" class="chip" id="b-play">▶ 진화 시작</button></div>
+              </div>
+            </div>
+            <div class="info-card" id="b-path-info"></div>
+          </div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">관측 동아리 부장</span>“그럼 태양의 일생을 순서대로 늘어놓으면 이렇게 되겠네요. 한번 맞춰 볼게요.”</div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="b-order"></div></div>
+          <div class="mission" id="m2-4"><span class="m-tag">미션</span>세 가지 마지막을 모두 만들어 보세요.<ul><li id="m2-4a"><b>백색왜성</b>으로 끝나는 별 만들기</li><li id="m2-4b"><b>중성자별</b>로 끝나는 별 만들기</li><li id="m2-4c"><b>블랙홀</b>로 끝나는 별 만들기</li><li id="m2-4d">태양의 일생을 <b>일어나는 순서대로</b> 늘어놓기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 차가울수록 잘 태어난다">
+          <div class="ending">
+            <h4>🌑 별은 검고 차가운 곳에서 태어난다</h4>
+            <p>밝게 빛나는 성운은 <b>이미 태어난</b> 젊고 뜨거운 별이 둘레의 기체를 달구어 빛나는 것입니다. 정작 새 별이 만들어지고 있는 곳은 온도가 <b>10~20 K</b> 밖에 되지 않는 <b>차갑고 빽빽한</b> 분자운 속이었습니다. 기체는 뜨거울수록 퍼지려 하므로, 중력이 이기려면 온도가 낮아야 하고 밀도가 높아야 합니다. 온도가 올라가는 것은 수축이 시작된 <b>결과</b>이지 원인이 아닙니다.</p>
+            <p>일단 태어나면 그다음은 <b>질량</b>이 다 정합니다. 광도는 질량의 약 3.5제곱에 비례하므로, 질량이 커질수록 연료를 훨씬 빨리 태워 <b>수명이 짧아집니다.</b> 태양(1배)은 약 100억 년을 살고 적색 거성을 거쳐 <b><span data-view="hubble:heic0414a|고양이 눈 성운" data-ask="태양 같은 별이 마지막에 내놓은 가스 껍질은 어떤 모양일까?">행성상 성운</span></b>과 <b>백색왜성</b>을 남기지만, 태양 질량의 8배가 넘는 별은 수천만 년 만에 <b><span data-view="hubble:heic0515a|게성운 — 1054년 초신성의 잔해" data-ask="1054년에 폭발한 별의 잔해는 거의 천 년이 지난 지금 어떤 모양일까?">초신성</span></b>으로 폭발하고 <b>중성자별</b>이나 <b>블랙홀</b>을 남깁니다. H-R도 위에서 보면, 주계열을 떠난 별들은 모두 오른쪽 위(거성·초거성)로 옮겨 갑니다. 그 뒤 가벼운 별은 왼쪽 아래 백색왜성 자리로 내려가 식어 가고, 무거운 별은 초신성으로 폭발해 중성자별이나 블랙홀이 되어 H-R도에서 사라집니다.</p>
+            <div class="vs" id="b-vs"></div>
+            <span class="stamp">사건 파일 ② 해결</span>
+          </div>
+          <div class="miscon loose"><span class="tag">오개념 지도</span><br><b>별은 뜨거운 성운에서 태어나지 않는다</b><br>별이 뜨거우니 뜨거운 성운에서 생길 것 같지만 반대입니다. 입자가 느리게 움직이는 <b>차가운</b> 기체일수록 흩어지려는 힘이 약하고, <b>빽빽할수록</b> 서로 끌어당기는 중력이 세서 덩어리가 잘 오그라듭니다. 중심이 뜨거워지는 것은 이렇게 오그라들면서 중력 에너지가 열로 바뀐 <b>다음의 일</b>입니다.<cite>참고: 지구과학 교사용 교과서 오개념 지도 · 문장은 새로 씀</cite></div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 진스 질량 계산에는 널리 쓰이는 표준식을 썼고, 기체는 수소 분자와 헬륨이 섞인 것으로 보아 평균 분자량을 2.3으로 잡았습니다. 실제 성운에서는 자기장과 난류도 수축을 막기 때문에, 진스 질량은 ‘이보다 가벼우면 뭉치기 어렵다’는 <b>기준선</b>으로만 씁니다. 주계열 수명은 광도 ∝ 질량³·⁵과 수명 = 100억 년 × 질량⁻²·⁵이라는 교과서 어림식을 썼으므로, 아주 무겁거나 아주 가벼운 별에서는 실제 값과 몇 배까지 차이가 납니다. 백색왜성·중성자별·블랙홀을 가르는 질량 경계(약 8배, 약 25배)도 연구에 따라 달라지는 값입니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkB"></div></div>
+        </section>
+      </div>
+      <div id="life-star"></div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 성운을 온도와 밀도가 고른 기체 덩어리 하나로 보고, 진스 질량을 표준식(평균 분자량 2.3)으로 계산합니다. <b>실제로는</b> 분자운은 덩어리지고 가는 실 모양으로 얽혀 있으며, 그 안의 빽빽한 곳에서 별이 생깁니다. 자기장과 난류도 수축을 막기 때문에 진스 질량은 기준선으로만 씁니다.</li>
+      <li><b>모형에서는</b> 주계열 수명을 ‘100억 년 × 질량⁻²·⁵’이라는 어림식 하나로 계산합니다. <b>실제로는</b> 질량–광도 관계는 질량에 따라 달라서, 아주 무겁거나 아주 가벼운 별에서는 실제 수명과 몇 배까지 차이가 납니다.</li>
+      <li><b>모형에서는</b> 별의 마지막을 태어날 때의 질량 하나로 정하고, 경계를 태양 질량의 약 8배·약 25배로 둡니다. <b>실제로는</b> 경계값은 연구에 따라 다릅니다. 별이 살면서 항성풍으로 잃는 질량, 짝별과 주고받는 물질, 화학 조성에 따라서도 마지막 모습이 달라집니다.</li>
+      <li><b>모형에서는</b> H-R도 위의 진화 경로를 몇 개의 곧은 선으로 이어 그렸습니다. <b>실제로는</b> 별이 주계열을 떠난 뒤의 경로는 훨씬 복잡하게 꺾이며, 단계마다 머무는 시간도 크게 다릅니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다(성운 온도 10~20 K, 수밀도 10³~10⁶ 개/cm³ 같은 범위는 교과서에 실린 대표값). 바탕: 2022 개정 교육과정 지구과학 교과서의 별의 탄생과 진화.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         03 은하의 분류와 특이 은하 — 이야기 「은하 동물원」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="2" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 은하의 분류와 특이 은하 · 이야기 한 편</div>
+        <h2 class="display">은하 동물원</h2>
+        <p>1963년, 강한 전파를 내뿜는 천체 3C 273의 사진에는 별처럼 작은 점 하나가 찍혀 있었습니다. 그런데 그 점의 스펙트럼을 읽은 사람은 자기 눈을 의심했습니다. 별이라고 하기에는 선이 너무 많이 밀려 있었기 때문입니다.</p>
+        <span class="std-chip">12지구03-04</span><div class="std-note"><b>[12지구03-04]</b> 허블의 은하 분류 체계에 따른 은하의 특징을 비교하고 외부은하의 자료를 이용하여 특이 은하의 관측적 특징을 추론할 수 있다.</div><div class="terms"><b><span data-view="law:허블순차">허블의 은하 분류</span></b><b>타원 은하</b><b>나선 은하</b><b>불규칙 은하</b><b>특이 은하</b><b>활동 은하핵</b><b>퀘이사</b></div>
+      </div>
+
+      <div class="episode" id="epC">
+        <section class="scene" data-title="별처럼 보이는데 별이 아니다">
+          <div class="story narr"><div class="who">📡</div><div class="say"><span class="name">이야기</span>전파 망원경이 하늘에서 강한 전파원을 잡아냈습니다. 목록 번호 <b>3C 273</b>. 광학 망원경으로 그 자리를 찍자 나온 것은 은하가 아니라 <b>별처럼 작은 점 하나</b>와, 거기서 옆으로 뻗어 나온 가느다란 빛줄기였습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">분광 담당</span>“스펙트럼이 이상합니다. 어떤 원소의 선인지 하나도 못 맞추겠어요. 새로운 원소일까요?”</div></div>
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name"><span data-view="who:마르턴 스밋">마르텐 슈미트</span></span>“아닙니다 … 익숙한 수소 선이 맞습니다. 다만 전부 <b>붉은 쪽으로 통째로 밀려</b> 있어요. 파장이 <b>15.8 %</b>나 길어져 있습니다. 이게 사실이라면 이 천체는 아주 멀리 있다는 뜻인데 …”</div></div>
+          <div class="case-file"><b class="k">3C 273의 자료</b> 겉보기에는 지름이 재어지지 않는 <b>점광원</b> &nbsp;|&nbsp; 수소 선의 <span data-view="law:적색편이">적색 편이</span> z = 0.158 &nbsp;|&nbsp; 강한 전파와 <b>한쪽으로만 뻗은 빛줄기(제트)</b> &nbsp;|&nbsp; 밝기가 <b>며칠 만에</b> 눈에 띄게 달라진다</div>
+          <figure class="hero-art"><img src="img/quasar-3c273.webp" alt="풀밭 블록 위의 흰 전파 망원경이 전파를 받는 모형. 위쪽에 떠 있는 어두운 유리 상자 속에는 희미한 은하의 빛무리 한가운데 별처럼 아주 밝은 점이 있고, 그 점에서 한쪽으로만 가느다란 푸른 빛줄기가 곧게 뻗어 있다." width="900" height="900" loading="lazy"><figcaption><b>전파로 찾은 자리에는 별처럼 작은 점 하나가 있었습니다</b> 3C 273은 사진에서 별과 구별되지 않는 점으로 보이지만, 한쪽으로 빛줄기를 뿜고 엄청난 전파를 냅니다. 이 점의 정체를 스펙트럼과 밝기 변화로 밝혀 봅시다. <span class="art-note">⚠ 망원경과 천체의 크기·거리는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="gate loose" id="c-gate"></div>
+        </section>
+
+        <section class="scene" data-title="허블의 소리굽쇠">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">천문대장</span>“정체를 따지기 전에, 보통 은하가 어떻게 생겼는지부터 정리합시다. <span data-view="hubble:heic0406a|허블 울트라 딥 필드 — 사진 한 장에 은하 약 1만 개" data-ask="하늘의 아주 작은 빈 곳(보름달의 100분의 1쯤)을 오래 찍으면 무엇이 보일까?">허블</span>은 은하를 <b>모양</b>만으로 갈랐습니다. 소리굽쇠처럼 생긴 그 그림, 직접 만들어 보세요.”</div></div>
+          <div class="stage-card">
+            <div data-kind="sketch" class="canvas-wrap studio"><canvas id="c-c-fork" width="900" height="470"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group" style="flex:1 1 100%">
+                <div class="ctrl-label">은하의 유형</div>
+                <div class="seg" id="c-type">
+                  <button type="button" class="on" data-t="ell">타원 은하</button>
+                  <button type="button" data-t="spiral">정상 나선 은하</button>
+                  <button type="button" data-t="barred">막대 나선 은하</button>
+                  <button type="button" data-t="irr">불규칙 은하</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">타원 은하의 편평도 e = 10(1 − b/a)<span class="val" id="c-ell-val">3</span></div>
+                <input type="range" id="c-ell" min="0" max="7" step="1" value="3">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">나선 은하의 팽대부 비율<span class="val" id="c-bulge-val">25 %</span></div>
+                <input type="range" id="c-bulge" min="5" max="45" step="1" value="25">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--violet)"></span><span class="txt" id="c-fork-read">분류: —</span></div>
+            </div>
+            <div class="info-card" id="c-fork-info"></div>
+          </div>
+          <div class="mission" id="m3-2"><span class="m-tag">미션</span>소리굽쇠의 네 갈래를 모두 돌아보세요.<ul><li id="m3-2a"><b>E0</b> 은하 만들기</li><li id="m3-2b"><b>E7</b> 은하 만들기</li><li id="m3-2c"><b>Sa</b>(또는 SBa) 은하 만들기</li><li id="m3-2d"><b>Sc</b>(또는 SBc) 은하 만들기</li><li id="m3-2e">네 가지 유형을 <b>모두</b> 한 번씩 보기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="분류표를 채운다">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">분광 담당</span>“실제 은하 여덟 개의 자료가 왔습니다. 방금 만든 기준으로 나눠 봅시다. 나누고 나면 은하마다 <b>안에 든 별과 기체</b>가 어떻게 다른지도 보일 거예요.”</div></div>
+          <div class="stage-card" style="margin-top:4px"><div id="c-sort"></div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="c-q1"></div></div>
+          <div class="mission" id="m3-3"><span class="m-tag">미션</span><ul><li id="m3-3a">은하 여덟 개를 <b>네 무리</b>로 나누기</li><li id="m3-3b">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="중심이 너무 밝다">
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">마르텐 슈미트</span>“z = 0.158이 맞다면 3C 273은 아주 멀리 있고, 그렇게 멀리서도 이만큼 밝으려면 <b>우리은하 전체보다 수백 배</b> 밝아야 합니다. 그런 에너지를 어디서 낼까요?”</div></div>
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">천문대장</span>“별을 아무리 모아도 그 에너지는 안 나옵니다. 남은 답은 <b>중력</b>뿐이에요. 물질이 <b>거대 질량 블랙홀</b> 둘레의 <b>강착 원반</b>으로 빨려 들어가면서, 질량의 약 10 %가 빛으로 바뀝니다. 핵융합(약 0.7 %)보다 훨씬 효율이 높지요.”</div></div>
+          <div class="pv" data-key="p3-4"><p class="pv-q">블랙홀의 질량은 그대로 두고 1년에 삼키는 물질의 양을 늘리면, 중심핵의 광도는 어떻게 될까요?</p><button class="pv-o" data-why="블랙홀 안에서는 빛이 나오지 못하지만, 빛을 내는 곳은 블랙홀 바깥의 강착 원반입니다. 빨려 드는 물질이 마찰로 아주 뜨거워져 빛을 냅니다.">블랙홀은 빛도 빠져나오지 못하므로 아무리 삼켜도 어둡다</button><button class="pv-o" data-ok>커진다</button><button class="pv-o" data-why="블랙홀 질량은 안정하게 낼 수 있는 광도의 한계(에딩턴 한계)를 정할 뿐, 실제 광도는 물질이 얼마나 빨리 빨려 드는지에 따라 달라집니다.">광도는 블랙홀의 질량만으로 정해진다</button><p class="pv-a">강착 원반으로 빨려 드는 물질 질량의 약 10 %가 빛 에너지로 바뀌므로, 많이 삼킬수록 중심핵이 밝아집니다. 이렇게 중심핵이 은하 전체보다 밝게 빛나는 은하가 <b>활동 은하</b>(세이퍼트 은하·전파 은하·<b>퀘이사</b>)입니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="c-c-agn" width="900" height="470"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">중심 블랙홀의 질량<span class="val" id="c-bh-val">10⁶·⁰ M☉</span></div>
+                <input type="range" id="c-bh" min="5" max="10" step="0.05" value="6">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">1년에 삼키는 물질의 양<span class="val" id="c-acc-val">10⁻³ M☉/년</span></div>
+                <input type="range" id="c-acc" min="-4" max="1.5" step="0.05" value="-3">
+              </div>
+              <div class="ctrl-group" style="flex:1 1 100%">
+                <div class="ctrl-label">특이 은하의 종류</div>
+                <div class="seg" id="c-agn">
+                  <button type="button" class="on" data-g="seyfert">세이퍼트 은하</button>
+                  <button type="button" data-g="radio">전파 은하</button>
+                  <button type="button" data-g="quasar">퀘이사</button>
+                </div>
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--coral)"></span><span class="txt" id="c-agn-read">중심핵의 광도: —</span></div>
+            </div>
+            <div class="info-card" id="c-agn-info"></div>
+          </div>
+          <div class="mission" id="m3-4"><span class="m-tag">미션</span>은하 하나보다 밝은 ‘점’을 만들어 보세요.<ul><li id="m3-4a">중심핵을 우리은하 전체(약 2×10¹⁰ L☉)의 <b>100배보다 밝게</b> 만들기</li><li id="m3-4b">1년에 <b>태양 질량 하나</b>를 삼키게 만들기</li><li id="m3-4c">블랙홀 질량이 <b>10⁷ M☉ 이하</b>인데 너무 많이 삼켜 <b><span data-view="law:에딩턴 한계">에딩턴 한계</span></b>를 넘는 상태 만들기</li><li id="m3-4d">세 가지 특이 은하를 <b>모두</b> 살펴보기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="며칠 만에 깜박인다">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">분광 담당</span>“한 가지 더 이상한 게 있습니다. 3C 273은 밝기가 <b>며칠 사이에</b> 눈에 띄게 달라져요. 은하는 지름이 10만 광년이나 되는데, 그렇게 큰 것이 며칠 만에 한꺼번에 밝아졌다 어두워질 수 있나요?”</div></div>
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">천문대장</span>“없습니다. 신호는 아무리 빨라도 <b>빛의 속도</b>를 넘지 못하니까요. 한 천체가 통째로 밝기를 바꾸려면 한쪽 끝의 소식이 반대쪽 끝까지 가야 합니다. 그러니 그 천체의 크기는 <b>밝기가 변하는 데 걸리는 시간 × 빛의 속도</b>보다 클 수 없습니다. 이것만으로 크기를 잴 수 있어요.”</div></div>
+          <div class="pv" data-key="p3-5"><p class="pv-q">밝기가 눈에 띄게 변하는 데 걸리는 시간을 더 짧게 하면, 중심부의 최대 크기는 어떻게 될까요?</p><button class="pv-o" data-why="빠르게 변하면 거대한 에너지를 떠올리기 쉽지만, 천체 전체가 한꺼번에 밝기를 바꾸려면 빛이 그 끝에서 끝까지 가야 합니다. 빨리 변할수록 크기는 작아야 합니다.">커진다 — 빨리 깜박일수록 강력하고 큰 천체다</button><button class="pv-o" data-why="신호는 빛보다 빠를 수 없으므로, 밝기가 변하는 시간이 그 천체 크기의 한계를 정합니다.">변광 시간과 크기는 관계없다</button><button class="pv-o" data-ok>작아진다</button><p class="pv-a">중심부의 크기는 <b>빛의 속도 × 밝기가 변하는 시간</b>보다 클 수 없습니다. 며칠 만에 밝기가 변하는 퀘이사의 중심부는 몇 광일 크기에 지나지 않아, 지름 10만 광년의 은하에 견주면 아주 작은 점입니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="c-c-var" width="900" height="450"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">밝기가 눈에 띄게 변하는 데 걸리는 시간<span class="val" id="c-var-val">10.0 일</span></div>
+                <input type="range" id="c-var" min="-1.5" max="2" step="0.05" value="1">
+              </div>
+              <div class="btn-row"><button class="btn" type="button" id="c-var-play">⏸ 깜박임 멈추기</button></div>
+              <div class="readout"><span class="dot" style="background:var(--teal)"></span><span class="txt" id="c-var-read">중심부의 최대 크기: —</span></div>
+            </div>
+            <div class="info-card" id="c-var-info"></div>
+          </div>
+          <div class="mission" id="m3-5"><span class="m-tag">미션</span>빛의 속도만으로 보이지 않는 것의 크기를 재 보세요.<ul><li id="m3-5a">중심부의 크기가 <b>1광일</b>보다 작아지게 만들기</li><li id="m3-5b">중심부의 크기가 <b>태양계(해왕성 궤도 지름 60 AU)보다 작아</b>지게 만들기</li><li id="m3-5c">변광 시간을 <b>100일</b>까지 늘려도 우리은하 지름에는 턱없이 못 미치는 것 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 은하 하나보다 밝은 점">
+          <div class="ending">
+            <h4>🕳️ 태양계보다 작은 곳에서 은하 수백 개만큼의 빛이 나온다</h4>
+            <p>3C 273은 별이 아니었습니다. 적색 편이 <b>z = 0.158</b>이 말해 주는 대로 아주 멀리 있는 <b>은하의 중심핵</b>이었고, 그 핵이 은하 전체보다 훨씬 밝아 주변의 별빛이 묻혀 버린 탓에 <b>점처럼</b> 보였던 것입니다. 이런 천체를 ‘별 비슷한 것’이라는 뜻으로 <b><span data-view="sky:3C 273|0.2" data-ask="가장 밝은 퀘이사 3C 273은 사진에서 은하처럼 보일까, 별처럼 보일까?">퀘이사</span></b>라고 부릅니다.</p>
+            <p>결정적인 단서는 <b>며칠 만의 변광</b>이었습니다. 밝기가 하루 만에 달라진다면 그 광원은 <b>1광일</b>보다 클 수 없고, 그것은 태양계보다도 작은 크기입니다. 그렇게 작은 곳에서 은하 수백 개만큼의 빛을 내려면 <b>거대 질량 블랙홀</b>의 <b>강착 원반</b> 말고는 방법이 없습니다. 세이퍼트 은하·전파 은하·퀘이사는 겉모습이 달라 보이지만 모두 중심에 같은 엔진, 곧 <b>활동 은하핵</b>을 가지고 있습니다. 한편 보통 은하는 허블의 분류대로 <b>타원·정상 나선·막대 나선·불규칙</b>으로 나뉘며, 이 분류는 <b>모양</b>에 따른 것일 뿐 은하가 그 순서대로 변해 간다는 뜻은 아닙니다.</p>
+            <div class="vs" id="c-vs"></div>
+            <span class="stamp">사건 파일 ③ 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 강착 원반의 효율 10 %, 에딩턴 광도 ≈ 3.3×10⁴ × (블랙홀 질량 ÷ 태양 질량) L☉ 는 널리 쓰이는 <b>어림값</b>이며, 실제 값은 블랙홀의 회전과 원반의 상태에 따라 달라집니다. ‘변광 시간 × 빛의 속도’로 구한 크기도 <b>상한</b>일 뿐, 실제 밝은 부분은 그보다 작을 수 있습니다. 나선 은하를 Sa·Sb·Sc로 가르는 기준(팽대부의 크기와 나선팔이 감긴 정도)은 원래 눈으로 보고 정하는 것이어서, 이 화면의 백분율 경계는 이해를 돕기 위해 정한 선입니다. 우리은하 전체의 광도는 약 2×10¹⁰ L☉ 로 어림했습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkC"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 은하 모양을 편평도와 팽대부 비율 두 값으로 만들고, Sa·Sb·Sc를 백분율 경계로 가릅니다. <b>실제로는</b> 허블 분류는 원래 사진을 눈으로 보고 정하는 것이어서 숫자 경계가 없습니다. 또 같은 은하라도 보는 방향에 따라 둥글게도, 납작하게도 보입니다.</li>
+      <li><b>모형에서는</b> 중심핵의 광도를 강착 원반의 효율 10 %와 에딩턴 광도의 어림식으로 계산합니다. <b>실제로는</b> 효율은 블랙홀이 얼마나 빨리 도는지, 원반이 어떤 상태인지에 따라 달라집니다.</li>
+      <li><b>모형에서는</b> 세이퍼트 은하·전파 은하·퀘이사를 단추 하나로 고릅니다. <b>실제로는</b> 이들이 같은 종류의 중심핵을 다른 방향과 밝기에서 본 것이라는 설명(통합 모형)이 널리 쓰이지만, 이것만으로 모든 차이가 설명되지는 않습니다.</li>
+      <li><b>모형에서는</b> ‘밝기가 변하는 데 걸린 시간 × 빛의 속도’를 중심부의 크기로 보여 줍니다. <b>실제로는</b> 이 값은 크기의 최댓값(상한)일 뿐이고, 실제로 빛나는 부분은 이보다 작을 수 있습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 3C 273의 적색 편이 z = 0.158은 실제 관측값이고, 우리은하 전체의 광도는 약 2×10¹⁰ L☉로 어림했습니다. 그 밖의 그림 수치는 수업용으로 정한 값입니다. 바탕: 2022 개정 교육과정 지구과학 교과서의 외부 은하의 분류와 특이 은하.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         04 우주의 팽창과 진화 — 이야기 「팽창하는 우주」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="3" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 우주의 팽창과 진화 · 이야기 한 편</div>
+        <h2 class="display">팽창하는 우주</h2>
+        <p>망원경을 어느 쪽으로 돌려도 은하들은 우리에게서 멀어지고 있었습니다. 그것도 멀리 있는 것일수록 더 빠르게. 이 관측 하나에서 우주의 나이, 우주의 시작, 그리고 우주의 앞날에 대한 이야기가 모두 흘러나옵니다.</p>
+        <span class="std-chip">12지구03-05</span><div class="std-note"><b>[12지구03-05]</b> 허블-르메트르 법칙으로 우주의 팽창을 이해하고 우주의 진화에 대한 다양한 설명 체계의 의의를 현대 우주론의 관점에서 비교할 수 있다.</div><div class="terms"><b>적색 편이</b><b>허블-르메트르 법칙</b><b>우주의 나이</b><b>우주 배경 복사</b><b>급팽창 우주론</b><b><span data-view="law:우주의 가속 팽창">가속 팽창</span></b><b>암흑 에너지</b></div>
+      </div>
+
+      <div class="episode" id="epD">
+        <section class="scene" data-title="모두 우리에게서 멀어진다">
+          <div class="story narr"><div class="who">🌠</div><div class="say"><span class="name">이야기</span>1910년대부터 <span data-place=35.2017,-111.6652,15,s>로웰 천문대</span>의 <span data-view="who:베스토 슬라이퍼">베스토 슬라이퍼</span>가 잰 외부 은하의 스펙트럼은 거의 모두 <b>붉은 쪽으로 밀려</b> 있었습니다. 1927년 <span data-view="who:조르주 르메트르">조르주 르메트르</span>는 이론으로 우주의 팽창을 예측했고, 1929년 <span data-place=34.2239,-118.0575,15,s>윌슨산 천문대</span>의 <span data-view="who:에드윈 허블">에드윈 허블</span>은 은하까지의 <b>거리</b>와 <b>후퇴 속도</b>가 비례한다는 것을 관측으로 보였습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">관측 동아리 부장</span>“잠깐만요. 은하들이 <b>전부</b> 우리에게서 멀어진다고요? 그럼 우리 은하가 우주의 한가운데에 있다는 뜻 아닌가요? 좀 이상한데요 …”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">우주론 담당</span>“그 질문이 바로 이 이야기의 전부입니다. 먼저 답을 정해 두고, 자료로 확인해 봅시다.”</div></div>
+          <div class="case-file"><b class="k">오늘 다룰 자료</b> 수소 Hα 선의 기준 파장 656.3 nm &nbsp;|&nbsp; 은하단 다섯 곳의 거리와 후퇴 속도 &nbsp;|&nbsp; 하늘 어느 쪽에서나 같은 온도로 오는 <b>전파</b> &nbsp;|&nbsp; 우주 어디서나 거의 같은 <b>수소 : 헬륨 = 3 : 1</b>(질량비) &nbsp;|&nbsp; 아주 먼 <b>Ia형 초신성</b>이 예상보다 어둡게 보인다</div>
+          <div class="gate loose" id="d-gate"></div>
+        </section>
+
+        <section class="scene" data-title="선이 밀려 있다">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">우주론 담당</span>“먼저 속도를 재는 법부터. 실험실에서 수소의 Hα 선은 <b>656.3 nm</b>에 있습니다. 은하에서 온 빛에서는 이 선이 더 긴 파장에 나타나지요. 길어진 비율이 <b><span data-view="law:적색편이">적색 편이</span> z</b>이고, 속도가 빛의 속도보다 훨씬 느릴 때 <b>후퇴 속도 = z × 빛의 속도</b>입니다.”</div></div>
+          <div class="stage-card">
+            <div data-kind="calc" class="canvas-wrap studio"><canvas id="d-c-z" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측된 Hα 선의 파장<span class="val" id="d-lam-val">656.3 nm</span></div>
+                <input type="range" id="d-lam" min="656.3" max="800" step="0.1" value="656.3">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--rose)"></span><span class="txt" id="d-z-read">적색 편이: —</span></div>
+            </div>
+            <div class="info-card" id="d-z-info"></div>
+          </div>
+          <div class="mission" id="m4-2"><span class="m-tag">미션</span>파장의 밀림만으로 속도를 읽어 내세요.<ul><li id="m4-2a">후퇴 속도가 <b>약 3,000 km/s</b>가 되게 맞추기</li><li id="m4-2b">적색 편이가 <b>z = 0.1</b>이 되게 맞추기</li><li id="m4-2c">앞 이야기의 <b>3C 273(z = 0.158)</b>과 같게 맞추기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="멀수록 빠르다">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">우주론 담당</span>“은하단 다섯 곳의 <b>거리</b>와 <b>후퇴 속도</b>입니다. 직선의 기울기 <b>H₀</b>(허블 상수)를 움직여 자료에 가장 잘 맞춰 보세요. 이 기울기 하나에서 <b>우주의 나이</b>가 바로 나옵니다.”</div></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="d-c-hub" width="900" height="470"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">허블 상수 H₀<span class="val" id="d-h0-val">40 km/s/Mpc</span></div>
+                <input type="range" id="d-h0" min="40" max="120" step="1" value="40">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--brand)"></span><span class="txt" id="d-hub-read">우주의 나이: —</span></div>
+            </div>
+            <div class="info-card" id="d-hub-info"></div>
+          </div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">관측 동아리 부장</span>“그래도 ‘우리가 중심’ 인 것 같은 느낌은 안 없어지는데요.”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">우주론 담당</span>“그럼 기준을 바꿔 보세요. 아래 격자에서 <b>다른 은하를 눌러</b> 그 은하에 서 보는 겁니다. 은하가 공간 속을 달리는 게 아니라 <b>격자(공간) 자체</b>가 늘어난다는 점에 주의하세요.”</div></div>
+          <figure class="hero-art"><img src="img/expanding-lattice.webp" alt="투명한 아크릴 상자 안에 어두운 우주를 담은 모형. 빛나는 가는 선이 상자 전체에 고른 입체 격자를 이루고, 크기가 같은 작은 은하들이 격자의 마디마다 띄엄띄엄 놓여 있다. 가운데에 폭발 지점 같은 것은 없다." width="900" height="900" loading="lazy"><figcaption><b>은하는 제자리에 있는데, 그 사이의 공간이 늘어납니다</b> 그림 속 은하들은 격자의 같은 마디에 그대로 붙어 있습니다. 늘어나는 것은 마디와 마디 사이, 곧 은하 사이의 공간입니다. 은하 하나하나는 중력으로 단단히 묶여 있어서 공간이 늘어나도 커지지 않습니다. <span class="art-note">⚠ 은하의 크기와 은하 사이 간격은 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="pv" data-key="p4-3"><p class="pv-q">격자에서 다른 은하를 눌러 기준으로 삼으면, 그 은하에서 본 나머지 은하들은 어떻게 움직일까요?</p><button class="pv-o" data-ok>어느 은하에서 보아도 나머지 은하들이 모두 멀어진다</button><button class="pv-o" data-why="모든 은하가 우리에게서 멀어지니 우리가 중심인 것 같지만, 공간 전체가 고르게 늘어나면 어느 은하에서 보아도 똑같이 모두가 멀어집니다.">우리은하가 팽창의 중심이므로, 다른 은하에서 보면 다가오는 은하도 있다</button><button class="pv-o" data-why="은하는 중력으로 단단히 묶여 있어 공간이 늘어나도 커지지 않습니다. 늘어나는 것은 은하와 은하 사이의 공간입니다.">공간이 늘어나므로 은하 하나하나도 함께 커진다</button><p class="pv-a">공간 자체가 고르게 늘어나므로 어느 은하에서 보아도 다른 은하들이 멀어지고, 멀리 있을수록 빨리 멀어집니다(<b>허블 법칙</b>). 우주 팽창에는 <b>중심이 없습니다</b>.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap" style="background:#e4eaf1"><canvas id="d-c-grid" width="900" height="570"></canvas></div>
+            <div class="controls"><button type="button" class="btn primary" id="d-grid-play">⏸ 팽창 멈추기</button></div>
+            <div class="info-card" id="d-grid-info">격자 위의 은하를 눌러 기준으로 삼아 보세요.</div>
+          </div>
+          <div class="mission" id="m4-3"><span class="m-tag">미션</span>기울기 하나가 우주의 나이를 정합니다.<ul><li id="m4-3a">다섯 자료에 <b>가장 잘 맞는</b> 허블 상수 찾기</li><li id="m4-3b">허블 상수를 키워, 우주의 나이가 <b>100억 년보다 짧아</b>지는 것 확인하기</li><li id="m4-3c">격자에서 <b>서로 다른 은하 세 곳</b>을 기준으로 삼아 보기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="식어 가는 우주가 남긴 것">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">우주론 담당</span>“팽창을 거꾸로 되감으면 우주는 한없이 작고 뜨거웠던 때에 이릅니다. 이것이 <b><span data-view="law:대폭발">대폭발(빅뱅) 우주론</span></b>이에요. 우주가 식어 가는 동안 무엇이 언제 만들어졌는지 따라가 봅시다.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="d-c-bb" width="900" height="470"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">대폭발 이후<span class="val" id="d-stage-val">10⁻³⁶~10⁻³² 초</span></div>
+                <input type="range" id="d-stage" min="0" max="4" step="1" value="0">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--amber)"></span><span class="txt" id="d-bb-read">그때의 온도: —</span></div>
+            </div>
+            <div class="info-card" id="d-bb-info"></div>
+          </div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">우주론 담당</span>“원자가 만들어지면서 자유로워진 빛은 아직도 우주를 돌아다닙니다. 그동안 공간이 늘어난 만큼 <b>파장도 늘어났지요</b>. 그때 3,000 K 였던 빛이 지금은 몇 K로 보일까요? <b><span data-view="law:빈 변위 법칙">빈의 변위 법칙</span></b>을 다시 꺼낼 차례입니다.”</div></div>
+          <div class="pv" data-key="p4-4"><p class="pv-q">‘그때 이후 우주가 커진 배율’을 키울수록(더 이른 때로 되감을수록), 그때의 복사 온도는 어떻게 될까요?</p><button class="pv-o" data-ok>높아진다</button><button class="pv-o" data-why="빛은 식지 않을 것 같지만, 공간이 늘어나는 만큼 빛의 파장도 늘어납니다. 파장이 길어진 빛은 더 낮은 온도의 복사로 보입니다.">빛의 온도는 변하지 않으므로 그대로다</button><button class="pv-o" data-why="반대입니다. 이른 우주일수록 작아서 빛의 파장이 짧았고, 그만큼 뜨거웠습니다. 우주는 팽창하면서 식어 왔습니다.">낮아진다 — 옛날 우주일수록 차가웠다</button><p class="pv-a">복사 온도는 우주가 커진 배율에 반비례해 낮아집니다. 원자가 생길 무렵의 뜨거운 빛이 우주가 팽창하는 동안 파장이 늘어나 식었고, 지금은 아주 차가운 마이크로파의 <b>우주 배경 복사</b>로 관측됩니다. 이는 <b>대폭발 우주론</b>의 중요한 증거입니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="d-c-cmb" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">그때 이후 우주가 커진 배율<span class="val" id="d-exp-val">1 배 (지금)</span></div>
+                <input type="range" id="d-exp" min="0" max="3.2" step="0.01" value="0">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--cold)"></span><span class="txt" id="d-cmb-read">그때의 복사 온도: —</span></div>
+            </div>
+            <div class="info-card" id="d-cmb-info"></div>
+          </div>
+          <div class="mission" id="m4-4"><span class="m-tag">미션</span>대폭발 우주론을 받치는 두 기둥을 찾아내세요.<ul><li id="m4-4a">대폭발 이후 <b>다섯 단계</b>를 모두 보기</li><li id="m4-4b">양성자 : 중성자 ≈ <b>7 : 1</b> 인 때 찾기</li><li id="m4-4c">수소 원자핵 : 헬륨 원자핵 ≈ <b>12 : 1</b>(질량비 3 : 1)이 되는 때 찾기</li><li id="m4-4d"><span data-view="law:우주 마이크로파 배경">우주 배경 복사</span>가 출발하던 <b>약 3,000 K</b>의 때로 되감기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="대폭발이 풀지 못한 것">
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">관측 동아리 부장</span>“그런데 이상한 게 있어요. 우주 배경 복사는 하늘 <b>어느 쪽에서나</b> 온도가 거의 같잖아요. 서로 반대쪽 하늘은 빛의 속도로도 아직 소식을 주고받은 적이 없을 텐데, 어떻게 온도를 맞췄죠?”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">우주론 담당</span>“그것이 <b><span data-view="law:지평선 문제">지평선 문제</span></b>입니다. 우주가 왜 이렇게 <b>편평한가</b>(<span data-view="law:편평도 문제">평탄성 문제</span>) 하는 물음도 같이 있었지요. 1980년대에 나온 <b><span data-view="law:급팽창 이론">급팽창 우주론</span></b>은, 우주 나이가 10⁻³⁶초쯤 되었을 때 아주 짧은 사이에 공간이 어마어마하게 부풀었다고 설명합니다. 급팽창 전에는 모두 <b>한 덩어리로 붙어</b> 있었으니 온도가 같을 수밖에 없다는 거예요.”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">우주론 담당</span>“그리고 1990년대 말, <b>Ia형 초신성</b>으로 먼 우주를 재 보니 예상보다 <b>어둡게</b> 보였습니다. 생각보다 더 멀리 가 있었다는 뜻이지요. 우주의 팽창이 느려지기는커녕 <b>빨라지고</b> 있었던 겁니다. 아래에서 <b><span data-view="law:암흑 에너지">암흑 에너지</span></b>의 비율을 바꿔 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="d-c-fut" width="900" height="480"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">암흑 에너지가 차지하는 비율<span class="val" id="d-de-val">30 %</span></div>
+                <input type="range" id="d-de" min="0" max="90" step="5" value="30">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--violet)"></span><span class="txt" id="d-fut-read">팽창: —</span></div>
+            </div>
+            <div class="info-card" id="d-fut-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="d-q1"></div></div>
+          <div class="mission" id="m4-5"><span class="m-tag">미션</span>대폭발 우주론이 어디까지 설명하고 어디서 막혔는지 확인하세요.<ul><li id="m4-5a">암흑 에너지를 <b>0 %</b>로 두어, 팽창이 계속 느려지는 우주 만들기</li><li id="m4-5b">암흑 에너지를 늘려, 팽창이 <b>점점 빨라지는</b> 우주 만들기</li><li id="m4-5c">실제 관측값(<b>약 70 %</b>)에 맞추고 우주의 나이가 138억 년에 가까워지는 것 확인하기</li><li id="m4-5d">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 중심이 없는 팽창">
+          <div class="ending">
+            <h4>🎈 우리가 중심인 것이 아니라, 중심이 없는 것이다</h4>
+            <p>은하가 공간 속을 달아나는 것이 아니라 <b>공간 자체</b>가 부풀고 있습니다. 그래서 어느 은하에 서서 보아도 나머지 은하가 모두 멀어지고, 멀리 있는 것일수록 더 빠르게 멀어집니다(<b><span data-view="law:허블-르메트르 법칙">허블-르메트르 법칙</span></b>, v = H₀d). 기울기 H₀를 자료에 맞추면 <b>약 70 km/s/Mpc</b>가 나오고, 그 역수 1/H₀는 <b>약 140억 년</b> — 우주의 나이와 같은 크기입니다.</p>
+            <p>되감으면 뜨거운 시작이 나옵니다. 대폭발 후 약 3분에 만들어진 <b>수소 : 헬륨 = 3 : 1</b>(질량비)과, 약 38만 년에 출발해 팽창으로 파장이 늘어나 오늘날 <b>2.7 K</b>로 관측되는 <b>우주 배경 복사</b>가 그 증거입니다. 대폭발 우주론이 설명하지 못한 <b>지평선 문제</b>와 <b>평탄성 문제</b>는 <b>급팽창 우주론</b>이 메웠고, 1990년대 말 <b>Ia형 초신성</b> 관측은 팽창이 오히려 <b>빨라지고</b> 있음을 보여 주었습니다. 그 원인으로 지목된 <b>암흑 에너지</b>의 정체는 아직 모릅니다. 관측 하나가 새 설명을 부르고, 그 설명이 다시 새 관측을 부르는 것 — 그것이 우주론이 자라 온 방식입니다.</p>
+            <div class="vs" id="d-vs"></div>
+            <span class="stamp">사건 파일 ④ 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 후퇴 속도 v = cz는 z가 작을 때만 쓰는 어림식이며, z가 1을 넘는 먼 은하에는 그대로 쓸 수 없습니다. 은하단의 거리 값은 여러 방법으로 잰 값을 어림한 것이고, 은하단 자체의 운동 때문에 자료가 직선에서 조금씩 벗어납니다(<span data-view="sky:M87|3" data-ask="은하단 한가운데에는 어떤 은하가 있을까? 나선 은하일까, 타원 은하일까?">처녀자리 은하단</span>이 특히 그렇습니다). 우주의 나이를 1/H₀로 구하는 것은 팽창 속도가 늘 같았다고 볼 때의 값이며, 실제 나이(약 138억 년)는 물질과 암흑 에너지의 비율까지 넣어 계산합니다 — 마지막 화면의 나이는 우주가 편평하다고 보고 H₀ = 70을 넣어 구한 값입니다. 입자 그림의 개수비는 교과서 값을 본뜬 것이고, 급팽창이 일어난 시각(10⁻³⁶초 무렵)과 규모는 모형에 따라 달라집니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkD"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 후퇴 속도를 ‘v = z × 빛의 속도’로 계산합니다. <b>실제로는</b> 이 식은 z가 작을 때만 맞는 어림식이라, z가 1에 가깝거나 그보다 큰 먼 은하에는 그대로 쓸 수 없습니다.</li>
+      <li><b>모형에서는</b> 은하단 다섯 곳의 거리와 속도를 어림값으로 찍고, 우주의 나이를 1/H₀로 구합니다. <b>실제로는</b> 은하단 자체의 운동 때문에 자료는 직선에서 조금씩 벗어납니다. 1/H₀는 팽창 속도가 늘 같았다고 볼 때의 값이고, 실제 나이(약 138억 년)는 물질과 암흑 에너지의 비율까지 넣어 계산합니다. H₀ 값도 재는 방법에 따라 약 67과 약 73 km/s/Mpc로 갈려, 그 까닭을 두고 연구가 이어지고 있습니다.</li>
+      <li><b>모형에서는</b> 은하를 고른 격자의 마디마다 하나씩 놓고, 은하의 크기와 간격을 보기 쉽게 정했습니다. <b>실제로는</b> 은하는 고르게 퍼져 있지 않고 은하단과 거대한 빈 공간이 그물처럼 얽혀 있으며, 은하 사이의 거리는 은하 크기의 수십 배에 이르기도 합니다.</li>
+      <li><b>모형에서는</b> 대폭발 뒤 우주가 식어 가는 과정을 몇 단계의 그림으로 나누고, 입자 수의 비는 교과서 값을 본떴습니다. <b>실제로는</b> 급팽창이 일어난 시각(10⁻³⁶초 무렵)과 규모는 모형에 따라 다르고, 암흑 물질과 암흑 에너지의 정체는 아직 밝혀지지 않았습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 이 소단원의 실제 자료 카드: Pantheon+ Ia형 초신성 자료(Scolnic 외 2022) — 적색 편이 0.01~0.08인 499개. 수소 Hα 선의 기준 파장 656.3 nm, 우주 배경 복사 2.7 K는 측정값이고, 은하단 다섯 곳의 거리·속도는 어림값입니다. 바탕: 2022 개정 교육과정 지구과학 교과서의 허블–르메트르 법칙과 대폭발 우주론.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- ===================================================================== 05 수준별 문제 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 06 응용 실험실 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 07 정리하기 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 네 사건을 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>네 이야기의 결과가 아래에 모입니다. 네 사건을 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+      <div id="timeline"></div>
+    </section>
+
+    <!-- ===================================================================== 08 우리 반 -->
+    <section class="tab-panel" data-panel="8" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">08 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 해결한 사건과 알아낸 값을 우리 반에 올리고, 친구들은 어떻게 풀었는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=57df19a4"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="../assets/life-kit.js?v=138042b2"></script>
+<script src="life-items.js?v=f63847e7"></script>
+<script src="episodes.js?v=b7d83546"></script>
+<script src="worked.js?v=59589e94"></script>
+<script src="handoff.js?v=6ca12472"></script>
+<script src="quiz-items.js?v=57a068b1"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=07df4640"></script>
+<script src="../assets/inquiry.js?v=405fc23c"></script>
+<script src="inquiry-items.js?v=3398eea6"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="data/hr-stars.js?v=67045130"></script>
+<script src="data/hubble-sn.js?v=67508120"></script>
+<script src="real-cases.js?v=a5105a62"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=55ec60fe"></script>
+<script src="try-items.js?v=38d54c1d"></script>
+<script src="scale-items.js?v=5b2481ab"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

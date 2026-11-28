@@ -1,0 +1,7 @@
+node_modules/
+site/.next/
+site/out/
+site/content/generated.json
+site/content/resources.json
+site/public/thumbs/
+.DS_Store

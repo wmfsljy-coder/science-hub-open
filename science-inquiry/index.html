@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과학탐구실험 — 관측 스테이션</title>
+<style>
+  :root {
+    --abyss: #061621; --panel: #0c2438; --panel-2: #102c44; --rail: #081b2b;
+    --foam: #eaf3f2; --mist: #a9c3ca; --teal: #3fc9b0; --teal-dim: #2a8f7c;
+    --coral: #f2965c; --cold: #6fa8e0; --violet: #b79cf0; --line: #1c3c52; --ink: #eaf3f2;
+  }
+  :root[data-theme="light"] {
+    --abyss: #eef5f4; --panel: #ffffff; --panel-2: #f4f9f8; --rail: #e2edec;
+    --foam: #0c2233; --mist: #4a6270; --teal: #1f9683; --teal-dim: #17765f;
+    --coral: #d97a3f; --cold: #3a72b8; --violet: #7c5cc4; --line: #d3e2e0; --ink: #0c2233;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --abyss: #eef5f4; --panel: #ffffff; --panel-2: #f4f9f8; --rail: #e2edec;
+      --foam: #0c2233; --mist: #4a6270; --teal: #1f9683; --teal-dim: #17765f;
+      --coral: #d97a3f; --cold: #3a72b8; --violet: #7c5cc4; --line: #d3e2e0; --ink: #0c2233;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--abyss); color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    min-height: 100vh;
+  }
+  .display { font-family: Georgia, "Noto Serif KR", "Batang", serif; }
+  .hero { padding: 64px 30px 30px; max-width: 1080px; margin: 0 auto; }
+  .hero a.back { color: var(--mist); font-size: 12.5px; text-decoration: none; }
+  .hero a.back:hover { color: var(--teal); }
+  .hero .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); font-weight: 700; margin-top: 14px; display: block; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); margin: 10px 0 14px; text-wrap: balance; }
+  .hero p { color: var(--mist); font-size: 15.5px; line-height: 1.7; max-width: 640px; margin: 0; }
+
+  .grid { max-width: 1080px; margin: 30px auto 80px; padding: 0 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .book-card {
+    display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 26px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s;
+    position: relative; overflow: hidden;
+  }
+  .book-card:hover { border-color: var(--teal-dim); transform: translateY(-2px); }
+  .book-card .icon-badge { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; }
+  .book-card.c-coral .icon-badge { background: rgba(242,150,92,.16); color: var(--coral); }
+  .book-card.c-cold .icon-badge { background: rgba(111,168,224,.16); color: var(--cold); }
+  .book-card h3 { font-size: 21px; margin: 0 0 8px; }
+  .book-card p { color: var(--mist); font-size: 13.5px; line-height: 1.7; margin: 0 0 16px; }
+  .book-card .topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .book-card .topics span { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--mist); }
+  .book-card .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(63,201,176,.16); color: var(--teal); margin-top: 12px; }
+  .book-card .go { position: absolute; top: 26px; right: 26px; color: var(--mist); font-size: 18px; }
+
+  .theme-toggle { position: fixed; top: 16px; right: 18px; background: var(--panel); border: 1px solid var(--line); color: var(--mist); border-radius: 999px; padding: 6px 12px; font-size: 11px; cursor: pointer; z-index: 10; }
+
+  .qr-block { margin-top: 22px; }
+  .qr-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+    border-radius: 10px; padding: 10px 16px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .qr-toggle:hover { border-color: var(--teal-dim); }
+  .qr-toggle .qr-caret { color: var(--mist); transition: transform .15s; display: inline-block; }
+  .qr-toggle.open .qr-caret { transform: rotate(180deg); }
+  .qr-panel {
+    margin-top: 12px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px; display: inline-flex; flex-direction: column;
+    align-items: center; gap: 10px; max-width: 260px;
+  }
+  .qr-panel[hidden] { display: none; }
+  .qr-panel .qr-code { background: #fff; padding: 10px; border-radius: 8px; line-height: 0; }
+  .qr-panel .qr-code svg { display: block; width: 160px; height: 160px; }
+  .qr-panel .qr-url { color: var(--mist); font-size: 11.5px; word-break: break-all; margin: 0; text-align: center; }
+  .qr-panel .qr-hint { color: var(--mist); font-size: 12px; margin: 0; text-align: center; }
+</style>
+<!-- 학생 화면 막기: 이 과목 목록은 교사용. 교사 허브를 연 기기(sth-teacher=1)·?open=1 에서만 보인다. 학생에게는 안내만. -->
+<style>html.sth-student body > *:not(.gate-note) { display: none !important; }
+.gate-note { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; box-sizing: border-box; font-family: "Gothic A1", -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+.gate-note > div { max-width: 520px; background: #fff; border: 2px solid #dfe7ef; border-radius: 22px; padding: 28px 26px; color: #1d2b3a; }
+.gate-note b { display: block; font-size: 12px; letter-spacing: .08em; color: #0f766e; }
+.gate-note h1 { font-size: 26px; font-weight: 700; margin: 8px 0 12px; line-height: 1.35; }
+.gate-note p { color: #5b6b7b; font-size: 15px; line-height: 1.8; margin: 0; }</style>
+<script>(function () {
+  var t = false; try { t = localStorage.getItem("sth-teacher") === "1"; } catch (e) {}
+  if (/[?&]open=1/.test(location.search) || t) return;
+  document.documentElement.classList.add("sth-student");
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.className = "gate-note";
+    n.innerHTML = "<div><b>학생 안내</b><h1>선생님이 알려 준 단원 주소로 들어가세요</h1><p>이 화면은 선생님이 수업할 단원을 고르는 곳이에요. 수업 시간에 받은 단원 주소(링크)로 들어가면 바로 시작할 수 있어요.</p></div>";
+    document.body.insertBefore(n, document.body.firstChild);
+  });
+})();</script>
+</head>
+<body>
+
+<div class="hero">
+  <a class="back" href="../">← 지구과학 웹툴</a><script>try{if(localStorage.getItem("sth-teacher")!=="1")document.currentScript.previousElementSibling.remove()}catch(e){document.currentScript.previousElementSibling.remove()}</script>
+  <span class="eyebrow">고등학교 과학탐구실험 · 인터랙티브 학습 도구</span>
+  <h1 class="display">과학탐구실험<br>관측 스테이션</h1>
+  <p>과학탐구실험은 1권과 2권으로 나뉘며, 과학의 본성과 탐구 방법부터 생활 속 과학, 첨단 과학 기술까지 다룹니다. 아래에서 학습할 책을 선택하세요.</p>
+  <div class="qr-block"><a class="qr-toggle" href="../qr/?s=%EA%B3%BC%ED%95%99%ED%83%90%EA%B5%AC%EC%8B%A4%ED%97%98"><span>📱 단원별 학생 입장 QR</span><span class="qr-caret">→</span></a></div>
+</div>
+
+<div class="grid">
+  <a class="book-card c-coral" href="../science-inquiry-1/">
+    <div class="icon-badge">🔬</div>
+    <h3 class="display">과학탐구실험1</h3>
+    <p>과학의 본성과 역사 속의 과학 탐구, 과학 탐구의 과정과 절차를 다룹니다. 과학사 사례부터 변인 통제, 데이터 시각화, 갈릴레이·멘델레예프·파스퇴르 탐구 재연까지 학습합니다.</p>
+    <div class="topics"><span>과학의 본성</span><span>과학사</span><span>변인 통제</span><span>데이터 시각화</span><span>갈릴레이 낙하 실험</span><span>귀납적 탐구</span></div>
+    <span class="status-pill">● 4개 단원 완성</span>
+    <div class="go">→</div>
+  </a>
+  <a class="book-card c-cold" href="../science-inquiry-2/">
+    <div class="icon-badge">🧪</div>
+    <h3 class="display">과학탐구실험2</h3>
+    <p>생활 속의 과학 탐구, 미래 사회와 첨단 과학 탐구를 다룹니다. 일상 속 과학 원리부터 첨단 기술, 센서 탐구 설계, 놀이공원 가속도·스마트 온실·우주 개발 평가까지 학습합니다.</p>
+    <div class="topics"><span>생활 속 과학</span><span>문제 해결 과정</span><span>첨단 기술</span><span>탐구 설계</span><span>내진 설계</span><span>스마트 온실</span></div>
+    <span class="status-pill">● 4개 단원 완성</span>
+    <div class="go">→</div>
+  </a>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  themeBtn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    themeBtn.textContent = next === "dark" ? "라이트 모드" : "다크 모드";
+  });
+})();
+</script>
+</body>
+</html>

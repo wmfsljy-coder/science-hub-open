@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태양과 별의 관측 — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+<style>
+  .data-mini-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0 0; }
+  .data-mini-table th, .data-mini-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: center; }
+  .data-mini-table th { background: var(--card-2); color: var(--mist); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../../planet-space/">← 행성우주과학</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅱ-1 · 태양과 별의 관측</div>
+      <h1 class="display">별의 거리와<br>운동, 밝기</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 태양 관측</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 별까지의 거리</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span> 별의 운동과 질량</button>
+    <button class="tab-btn" data-tab="3"><span class="num">04</span> 변광성</button>
+    <button class="tab-btn" data-tab="4"><span class="num">05</span> 실제 자료</button>
+    <button class="tab-btn" data-tab="5"><span class="num">06</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="6"><span class="num">07</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="7"><span class="num">08</span> 정리하기</button>
+    <button class="tab-btn" data-tab="8"><span class="num">09</span> 우리 반</button>
+  </nav>
+
+  <main>
+
+    <!-- =====================================================================
+         01 태양 관측 — 이야기 「망원경에 비친 얼룩」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 태양 관측 · 이야기 한 편</div>
+        <h2 class="display">망원경에 비친 얼룩</h2>
+        <p>1612년, 태양 위의 검은 얼룩을 두고 두 사람이 다툽니다. 얼룩이 어디에 있는지 직접 재고, 층마다 다른 파장으로 태양을 다시 보세요.</p>
+        <span class="std-chip">12행우02-01</span><div class="std-note"><b>[12행우02-01]</b> 태양의 광구와 대기에서 나타나는 현상을 설명하고, 이러한 현상이 다양한 파장의 관측 자료에서 어떻게 나타나는지 비교·분석할 수 있다.</div><div class="terms"><b>광구</b><b>채층</b><b>코로나</b><b>차등 자전</b></div>
+      </div>
+
+      <div class="episode" id="epA">
+        <section class="scene" data-title="태양에 흠이 있다는 말">
+          <div class="story narr"><div class="who">🔭</div><div class="say"><span class="name">이야기</span>1612년, <span data-view="who:갈릴레오 갈릴레이">갈릴레이</span>는 망원경으로 비춘 <span data-view="commons:Sunspots recorded by Galileo (iau1508a).jpg|CC BY 4.0|IAU — 갈릴레이가 그린 흑점(1612)">태양 그림</span> 위에 날마다 검은 얼룩을 그려 넣고 있었습니다. 얼룩은 하루하루 자리를 옮겼고, 가장자리에 다다르면 가늘게 찌그러졌다가 사라졌습니다.</div></div>
+          <div class="story"><div class="who">🧔</div><div class="say"><span class="name"><span data-view="who:크리스토프 샤이너">샤이너 신부</span></span>“태양은 하늘의 천체요. 흠이 있을 리 없습니다. 저 얼룩은 태양 앞을 지나가는 <b>작은 천체들의 그림자</b>일 겁니다. 태양에서 멀찍이 떨어진 곳에 있는 것이지요.”</div></div>
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">갈릴레이</span>“그렇다면 얼룩이 왜 가장자리에서만 납작해집니까? 관측 조수, 자네가 직접 재어 보게. 얼룩이 <b>태양 표면에 붙어 있는지</b> 아닌지.”</div></div>
+          <div class="case-file"><b class="k">관측 기록</b> 얼룩은 약 2주에 걸쳐 원반을 가로지른다 &nbsp;|&nbsp; 가운데에서는 둥글고, 가장자리에서는 가늘고 길쭉하다 &nbsp;|&nbsp; 사라졌던 얼룩이 약 2주 뒤 반대쪽 가장자리에서 다시 나타나기도 한다</div>
+          <figure class="hero-art"><img src="img/sunspot-projection.webp" alt="나무 책상 위 놋쇠 망원경이 창밖의 태양을 향하고, 접안렌즈 뒤 이젤의 흰 종이에 둥근 태양 상이 비친다. 상의 가운데에는 작고 둥근 흑점 두세 개가, 가장자리 가까이에는 가늘게 찌그러진 흑점이 하나 있다. 책상 위에는 태양 원을 여러 개 그린 기록지와 깃펜, 잉크병이 놓여 있다." width="900" height="900" loading="lazy"><figcaption><b>태양을 직접 보지 않고, 종이에 비춰 날마다 그렸습니다</b> 망원경으로 태양을 맨눈으로 보면 눈을 다칩니다. 갈릴레이 무렵의 관측자들은 망원경 뒤에 흰 종이를 두고 비친 태양 상을 날마다 옮겨 그렸습니다. 가운데에서 둥글던 흑점이 가장자리에서 가늘어지는 모습이 이 그림들에 남아 있습니다. <span class="art-note">⚠ 망원경·종이의 크기와 거리는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="gate loose" id="a-gate"></div>
+        </section>
+
+        <section class="scene" data-title="흑점을 쫓아 — 태양은 몇 날에 한 바퀴 도나">
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">갈릴레이</span>“얼룩 하나를 골라 사라질 때까지 쫓은 뒤, 반대쪽에 다시 나타날 때까지 기다리게. 그러면 태양이 한 바퀴 도는 데 걸리는 날수가 나오지. <b>위도를 바꿔 가며</b> 여러 개를 재 보게.”</div></div>
+          <div class="pv" data-key="p1-2"><p class="pv-q">적도 근처의 흑점과 위도 35° 부근의 흑점을 쫓아 보면, 태양을 한 바퀴 도는 데 걸리는 날수는 어떻게 될까요?</p><button class="pv-o" data-why="적도는 둘레가 가장 길어 더 오래 걸릴 것 같지만, 태양의 적도는 긴 둘레를 넘어설 만큼 훨씬 빠르게 움직입니다. 그래서 실제로는 적도 쪽이 가장 짧은 날수 만에 한 바퀴를 돕니다.">적도 쪽이 더 오래 걸린다</button><button class="pv-o" data-ok>위도가 높은 쪽이 더 오래 걸린다</button><button class="pv-o" data-why="단단한 공처럼 생각하면 모든 위도가 함께 돌아야 하지만, 태양은 기체 덩어리라 위도마다 도는 속도가 다릅니다.">어느 위도든 같다</button><p class="pv-a">적도 쪽이 가장 빨리 돌고, 위도가 높을수록 한 바퀴 도는 데 더 오래 걸립니다. 위도마다 자전 속도가 다른 <b>차등 자전</b>은 태양이 단단한 고체가 아니라 <b>기체</b>라는 증거입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-c-spot" width="900" height="400"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">흑점이 있는 위도<span class="val" id="a-lat-val">0°</span></div>
+                <input type="range" id="a-lat" min="0" max="75" step="5" value="0">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측을 시작한 뒤 지난 날수<span class="val" id="a-day-val">0일</span></div>
+                <input type="range" id="a-day" min="0" max="40" step="1" value="0">
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button class="btn primary" id="a-log" type="button">📋 이 위도의 자전 주기를 기록하기</button> <button class="btn sm" id="a-play" type="button">▶ 날짜 흘려보내기</button></div>
+            <div class="info-card" id="a-spot-info"></div>
+          </div>
+          <div class="mission" id="m1-2"><span class="m-tag">미션</span>서로 다른 위도에서 흑점을 쫓아 주기를 기록하세요.<ul><li id="m1-2a">적도 근처(위도 15° 이하)의 자전 주기</li><li id="m1-2b">중위도(위도 35° 이상 — 흑점은 대개 위도 40° 안쪽에서만 생깁니다)의 자전 주기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="온도가 파장을 정한다">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">현대의 태양 관측자</span>“400년이 지나 우리는 태양을 여러 파장으로 봅니다. 그런데 <b>왜 층마다 다른 파장으로 봐야</b> 할까요? 온도가 답입니다. 뜨거울수록 가장 세게 내는 빛의 파장이 짧아집니다. 온도를 넣어 확인해 보세요.”</div></div>
+          <div class="pv" data-key="p1-3"><p class="pv-q">채층(약 1만 K)은 광구(약 5,800 K)보다 뜨겁습니다. 채층이 가장 세게 내는 빛(최대 복사 파장)은 가시광과 견주어 어느 쪽에 있을까요?</p><button class="pv-o" data-why="뜨거운 것은 붉게 달아오른다는 경험 때문에 이렇게 생각하기 쉽지만, 쇠를 더 달구면 붉은색에서 노란색, 흰색으로 바뀌듯 온도가 높을수록 최대 복사 파장은 짧은 쪽으로 옮겨 갑니다.">파장이 더 긴 적외선 쪽</button><button class="pv-o" data-why="같은 태양이니 같은 빛을 낼 것 같지만, 층마다 온도가 다르면 가장 세게 내는 파장도 달라집니다.">광구와 같은 가시광</button><button class="pv-o" data-ok>파장이 더 짧은 자외선 쪽</button><p class="pv-a">최대 복사 파장은 온도에 반비례합니다(<b>빈의 변위 법칙</b>). 그래서 광구보다 뜨거운 채층과 코로나는 가시광보다 <b>짧은 파장</b>(자외선, X선)으로 볼 때 잘 드러납니다. 채층은 수소가 내는 붉은 선(Hα)만 골라 내는 필터로도 볼 수 있습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc"><canvas id="a-c-wien" width="900" height="400"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">기체의 온도<span class="val" id="a-temp-val">3,000 K</span></div>
+                <input type="range" id="a-temp" min="0" max="100" step="1" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="a-wien-info"></div>
+          </div>
+          <div class="mission" id="m1-3"><span class="m-tag">미션</span>세 층의 온도를 차례로 넣어, 어느 파장으로 봐야 하는지 알아내세요.<ul><li id="m1-3a">광구 — 약 5,800 K</li><li id="m1-3b">채층 — 약 10,000 K</li><li id="m1-3c">코로나 — 100만 K 가까이</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="층마다 다른 얼굴">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">현대의 태양 관측자</span>“파장을 바꾸면 보이는 층이 바뀌고, 층이 바뀌면 보이는 현상도 바뀝니다. 관측 목록에 있는 현상들을 어느 층의 것인지 나눠 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="sketch"><canvas id="a-c-layer" width="900" height="380"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">망원경에 끼운 필터<span class="val" id="a-band-val">가시광</span></div>
+                <input type="range" id="a-band" min="0" max="3" step="1" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="a-layer-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="a-sort"></div></div>
+          <div class="mission" id="m1-4"><span class="m-tag">미션</span>관측 현상 8가지를 광구·채층·코로나로 나누세요.</div>
+        </section>
+
+        <section class="scene" data-title="결말 — 흠은 태양의 것이었다">
+          <div class="ending">
+            <h4>☀️ 얼룩은 태양 표면에 붙어 있었다</h4>
+            <p>흑점이 가장자리에서 납작해지는 것은 <b>구면 위에 놓인 것을 비스듬히 보기 때문</b>입니다. 태양 앞을 지나가는 다른 천체라면 그럴 이유가 없습니다. 더구나 흑점은 위도마다 도는 속도가 달랐습니다. 단단한 공이라면 있을 수 없는 일이고, 태양이 <b>기체 덩어리</b>라는 뜻입니다. 이것을 <b><span data-view="law:차등회전">차등 자전</span></b>이라고 합니다.</p>
+            <p>태양은 하나의 얼굴이 아닙니다. 가시광으로는 <b>광구</b>가, 자외선이나 수소의 붉은 선 Hα로는 <b>채층</b>이, X선으로는 <b>코로나</b>가 보입니다. 층마다 온도와 성분이 달라 내는 빛이 다르기 때문입니다. 아주 뜨거운 코로나(100만 K)는 X선으로 빛나고, 채층은 수소 기체가 내는 붉은 선 Hα 하나만 좁은 필터로 골라 광구의 빛을 걸러 내면 드러납니다.</p>
+            <div class="vs" id="a-vs"></div>
+            <span class="stamp">사건 파일 ① 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 이 화면의 주기는 우주에서 본 태양의 실제 자전 주기(항성 자전 주기)입니다. 지구도 같은 방향으로 공전하므로, 지구에서 흑점을 쫓아 잰 <b>겉보기 주기(회합 주기)</b>는 이보다 이틀쯤 깁니다(적도에서 약 27일). 이 화면의 위도별 주기는 실제 관측을 따른 값이지만, 매끈한 식 하나로 단순화했습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkA"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>흑점 장면의 모형에서는</b> 흑점이 위도마다 정해진 식 하나에 따라 일정한 빠르기로 돌고, 모양과 크기도 그대로입니다. <b>실제</b> 흑점은 대부분 며칠에서 몇 주 사이에 생겼다가 사라지고 모양도 바뀌며, 흑점마다 조금씩 따로 움직여서 잰 주기가 흩어집니다.</li>
+      <li><b>모형은</b> 태양의 자전만 보여 줍니다. <b>실제로</b> 지구에서 흑점을 쫓으면, 그동안 지구도 태양 둘레를 같은 방향으로 돌기 때문에 흑점이 같은 자리로 돌아오는 데 걸리는 시간이 태양의 실제 자전 주기보다 조금 길게 나옵니다.</li>
+      <li><b>빈의 변위 법칙 장면은</b> 별을 완전한 흑체로 보고 복사 곡선의 모양만 그렸습니다(세로축은 가장 센 곳을 1로 맞춘 값). <b>실제</b> 별빛의 스펙트럼에는 별의 대기가 특정 파장의 빛을 흡수해 생긴 흡수선이 많아 곡선이 매끄럽지 않고, 흑체 곡선과도 조금 어긋납니다.</li>
+      <li><b>층과 필터 장면은</b> 광구·채층·코로나를 세 층으로 나누어 층마다 온도를 대표값 하나로 적었고, 층의 두께는 보기 좋게 바꿔 그렸습니다. <b>실제로</b> 광구는 두께가 수백 km 정도로 얇고, 채층의 온도는 높이에 따라 크게 바뀌며, 채층과 코로나 사이의 얇은 전이층에서 온도가 갑자기 오릅니다. 파장별 태양 모습도 관측 위성의 사진을 흉내 내어 그린 그림입니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다. 바탕 개념: 2022 개정 교육과정 행성우주과학 교과서의 태양 관측(흑점과 태양의 자전, 태양의 대기) 내용. 이 소단원의 실제 자료 카드: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 1991 ~ 2020년 달마다 비가 0.1 mm 이상 온 날의 비율.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         02 연주 시차와 거리 — 이야기 「8년 동안 잰 각도」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 별까지의 거리 · 이야기 한 편</div>
+        <h2 class="display">8년 동안 잰 각도</h2>
+        <p><span data-view="who:니콜라우스 코페르니쿠스">코페르니쿠스</span> 이후 300년 동안 아무도 재지 못한 각도가 있었습니다. 1838년 <span data-view="who:프리드리히 베셀">베셀</span>이 마침내 그것을 잡아냅니다. 두 가지 자로 별까지의 거리를 재고, 각자의 한계를 확인하세요.</p>
+        <span class="std-chip">12행우02-02</span><div class="std-note"><b>[12행우02-02]</b> 별의 시차와 밝기를 이용하여 거리를 측정하는 다양한 방법을 비교·평가할 수 있다.</div><div class="terms"><b>연주 시차</b><b>파섹</b><b>겉보기 등급</b><b>절대 등급</b></div>
+      </div>
+
+      <div class="episode" id="epB">
+        <section class="scene" data-title="지구가 돈다면 별도 흔들려야 한다">
+          <div class="story narr"><div class="who">🌍</div><div class="say"><span class="name">이야기</span>지구가 태양 둘레를 돈다면, 반년 뒤 우리는 3억 km 떨어진 자리에서 같은 별을 보게 됩니다. 그러면 가까운 별은 먼 별들에 견주어 조금 옮겨 보여야 합니다. 그런데 300년 동안 아무도 그 움직임을 잡지 못했습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">베셀</span>“못 잡은 게 아니라 <b>너무 작아서</b> 못 잰 겁니다. 나는 하늘에서 가장 빨리 움직이는 별 하나를 골랐습니다. 빨리 움직인다는 건 가깝다는 뜻일 테니까요. <span data-view="sky:61 Cyg|0.3" data-ask="맨눈으로 겨우 보이는 이 가까운 별은 사진에서 특별히 밝아 보일까?">백조자리 61번 별</span>입니다. 8년을 쟀습니다.”</div></div>
+          <div class="case-file"><b class="k">베셀의 결과(1838)</b> 백조자리 61의 <span data-view="law:연주 시차">연주 시차</span> <b>0.314초각</b> &nbsp;|&nbsp; 1초각은 1도의 3600분의 1 &nbsp;|&nbsp; 5 km 밖에 세운 100원짜리 동전이 이루는 각도쯤 됩니다</div>
+          <figure class="hero-art"><img src="img/parallax-orbit.webp" alt="검은 원형 받침대 위 한가운데에 노란 태양이 빛나고, 둘레의 가는 공전 궤도 양 끝에 지구 모형 두 개가 서로 반대편에 놓여 있다. 두 지구에서 뻗은 빛줄기가 궤도 바로 뒤 기둥 위의 작은 흰 별 하나에서 만나고, 그 뒤 검은 판에는 먼 배경별이 가득하다." width="900" height="900" loading="lazy"><figcaption><b>반년 사이 지구는 태양 반대편으로 옮겨 갑니다</b> 1월과 7월의 지구는 태양을 사이에 두고 약 3억 km 떨어져 있습니다. 두 자리에서 같은 가까운 별을 보면, 먼 배경별에 견주어 별의 방향이 조금 달라집니다. 그 각의 절반이 연주 시차입니다. <span class="art-note">⚠ 실제 연주 시차는 1초각도 안 됩니다. 그림에서는 각과 거리를 아주 크게 과장했습니다.</span></figcaption></figure>
+          <div class="gate loose" id="b-gate"></div>
+        </section>
+
+        <section class="scene" data-title="손가락으로 만드는 시차">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“3억 km 떨어진 두 자리에서 별을 본다는 게 잘 안 와닿지요? 지금 바로 해 볼 수 있습니다. 팔을 뻗어 손가락 하나를 세우고, 왼눈과 오른눈을 번갈아 감아 보세요. 손가락이 뒤쪽 칠판 앞에서 <b>휙휙 옮겨 다니죠</b>. 손가락을 얼굴 쪽으로 당기면 어떻게 될까요?”</div></div>
+          <div class="pv" data-key="p2-2"><p class="pv-q">손가락을 얼굴 쪽으로 당긴 뒤 왼눈과 오른눈을 번갈아 감으면, 손가락이 뒤쪽 칠판 앞에서 튀는 폭은 어떻게 될까요?</p><button class="pv-o" data-ok>커진다</button><button class="pv-o" data-why="가까이 있으면 덜 움직일 것 같지만, 두 눈에서 손가락을 바라보는 두 시선이 이루는 각은 손가락이 가까울수록 커집니다. 그래서 더 크게 튑니다.">작아진다</button><button class="pv-o" data-why="두 눈 사이의 거리는 같아도 손가락까지의 거리가 바뀌면 두 시선이 이루는 각이 달라집니다. 튀는 폭은 거리에 따라 달라집니다.">그대로다</button><p class="pv-a">가까운 물체일수록 <b>시차</b>가 큽니다. 지구 공전 궤도의 양 끝(약 3억 km 떨어진 두 자리)이 두 눈 역할을 하는 것이 <b>연주 시차</b>이고, 별이 멀수록 작아집니다(거리에 반비례).</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap stage" data-kind-pos="br"><canvas id="b-c-fin" width="900" height="400"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">어느 눈으로 볼까<span class="val" id="b-eye-val">왼눈</span></div>
+                <div class="seg" id="b-eye"><button type="button" class="on" data-e="L">왼눈만</button><button type="button" data-e="R">오른눈만</button><button type="button" data-e="A">번갈아 보기</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">눈에서 손가락까지<span class="val" id="b-f-val">40 cm</span></div>
+                <input type="range" id="b-f" min="20" max="60" step="1" value="40">
+              </div>
+            </div>
+            <div class="info-card" id="b-fin-info"></div>
+          </div>
+          <div class="mission" id="m2-f"><span class="m-tag">미션</span>번갈아 보기로 손가락이 튀는 폭을 견주세요.<ul><li id="m2-fa">손가락을 25 cm 안쪽으로 당겼을 때</li><li id="m2-fb">손가락을 50 cm 밖으로 뻗었을 때</li></ul></div>
+          <div class="stage-card" style="margin-top:14px;padding:16px 20px">
+            <div class="ctrl-label" style="margin-bottom:4px">비유 대응표 · 손가락 실험 ↔ 별 관측</div>
+            <table class="analog">
+              <tr><td>왼눈 · 오른눈</td><td class="ar">↔</td><td class="sky">1월의 지구 · 7월의 지구</td></tr>
+              <tr><td>두 눈 사이(약 6.5 cm)</td><td class="ar">↔</td><td class="sky">공전 궤도의 지름(약 3억 km)</td></tr>
+              <tr><td>손가락</td><td class="ar">↔</td><td class="sky">가까운 별</td></tr>
+              <tr><td>뒤쪽 칠판의 번호</td><td class="ar">↔</td><td class="sky">아주 먼 배경별</td></tr>
+              <tr class="hl"><td>손가락이 튄 각의 절반</td><td class="ar">↔</td><td class="sky">연주 시차</td></tr>
+            </table>
+            <p class="b-note">📎 비유의 한계: 손가락은 두 눈 사이의 몇 배 거리에 있지만, 가장 가까운 별도 공전 궤도 지름의 약 13만 배 넘게 떨어져 있습니다. 그래서 별의 시차는 손가락처럼 몇 도가 아니라 1초각도 안 됩니다.</p>
+          </div>
+        </section>
+
+        <section class="scene" data-title="첫 번째 자 — 연주 시차">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">베셀</span>“시차는 거리에 반비례합니다. 시차가 <b>1초각</b>인 거리를 <b>1파섹(pc)</b>이라 부르기로 하지요. 별을 이리저리 옮겨 보며, 시차가 어떻게 달라지는지 직접 보십시오.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap stage"><canvas id="b-c-para" width="900" height="430"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="b-read"></div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">별까지의 거리 d<span class="val" id="b-d-val">5 pc</span></div>
+                <input type="range" id="b-d" min="1" max="200" step="1" value="5">
+              </div>
+              <div class="presets-h full">실제 별로 해 보기 <span class="tag-ref">참고 · 교과서 밖 실측값</span></div>
+              <div class="presets full" id="b-pre"></div>
+              <button type="button" class="btn sm" id="b-play">⏸ 지구 멈추기</button>
+            </div>
+            <div class="info-card" id="b-para-info"></div>
+          </div>
+          <p class="analog-strip">비유로 다시: <b>두 눈</b> = 1월·7월의 지구 · <b>손가락</b> = 별 · <b>칠판</b> = 먼 배경별 · <b>튄 각의 절반</b> = 연주 시차</p>
+          <div class="mission" id="m2-2"><span class="m-tag">미션</span>시차와 거리의 관계를 직접 확인하세요.<ul><li id="m2-2a">시차가 정확히 1.00초각이 되는 거리</li><li id="m2-2b">시차가 0.10초각이 되는 거리</li><li id="m2-2c">시차가 측정 오차(±0.005초각)의 두 배에도 못 미치게 되는 거리</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="관측 기록 — 두 장의 사진으로 별 찾기">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">베셀</span>“내가 8년 동안 한 일은 결국 이것입니다. <b>1월에 한 장, 7월에 한 장</b>. 두 사진에서 별이 배경별에 대해 얼마나 옮겨 갔는지 읽고, 두 자리에서 그은 방향선이 만나는 곳에 별이 있습니다. 직접 기록해 보십시오.”</div></div>
+          <div class="stage-card">
+            <div class="step-chips" id="b-rec-steps"><span>① 1월에 찍기</span><span>② 7월에 찍기</span><span>③ 방향선 긋기</span><span>④ 별 위치 찾기</span><span>⑤ 거리 구하기</span></div>
+            <div class="canvas-wrap stage" data-kind-pos="br"><canvas id="b-c-rec" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <button type="button" class="btn primary" id="b-rec-go">📷 1월(E₁)에서 사진 찍기</button>
+              <button type="button" class="btn" id="b-rec-blink" disabled>👁 깜빡이 비교</button>
+              <button type="button" class="btn" id="b-rec-new">🔁 다른 별로 다시</button>
+            </div>
+            <div class="controls" id="b-rec-ans" hidden>
+              <div class="ctrl-group">
+                <div class="ctrl-label">① 읽은 연주 시차 p<span class="val" id="b-rec-pv">0.10″</span></div>
+                <input type="range" id="b-rec-p" min="0.05" max="1" step="0.01" value="0.1">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">② 거리 d = 1 ÷ p<span class="val" id="b-rec-dv">1.0 pc</span></div>
+                <input type="range" id="b-rec-d" min="0.5" max="10" step="0.1" value="1">
+              </div>
+              <button type="button" class="btn primary" id="b-rec-chk">판정받기</button>
+            </div>
+            <div class="info-card" id="b-rec-info"></div>
+          </div>
+          <p class="analog-strip">비유로 다시: <b>두 눈</b> = 1월·7월의 지구 · <b>손가락</b> = 별 · <b>칠판</b> = 먼 배경별 · <b>튄 각의 절반</b> = 연주 시차</p>
+          <div class="mission" id="m2-r"><span class="m-tag">미션</span>두 장의 사진만으로 별까지의 거리를 정하세요.<ul><li id="m2-ra">두 방향선이 만나는 곳에서 별 찾기</li><li id="m2-rb">연주 시차(± 0.01″)와 거리(± 0.1 pc) 맞히기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="두 번째 자 — 밝기로 재는 거리">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“시차로는 가까운 별밖에 못 잽니다. 그래서 두 번째 자를 씁니다. 별이 <b>10 pc에 있다면 얼마나 밝을지(절대 등급 M)</b>를 알아낼 수 있다면, <b>실제로 보이는 밝기(겉보기 등급 m)</b>와 견주어 거리를 알 수 있어요. 거리를 옮겨 가며 관측값과 맞춰 보세요.”</div></div>
+          <div class="pv" data-key="p2-5"><p class="pv-q">절대 등급이 정해진 같은 별을 점점 더 먼 곳에 놓으면, 겉보기 등급의 숫자는 어떻게 될까요?</p><button class="pv-o" data-why="멀면 등급도 줄어든다고 생각하기 쉽지만, 등급은 숫자가 클수록 어두운 별입니다. 멀어지면 어두워지므로 숫자는 커집니다.">숫자가 작아진다</button><button class="pv-o" data-ok>숫자가 커진다</button><button class="pv-o" data-why="별 자체의 밝기(절대 등급)는 그대로지만, 우리 눈에 들어오는 빛은 거리의 제곱에 반비례해 줄어듭니다. 그래서 겉보기 등급은 달라집니다.">별이 같으므로 그대로다</button><p class="pv-a">멀어질수록 어두워져 <b>겉보기 등급의 숫자가 커집니다</b>. 겉보기 등급과 절대 등급의 차이(<b>거리 지수</b>, m − M)가 클수록 별은 멀리 있습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="calc" data-kind-pos="br"><canvas id="b-c-mod" width="900" height="420"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="b-mod-read"></div>
+              <div style="display:grid;gap:14px">
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측 대상<span class="val" id="b-star-val">별 A</span></div>
+                <div class="seg" id="b-star"><button type="button" class="on" data-s="0">별 A</button><button type="button" data-s="1">별 B</button><button type="button" data-s="2">별 C</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 놓아 본 거리<span class="val" id="b-dm-val">1 pc</span></div>
+                <input type="range" id="b-dm" min="0" max="100" step="1" value="0">
+              </div>
+              </div>
+            </div>
+            <div class="info-card" id="b-mod-info"></div>
+          </div>
+          <div class="mission" id="m2-3"><span class="m-tag">미션</span>세 별의 거리를 모두 알아내세요. 계산된 겉보기 등급이 관측값과 맞으면 기록됩니다.<ul><li id="m2-3a">별 A</li><li id="m2-3b">별 B</li><li id="m2-3c">별 C</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="자에는 저마다 한계가 있다">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“두 자 모두 한계가 있습니다. 시차는 <b>장비의 정밀도</b>가 정하지요. 별 다섯 개를 놓고, 장비를 바꿔 가며 몇 개까지 믿을 만하게 잴 수 있는지 보세요. 시차가 오차의 세 배는 되어야 쓸 만하다고 봅니다.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="b-c-lim" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">측정 오차<span class="val" id="b-err-val">±0.0166초각</span></div>
+                <input type="range" id="b-err" min="0" max="50" step="1" value="12">
+              </div>
+            </div>
+            <div class="info-card" id="b-lim-info"></div>
+          </div>
+          <div class="mission" id="m2-4"><span class="m-tag">미션</span><ul><li id="m2-4a">19세기 망원경(±0.05초각)으로는 몇 개나 잴 수 있는지 확인하세요.</li><li id="m2-4b">장비를 좋게 만들어 다섯 개를 모두 잴 수 있게 하세요.</li><li id="m2-4c">아래에서 별마다 알맞은 자를 고르세요.</li></ul></div>
+          <div class="stage-card" style="margin-top:14px"><div id="b-sort"></div></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 두 자를 이어 붙이다">
+          <div class="ending">
+            <h4>📏 가까운 곳은 시차로, 먼 곳은 밝기로</h4>
+            <p>연주 시차는 <b>기하학만으로</b> 거리를 줍니다. 가정이 거의 없어 가장 믿을 만하지만, 시차가 작아질수록 오차에 묻혀 버립니다. 베셀의 장비로는 몇 pc가 한계였고, 오늘날 가이아 위성도 수천 pc를 넘기면 힘들어집니다.</p>
+            <p>그래서 그 너머는 <b>밝기</b>로 잽니다. 다만 이 자는 "이 별의 절대 등급이 얼마인지 안다"는 <b>가정</b> 위에 서 있습니다. 그 가정은 시차로 거리를 아는 가까운 별들에서 얻습니다. 즉 두 자는 경쟁하는 것이 아니라 <b>이어 붙여 쓰는 사다리</b>입니다.</p>
+            <div class="vs" id="b-vs"></div>
+            <span class="stamp">사건 파일 ② 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 실제로는 성간 티끌이 별빛을 가려 별이 더 어둡게 보이므로, 밝기로 잰 거리는 보정하지 않으면 실제보다 멀게 나옵니다. 이 화면에서는 그 효과를 넣지 않았습니다. 백조자리 61의 현대 측정값은 0.286초각(약 3.5 pc)으로, 베셀의 값과 10% 안쪽에서 맞습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkB"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>연주 시차 장면은</b> 별까지의 거리를 크게 줄이고 각도를 크게 부풀려 그렸습니다. <b>실제로</b> 가장 가까운 별도 태양과 지구 사이 거리의 약 27만 배나 떨어져 있어서, 모든 별의 연주 시차는 1″(1°의 3,600분의 1)보다 작습니다.</li>
+      <li><b>관측 기록 장면에서는</b> 별이 연주 시차 때문에만 움직입니다. <b>실제</b> 별은 고유 운동으로 하늘에서 조금씩 옮겨 가고, 대기의 흔들림 때문에 별의 상도 번집니다. 그래서 여러 해에 걸쳐 여러 번 재어 연주 시차와 고유 운동을 나누어 구합니다.</li>
+      <li><b>모형에서는</b> 측정 오차를 한 가지 값으로 고정했습니다. <b>실제</b> 오차는 망원경과 관측 방법, 별의 밝기, 관측 횟수에 따라 별마다 다르며, 우주에서 잰 히파르코스·가이아 위성 자료는 지상 관측보다 훨씬 정밀합니다.</li>
+      <li><b>거리 지수 장면은</b> 별빛이 오는 길에 성간 티끌이 없다고 보고, 겉보기 등급과 절대 등급의 차이만으로 거리를 계산합니다. <b>실제로</b> 성간 티끌이 별빛을 흡수해 별이 더 어둡게 보이므로, 이것을 고치지 않으면 거리가 실제보다 멀게 나옵니다(Ⅱ-2 은하와 우주에서 다룹니다).</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다. 바탕 개념: 2022 개정 교육과정 행성우주과학 교과서의 별까지의 거리(연주 시차, 거리 지수) 내용. 이 소단원의 실제 자료 카드: 유럽 우주국(ESA) 히파르코스 위성 목록(1997, CDS VizieR I/239) — 연주 시차를 정밀하게 잰 별.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         03 공간 운동과 질량 — 이야기 「흔들리며 가는 별」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="2" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 별의 운동과 질량 · 이야기 한 편</div>
+        <h2 class="display">흔들리며 가는 별</h2>
+        <p>가장 밝은 별 시리우스가 곧게 가지 않고 구불구불 흔들립니다. <span data-view="who:프리드리히 베셀">베셀</span>은 보이지 않는 무언가가 있다고 했습니다. 운동을 재고, 그 무언가의 무게까지 달아 보세요.</p>
+        <span class="std-chip">12행우02-03</span><span class="std-chip">12행우02-04</span><div class="std-note"><b>[12행우02-03]</b> 별의 시선속도와 접선속도의 합으로 공간 운동이 나타남을 이해하고, 별자리를 구성하는 별들의 장시간에 걸친 형태 변화를 추론할 수 있다.<br><b>[12행우02-04]</b> 쌍성의 관측 자료를 이용하여 항성의 질량을 직접적으로 구할 수 있음을 이해하고, 질량-광도 관계를 이용하여 쌍성이 아닌 별의 질량을 구할 수 있다.</div><div class="terms"><b>고유 운동</b><b>시선속도</b><b>접선속도</b><b>쌍성</b><b>질량-광도 관계</b></div>
+      </div>
+
+      <div class="episode" id="epC">
+        <section class="scene" data-title="곧게 가지 않는 별">
+          <div class="story narr"><div class="who">✨</div><div class="say"><span class="name">이야기</span>1844년, 베셀은 <span data-view="star:Sirius" data-ask="시리우스는 오늘 밤 언제, 어느 쪽 하늘에 있을까?">시리우스</span>의 위치 기록을 수십 년 치 펼쳐 놓고 있었습니다. 별은 분명 한 방향으로 나아가고 있었지만, 그 길이 <b>곧지 않고 물결처럼 굽이쳤습니다</b>. 주기는 약 50년이었습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">베셀</span>“별 하나가 혼자 가면서 흔들릴 까닭이 없습니다. 무언가가 <b>같이 돌고 있습니다.</b> 보이지 않을 뿐입니다. 관측 조수, 먼저 이 별이 <b>얼마나 빨리, 어느 쪽으로</b> 가는지부터 재 주세요.”</div></div>
+          <div class="case-file"><b class="k">시리우스의 흔들림</b> 주기 약 50년 &nbsp;|&nbsp; 1862년, 망원경 제작자 <span data-view="who:앨번 그레이엄 클라크">클라크</span>가 시리우스 곁에서 <b>1만 배나 어두운 별</b>을 발견합니다 — 시리우스 B</div>
+          <div class="gate loose" id="c-gate"></div>
+        </section>
+
+        <section class="scene" data-title="단서 ① — 별은 어느 쪽으로 얼마나 빨리 가나">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“별의 운동은 두 조각입니다. 우리 쪽으로 오거나 멀어지는 <b>시선속도</b>는 스펙트럼선의 치우침(<span data-view="law:도플러 효과">도플러</span>)으로 잽니다. 하늘을 가로지르는 <b>접선속도</b>는 고유 운동과 거리로 구합니다. <b>v<sub>t</sub> = 4.74 × 고유 운동(″/년) × 거리(pc)</b>예요. 접선속도를 맞혀 보세요.”</div></div>
+          <div class="pv" data-key="p3-2"><p class="pv-q">하늘에서 1년에 움직이는 각도(고유 운동)는 시리우스가 알데바란보다 약 7배 큽니다. 실제로 시선에 수직으로 움직이는 속도(접선 속도)는 어떨까요?</p><button class="pv-o" data-why="하늘에서 빨리 움직여 보이면 실제로도 빠를 것 같지만, 같은 속도라도 가까운 별은 크게, 먼 별은 작게 움직여 보입니다. 거리를 함께 따져야 합니다.">시리우스가 약 7배 빠르다</button><button class="pv-o" data-why="시선 방향으로 멀어지는 속도(시선 속도)가 있어도 옆으로 움직이는 속도는 따로 있을 수 있습니다. 별의 실제 운동은 두 속도를 합친 것입니다.">알데바란은 우리에게서 멀어지고 있으므로 접선 속도는 0이다</button><button class="pv-o" data-ok>알데바란이 오히려 조금 더 빠르다</button><p class="pv-a">접선 속도는 <b>고유 운동 × 거리</b>에 비례합니다(4.74 μ r). 알데바란은 시리우스보다 약 8배 멀어서, 고유 운동은 작아도 실제 접선 속도는 비슷하거나 조금 더 큽니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc"><canvas id="c-c-motion" width="900" height="420"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="c-motion-read"></div>
+              <div style="display:grid;gap:14px">
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측 대상<span class="val" id="c-star-val">바너드별</span></div>
+                <div class="seg" id="c-star"><button type="button" class="on" data-s="0">바너드별</button><button type="button" data-s="1">시리우스</button><button type="button" data-s="2">알데바란</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 계산한 접선속도<span class="val" id="c-vt-val">0.0 km/s</span></div>
+                <input type="range" id="c-vt" min="0" max="150" step="0.5" value="0">
+              </div>
+              <button type="button" class="btn sm" id="c-play" style="justify-self:start">⏸ 별 멈추기</button>
+              </div>
+            </div>
+            <div class="info-card" id="c-motion-info"></div>
+          </div>
+          <div class="mission" id="m3-2"><span class="m-tag">미션</span>세 별의 접선속도를 모두 맞히세요. 맞히면 공간 운동 속도가 함께 계산됩니다.<ul><li id="m3-2a">바너드별</li><li id="m3-2b">시리우스</li><li id="m3-2c">알데바란</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="단서 ② — 10만 년 뒤의 북두칠성">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“별들이 저마다 다른 방향으로 간다면, <b>별자리 모양도 영원하지 않겠지요.</b> 시간을 앞뒤로 돌려 <span data-view="star:Dubhe" data-ask="북두칠성은 오늘 밤 북극성의 어느 쪽에 있을까?">북두칠성</span>을 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-c-dipper" width="900" height="400"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">지금으로부터<span class="val" id="c-yr-val">0년</span></div>
+                <input type="range" id="c-yr" min="-100" max="100" step="5" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="c-dipper-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="c-q1"></div></div>
+          <div class="mission" id="m3-3"><span class="m-tag">미션</span><ul><li id="m3-3a">10만 년 전의 모습을 보세요.</li><li id="m3-3b">10만 년 뒤의 모습을 보세요.</li><li id="m3-3c">아래 물음에 답하세요.</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="보이지 않던 동반성의 무게를 달다">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">베셀</span>“이제 본론입니다. 두 별이 서로 도는 <b>쌍성</b>이라면, 궤도의 크기와 주기만으로 <b>두 별의 질량 합</b>을 구할 수 있습니다. <span data-view="law:케플러의 행성운동법칙">케플러 제3법칙</span>을 태양계 밖으로 넓히면 <b>M₁ + M₂ = a³ / P²</b> 이지요. 그리고 두 별이 도는 중심(질량 중심)이 어디냐가 <b>질량의 비</b>를 알려 줍니다.”</div></div>
+          <figure class="hero-art"><img src="img/binary-sirius.webp" alt="검은 받침대 위 투명한 유리 상자 안에 작은 우주를 담은 모형. 크고 밝은 푸른빛 별과 아주 작은 흰 별이 둘 사이의 한 점을 중심으로 점선 궤도를 따라 돌고, 그 점에서 바닥까지 노란 점선이 내려와 있다. 큰 별은 그 점 가까이 작은 궤도를, 작은 별은 멀리 큰 궤도를 돈다." width="900" height="900" loading="lazy"><figcaption><b>밤하늘에서 가장 밝은 별은 혼자 도는 것이 아닙니다</b> 시리우스 곁에는 맨눈으로는 보이지 않는 작은 짝별이 있고, 두 별은 둘 사이의 한 점을 중심으로 함께 돕니다. 19세기에 베셀은 시리우스가 하늘에서 곧게 나아가지 않고 물결치듯 흔들리는 것을 보고, 보이지 않는 짝이 끌어당기고 있다고 짐작했습니다. 두 별이 그리는 궤도의 크기와 주기만 재면, 저울에 올려 보지 않고도 별의 무게를 달 수 있습니다. <span class="art-note">⚠ 두 별의 크기와 궤도 크기는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="pv" data-key="p3-4"><p class="pv-q">서로 도는 두 별 가운데 공통 질량 중심에 더 가까이 있어 작은 원을 그리는 별은 어느 별일까요?</p><button class="pv-o" data-why="가벼운 별이 중심에 붙어 있을 것 같지만, 시소처럼 무거운 쪽이 받침점에 가까워야 균형이 맞습니다. 가벼운 별이 큰 원을 그립니다.">더 가벼운 별</button><button class="pv-o" data-ok>더 무거운 별</button><button class="pv-o" data-why="두 별의 질량이 같을 때만 한가운데입니다. 질량이 다르면 질량 중심은 무거운 별 쪽으로 치우칩니다.">질량과 관계없이 늘 두 별의 한가운데</button><p class="pv-a">질량 중심까지의 거리는 질량에 <b>반비례</b>합니다(m<sub>A</sub>a<sub>A</sub> = m<sub>B</sub>a<sub>B</sub>). 질량의 합(케플러 제3법칙)과 질량 중심의 자리를 알면 두 별의 질량을 따로 구할 수 있습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc" data-kind-pos="br"><canvas id="c-c-binary" width="900" height="620"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 구한 두 별의 질량 합<span class="val" id="c-msum-val">1.0 M☉</span></div>
+                <input type="range" id="c-msum" min="0.2" max="8" step="0.1" value="1">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">질량 중심의 자리 (A에서 B쪽으로)<span class="val" id="c-cm-val">50%</span></div>
+                <input type="range" id="c-cm" min="5" max="95" step="1" value="50">
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button type="button" class="btn sm" id="c-bplay">⏸ 공전 멈추기</button></div>
+            <div class="info-card" id="c-binary-info"></div>
+          </div>
+          <div class="mission" id="m3-4"><span class="m-tag">미션</span>관측 자료로 시리우스 두 별의 질량을 구하세요.<ul><li id="m3-4a">질량 합 (a = 19.8 AU, P = 50.1년)</li><li id="m3-4b">질량 중심의 자리 (A가 B보다 훨씬 덜 흔들립니다 — 질량 중심에서 A까지 약 6.6 AU, B까지 약 13.2 AU)</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="쌍성이 아닌 별은 어떻게 다나">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“질량을 직접 잴 수 있는 별은 <b>쌍성뿐</b>입니다. 그렇게 모은 쌍성 자료에서 규칙 하나가 나왔어요. 주계열성은 <b>무거울수록 훨씬 밝다</b>는 것. 대략 <b>L ∝ M<sup>3.5</sup></b>입니다. 이 다리를 놓으면 혼자 있는 별의 질량도 어림할 수 있지요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="calc"><canvas id="c-c-ml" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">주계열성의 질량<span class="val" id="c-m-val">1.0 M☉</span></div>
+                <input type="range" id="c-m" min="0.1" max="20" step="0.1" value="1">
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button class="btn primary" id="c-cmp" type="button">🔭 시리우스 B를 이 관계와 견주기</button></div>
+            <div class="info-card" id="c-ml-info"></div>
+          </div>
+          <div class="mission" id="m3-5"><span class="m-tag">미션</span><ul><li id="m3-5a">광도가 태양의 약 100배인 주계열성의 질량을 찾으세요.</li><li id="m3-5b">광도가 태양의 0.1배도 안 되는 주계열성의 질량을 찾으세요.</li><li id="m3-5c">질량을 1.0 M☉ 근처에 두고 시리우스 B와 견주어 보세요.</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 흔들림이 알려 준 것">
+          <div class="ending">
+            <h4>⚖️ 보이지 않아도 무게는 잴 수 있다</h4>
+            <p>시리우스의 흔들림은 <b>동반성의 중력</b>이 만든 것이었습니다. 베셀은 보이지 않는 별의 존재를 <b>운동만으로</b> 예언했고, 18년 뒤 실제로 발견되었습니다. 쌍성의 궤도 크기와 주기는 두 별의 <b>질량 합</b>을, 질량 중심의 자리는 <b>질량의 비</b>를 줍니다. 별의 질량을 직접 잴 수 있는 길은 이것뿐입니다.</p>
+            <p>그런데 시리우스 B는 이상했습니다. 질량은 태양만 한데 광도는 태양의 약 18분의 1. 같은 질량의 주계열성이라면 태양만큼 밝아야 하니, <span data-view="law:질량-광도 관계">질량-광도 관계</span>에서 한참 벗어납니다. 주계열성이 아니라는 뜻이고, 실제로 시리우스 B는 지구만 한 크기에 태양만 한 질량이 눌려 담긴 <b>백색왜성</b>입니다.</p>
+            <div class="vs" id="c-vs"></div>
+            <span class="stamp">사건 파일 ③ 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: <b>M₁+M₂ = a³/P²</b>는 질량을 태양질량, 거리를 AU, 주기를 년으로 쓸 때만 성립하는 편한 꼴입니다. 또 실제 관측에서는 궤도가 기울어 보이므로 기울기를 따로 구해야 합니다. 질량-광도 관계의 지수 3.5도 질량 구간마다 달라지는 어림값입니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkC"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>공간 운동 장면은</b> 세 별의 고유 운동·거리·시선 속도를 대표값 하나씩으로 두고 접선 속도를 계산합니다. <b>실제</b> 이 값들에는 측정 오차가 있고, 태양도 우주 공간에서 움직이고 있어서 우리가 재는 속도는 태양에 대한 상대 속도입니다.</li>
+      <li><b>북두칠성 장면에서</b> 별의 위치는 모양만 흉내 낸 모식도이고, 지금의 고유 운동이 앞으로도 똑같이 이어진다고 보고 별을 곧게 옮깁니다. <b>실제</b> 별은 우리은하 안에서 휘어진 궤도를 따라 돌고 우리와의 거리도 바뀌기 때문에, 오랜 시간이 지나면 지금의 고유 운동으로 계산한 자리와 조금씩 달라집니다.</li>
+      <li><b>쌍성 장면은</b> 두 별이 질량 중심을 원 궤도로 돌고, 우리가 궤도면을 바로 위에서 내려다본다고 둡니다. <b>실제</b> 시리우스 A와 B의 궤도는 꽤 찌그러진 타원이고 궤도면도 기울어져 있어서, 하늘에 보이는 궤도에서 기울기를 고쳐야 진짜 궤도 크기를 알 수 있습니다.</li>
+      <li><b>질량–광도 관계 장면은</b> 광도가 질량의 3.5제곱에 비례한다는 식 하나로 곡선을 그립니다. <b>실제로</b> 지수 3.5는 어림값이며, 아주 가벼운 별과 아주 무거운 별에서는 지수가 이보다 작고, 같은 질량이라도 별에 따라 광도가 조금씩 다릅니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다(시리우스 쌍성의 궤도 긴반지름 약 19.8 AU, 공전 주기 약 50.1년 같은 별 자료는 알려진 관측값에 맞춤). 바탕 개념: 2022 개정 교육과정 행성우주과학 교과서의 별의 운동과 질량 내용. 이 소단원의 실제 자료 카드: 유럽 우주국(ESA) 히파르코스 위성 목록(1997, CDS VizieR I/239) — 연주 시차를 정밀하게 잰 별.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         04 변광성 — 이야기 「심장이 뛰는 별」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="3" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 변광성 · 이야기 한 편</div>
+        <h2 class="display">심장이 뛰는 별</h2>
+        <p>사라졌다 다시 나타나는 별이 있습니다. 밝기가 변하는 까닭은 하나가 아닙니다. 광도곡선의 모양을 읽어 무슨 일이 일어났는지 알아내고, 마지막에는 그 별로 먼 은하의 거리까지 재세요.</p>
+        <span class="std-chip">12행우02-05</span><div class="std-note"><b>[12행우02-05]</b> 광도곡선의 특징을 비교하여 맥동변광성과 폭발 변광성을 구분하고, 폭발 변광성 중 초신성 관측 자료를 통해 알 수 있는 과학적 사실을 추론할 수 있다.</div><div class="terms"><b>광도곡선</b><b>맥동변광성</b><b>폭발 변광성</b><b>초신성</b><b>표준 촛불</b></div>
+      </div>
+
+      <div class="episode" id="epD">
+        <section class="scene" data-title="놀라운 별">
+          <div class="story narr"><div class="who">🌟</div><div class="say"><span class="name">이야기</span>1596년, <span data-view="who:다비트 파브리치우스">파브리치우스</span>는 고래자리에서 밝은 별 하나를 기록했습니다. 몇 달 뒤 그 별은 <b>사라져 있었습니다</b>. 다시 몇 달이 지나자 같은 자리에 또 나타났습니다. 사람들은 그 별을 라틴어로 ‘놀라운 것’, <b><span data-view="star:Mira" data-ask="미라는 지금 맨눈으로 보일 만큼 밝을까?">미라</span></b>라고 불렀습니다.</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">변광성 관측 동아리장</span>“밝기가 변하는 별을 변광성이라고 해요. 그런데 <b>변하는 까닭이 다 다릅니다.</b> 우리가 가진 건 시간에 따른 밝기 기록, 즉 <b>광도곡선</b>뿐이에요. 이 곡선의 모양만으로 무슨 일이 일어났는지 알아낼 수 있을까요?”</div></div>
+          <figure class="hero-art"><img src="img/mira-pulse.webp" alt="검은 받침대 위 유리 진열장 안에 크고 붉은 주황색 별 공이 떠 있고, 그 둘레에 별보다 조금 큰 점선 고리 두 개가 그려져 있다. 진열장 옆에는 오르내림을 되풀이하는 물결 모양의 주황색 띠 조형물이 서 있다." width="900" height="900" loading="lazy"><figcaption><b>어떤 별은 스스로 부풀었다 줄어들며 밝기가 바뀝니다</b> 미라 같은 맥동변광성은 별 자체가 커졌다 작아지기를 되풀이합니다. 그래서 밝기를 날마다 재어 이으면 오르내림이 되풀이되는 광도곡선이 그려집니다. 점선은 별이 부풀었을 때의 크기를 나타냅니다. <span class="art-note">⚠ 별의 크기 변화와 곡선 모양은 보기 쉽게 단순화했습니다.</span></figcaption></figure>
+          <div class="gate loose" id="d-gate"></div>
+        </section>
+
+        <section class="scene" data-title="스스로 부풀었다 줄어드는 별">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">동아리장</span>“첫 번째 무리는 <b>맥동변광성</b>이에요. 별이 실제로 부풀었다 줄어들기를 되풀이합니다. 규칙적으로요. 주기를 바꿔 가며 어떤 무리가 나오는지 보세요.”</div></div>
+          <div class="pv" data-key="p4-2"><p class="pv-q">하루가 안 되는 주기로 빠르게 맥동하는 거문고자리 RR형과 수백 일에 걸쳐 천천히 맥동하는 미라형 가운데, 밝기가 더 크게 오르내리는(변광 폭이 큰) 쪽은 어느 쪽일까요?</p><button class="pv-o" data-why="빨리 뛰면 크게 변할 것 같지만, 주기의 길이와 변광 폭은 다른 문제입니다. 거문고자리 RR형의 변광 폭은 1등급 안팎입니다.">빠르게 맥동하는 거문고자리 RR형</button><button class="pv-o" data-why="맥동 변광성은 무리마다 별의 크기와 온도가 달라 변광 폭도 다릅니다. 같은 맥동이라도 밝기가 변하는 정도가 무리마다 다릅니다.">주기와 상관없이 변광 폭은 모두 같다</button><button class="pv-o" data-ok>천천히 맥동하는 미라형</button><p class="pv-a"><b>맥동 변광성</b>은 별이 실제로 부풀었다 줄어들며 밝기가 변합니다. 주기가 긴 붉은 거성인 <b>미라형</b>은 변광 폭이 몇 등급(밝기 수백 배)에 이를 만큼 크고, 거문고자리 RR형과 세페이드는 1등급 안팎입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc"><canvas id="d-c-puls" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">변광 주기<span class="val" id="d-p-val">1.68일</span></div>
+                <input type="range" id="d-p" min="0" max="100" step="1" value="25">
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button type="button" class="btn sm" id="d-play">⏸ 맥동 멈추기</button></div>
+            <div class="info-card" id="d-puls-info"></div>
+          </div>
+          <div class="mission" id="m4-2"><span class="m-tag">미션</span>맥동변광성 세 무리를 모두 만들어 보세요.<ul><li id="m4-2a">거문고자리 RR형 (하루가 안 되는 주기)</li><li id="m4-2b">세페이드 (며칠에서 몇십 일)</li><li id="m4-2c">미라형 (백 일이 넘는 긴 주기)</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="한 번에 터지는 별">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">동아리장</span>“두 번째 무리는 <b>폭발 변광성</b>이에요. 갑자기 확 밝아졌다가 천천히 어두워지고, 되풀이하지 않거나 아주 드물게만 되풀이합니다. 등급이 5만큼 차이 나면 밝기는 100배 차이예요. 밝아진 정도를 조절해 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="d-c-burst" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">최대일 때 밝아진 등급 차<span class="val" id="d-dm-val">0.0등급</span></div>
+                <input type="range" id="d-dm" min="0" max="25" step="0.5" value="0">
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button type="button" class="btn sm" id="d-bplay">⏸ 시간 멈추기</button></div>
+            <div class="info-card" id="d-burst-info"></div>
+          </div>
+          <div class="mission" id="m4-3"><span class="m-tag">미션</span><ul><li id="m4-3a">밝기가 약 1만 배가 되는 등급 차를 찾으세요 (신성 수준).</li><li id="m4-3b">밝기가 약 1억 배가 되는 등급 차를 찾으세요 (초신성 수준).</li><li id="m4-3c">아래 관측 기록 6개를 맥동변광성과 폭발 변광성으로 나누세요.</li></ul></div>
+          <div class="stage-card" style="margin-top:14px"><div id="d-sort"></div></div>
+        </section>
+
+        <section class="scene" data-title="터지는 밝기가 늘 같다면">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">동아리장</span>“Ia형 초신성은 특별해요. 백색왜성이 한계 질량을 넘는 순간 터지기 때문에 <b>최대 밝기가 거의 늘 같습니다.</b> 절대 등급 약 −19.3이에요. 밝기가 정해진 등불이니, 어둡게 보이면 그만큼 멀다는 뜻이지요. 이걸 <b>표준 촛불</b>이라고 합니다.”</div></div>
+          <div class="pv" data-key="p4-4"><p class="pv-q">Ia형 초신성(절대 등급 약 −19)은 세페이드(절대 등급 약 −2~−6)보다 훨씬 밝습니다. 이것을 표준 촛불로 쓰면, 잴 수 있는 거리는 세페이드와 견주어 어떨까요?</p><button class="pv-o" data-why="한 번 터지면 몇 주 동안 밝게 빛나므로 최대 밝기를 잴 시간이 충분합니다. 밝을수록 먼 곳에서도 보이므로 오히려 더 멀리까지 잴 수 있습니다.">터지는 때가 짧아 세페이드보다 가까운 곳만 잴 수 있다</button><button class="pv-o" data-ok>훨씬 먼 은하까지 잴 수 있다</button><button class="pv-o" data-why="아주 먼 은하의 세페이드는 너무 어두워 별 하나하나를 가려 보기 어렵습니다. 밝은 등불일수록 더 먼 곳에서도 보입니다.">밝기와 상관없이 잴 수 있는 거리는 같다</button><p class="pv-a">최대 밝기가 거의 같은 <b>Ia형 초신성</b>은 아주 밝은 <b>표준 촛불</b>이라, 세페이드가 닿지 않는 먼 은하까지 거리를 잴 수 있습니다. 겉보기 등급이 클수록(어두울수록) 더 멀리 있습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="calc"><canvas id="d-c-candle" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측한 은하<span class="val" id="d-gal-val">은하 가</span></div>
+                <div class="seg" id="d-gal"><button type="button" class="on" data-g="0">은하 가</button><button type="button" data-g="1">은하 나</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 놓아 본 거리<span class="val" id="d-dist-val">1 Mpc</span></div>
+                <input type="range" id="d-dist" min="0" max="100" step="1" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="d-candle-info"></div>
+          </div>
+          <div class="mission" id="m4-4"><span class="m-tag">미션</span>두 은하까지의 거리를 알아내세요.<ul><li id="m4-4a">은하 가 (최대 겉보기 등급 13.95)</li><li id="m4-4b">은하 나 (최대 겉보기 등급 19.50)</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 곡선 하나로 읽어 낸 것">
+          <div class="ending">
+            <h4>💡 밝기의 변화가 우주의 자가 되었다</h4>
+            <p>광도곡선의 <b>모양</b>이 원인을 알려 줍니다. 규칙적으로 오르내리면 별이 스스로 부풀었다 줄어드는 <b>맥동변광성</b>이고, 한 번 치솟았다 서서히 사그라들면 <b>폭발 변광성</b>입니다. 신성은 백색왜성 표면에서 일어난 폭발이라 별이 살아남아 다시 일어날 수 있지만, 초신성은 별 자체가 끝나는 사건입니다.</p>
+            <p>그리고 Ia형 초신성은 <b>최대 밝기가 거의 일정</b>하다는 성질 덕분에, 시차도 닿지 않고 세페이드도 보이지 않는 아주 먼 은하까지 거리를 재는 자가 되었습니다. 1998년 이 자로 먼 은하들을 재던 천문학자들은 우주의 팽창이 느려지는 게 아니라 <b>빨라지고 있다</b>는 사실을 발견했습니다.</p>
+            <div class="vs" id="d-vs"></div>
+            <span class="stamp">사건 파일 ④ 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: Ia형 초신성의 최대 밝기도 완전히 같지는 않아, 실제로는 광도곡선이 사그라드는 속도로 보정합니다(밝을수록 천천히 어두워집니다). 이 화면의 거리 계산에는 성간 티끌에 의한 어두워짐과 우주 팽창에 따른 보정을 넣지 않았습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkD"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>맥동 변광성 장면은</b> 광도 곡선을 단순한 모양(빨리 밝아졌다가 천천히 어두워지는 꺾은선이나 매끈한 물결)으로 그리고, 주기만 보고 변광성의 종류를 나눕니다. <b>실제</b> 광도 곡선의 모양은 별마다 다르고, 미라형 변광성은 주기마다 가장 밝을 때의 밝기도 달라집니다. 변광성의 종류는 주기뿐 아니라 스펙트럼 같은 별의 성질을 함께 보고 나눕니다.</li>
+      <li><b>모형은</b> 주기–광도 관계를 직선 하나로 둡니다. <b>실제</b> 세페이드 변광성은 이 직선 둘레에 조금씩 흩어져 있습니다. 또 같은 주기라도 더 어두운 Ⅱ형 세페이드가 따로 있다는 사실이 1950년대에 밝혀지면서, 외부 은하까지의 거리가 크게 고쳐졌습니다.</li>
+      <li><b>폭발 변광성 장면은</b> 별이 갑자기 밝아졌다가 일정한 비율로 어두워지는 곡선 하나로 나타냅니다. <b>실제</b> 신성과 초신성은 종류에 따라 밝아지는 정도, 어두워지는 빠르기, 곡선 모양이 다르고, 같은 종류라도 하나하나 조금씩 다릅니다.</li>
+      <li><b>표준 촛불 장면은</b> Ia형 초신성이 가장 밝을 때의 절대 등급을 값 하나로 고정하고, 별빛을 가리는 티끌과 우주 팽창의 효과는 넣지 않았습니다. <b>실제</b> Ia형 초신성의 최대 밝기도 조금씩 달라서, 천천히 어두워지는 것일수록 더 밝다는 관계로 보정한 뒤에 거리를 잽니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다. 바탕 개념: 2022 개정 교육과정 행성우주과학 교과서의 변광성과 거리 측정(세페이드 변광성, Ia형 초신성) 내용.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- ===================================================================== 05 실제 자료 -->
+    <section class="tab-panel" data-panel="4" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 진짜 관측값으로</div>
+        <h2 class="display">실제 자료</h2>
+        <p>이야기에서 배운 생각을 <b>과학자들이 실제로 잰 자료</b>에 대어 봅니다. 흑점이 태양 원반을 건너는 날수로 태양의 자전을, 가이아 위성 자료로 버너드별의 공간 운동을, OGLE 탐사의 세페이드 변광성 2,600여 개로 소마젤란은하까지의 거리를 확인합니다. 사례마다 <b>먼저 예상하고 → 자료를 직접 읽어 값을 구한 뒤 → 판정받고 → 까닭을 확인</b>합니다. 자료 사본은 이 단원의 <code>data/</code> 폴더에 출처·받은 날짜와 함께 들어 있어, 바깥 누리집이 열리지 않아도 수업할 수 있습니다.</p>
+      </div>
+      <div id="obs"></div>
+    </section>
+
+    <!-- ===================================================================== 06 수준별 문제 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 07 응용 실험실 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 08 정리하기 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">08 · 네 사건을 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>네 이야기의 결과가 아래에 모입니다. 네 사건을 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+      <div id="timeline"></div>
+    </section>
+
+    <!-- ===================================================================== 09 우리 반 -->
+    <section class="tab-panel" data-panel="8" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">09 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 해결한 사건과 알아낸 값을 우리 반에 올리고, 친구들은 어떻게 풀었는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=5bb01df7"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="episodes.js?v=674e075f"></script>
+<script src="worked.js?v=9cea91d1"></script>
+<script src="handoff.js?v=d0c9dc35"></script>
+<script src="quiz-items.js?v=64be7864"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=dd4921ec"></script>
+<script src="../assets/inquiry.js?v=405fc23c"></script>
+<script src="inquiry-items.js?v=1d11f75c"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="data/hr-stars.js?v=67045130"></script>
+<script src="data/cw155.js?v=03f6a79b"></script>
+<script src="real-cases.js?v=78802392"></script>
+<script src="data/obs-regions.js?v=5d9cd328"></script>
+<script src="data/obs-barnard.js?v=caab7ff5"></script>
+<script src="data/obs-cepheids.js?v=b1e0138c"></script>
+<script src="obs-cases.js?v=2a5445e4"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=de600213"></script>
+<script src="try-items.js?v=6cbd907f"></script>
+<script src="scale-items.js?v=a62c77f6"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "_": "배포판 값. 원본 허브 전용 값이 없고 늘 배포판 모드(open:true)입니다.",
+  "open": true,
+  "owner": "",
+  "basePath": "",
+  "github": ""
+}

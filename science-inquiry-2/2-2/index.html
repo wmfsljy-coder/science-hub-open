@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미래 사회와 첨단 과학 탐구 (1) — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../">← 과학탐구실험2</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅱ-1 · 미래 사회와 첨단 과학 탐구 (1)</div>
+      <h1 class="display">첨단 과학과<br>탐구 설계</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 첨단 과학 기술</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 센서를 활용한 탐구 설계</button>
+    <button class="tab-btn" data-tab="3"><span class="num">03</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="4"><span class="num">04</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="5"><span class="num">05</span> 정리하기</button>
+    <button class="tab-btn" data-tab="6"><span class="num">06</span> 우리 반</button>
+  </nav>
+
+  <main>
+    <!-- =====================================================================
+         01 첨단 과학 기술 — 이야기 「고양이를 못 알아보는 인공지능」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 미래를 여는 과학 기술 · 이야기 한 편</div>
+        <h2 class="display">고양이를 못 알아보는 인공지능</h2>
+        <p>동물 보호소의 입양 앱을 만드는 동아리. 사진 속 고양이를 알아보는 인공지능을 학습시켰는데, 검은 고양이만 자꾸 못 알아봅니다. 학습 데이터의 양과 구성을 바꿔 가며 인공지능이 어떻게 배우는지 찾아내고, 첨단 기술 속 과학 원리를 정리합니다.</p>
+        <span class="std-chip">10과탐2-02-01</span><span class="std-chip">10과탐2-02-02</span><div class="std-note"><b>[10과탐2-02-01]</b> 첨단 과학 기술 속의 과학 원리를 찾아내는 탐구 활동을 통해 과학 지식이 활용된 사례를 추론할 수 있다.<br><b>[10과탐2-02-02]</b> 과학 원리가 적용된 첨단 과학 기술 및 탐구 산출물을 발표하고 공유하며, 이를 확산할 수 있다.</div><p class="std-note" style="margin-top:6px">※ 실습편은 <b>Ⅱ. 미래 사회와 첨단 과학 탐구</b>(2-4)에 있습니다.</p><div class="terms"><b>기계 학습</b><b>학습 데이터</b><b>데이터 편향</b></div>
+      </div>
+
+      <div class="episode" id="ep1">
+        <section class="scene" data-title="입양 앱의 고민">
+          <div class="story narr"><div class="who">🐈</div><div class="say"><span class="name">이야기</span>동물 보호소는 매주 새로 들어온 동물 사진을 수백 장씩 올립니다. 동아리는 사진 속 동물이 고양이인지 자동으로 알아보는 인공지능을 앱에 넣기로 했습니다.</div></div>
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">동아리 부장</span>“그런데 인공지능은 ‘고양이란 귀가 뾰족하고…’ 같은 규칙을 누가 가르쳐 주는 걸까?”</div></div>
+          <figure class="hero-art"><img src="img/ai-shelter.webp" alt="동물 보호소 방을 블록처럼 잘라 낸 모형. 흰 고양이, 검은 고양이, 주황 줄무늬 고양이가 방석과 캣타워에 있고, 책상 위 노트북 화면에는 고양이 사진이 바둑판처럼 떠 있으며, 옆에 인쇄한 사진 더미와 삼각대 위 카메라가 있다." width="900" height="900" loading="lazy"><figcaption><b>인공지능은 보여 준 사진만큼 배웁니다</b> 보호소에는 털색이 다른 고양이들이 함께 살지만, 인공지능이 배운 사진 더미가 한쪽 털색으로만 쌓여 있다면 나머지 고양이는 잘 알아보지 못합니다. 사진을 몇 장이나, 어떤 고양이로 모아야 하는지 아래 장면에서 직접 찾아보세요.</figcaption></figure>
+          <div class="gate loose" id="g1"></div>
+        </section>
+
+        <section class="scene" data-title="사진을 몇 장이나 보여 줘야 할까">
+          <div class="story"><div class="who">📸</div><div class="say"><span class="name">정보 선생님</span>“인공지능에게 ‘고양이’, ‘고양이 아님’ 이름표가 붙은 사진을 보여 주면, 스스로 구별하는 특징을 찾아 배웁니다. 학습 사진 수를 늘려 가며, 처음 보는 사진을 <b>90% 이상</b> 맞히는 <b>가장 적은 사진 수</b>를 찾아보세요. 사진을 모으고 이름표를 붙이는 데도 시간이 드니까요.”</div></div>
+          <div class="pv" data-key="p1-2"><p class="pv-q">학습 사진을 아주 많이(100만 장) 보여 주면, 인공지능은 처음 보는 사진을 100% 맞힐까요?</p><button class="pv-o" data-why="데이터가 많을수록 잘 맞히는 것은 맞지만, 흐리거나 일부만 찍힌 사진처럼 사람도 헷갈리는 사진과 이름표가 잘못 붙은 사진이 늘 섞여 있습니다. 그래서 완벽하게 맞히기는 어렵습니다.">사진이 충분히 많으면 반드시 100%를 맞힌다</button><button class="pv-o" data-why="외울 것이 많아져 헷갈릴 것 같지만, 인공지능은 사진을 하나하나 외우는 것이 아니라 여러 사진에 공통된 특징을 찾아 배웁니다. 이름표가 바르게 붙은 사진이 많을수록 특징을 더 잘 찾습니다.">사진이 너무 많으면 헷갈려서 오히려 거의 못 맞힌다</button><button class="pv-o" data-ok>100%에 가까워지지만 다 맞히지는 못한다</button><p class="pv-a">인공지능은 이름표가 붙은 데이터에서 구별하는 특징을 스스로 찾아 배웁니다(<b>기계 학습</b>). 데이터가 많을수록 잘 맞히지만, 헷갈리는 사진이 늘 있어 100%에 이르기는 어렵습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-c-data" width="900" height="320"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="a-data-read"></div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">학습 사진 수 (10의 거듭제곱)<span class="val" id="a-n-val">10 장</span></div>
+                <input type="range" id="a-n" min="1" max="6" step="0.1" value="1">
+              </div>
+            </div>
+            <div class="info-card" id="a-data-info"></div>
+          </div>
+          <div id="a-data-pick"></div>
+          <div class="mission" id="m1-2"><ul><li id="m1-2a">정확도 90%에 이르는 가장 적은 학습 사진 수 찾기</li><li id="m1-2b">사진을 계속 늘릴 때 정확도가 변하는 모습 고르기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="검은 고양이는 왜 못 알아볼까">
+          <div class="story"><div class="who">🐈‍⬛</div><div class="say"><span class="name">보호소 봉사자</span>“앱이 우리 보호소 검은 고양이들을 ‘고양이 아님’이라고 해요!” 알고 보니 학습 사진 대부분이 인터넷에서 모은 <b>흰 고양이</b> 사진이었습니다. 학습 사진 가운데 흰 고양이의 비율을 바꿔, <b>흰 고양이와 검은 고양이 모두</b> 85% 이상 알아보게 해 주세요.</div></div>
+          <div class="pv" data-key="p1-3"><p class="pv-q">이번에는 반대로, 학습 사진을 거의 검은 고양이로만 채우면 어떻게 될까요?</p><button class="pv-o" data-ok>검은 고양이는 잘 알아보지만, 이번에는 흰 고양이를 잘 못 알아본다</button><button class="pv-o" data-why="어려운 것을 배우면 쉬운 것은 저절로 될 것 같지만, 인공지능은 보여 준 사진에 많던 특징을 ‘고양이다움’으로 배웁니다. 적게 본 흰 고양이의 특징은 잘 배우지 못합니다.">검은 고양이가 더 어려우니, 검은 고양이를 많이 배우면 흰 고양이까지 모두 잘 알아본다</button><button class="pv-o" data-why="사진이 밝고 또렷해도 학습에서 거의 보지 못한 모습이면 인공지능은 잘 알아보지 못합니다. 잘 알아보는 정도는 사진의 밝기보다 학습 데이터에 얼마나 들어 있었는지에 달려 있습니다.">흰 고양이는 사진이 밝고 또렷하니, 비율과 상관없이 늘 잘 알아본다</button><p class="pv-a">인공지능은 학습 데이터에 많이 들어 있던 무리는 잘 알아보고, 적게 들어 있던 무리는 잘 못 알아봅니다. 학습 데이터가 한쪽으로 치우쳐 판단까지 치우치는 것을 <b>데이터 편향</b>이라고 합니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-c-bias" width="900" height="300"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">학습 사진 중 흰 고양이 비율<span class="val" id="a-p-val">90%</span></div>
+                <input type="range" id="a-p" min="0" max="100" step="5" value="90">
+              </div>
+            </div>
+            <div class="info-card" id="a-bias-info"></div>
+          </div>
+          <div id="a-bias-pick"></div>
+          <div class="mission" id="m1-3"><ul><li id="m1-3a">두 고양이를 모두 85% 이상 알아보게 하기</li><li id="m1-3b">데이터 편향이 일으키는 문제 고르기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="첨단 기술 속 과학 원리">
+          <div class="story"><div class="who">🔬</div><div class="say"><span class="name">과학 선생님</span>“인공지능만 원리가 있는 게 아니에요. 요즘 뉴스에 나오는 첨단 기술들이 어떤 분야의 과학 원리를 쓰는지 나눠 봅시다.”</div></div>
+          <div class="stage-card"><div id="a-sort"></div></div>
+          <div class="mission" id="m1-4">여덟 가지 첨단 기술을 바탕이 되는 과학 분야에 따라 나누세요.</div>
+        </section>
+
+        <section class="scene" data-title="결말 — 보호소의 새 앱">
+          <div class="ending">
+            <h4>🐾 인공지능은 보여 준 만큼 배운다</h4>
+            <p>인공지능은 이름표가 붙은 많은 사진에서 스스로 특징을 찾아 배웁니다. 사진이 늘수록 정확도가 오르지만, 10 배씩 늘릴 때마다 오르는 폭은 점점 줄어듭니다. 더 중요한 것은 <b>데이터의 구성</b>이었습니다. 흰 고양이 사진만 잔뜩 보여 주면 검은 고양이를 못 알아보는 <b>편향</b>이 생깁니다. 동아리는 보호소 고양이 사진을 골고루 섞어 다시 학습시켰고, 앱은 이제 털색과 상관없이 고양이를 알아봅니다. 첨단 기술을 쓸 때는 <b>작동 원리</b>와 함께 <b>한계와 영향</b>까지 알아야 합니다.</p>
+            <div class="vs" id="e1-vs"></div>
+            <span class="stamp">첨단 탐구 ① 완성</span>
+          </div>
+          <div class="info-card" style="margin:14px 0">📎 과학자의 눈: 실제로 얼굴 인식 인공지능이 학습 데이터에 적게 들어 있던 피부색의 사람을 더 자주 잘못 알아본다는 연구 결과가 발표되어, 데이터를 고르게 모으는 일이 중요한 과제가 되었습니다. 정확도 곡선은 원리를 보이기 위한 모형입니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px;margin-top:16px"><div id="wk1"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+<ul>
+<li><b>모형에서는</b> 정확도가 학습 사진 수에 따라 정해진 한 곡선을 따라 매끈하게 오릅니다. <b>실제로는</b> 같은 수의 사진이라도 인공지능의 구조와 학습 방법, 사진의 화질, 이름표가 정확하게 붙었는지에 따라 정확도가 크게 달라지고, 곡선이 늘 이렇게 매끈하지도 않습니다.</li>
+<li><b>모형에서는</b> 털색(흰 고양이·검은 고양이) 하나만 편향의 원인으로 둡니다. <b>실제로는</b> 조명, 찍은 각도, 배경, 품종처럼 여러 조건이 한쪽으로 치우쳐도 편향이 생기고, 무엇 때문에 틀리는지 바로 알아내기 어려운 경우가 많습니다.</li>
+<li><b>모형에서는</b> ‘알아본 비율’을 식으로 곧바로 계산합니다. <b>실제로는</b> 학습에 쓰지 않은 시험용 사진을 따로 모아 맞힌 비율을 재기 때문에, 시험 사진을 몇 장 어떻게 골랐느냐에 따라 값이 달라지고, 같은 사진으로 다시 학습시켜도 결과가 조금씩 다르게 나옵니다.</li>
+</ul>
+<p class="gap-src"><b>자료 출처</b> · 그림의 수치(정확도 곡선, 판정 기준 85%)는 수업용으로 단순하게 정한 값입니다. 바탕 개념: 2022 개정 교육과정 과학탐구실험 교과서의 첨단 과학 기술(인공지능의 학습과 데이터).</p>
+</details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         02 센서를 활용한 탐구 설계 — 이야기 「방학 동안의 화분」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 센서로 문제를 해결하는 프로젝트 · 이야기 한 편</div>
+        <h2 class="display">방학 동안의 화분</h2>
+        <p>지난겨울 방학, 교실 화분이 모두 말라 버렸습니다. 이번에는 토양 수분 센서와 작은 펌프, 마이크로컨트롤러로 자동 급수 장치를 만들기로 했습니다. 센서로 재고 스스로 물을 주는 스마트팜(사물인터넷 농업)의 축소판입니다. 센서를 보정하고, 펌프가 켜지고 꺼지는 기준을 설계하고, 완성한 산출물을 다른 학교와 나눕니다.</p>
+        <span class="std-chip">10과탐2-02-01</span><span class="std-chip">10과탐2-02-02</span><div class="std-note"><b>[10과탐2-02-01]</b> 첨단 과학 기술 속의 과학 원리를 찾아내는 탐구 활동을 통해 과학 지식이 활용된 사례를 추론할 수 있다.<br><b>[10과탐2-02-02]</b> 과학 원리가 적용된 첨단 과학 기술 및 탐구 산출물을 발표하고 공유하며, 이를 확산할 수 있다.</div><div class="terms"><b>센서 보정</b><b>기준값</b><b>되먹임 제어</b><b>오픈 소스</b></div>
+      </div>
+
+      <div class="episode" id="ep2">
+        <section class="scene" data-title="말라 버린 화분">
+          <div class="story narr"><div class="who">🪴</div><div class="say"><span class="name">이야기</span>개학 날, 창가의 화분 여섯 개가 모두 누렇게 말라 있었습니다. 누가 방학 동안 물을 주러 올 수도 없는 노릇입니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔧</div><div class="say"><span class="name">메이커 동아리장</span>“이번 방학엔 장치가 스스로 물을 주게 하자. 어떤 부품이 필요할까?”</div></div>
+          <div class="gate loose" id="g2"></div>
+        </section>
+
+        <section class="scene" data-title="센서 보정">
+          <div class="story"><div class="who">📟</div><div class="say"><span class="name">메이커 동아리장</span>“센서는 흙의 수분을 0~1023 사이의 숫자로 알려 줘. 그런데 이 숫자가 몇 % 인지는 우리가 정해 줘야 해(<b>보정</b>). 바싹 마른 흙과 물에 흠뻑 적신 흙에 꽂았을 때 나온 값을 입력하고, 수분이 50% 인 흙과 30% 인 흙으로 확인해 보자.”</div></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="b-c-cal" width="900" height="360"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">‘마른 흙(0%)’으로 입력한 값<span class="val" id="b-dry-val">1000</span></div>
+                <input type="range" id="b-dry" min="600" max="1020" step="20" value="1000">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">‘젖은 흙(100%)’으로 입력한 값<span class="val" id="b-wet-val">200</span></div>
+                <input type="range" id="b-wet" min="200" max="600" step="20" value="200">
+              </div>
+            </div>
+            <div class="info-card" id="b-cal-info"></div>
+          </div>
+          <div id="b-cal-pick"></div>
+          <div class="mission" id="m2-2"><ul><li id="m2-2a">잰 값을 입력해 시험 흙 두 개(50%, 30%)가 모두 ± 3% 안으로 읽히게 보정하기</li><li id="m2-2b">보정이 필요한 까닭 고르기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="펌프가 떤다">
+          <div class="story"><div class="who">⚙️</div><div class="say"><span class="name">메이커 동아리장</span>“‘30% 아래면 켜고, 30% 넘으면 끈다’로 해 봤더니, 센서 값이 30% 근처에서 오르락내리락할 때마다 펌프가 <b>딸깍딸깍</b> 켜졌다 꺼졌다 해. 이러면 펌프가 금방 고장 나. 켜는 기준과 끄는 기준을 따로 정해서, 하루 동안 <b>펌프 켜짐 4번 이하</b>, 흙 수분은 늘 <b>25~70%</b> 안에 있게 해 줘.”</div></div>
+          <figure class="hero-art"><img src="img/auto-water.webp" alt="창가 선반을 블록처럼 잘라 낸 모형. 앞을 잘라 낸 화분 속 흙에 뿌리가 뻗어 있고, 두 갈래 토양 수분 센서가 흙에 꽂혀 있다. 센서는 선반 위 작은 마이크로컨트롤러 기판과 이어져 있고, 기판은 물통 속 작은 펌프와 이어져 있다. 펌프에서 나온 투명한 관이 화분 위로 물방울을 떨어뜨린다." width="900" height="900" loading="lazy"><figcaption><b>자동 급수 장치는 흙을 보지 않고, 흙이 전기를 얼마나 잘 통하는지를 봅니다</b> 흙에 꽂은 두 갈래 센서는 흙에 물이 많을수록 전기가 잘 통하는 성질을 숫자로 바꿉니다. 마이크로컨트롤러는 이 숫자를 미리 정한 기준과 비교해 펌프를 켜고 끕니다. 그 기준을 어떻게 정해야 펌프가 쉴 새 없이 켜졌다 꺼졌다 하지 않는지는 아래 모형에서 직접 찾아보세요.</figcaption></figure>
+          <div class="pv" data-key="p2-3"><p class="pv-q">켜는 기준과 끄는 기준 사이를 넓게 벌릴수록, 펌프와 흙 수분은 어떻게 될까요?</p><button class="pv-o" data-why="둘 다 좋아질 것 같지만, 간격이 넓으면 켜는 기준까지 마를 때까지 기다렸다가 끄는 기준까지 적신 뒤 멈춥니다. 그래서 흙 수분은 두 기준 사이를 크게 오르내립니다.">펌프도 덜 켜지고, 흙 수분도 늘 같은 값으로 고르게 유지된다</button><button class="pv-o" data-ok>펌프는 덜 자주 켜지지만, 흙 수분이 오르내리는 폭은 커진다</button><button class="pv-o" data-why="기준이 둘이면 복잡해 보이지만, 간격이 넓을수록 펌프는 한 번 켜지면 오래 돌고 한 번 꺼지면 오래 쉽니다. 그래서 켜지는 횟수는 오히려 줄어듭니다.">기준이 둘로 늘어 판단할 일이 많아지니 펌프가 더 자주 켜진다</button><p class="pv-a">켜는 기준과 끄는 기준 사이에 간격을 두는 방법을 <b>이력 제어</b>라고 합니다. 간격이 넓을수록 펌프는 덜 켜지지만 흙 수분이 크게 오르내리므로, 두 조건을 함께 맞추는 간격을 찾아야 합니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model" data-kind-pos="bl" class="canvas-wrap studio"><canvas id="b-c-hys" width="900" height="640"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="b-hys-read"></div>
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <div class="ctrl-group">
+                  <div class="ctrl-label">이 값 아래로 내려가면 펌프 켜기<span class="val" id="b-on-val">30%</span></div>
+                  <input type="range" id="b-on" min="10" max="50" step="5" value="30">
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-label">이 값 위로 올라가면 펌프 끄기<span class="val" id="b-off-val">30%</span></div>
+                  <input type="range" id="b-off" min="20" max="80" step="5" value="30">
+                </div>
+                <button type="button" class="btn sm" id="b-hys-play">⏸ 하루 멈추기</button>
+              </div>
+            </div>
+            <div class="info-card" id="b-hys-info"></div>
+          </div>
+          <div id="b-hys-pick"></div>
+          <div class="mission" id="m2-3"><ul><li id="m2-3a">켜짐 4번 이하, 수분 25~70%를 지키는 두 기준 찾기</li><li id="m2-3b">기준을 둘로 나눈 까닭 고르기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="산출물을 나누기">
+          <div class="story"><div class="who">📣</div><div class="say"><span class="name">지도 교사</span>“장치가 방학 내내 화분을 살렸어! 이제 이 산출물을 다른 학교도 만들 수 있게 나눠 보자. 발표하고 공유하는 과정을 순서대로 정리해 볼까?”</div></div>
+          <div class="stage-card"><div id="b-order"></div></div>
+          <div class="mission" id="m2-4">탐구 산출물을 발표·공유·확산하는 여섯 단계를 순서대로 놓으세요.</div>
+        </section>
+
+        <section class="scene" data-title="결말 — 개학 날의 초록 화분">
+          <div class="ending">
+            <h4>🪴 재고, 판단하고, 움직이고, 다시 잰다</h4>
+            <p>자동 급수 장치는 <b>센서</b>가 흙의 수분을 재고, <b>마이크로컨트롤러</b>가 기준값과 비교해 판단하고, <b>펌프</b>가 움직이며, 그 결과를 다시 센서가 재는 <b>되먹임 제어</b>로 작동합니다. 센서의 숫자는 마른 흙과 젖은 흙으로 <b>보정</b>해야 의미가 생기고, 켜는 기준과 끄는 기준을 벌려 두어야 펌프가 떨지 않습니다. 동아리는 회로도와 코드, 부품 목록을 누리집에 공개해, 이웃 학교 세 곳이 같은 장치를 만들었습니다. 탐구 산출물은 <b>나눌 때 더 커집니다</b>.</p>
+            <div class="vs" id="e2-vs"></div>
+            <span class="stamp">첨단 탐구 ② 완성</span>
+          </div>
+          <div class="info-card" style="margin:14px 0">📎 과학자의 눈: 두 기준을 벌려 두는 방법을 ‘이력(히스테리시스) 제어’라고 하며, 집의 보일러 온도 조절기도 같은 방법을 씁니다. 정전 용량형 토양 수분 센서는 물이 많을수록 값이 작아지는 경우가 많아, 이 화면에서도 마른 흙의 값이 더 큽니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px;margin-top:16px"><div id="wk2"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+<ul>
+<li><b>모형에서는</b> 센서 값이 흙 수분에 따라 곧은 직선으로 바뀐다고 보고, 마른 흙과 젖은 흙 두 점만으로 보정합니다. <b>실제로는</b> 센서 값과 수분의 관계가 직선이 아닌 경우가 많고, 흙의 종류·비료 성분·온도·센서를 꽂은 깊이에 따라 같은 수분에서도 값이 달라져서 여러 수분의 흙으로 보정합니다.</li>
+<li><b>모형에서는</b> 흙이 마르는 빠르기를 낮과 밤 두 값으로만 정하고, 펌프가 켜지면 흙 수분이 곧바로 일정하게 오릅니다. <b>실제로는</b> 기온·햇빛·바람·식물 크기에 따라 마르는 빠르기가 계속 바뀌고, 준 물이 흙 속으로 퍼지기까지 시간이 걸려 센서 값이 늦게 따라옵니다. 실제 자료 카드의 증발산량은 바깥 풀밭 기준이라 교실 안 화분과는 다를 수 있습니다. 햇빛과 바람이 적으면 덜 잃고, 난방으로 공기가 마르면 더 잃기도 합니다.</li>
+<li><b>모형에서는</b> 센서 값의 흔들림을 규칙적인 작은 떨림으로 넣었습니다. <b>실제 장치에서는</b> 전기 잡음이나 전원 전압 변화 때문에 값이 불규칙하게 흔들리고, 물통이 비거나 관이 막히는 것처럼 모형에 없는 고장도 생기므로 여러 번 읽어 평균을 내고 장치를 직접 시험해 봐야 합니다.</li>
+</ul>
+<p class="gap-src"><b>자료 출처</b> · 이야기 속 그림의 수치(센서 값 820·380, 흙이 마르는 빠르기, 펌프가 주는 물의 양)는 수업용으로 단순하게 정한 값입니다. 이 소단원의 실제 자료 카드: 유럽 중기예보센터 ERA5 재분석(Open-Meteo 과거 날씨 API) — 서울(북위 37.57°, 동경 126.98°)의 하루 기준 증발산량(FAO-56 ET0), 여름 방학(2024-07-20~08-20)과 겨울 방학(2024-12-24~2025-02-28).</p>
+</details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- ===================================================================== 03 수준별 문제 -->
+    <section class="tab-panel" data-panel="3" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 04 응용 실험실 -->
+    <section class="tab-panel" data-panel="4" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 05 정리하기 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 두 탐구를 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>두 이야기의 결과가 아래에 모입니다. 두 탐구를 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+    </section>
+
+    <!-- ===================================================================== 06 우리 반 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 완성한 첨단 탐구와 찾아낸 답을 우리 반에 올리고, 친구들은 어떤 장치를 만들고 싶어 하는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=645d418e"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="episodes.js?v=3d30d0fe"></script>
+<script src="worked.js?v=88d29b8c"></script>
+<script src="handoff.js?v=b5557ef0"></script>
+<script src="quiz-items.js?v=d186dd51"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=4e2a8f90"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="scale-items.js?v=1097b457"></script>
+<script src="data/et0-seoul.js?v=eec014ba"></script>
+<script src="real-cases.js?v=d9408f6e"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=766f89e9"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

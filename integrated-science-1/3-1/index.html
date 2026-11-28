@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지구시스템 — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../">← 통합과학1</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅲ-1 · 시스템과 상호작용</div>
+      <h1 class="display">지구<br>시스템</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 지구시스템의 구성</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 지구시스템의 에너지원</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span> 판구조론과 지권의 변화</button>
+    <button class="tab-btn" data-tab="4"><span class="num">04</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="5"><span class="num">05</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="6"><span class="num">06</span> 정리하기</button>
+    <button class="tab-btn" data-tab="7"><span class="num">07</span> 우리 반</button>
+    <button class="tab-btn" data-tab="8"><span class="num">08</span> 칠판모드</button>
+  </nav>
+
+  <main>
+    <!-- =====================================================================
+         01 지구시스템의 구성 — 이야기 「모래 한 알의 여행」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 지구시스템의 구성 · 이야기 한 편</div>
+        <h2 class="display">모래 한 알의 여행</h2>
+        <p>해변에서 주운 모래 한 알이 어디서 왔는지 따라가는 이야기입니다. 물이 저장고마다 얼마나 오래 머무는지 계산하고, 권역 사이를 오가는 것들을 지도에서 확인하고, 화산재 한 번이 지구 전체의 기온을 얼마나 낮추는지 직접 맞춰 봅니다.</p>
+        <span class="std-chip">10통과1-03-01</span><div class="std-note"><b>[10통과1-03-01]</b> 지구 시스템은 태양계라는 시스템의 구성요소임을 알고, 지구 시스템을 구성하는 권역들 간의 물질 순환과 에너지 흐름의 결과로 나타나는 현상을 논증할 수 있다.</div><div class="terms"><b>지권·수권·기권·생물권</b><b>외권</b><b>물질 순환</b><b>상호 작용</b></div>
+      </div>
+
+      <div class="episode" id="ep1">
+        <section class="scene" data-title="해변에서 주운 한 알">
+          <div class="story narr"><div class="who">🏖️</div><div class="say"><span class="name">이야기</span>여름 방학, 동해안 해수욕장. 발가락 사이로 빠져나가는 모래를 한 줌 쥐었다가 한 알만 남기고 털어 냈습니다. 지름 0.3 mm, 투명하고 모난 데가 닳은 알갱이 하나. 학교로 돌아와 현미경과 성분 분석기에 올려 보았더니, 이 작은 알갱이 하나에 <b>네 곳의 주소</b>가 찍혀 있었습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">지구시스템 관측소 · 연구원 서하</span>“조사관님, 잘 오셨습니다. 이 모래 한 알은 아주 좋은 증거물이에요. 지구를 <b>따로 노는 네 덩어리</b>로 보면 이 알갱이는 설명이 안 됩니다. 지구를 <b>서로 주고받는 하나의 시스템</b>으로 볼 때만 여행 경로가 보이죠. 시작하기 전에, 조사관님의 첫 추리부터 들어 봅시다.”</div></div>
+          <div class="case-file"><b class="k">분석표</b> 석영 78% (화강암에서 떨어져 나온 알갱이) &nbsp;|&nbsp; 장석 12% &nbsp;|&nbsp; <b>조개껍데기 조각</b> 7% &nbsp;|&nbsp; <b>화산 유리</b> 3% &nbsp;|&nbsp; 모서리가 둥글게 닳음 &nbsp;|&nbsp; 지름 0.3 mm</div>
+          <div class="gate loose" id="g1"></div>
+        </section>
+
+        <section class="scene" data-title="물의 여행 — 어디에 얼마나 머무는가">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">서하</span>“이 알갱이를 산에서 바다까지 실어 나른 것은 <b>물</b>입니다. 그런데 물은 한곳에 가만히 있지 않아요. 바다에서 증발해 기권으로 올라가고, 비가 되어 땅에 내리고, 강을 따라 다시 바다로 갑니다. 이렇게 <b>같은 물이 권역 사이를 돌고 도는 것</b>을 물의 순환이라고 하죠. 그럼 물 한 방울은 각 저장고에 <b>얼마나 오래</b> 머물까요? 계산은 간단합니다. <b>머무는 시간 = 저장량 ÷ 해마다 드나드는 양</b>.”</div></div>
+          <div class="pv" data-key="p1-2" data-form="5"><p class="pv-q">물의 순환이 지금보다 빨라져 해마다 드나드는 물의 양이 늘어나면, 바닷물이 바다에 머무는 평균 시간은 어떻게 될까요?</p><button class="pv-o" data-why="물이 더 많이 오가니 바다에 더 오래 있을 것 같지만, 머무는 시간은 저장량 ÷ 해마다 드나드는 양입니다. 드나드는 양이 커지면 같은 물이 더 빨리 갈아치워집니다.">길어진다</button><button class="pv-o" data-ok>짧아진다</button><button class="pv-o" data-why="머무는 시간은 저장량 하나로 정해지지 않고 드나드는 양과 함께 정해집니다. 저장량이 같아도 드나드는 양이 늘면 짧아집니다.">바닷물의 양이 그대로이므로 머무는 시간도 그대로다</button><p class="pv-a">머무는 시간 = 저장량 ÷ 해마다 드나드는 양이므로, 순환이 빨라지면 바닷물도 더 빨리 갈아치워집니다. 바닷물이 오래 머무는 것은 저장량이 커서만이 아니라 저장량에 견주어 드나드는 양이 적기 때문입니다(<b>물의 순환</b>과 머무는 시간).</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="text calc" data-kind-pos="br"><canvas id="c-water" width="900" height="430"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">들여다볼 저장고</div>
+                <div class="seg" id="a-store">
+                  <button class="on" data-s="sea">바닷물</button>
+                  <button data-s="ice">빙하</button>
+                  <button data-s="gnd">지하수</button>
+                  <button data-s="riv">하천</button>
+                  <button data-s="atm">대기(수증기)</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">만약 물의 순환이 지금의 몇 배로 빨라진다면<span class="val" id="a-cyc-val">1.00배</span></div>
+                <input type="range" id="a-cyc" min="0.5" max="3" step="0.05" value="1">
+              </div>
+            </div>
+            <div class="info-card" id="a-water-info"></div>
+          </div>
+          <div class="mission" id="m1-2"><span class="m-tag">미션</span>두 가지를 알아내세요. (하나씩 해도 됩니다)<ul><li id="m1-2a">물이 <b>가장 빨리 갈아치워지는</b> 저장고를 찾아 눌러 보기 (머무는 시간이 열흘 아래인 곳)</li><li id="m1-2b">순환 배율을 올려 <b>바닷물</b>이 머무는 시간을 <b>2,000년 아래로</b> 만들기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="권역 지도 — 서로 주고받는 것들">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">서하</span>“이제 전체 지도를 봅시다. 지구시스템은 <b>지권·수권·기권·생물권</b>, 그리고 대기권 바깥의 <b>외권</b>으로 이루어져 있습니다. 지구 자체도 <b>태양계라는 더 큰 시스템의 한 부품</b>이라, 시스템을 돌리는 에너지는 거의 다 바깥에서 들어오죠. 지도 위의 <b>동그란 표시</b>를 하나씩 눌러 보세요. 두 권역 사이에 무엇이 오가는지 나옵니다.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="sketch"><canvas id="c-map" width="900" height="440"></canvas></div>
+            <div class="controls"><button type="button" class="btn sm" id="a-map-play">⏸ 흐름 멈추기</button></div>
+            <div class="info-card" id="a-map-info">지도 위의 작은 동그라미(상호 작용 표시)나 권역의 원을 눌러 보세요.</div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="s1-sort"></div></div>
+          <div class="mission" id="m1-3"><span class="m-tag">미션</span><ul><li id="m1-3a">권역 사이의 <b>상호 작용 표시 8개를 모두</b> 눌러 확인하기</li><li id="m1-3b">실제로 일어난 일 8가지를 ‘무엇이 무엇을 바꾸었는지’로 나누기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="1991년, 여름이 서늘했다">
+          <div class="story narr"><div class="who">🌋</div><div class="say"><span class="name">이야기</span>1991년 6월, 필리핀의 <b><span data-place=15.1446,120.3491,12,s>피나투보 화산</span></b>이 폭발했습니다. 20세기에 손꼽히는 큰 분화였고, 이산화 황이 성층권까지 올라가 지구를 한 바퀴 둘렀습니다. 그리고 그다음 해, <b>지구 평균 기온이 약 0.5 ℃ 낮아졌습니다.</b> 화산 하나가 지구 전체의 온도계를 움직인 것입니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">서하</span>“모래 한 알에 섞여 있던 <b>화산 유리 3%</b> 기억하시죠? 지권에서 나온 것이 기권으로 올라가 햇빛을 가리고, 기온이 내려가면 생물권의 광합성과 수권의 증발까지 달라집니다. 분출량을 바꿔 가며 <b>얼마나 뿜어야 0.5 ℃가 내려가는지</b> 직접 맞춰 보세요.”</div></div>
+          <figure class="hero-art" data-kind-pos="tr"><img src="img/volcanic-veil.webp" alt="바닷가와 화산, 논밭이 있는 땅을 블록처럼 잘라 낸 모형. 화산이 뿜은 잿빛 분연 기둥이 하늘 높이 올라가 위쪽에서 얇고 넓은 누런 장막으로 퍼지고, 오른쪽 위에서 비치는 햇빛 일부가 그 장막에 막힌다. 앞면 단면에는 갈색 지층과 화산 아래 마그마가 지나는 좁은 통로가 보인다." width="900" height="900" loading="lazy"><figcaption><b>화산 하나가 지구 전체의 여름을 식혔습니다</b> 1991년 필리핀 피나투보 화산이 뿜어 올린 이산화 황은 성층권에서 아주 작은 황산 알갱이가 되어 몇 해 동안 지구를 감쌌습니다. 이 얇은 장막이 햇빛 일부를 우주로 되돌려 보내자, 이듬해 지구 평균 기온이 약 0.5 ℃ 내려갔습니다. 지권에서 시작된 사건이 기권을 거쳐 생물권과 수권까지 바꾼 것입니다. <span class="art-note">⚠ 화산과 장막의 높이, 땅의 넓이는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="pv" data-key="p1-4" data-form="7"><p class="pv-q">큰 화산이 폭발한 뒤 시간이 흐를 때, 지구 평균 기온이 가장 많이 내려가는 때는 언제일까요?</p><button class="pv-o" data-why="폭발 순간의 화산재는 눈에 잘 띄지만, 기온을 오래 낮추는 것은 이산화 황이 성층권에서 만든 황산 알갱이입니다. 알갱이가 지구 전체를 덮는 데 1년 가까이 걸려, 냉각도 폭발 뒤 몇 달에서 1년쯤 지나 가장 커집니다.">폭발 직후, 화산재가 가장 짙을 때</button><button class="pv-o" data-why="화산도 이산화 탄소를 내보내지만 사람이 내놓는 양의 1% 안팎이라, 짧게 보면 황산 알갱이가 햇빛을 가려 식히는 효과가 훨씬 큽니다.">식기는커녕 화산이 내뿜은 이산화 탄소 때문에 몇 년 동안 기온이 오른다</button><button class="pv-o" data-ok>폭발 직후가 아니라 몇 달에서 1년쯤 지나 가장 많이 식고, 몇 해가 지나면 효과가 거의 사라진다</button><p class="pv-a">성층권으로 올라간 이산화 황이 황산 알갱이(<b>에어로졸</b>)가 되어 지구를 감싸며 햇빛을 되쏘아, 폭발 뒤 몇 달에서 1년쯤 지나 가장 많이 식고 알갱이가 가라앉으면서 몇 해 안에 원래대로 돌아옵니다. 지권 → 기권 → 생물권·수권으로 이어지는 <b>상호 작용</b>입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-volc" width="900" height="690"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">성층권으로 올라간 이산화 황의 양 (Tg = 100만 t)<span class="val" id="a-so2-val">6 Tg</span></div>
+                <input type="range" id="a-so2" min="0" max="60" step="1" value="6">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">폭발한 뒤 지난 시간 (개월)<span class="val" id="a-mon-val">6개월</span></div>
+                <input type="range" id="a-mon" min="0" max="48" step="1" value="6">
+              </div>
+              <button type="button" class="btn sm" id="a-volc-play">⏸ 분연 멈추기</button>
+            </div>
+            <div class="info-card" id="a-volc-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="s1-q1"></div></div>
+          <div class="mission" id="m1-4"><span class="m-tag">미션</span>세 가지를 해내세요. (슬라이더는 하나씩 맞춰도 됩니다)<ul><li id="m1-4a">이산화 황의 양을 조절해 <b>가장 많이 식었을 때의 기온 변화</b>를 피나투보와 같은 <b>−0.5 ℃</b>로 맞추기</li><li id="m1-4b">시간 슬라이더를 움직여 <b>식히는 효과가 절반 이하로 줄어드는 때</b> 찾기</li><li id="m1-4c">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 한 알이 지나온 길">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">서하</span>“마지막으로 하나만 더. 오랫동안 비가 거의 오지 않으면 어떤 순서로 연쇄가 퍼질까요? 순서대로 놓아 보세요. 다 놓으면 이 모래 한 알의 보고서가 열립니다.”</div></div>
+          <div class="stage-card"><div id="s1-order"></div></div>
+          <div id="e1-wrap" hidden>
+            <div class="ending" style="margin-top:16px">
+              <h4>🏖️ 모래 한 알은 네 권역을 모두 지나왔다</h4>
+              <p>석영 알갱이는 <b>지권</b>의 화강암에서 떨어져 나왔습니다. 그것을 떼어 낸 것은 빗물과 얼음(<b>수권</b>), 기온 변화와 바람(<b>기권</b>), 그리고 바위에 달라붙어 산을 내놓는 지의류와 뿌리(<b>생물권</b>)였습니다. 강물이 이 알갱이를 바다까지 날랐고(수권 → 지권), 바닷가에서 조개껍데기 조각(생물권)과 화산 유리(지권)가 섞였습니다. <b>한 알갱이의 이력서에 네 권역이 모두 적혀 있는 까닭</b>은, 지구가 서로 주고받는 하나의 시스템이기 때문입니다.</p>
+              <p>권역 사이를 오가는 것은 <b>물질</b>만이 아닙니다. 물의 순환·탄소의 순환처럼 물질이 돌고, 그 물질을 움직이는 <b>에너지</b>도 함께 흐릅니다. 그래서 한곳의 변화는 반드시 다른 곳에 나타납니다 — 화산재가 기온을 낮추고, 기온이 광합성과 증발을 바꾸고, 숲이 사라지면 토양과 하천과 대기가 함께 달라집니다.</p>
+              <div class="vs" id="e1-vs"></div>
+              <span class="stamp">사건 파일 ① 해결</span>
+            </div>
+            <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 물의 저장량과 해마다 순환하는 양은 널리 쓰이는 추정값이고, ‘머무는 시간 = 저장량 ÷ 드나드는 양’은 저장고가 <b>고르게 섞인다고 본 단순화한 모형</b>입니다. 실제 바닷물은 표층과 심층이 다른 속도로 움직입니다. 화산 화면도 냉각의 크기가 이산화 황의 양에 <b>정비례</b>하고 에어로졸이 1년 남짓의 시간 척도로 줄어든다고 본 아주 단순한 모형입니다. 실제로는 분출 높이·위도·계절에 따라 결과가 크게 달라지고, 1991년 피나투보의 약 0.5 ℃ 냉각도 관측과 모형으로 추정한 값입니다.</div>
+            <div class="stage-card" style="padding:6px 0 4px"><div id="wk1"></div></div>
+          </div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 물이 저장고에 머무는 시간을 ‘저장량 ÷ 해마다 드나드는 양’ 하나로 구합니다. 저장고 안의 물이 고르게 섞인다고 본 것입니다. <b>실제로는</b> 같은 바다라도 표층의 물은 비교적 빨리 섞이지만, 깊은 바닷물은 수백 년에서 천 년 넘게 표층으로 돌아오지 않기도 해서 머무는 시간이 크게 다릅니다.</li>
+      <li><b>모형에서는</b> ‘순환 배율’을 바꾸면 증발·비·하천의 흐름이 모두 같은 비율로 빨라집니다. <b>실제로는</b> 기온이나 땅의 모습이 바뀔 때 흐름마다 달라지는 정도가 서로 다르고, 지역에 따라 비가 늘기도 하고 줄기도 합니다.</li>
+      <li><b>권역 지도에서는</b> 권역 사이의 주고받음을 표시 8개로 골라 보여 줍니다. <b>실제로는</b> 한 사건이 여러 권역을 동시에 거치고, 물질과 에너지가 화살표처럼 한 방향으로만 흐르지도 않습니다.</li>
+      <li><b>화산 화면에서는</b> 식는 정도가 이산화 황의 양에 정비례하고, 시간이 지나면 일정한 비율로 줄어든다고 보았습니다. 화산과 장막의 높이도 실제 비율이 아닙니다. <b>실제로는</b> 분출 높이·위도·계절에 따라 결과가 크게 달라지며, 1991년 피나투보의 약 0.5 ℃ 냉각도 관측과 모형으로 추정한 값입니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 물의 저장량과 드나드는 양은 널리 쓰이는 추정값이며 자료마다 조금씩 다릅니다. 바탕 개념: 2022 개정 교육과정 통합과학1 교과서. 실제 자료 칸의 창원·대구 기온: 기상청 날씨누리 과거 관측 일별 자료 — 창원(155)과 대구(143), 2026년 1월 1일 ~ 9월 30일.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-01.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-01.html">개념정리 학습지</a>(<a href="sheet-01.html?key=1">정답</a>) · <a href="form-01.html">형성평가</a>(<a href="form-01.html?key=1">정답</a> · <a href="form-01.html?show=1">칠판에 띄우기</a>)</p>
+    </section>
+
+    <!-- =====================================================================
+         02 지구시스템의 에너지원 — 이야기 「세 개의 난로」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 지구시스템의 에너지원 · 이야기 한 편</div>
+        <h2 class="display">세 개의 난로</h2>
+        <p>지구라는 집에는 난로가 셋 있습니다. 크기를 직접 재서 견주고, 들어온 에너지와 나간 에너지를 맞춰 지구의 평균 기온을 계산하고, 달을 돌려 바닷물을 끌어올립니다.</p>
+        <span class="std-chip">10통과1-03-01</span><div class="std-note"><b>[10통과1-03-01]</b> 지구 시스템은 태양계라는 시스템의 구성요소임을 알고, 지구 시스템을 구성하는 권역들 간의 물질 순환과 에너지 흐름의 결과로 나타나는 현상을 논증할 수 있다.</div><div class="terms"><b>에너지원</b><b>태양 에너지</b><b>지구 내부 에너지</b><b>조력 에너지</b><b>복사 평형</b></div>
+      </div>
+
+      <div class="episode" id="ep2">
+        <section class="scene" data-title="태양이 사라진 아침">
+          <div class="story narr"><div class="who">🌑</div><div class="say"><span class="name">이야기</span>생각 실험 하나. 내일 아침, 태양이 갑자기 빛을 잃었다고 해 봅시다. 며칠 지나면 바람이 잦아들고, 비가 그치고, 식물이 시들 것입니다. 그런데 <b>그래도 계속되는 일</b>이 있습니다. 지구에 난로가 태양 하나뿐이 아니기 때문입니다.</div></div>
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">관측소장 정우</span>“지구시스템을 움직이는 에너지원은 셋입니다. <b>태양 복사 에너지</b>, <b>지구 내부 에너지</b>, 그리고 <b>조력 에너지</b>. 오늘은 이 난로 셋의 크기를 직접 재고, 어떤 현상이 어느 난로에서 왔는지 가려낼 겁니다. 먼저 예상부터 해 보시죠.”</div></div>
+          <div class="case-file"><b class="k">난로 목록</b> ① 태양 복사 에너지 — 지구가 가로채는 양 약 <b>174,000 TW</b> &nbsp;|&nbsp; ② 지구 내부 에너지 — 지표로 빠져나오는 열 약 <b>47 TW</b> &nbsp;|&nbsp; ③ 조력 에너지 — 달과 태양의 인력이 하는 일 약 <b>3.7 TW</b> &nbsp;&nbsp;(1 TW = 1조 W)</div>
+          <div class="gate loose" id="g2"></div>
+        </section>
+
+        <section class="scene" data-title="난로 세 대의 크기를 재다">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">정우</span>“숫자만 보면 감이 안 오죠. 두 가지 방법으로 봅시다. 하나는 <b>막대 그래프의 척도를 바꿔 보는 것</b>, 또 하나는 <b>같은 넓이의 땅 위에서 견주는 것</b>입니다. 운동장만 한 땅 위에 태양이 쏟아붓는 에너지와, 그 땅 밑에서 올라오는 지구 내부의 열을 같은 단위(W)로 비교해 보세요.”</div></div>
+          <div class="pv" data-key="p2-2" data-form="1"><p class="pv-q">막대그래프를 로그 척도에서 선형 척도로 바꾸면, 지구 내부 에너지와 조력 에너지 막대는 어떻게 보일까요?</p><button class="pv-o" data-ok>태양 에너지 막대 옆에서 거의 보이지 않을 만큼 작아진다</button><button class="pv-o" data-why="로그 척도는 10배마다 같은 간격이라 차이가 작아 보일 뿐입니다. 실제 크기대로 그리는 선형 척도에서는 태양 에너지가 내부 에너지보다 수천 배나 커서 차이가 그대로 드러납니다.">세 막대가 거의 같은 높이로 보인다</button><button class="pv-o" data-why="화산과 지진은 아주 강렬해 보이지만, 그 에너지는 판 경계라는 좁은 곳에 몰려 쓰일 뿐 지구 전체로 보면 태양 에너지에 비해 아주 작습니다.">화산과 지진을 일으키니 내부 에너지 막대가 태양 막대만큼 크다</button><p class="pv-a">지구시스템의 에너지원은 크기 순으로 <b>태양 에너지</b> ≫ <b>지구 내부 에너지</b> ≫ <b>조력 에너지</b>입니다. 내부 에너지는 약하지만 좁은 곳에 몰려 화산·지진·판의 운동을 일으킵니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="text calc" data-kind-pos="br"><canvas id="c-stove" width="900" height="400"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">그래프 척도</div>
+                <div class="seg" id="b-scale">
+                  <button class="on" data-s="log">로그 척도</button>
+                  <button data-s="linear">선형 척도</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">견주어 볼 땅의 넓이 (m²)<span class="val" id="b-area-val">100 m²</span></div>
+                <input type="range" id="b-area" min="10" max="2000" step="10" value="100">
+              </div>
+            </div>
+            <div class="info-card" id="b-stove-info"></div>
+          </div>
+          <div class="mission" id="m2-2"><span class="m-tag">미션</span><ul><li id="m2-2a"><b>선형 척도</b>로 바꿔, 내부 에너지와 조력 에너지 막대가 어떻게 보이는지 확인하기</li><li id="m2-2b">넓이를 조절해, 그 땅에서 올라오는 <b>지구 내부의 열이 백열전구 한 개(60 W)</b>와 같아지게 만들기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="들어온 만큼 내보낸다 — 지구의 에너지 수지">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">정우</span>“태양 난로가 저렇게 큰데 지구는 왜 계속 뜨거워지지 않을까요? <b>들어오는 만큼 내보내고 있기</b> 때문입니다. 이것을 <b>복사 평형</b>이라 하고, 들어오고 나가는 에너지의 장부를 <b>에너지 수지</b>라고 부르죠. 장부를 직접 맞춰 봅시다. 반사율을 바꾸면 흡수하는 양이 달라지고, 대기의 <span data-view="law:온실 효과">온실 효과</span>는 지표를 한 번 더 데웁니다.”</div></div>
+          <div class="pv" data-key="p2-3" data-form="5"><p class="pv-q">지구의 반사율(알베도)을 높이면, 대기가 없을 때의 복사 평형 온도는 어떻게 될까요?</p><button class="pv-o" data-why="밝은 표면이 햇빛을 더 많이 받는 것처럼 느껴질 수 있지만, 반사율이 높다는 것은 햇빛을 되쏘아 버린다는 뜻입니다. 흡수하는 에너지가 줄어 평형 온도는 내려갑니다.">높아진다</button><button class="pv-o" data-ok>낮아진다</button><button class="pv-o" data-why="반사된 빛은 지구를 데우지 못하므로 반사율이 바뀌면 흡수량이 바뀝니다. 복사 평형 온도는 흡수한 만큼 내보내는 온도라서 흡수량이 바뀌면 함께 바뀝니다.">그대로다</button><p class="pv-a">지구는 흡수한 만큼 내보내는 <b>복사 평형</b> 상태에서 온도가 정해집니다. 반사율이 높으면 흡수가 줄어 평형 온도가 내려가고, 대기의 <b>온실 효과</b>는 지표를 그보다 더 데워 줍니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc"><canvas id="c-budget" width="900" height="410"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">지구의 반사율(알베도) <span class="val" id="b-alb-val">10 %</span></div>
+                <input type="range" id="b-alb" min="0" max="70" step="1" value="10">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">대기의 온실 효과로 더해지는 온도 (℃)<span class="val" id="b-gh-val">0 ℃</span></div>
+                <input type="range" id="b-gh" min="0" max="80" step="1" value="0">
+              </div>
+              <button type="button" class="btn sm" id="b-budget-play">⏸ 복사 멈추기</button>
+            </div>
+            <div class="info-card" id="b-budget-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="s2-q1"></div></div>
+          <div class="mission" id="m2-3"><span class="m-tag">미션</span>실제 지구의 장부를 재현하세요.<ul><li id="m2-3a">반사율을 조절해 <b>대기가 없을 때의 복사 평형 온도</b>를 <b>−18 ℃</b>(±1)로 맞추기</li><li id="m2-3b">이어서 온실 효과를 조절해 <b>지표의 평균 기온</b>을 <b>15 ℃</b>(±1)로 맞추기</li><li id="m2-3c">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="달이 끌어올린 바다, 그리고 난로 가려내기">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">정우</span>“세 번째 난로, 조력입니다. 바닷물을 하루 두 번 부풀리는 힘은 <b>달과 태양의 인력</b>에서 옵니다. 달이 태양보다 훨씬 작은데도 <b>더 가깝기 때문에</b> 조석을 일으키는 힘은 달이 태양의 두 배쯤 됩니다. 달의 위상을 돌려 보면 둘의 힘이 겹칠 때와 어긋날 때가 보일 거예요.”</div></div>
+          <div class="pv" data-key="p2-4" data-form="6"><p class="pv-q">달의 위상을 한 바퀴 돌릴 때, 조차가 가장 커지는 사리는 언제일까요?</p><button class="pv-o" data-why="달의 밝기는 햇빛 받는 면이 얼마나 보이느냐일 뿐 인력과는 관계가 없습니다. 삭 때도 달·지구·태양이 일직선이라 보름과 똑같이 두 힘이 겹칩니다.">보름 때만 — 달이 가장 밝게 보일 때 인력도 가장 세다</button><button class="pv-o" data-why="직각으로 놓이면 달이 부풀린 쪽과 태양이 부풀린 쪽이 어긋나 서로의 효과를 깎아 먹습니다. 그래서 상현·하현 무렵에는 조차가 가장 작은 조금이 됩니다.">상현·하현 때 — 달과 태양이 서로 다른 방향에서 당겨 바닷물을 더 많이 끌어올린다</button><button class="pv-o" data-ok>삭과 보름 때 — 달·지구·태양이 일직선에 놓일 때</button><p class="pv-a">달과 태양의 조석력이 한 방향으로 겹치는 삭·보름 무렵이 <b>사리</b>, 직각으로 어긋나는 상현·하현 무렵이 <b>조금</b>입니다. 밀물과 썰물을 일으키는 이 에너지가 <b>조력 에너지</b>입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-tide" width="900" height="370"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">달의 위상 (0°=삭, 90°=상현, 180°=보름, 270°=하현)<span class="val" id="b-ph-val">45°</span></div>
+                <input type="range" id="b-ph" min="0" max="360" step="15" value="45">
+              </div>
+            </div>
+            <div class="info-card" id="b-tide-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="s2-sort"></div></div>
+          <div class="mission" id="m2-4"><span class="m-tag">미션</span><ul><li id="m2-4a">조차가 가장 커지는 때(<b>사리</b>)를 만들기</li><li id="m2-4b">조차가 가장 작아지는 때(<b>조금</b>)를 만들기</li><li id="m2-4c">현상 9가지를 <b>어느 난로에서 왔는지</b>로 나누기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 큰 난로와 센 난로">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">정우</span>“보고서를 쓰기 전에 마지막 물음 하나. 여기서 많은 사람이 헷갈립니다.”</div></div>
+          <div class="stage-card"><div id="s2-q2"></div></div>
+          <div id="e2-wrap" hidden>
+            <div class="ending" style="margin-top:16px">
+              <h4>🔥 가장 큰 난로가 모든 일을 하는 것은 아니다</h4>
+              <p>세 에너지원의 크기는 <b>태양 174,000 TW : 지구 내부 47 TW : 조력 3.7 TW</b>, 곧 태양이 전체의 <b>99.9% 이상</b>입니다. 태양 에너지는 대기와 해수를 순환시키고, 바람·구름·비를 만들고, 풍화와 침식을 일으키고, 광합성으로 생물권을 먹여 살립니다. 그런데도 <b>화산과 지진, 판의 운동</b>은 태양이 아니라 <b>지구 내부 에너지</b>가, <b>밀물과 썰물</b>은 <b>달과 태양의 인력</b>이 일으킵니다. 에너지가 <b>어디에, 얼마나 좁은 곳에 모여서</b> 쓰이는지가 다르기 때문입니다.</p>
+              <p>또 지구는 받은 만큼 우주로 내보냅니다(<b>복사 평형</b>). 들어오는 태양 복사 중 약 30%는 곧바로 반사되고 70%가 흡수되며, 지구는 그만큼을 적외선으로 내보내 평균 기온을 유지합니다. 대기가 없다면 지표의 평균 기온은 약 <b>−18 ℃</b>였을 것입니다. 지금의 약 <b>15 ℃</b>는 <b>온실 효과</b>가 더해 준 30 ℃ 남짓의 몫입니다.</p>
+              <div class="vs" id="e2-vs"></div>
+              <span class="stamp">사건 파일 ② 해결</span>
+            </div>
+            <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 세 에너지원의 크기는 널리 쓰이는 추정값입니다(지구 내부 열은 약 47 TW, 조력은 약 3.7 TW). 에너지 수지 화면은 지구를 <b>온도가 하나뿐인 공</b>으로 본 아주 단순한 모형이라, 온실 효과를 ‘더해 주는 온도’로 다루었습니다. 실제 대기는 높이마다 온도가 다르고 구름·수증기·이산화 탄소가 저마다 다르게 작용합니다. 조석 화면도 달과 태양의 기조력만 겹친 모형이며, 실제 조차는 해안 지형과 바다의 모양에 따라 같은 날에도 지역마다 크게 다릅니다.</div>
+            <div class="stage-card" style="padding:6px 0 4px"><div id="wk2"></div></div>
+          </div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 세 난로의 크기를 숫자 하나씩(태양 약 174,000 TW, 지구 내부 약 47 TW, 조력 약 3.7 TW)으로 나타냈습니다. <b>실제로는</b> 모두 추정값이며, 특히 지구 내부에서 빠져나오는 열은 연구에 따라 약 44~47 TW로 조금씩 다릅니다.</li>
+      <li><b>땅 넓이로 견주는 화면에서는</b> 햇빛과 땅속 열을 대표값 하나씩으로 비교합니다. <b>실제로는</b> 햇빛은 위도·계절·낮밤·날씨에 따라, 땅속 열은 화산 지대인지 오래된 대륙인지에 따라 같은 넓이라도 크게 다릅니다.</li>
+      <li><b>에너지 수지 화면에서는</b> 지구를 온도가 하나뿐인 공으로 보고, 온실 효과를 ‘더해 주는 온도’ 하나로 다루었습니다. <b>실제로는</b> 대기가 지표에서 나온 적외선을 흡수했다가 다시 내보내는 과정이고, 높이마다 온도가 다르며 구름·수증기·이산화 탄소가 저마다 다르게 작용합니다. 반사율도 구름·얼음·바다·숲에 따라 곳마다 다릅니다.</li>
+      <li><b>조석 화면에서는</b> 달과 태양의 기조력만 겹쳐 조차를 정합니다. <b>실제로는</b> 해안과 바다 밑 지형에 따라 조차가 크게 달라져, 우리나라 서해안은 조차가 크고 동해안은 아주 작습니다. 사리와 조금도 달의 위상과 꼭 같은 날이 아니라 하루 이틀쯤 늦게 오는 곳이 많습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 세 에너지원의 크기는 널리 쓰이는 추정값입니다. 바탕 개념: 2022 개정 교육과정 통합과학1 교과서.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-02.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-02.html">개념정리 학습지</a>(<a href="sheet-02.html?key=1">정답</a>) · <a href="form-02.html">형성평가</a>(<a href="form-02.html?key=1">정답</a> · <a href="form-02.html?show=1">칠판에 띄우기</a>)</p>
+    </section>
+
+    <!-- =====================================================================
+         03 판구조론과 지권의 변화 — 이야기 「갈라지는 땅」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="2" data-plate hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 판구조론과 지권의 변화 · 이야기 한 편</div>
+        <h2 class="display">갈라지는 땅</h2>
+        <p>100년 전에 비웃음을 산 지도 한 장에서 시작합니다. <span data-view="mymap:15PN10J5cnnwi0bF_vb08MdVo26GHfA0|15,150|2|판 구조 지도 · Bird(2003) PB2002 · 구글 내 지도" data-ask="우리나라는 판 경계 위에 있을까, 판 안쪽에 있을까?">판 경계 세 종류</span>를 직접 만들어 보고, 세계 지도 위에서 화산과 지진이 왜 띠를 이루는지 재현하고, <span data-place=24.5,-166,4,sv>하와이 열도</span>로 판의 속도를 재서 5천만 년 뒤의 지구를 예측합니다.</p>
+        <span class="std-chip">10통과1-03-02</span><div class="std-note"><b>[10통과1-03-02]</b> 지권의 변화를 판구조론 관점에서 해석하고, 에너지 흐름의 결과로 발생하는 지권의 변화가 지구시스템에 미치는 영향을 추론할 수 있다.</div><div class="terms"><b>판구조론</b><b>판의 경계</b><b>맨틀 대류</b><b>변동대</b></div>
+      </div>
+
+      <div class="episode" id="ep3">
+        <section class="scene" data-title="맞물리는 해안선">
+          <div class="story narr"><div class="who">🗺️</div><div class="say"><span class="name">이야기</span>1912년, 독일의 기상학자 <b><span data-view="who:알프레트 베게너">알프레트 베게너</span></b>가 이상한 주장을 내놓았습니다. “<span data-place=-5,-20,3,sv>대서양 양쪽 해안선</span>은 퍼즐처럼 맞물린다. 옛날에 대륙은 하나였고(<b>판게아</b>), 그 뒤 갈라져 이동했다.” 증거도 함께 내놓았지만, 지질학자들은 거의 받아들이지 않았습니다. 베게너는 1930년 그린란드 탐사 중에 숨졌고, 그의 생각이 되살아난 것은 <b>30년이 더 지나서</b>였습니다.</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">지질 조사단장 민서</span>“조사관님, 오늘 사건은 <b>왜 이렇게 좋은 증거를 두고도 틀렸다고 했는가</b>입니다. 증거 목록을 보시죠. 해안선, 화석, 빙하, 산맥까지 다 맞아떨어집니다. 그런데도 학계는 고개를 저었어요. 무엇이 빠져 있었을까요?”</div></div>
+          <figure class="hero-art" data-kind-pos="tr"><img src="img/atlantic-rift.webp" alt="갈라지는 대서양을 블록처럼 잘라 낸 모형. 왼쪽에는 남아메리카 같은 대륙, 오른쪽에는 해안선 모양이 맞물리는 아프리카 같은 대륙이 있고, 그 사이 바다 밑 한가운데로 해령이 길게 솟아 있다. 앞면 단면에는 얇고 검은 해양 지각과 두꺼운 대륙 지각, 그 아래 맨틀이 보이며, 해령 바로 아래에서 마그마가 올라오고 맨틀이 양옆으로 퍼져 나가는 흐름이 곡선으로 그려져 있다." width="900" height="900" loading="lazy"><figcaption><b>맞물리는 두 대륙은 해마다 몇 cm씩 멀어지고 있습니다</b> 남아메리카와 아프리카의 해안선이 맞물리는 것은 우연이 아닙니다. 대서양 한가운데 해령에서 새 해양 지각이 만들어지며 두 대륙을 양쪽으로 밀어내고 있습니다. 베게너는 이 ‘미는 힘’을 설명하지 못했고, 해령이 발견되기까지 30년이 넘게 걸렸습니다. <span class="art-note">⚠ 해령의 높이와 지각 두께는 보기 쉽게 과장했습니다.</span></figcaption></figure>
+          <div class="case-file"><b class="k">베게너가 내놓은 증거</b> 대서양 양쪽 해안선이 맞물림 &nbsp;|&nbsp; 남아메리카와 아프리카에서 같은 민물 파충류(<b>메소사우루스</b>) 화석 &nbsp;|&nbsp; 남아메리카·아프리카·인도·오스트레일리아·남극에 같은 <b>글로소프테리스</b> 화석 &nbsp;|&nbsp; 따뜻한 지역에 남은 <b>빙하가 긁은 자국</b>, 그 방향이 여러 대륙에서 이어짐 &nbsp;|&nbsp; 떨어진 대륙의 산맥과 암석 나이가 이어짐</div>
+          <div class="gate loose" id="g3"></div>
+        </section>
+
+        <section class="scene" data-title="판 경계 실험대">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">민서</span>“빠져 있던 것은 <b>움직이게 하는 힘</b>이었습니다. 1960년대에 해저 지형과 고지자기 줄무늬가 밝혀지고 <b><span data-view="law:해저확장설">해저 확장설</span></b>이 나오면서, 지구의 겉껍질이 여러 장의 <b>판</b>으로 나뉘어 <b>맨틀의 대류</b>를 타고 움직인다는 <b><span data-view="law:판 구조론">판구조론</span></b>이 자리를 잡았죠. 판을 움직이는 에너지는 <b>지구 내부 에너지</b>입니다. 자, 경계를 직접 만들어 보세요.”</div></div>
+          <div class="pv" data-key="p3-2" data-form="3"><p class="pv-q">두 판이 서로 멀어지는 발산형 경계에서는, 판이 벌어진 틈에 어떤 일이 일어날까요?</p><button class="pv-o" data-ok>맨틀 물질이 올라와 새로운 해양 지각이 만들어진다</button><button class="pv-o" data-why="판이 벌어진 자리는 비어 있을 것 같지만, 그 틈으로 뜨거운 맨틀 물질이 올라와 식으며 새 지각을 채웁니다. 해구는 판이 가라앉는 수렴형 경계에서 생깁니다.">틈이 그대로 비어 깊은 골짜기(해구)가 된다</button><button class="pv-o" data-why="산맥이 솟는 것은 두 판이 부딪혀 지각이 눌리는 수렴형 경계의 모습입니다. 발산형 경계에서는 지각이 늘어나 정단층이 생기고 해령이 만들어집니다.">지각이 눌려 습곡 산맥이 솟아오른다</button><p class="pv-a">발산형 경계에서는 맨틀 물질이 올라와 <b>새로운 해양 지각</b>이 만들어집니다. 수렴형 경계에서는 지각이 섭입해 사라지고, 보존형 경계에서는 지각이 생기지도 사라지지도 않습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-bnd" width="900" height="470"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">판 경계 유형</div>
+                <div class="seg" id="c-type">
+                  <button class="on" data-t="divergent">발산형 경계</button>
+                  <button data-t="convergent">수렴형 경계</button>
+                  <button data-t="transform">보존형 경계</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">판의 이동 속력 (cm/년)<span class="val" id="c-v-val">5.0</span></div>
+                <input type="range" id="c-v" min="0.5" max="15" step="0.5" value="5">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">지난 시간 (만 년)<span class="val" id="c-t-val">500만 년</span></div>
+                <input type="range" id="c-t" min="100" max="20000" step="100" value="500">
+              </div>
+              <button type="button" class="btn sm" id="c-bnd-play">⏸ 판 멈추기</button>
+            </div>
+            <div class="info-card" id="c-bnd-info"></div>
+          </div>
+          <div class="info-card" style="margin:14px 0 0;max-width:640px;"><span class="tag" style="background:#d9f0fb;color:#1179a6">지진과의 관계</span>판 경계에서 판이 서로 멀어지면(발산 경계) 지각이 늘어나며 <b>정단층</b>이, 서로 부딪히면(수렴 경계) 지각이 눌리며 <b>역단층</b>이, 옆으로 어긋나게 스쳐 지나가면(보존 경계) <b>변환 단층</b>이 만들어집니다. 지진이 일어날 때 발생하는 단층의 종류를 분석하면 거꾸로 그 지역이 어떤 판 경계에 놓여 있는지도 알아낼 수 있습니다.</div>
+          <div class="stage-card" style="margin-top:14px"><div id="s3-q1"></div></div>
+          <div class="mission" id="m3-2"><span class="m-tag">미션</span><ul><li id="m3-2a">세 가지 경계를 <b>모두</b> 만들어 보고, 각각에서 어떤 지형과 지진이 생기는지 확인하기</li><li id="m3-2b"><b>발산형 경계</b>에서 새로 만들어진 해양 지각의 폭을 <b>대서양만큼(약 5,000 km)</b> 만들기</li><li id="m3-2c">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="불의 고리 — 왜 하필 그 자리인가">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">민서</span>“이제 세계 지도를 펴 봅시다. 화산과 큰 지진이 일어난 자리를 찍어 보면 지구 전체에 고르게 흩어져 있지 않아요. <b>가느다란 띠</b>를 이룹니다. 그 띠가 무엇과 겹치는지, 거리를 재면서 확인해 보세요. 지도 위의 점을 누르면 어떤 화산·지진인지 나옵니다.”</div></div>
+          <div class="pv" data-key="p3-3" data-form="6"><p class="pv-q">판 경계에서 세는 거리를 점점 좁혀 가면, 그 안에 들어오는 화산과 큰 지진의 비율은 어떻게 변할까요?</p><button class="pv-o" data-why="지도에 찍어 보기 전에는 고르게 있을 것 같지만, 실제로 찍으면 가느다란 띠를 이룹니다. 그 띠가 판 경계와 겹치기 때문에 거리를 좁혀도 대부분이 남습니다.">금세 크게 줄어든다 — 화산과 지진은 지구 곳곳에 고르게 흩어져 있다</button><button class="pv-o" data-ok>꽤 좁혀도 대부분이 판 경계 가까이에 남는다</button><button class="pv-o" data-why="큰 산이나 대륙 한가운데가 위험해 보일 수 있지만, 지진과 화산은 판이 서로 밀고 벌어지고 스치는 경계에서 주로 일어납니다. 판 한가운데는 비교적 조용합니다.">거의 다 빠져나간다 — 화산과 지진은 판 한가운데에 몰려 있다</button><p class="pv-a">화산과 지진은 판 경계를 따라 좁은 띠를 이룹니다(<b>불의 고리</b>). 하와이 같은 <b>열점</b> 화산이나 판 내부 지진처럼 예외도 있지만, 대부분은 판이 만나는 곳에서 일어납니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-quake" width="900" height="520"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">판 경계에서 이 거리 안쪽을 세어 봅니다 (km)<span class="val" id="c-r-val">2,000 km</span></div>
+                <input type="range" id="c-r" min="100" max="2000" step="100" value="2000">
+              </div>
+            </div>
+            <div class="info-card" id="c-quake-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="s3-sort"></div></div>
+          <div class="mission" id="m3-3"><span class="m-tag">미션</span><ul><li id="m3-3a">거리를 <b>800 km 이하</b>로 줄이고도 화산과 지진이 <b>각각 70% 이상</b> 들어오게 만들기 — 너무 넓게 잡으면 실패입니다</li><li id="m3-3b">실제 지형·현상 9가지를 판 경계 유형별로 나누기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="하와이가 알려 준 속도, 5천만 년 뒤의 지도">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">민서</span>“판이 정말 움직인다면 <b>속도를 잴 수 있어야</b> 합니다. 하와이 열도가 자입니다. <span data-view="mymap:15PN10J5cnnwi0bF_vb08MdVo26GHfA0|20,-170|3|판 구조 지도 · Bird(2003) PB2002 · 구글 내 지도" data-ask="하와이 열도의 섬들이 늘어선 방향으로 보면, 태평양판은 어느 쪽으로 움직였을까?">태평양판</span> 아래 한자리에 고정된 <b>열점</b>에서 마그마가 올라와 섬을 만드는데, 판이 지나가는 동안 섬이 줄지어 늘어서죠. 그래서 <b>열점에서 멀어질수록 섬이 오래된</b> 겁니다. 속도를 맞춰 실제 섬의 나이와 거리에 들어맞게 해 보세요.”</div></div>
+          <div class="pv" data-key="p3-4" data-form="7"><p class="pv-q">태평양판의 이동 속력을 크게 잡을수록, 같은 나이의 화산섬은 열점에서 얼마나 떨어진 곳에 놓일까요?</p><button class="pv-o" data-why="섬은 열점 위에서 만들어진 뒤 판에 실려 옮겨 갑니다. 거리 = 속력 × 시간이므로 판이 빠를수록 같은 시간에 더 멀리 실려 갑니다.">더 가까이 놓인다 — 판이 빨리 지나가면 섬이 열점 근처에 남는다</button><button class="pv-o" data-why="열점은 맨틀 깊은 곳에 거의 고정되어 있고, 움직이는 것은 그 위의 판입니다. 그래서 열점에서 멀수록 오래된 섬이고, 그 거리가 판의 속력을 알려 줍니다.">속력과 관계없이 같다 — 섬을 옮기는 것은 판이 아니라 열점이다</button><button class="pv-o" data-ok>더 멀리 놓인다</button><p class="pv-a">열점에서 생긴 섬은 판에 실려 멀어지므로 열점에서 멀수록 나이가 많고, <b>판의 이동 속력 = 거리 ÷ 나이</b>로 구할 수 있습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-hot" width="900" height="400"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">태평양판의 이동 속력 (cm/년)<span class="val" id="c-vp-val">14.0</span></div>
+                <input type="range" id="c-vp" min="2" max="14" step="0.5" value="14">
+              </div>
+              <button type="button" class="btn sm" id="c-hot-play">⏸ 판 멈추기</button>
+            </div>
+            <div class="info-card" id="c-hot-info"></div>
+          </div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">민서</span>“속도를 알면 <b>미래</b>도 그려집니다. 지금 이 순간에도 대서양은 넓어지고, 태평양판은 <span data-place=38.3,143.6,5,sv>일본 해구</span>로 가라앉고, <span data-view="mymap:15PN10J5cnnwi0bF_vb08MdVo26GHfA0|25,85|3|판 구조 지도 · Bird(2003) PB2002 · 구글 내 지도" data-ask="히말라야 산맥은 발산·수렴·보존 가운데 어느 경계에 있을까?">인도판</span>은 북쪽으로 밀고 올라가 <span data-place=27.9881,86.9252,7,s>히말라야</span>를 더 높이고 있어요. 시간을 앞으로 돌려 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-future" width="900" height="360"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">앞으로 흐를 시간 (만 년)<span class="val" id="c-ft-val">0만 년</span></div>
+                <input type="range" id="c-ft" min="0" max="10000" step="100" value="0">
+                <button class="btn" type="button" id="c-ft-play" style="margin-top:8px">▶ 시간 흐르게 하기</button>
+              </div>
+            </div>
+            <div class="info-card" id="c-future-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="s3-q2"></div></div>
+          <div class="mission" id="m3-4"><span class="m-tag">미션</span><ul><li id="m3-4a">하와이 열도의 <b>두 자료에 모두 들어맞는</b> 판의 속력 찾기 (오차 15% 이내 — 너무 느려도, 너무 빨라도 실패)</li><li id="m3-4b">시간을 돌려 <b>대서양이 지금보다 1,000 km 더 넓어지는 때</b> 찾기</li><li id="m3-4c">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 30년 걸린 증거">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">민서</span>“마지막으로, <span data-view="law:대륙 이동설">대륙 이동설</span>이 판구조론이 되기까지의 일을 순서대로 놓아 보세요. 다 놓으면 보고서가 열립니다.”</div></div>
+          <div class="stage-card"><div id="s3-order"></div></div>
+          <div id="e3-wrap" hidden>
+            <div class="ending" style="margin-top:16px">
+              <h4>🌍 지도는 옳았지만, 힘이 빠져 있었다</h4>
+              <p>베게너의 증거는 대부분 옳았습니다. 빠진 것은 <b>대륙을 움직이는 힘</b>이었고, 그 힘은 <b>맨틀의 대류</b>였습니다. 지구 내부 에너지가 맨틀을 천천히 순환시키고, 그 위에 얹힌 <b>판</b>들이 해마다 몇 cm씩 움직입니다. 판이 <b>멀어지는 곳</b>에서는 해령과 열곡이 생겨 새 해양 지각이 태어나고(정단층), <b>부딪히는 곳</b>에서는 <span data-view="mymap:15PN10J5cnnwi0bF_vb08MdVo26GHfA0|20,140|3|판 구조 지도 · Bird(2003) PB2002 · 구글 내 지도" data-ask="마리아나 해구를 사이에 두고 만나는 두 판은 무엇일까?">해구·호상 열도</span>·습곡 산맥이 만들어지며 한쪽이 가라앉고(역단층), <b>어긋나는 곳</b>에서는 지각이 생기지도 사라지지도 않은 채 미끄러집니다(변환 단층).</p>
+              <p>그래서 화산과 지진은 아무 데서나 일어나지 않고 <b>판 경계를 따라 띠</b>를 이룹니다. 이 띠를 <b>변동대</b>라 하고, 태평양을 둘러싼 것이 ‘불의 고리’입니다. 우리나라는 판 경계에서 떨어져 있어 큰 지진이 드물지만, <b>2016년 <span data-place=35.77,129.19,6,r>경주</span> 지진(규모 5.8)</b>과 <b>2017년 <span data-place=36.11,129.37,6,r>포항</span> 지진(규모 5.4)</b>처럼 판 내부에서도 지진은 일어납니다. 그리고 지권의 이 변화는 지권에서 끝나지 않습니다 — 화산재는 기권의 기온을 낮추고, 해저 지진은 수권에 지진해일을 일으키며, 솟아오른 산맥은 바람과 비의 길을 바꾸어 생물권까지 흔듭니다.</p>
+              <div class="vs" id="e3-vs"></div>
+              <span class="stamp">사건 파일 ③ 해결</span>
+            </div>
+            <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 지도 화면의 대륙 윤곽과 판 경계선은 <b>눈으로 알아볼 정도로 단순화한 선</b>이고, 거리 계산도 위도·경도를 평면처럼 다룬 근삿값입니다. 화산과 지진도 대표적인 것만 골라 찍었으므로, 화면에 나온 비율은 ‘대부분이 경계 부근’이라는 경향을 보여 줄 뿐 정확한 통계값이 아닙니다. 열점 화면은 판이 <b>일정한 속력으로 곧게</b> 움직였다고 본 모형입니다. 실제로는 속력과 방향이 시대마다 달라졌고, 하와이-엠퍼러 해산열이 꺾인 것이 그 증거로 연구되고 있습니다.</div>
+            <div class="stage-card" style="padding:6px 0 4px"><div id="wk3"></div></div>
+          </div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>판 경계 실험대에서는</b> 두 판을 단면 하나로 잘라 보고, 판이 늘 같은 속력으로 움직인다고 둡니다. <b>실제로는</b> 판 경계가 굽은 선이고 구간마다 속력이 다르며, 해령이 변환 단층에 여러 토막으로 끊기는 것처럼 한 경계에 여러 종류가 섞여 있습니다.</li>
+      <li><b>불의 고리 지도에서는</b> 판 경계선을 단순한 선으로 그리고, 이름난 화산과 큰 지진만 골라 찍었으며, 거리도 위도·경도를 평면처럼 다뤄 어림했습니다. <b>실제로는</b> 2023년 한 해에만 규모 5 이상 지진이 1,780건 일어났듯 훨씬 많은 점이 있으므로, 화면의 비율은 정확한 통계가 아니라 경향을 보여 줄 뿐입니다.</li>
+      <li><b>하와이 화면에서는</b> 열점이 제자리에 있고 판이 일정한 속력으로 곧게 움직였다고 봅니다. <b>실제로는</b> 하와이에서 이어지는 해산열이 북쪽으로 꺾여 있어(엠퍼러 해산열) 판의 방향이 바뀌었거나 열점도 움직였다고 보며, 어느 쪽이 더 컸는지는 연구가 이어지고 있습니다.</li>
+      <li><b>5천만 년 뒤의 지도는</b> 지금의 속력과 방향이 그대로 이어진다고 보고 늘인 그림입니다. <b>실제로는</b> 판의 속력과 방향이 바뀌고 새 경계가 생기거나 없어지므로, 먼 미래의 지도는 하나의 예상일 뿐입니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 판 경계·화산·지진 위치와 섬의 나이는 수업용으로 단순하게 정한 값입니다. 실제 자료 칸의 지진 지도: 미국 지질조사국(USGS) Earthquake Catalog, 2023-01-01~12-31, 규모 5.0 이상 1,780건. 바탕 개념: 2022 개정 교육과정 통합과학1 교과서.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-03.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-03.html">개념정리 학습지</a>(<a href="sheet-03.html?key=1">정답</a>) · <a href="form-03.html">형성평가</a>(<a href="form-03.html?key=1">정답</a> · <a href="form-03.html?show=1">칠판에 띄우기</a>)</p>
+    </section>
+
+    <!-- ===================================================================== 04 수준별 문제 -->
+    <section class="tab-panel" data-panel="4" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 05 응용 실험실 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 06 정리하기 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 세 사건을 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>세 이야기의 결과가 아래에 모입니다. 세 사건을 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+    </section>
+
+    <!-- ===================================================================== 07 우리 반 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 해결한 사건과 찾아낸 값을 우리 반에 올리고, 친구들은 어떤 답을 냈는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+    <!-- ===================================================================== 08 칠판모드 -->
+    <section class="tab-panel" data-panel="8" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">08 · 전자칠판으로 정리하기</div>
+        <h2 class="display">칠판모드</h2>
+        <p>소단원마다 전자칠판용 <b>칠판 강의 화면</b>, 혼자 넘겨 보는 <b>혼자 복습하기</b>, 빈칸 번호가 같은 <b>개념정리 학습지</b>, 10분 동안 확인하는 <b>형성평가</b>를 모았습니다. 칠판에 열리는 빈칸 번호와 학습지 빈칸 번호가 같아, 수업하며 함께 채우거나 수업 끝에 학습지로 확인할 수 있습니다.</p>
+      </div>
+      <div class="info-card" id="board-wrap" style="margin:0 0 16px"><span class="tag">칠판 정리</span>이야기 세 편을 소단원마다 칠판 강의 화면과 개념정리 학습지로 정리하고, 형성평가로 확인합니다.<div class="board-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)"><b>01 지구시스템의 구성 (권역 · 물의 순환 · 상호 작용)</b><div class="btn-row" style="margin-top:8px"><a class="btn" href="board-01.html" target="_blank" rel="noopener" style="text-decoration:none">📺 칠판 강의 화면</a><a class="btn" href="board-01.html?s=1" target="_blank" rel="noopener" style="text-decoration:none">🔁 혼자 복습하기</a><a class="btn" href="sheet-01.html" target="_blank" rel="noopener" style="text-decoration:none">📝 개념정리 학습지</a><a class="btn" href="form-01.html" target="_blank" rel="noopener" style="text-decoration:none">✅ 형성평가</a></div></div><div class="board-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)"><b>02 지구시스템의 에너지원 (세 에너지원 · 복사 평형 · 조석)</b><div class="btn-row" style="margin-top:8px"><a class="btn" href="board-02.html" target="_blank" rel="noopener" style="text-decoration:none">📺 칠판 강의 화면</a><a class="btn" href="board-02.html?s=1" target="_blank" rel="noopener" style="text-decoration:none">🔁 혼자 복습하기</a><a class="btn" href="sheet-02.html" target="_blank" rel="noopener" style="text-decoration:none">📝 개념정리 학습지</a><a class="btn" href="form-02.html" target="_blank" rel="noopener" style="text-decoration:none">✅ 형성평가</a></div></div><div class="board-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)"><b>03 판구조론과 지권의 변화 (판의 경계 · 변동대 · 열점)</b><div class="btn-row" style="margin-top:8px"><a class="btn" href="board-03.html" target="_blank" rel="noopener" style="text-decoration:none">📺 칠판 강의 화면</a><a class="btn" href="board-03.html?s=1" target="_blank" rel="noopener" style="text-decoration:none">🔁 혼자 복습하기</a><a class="btn" href="sheet-03.html" target="_blank" rel="noopener" style="text-decoration:none">📝 개념정리 학습지</a><a class="btn" href="form-03.html" target="_blank" rel="noopener" style="text-decoration:none">✅ 형성평가</a></div></div></div>
+    </section>
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=645d418e"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="episodes.js?v=52dd38a7"></script>
+<script src="worked.js?v=257df107"></script>
+<script src="handoff.js?v=9af6c6e9"></script>
+<script src="quiz-items.js?v=a6b4880a"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=936a557e"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="data/quakes-world-2023.js?v=402d44ca"></script>
+<script src="data/cw-dg-2026.js?v=56af71e1"></script>
+<script src="real-cases.js?v=b516a31f"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=6828ff45"></script>
+<script src="try-items.js?v=46f885a0"></script>
+<script src="scale-items.js?v=28d6229c"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물질의 규칙성과 성질 — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../">← 통합과학1</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅱ-2 · 물질과 규칙성</div>
+      <h1 class="display">물질의 규칙성과<br>성질</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 원소의 주기성</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 화학 결합</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span> 지각·생명체의 물질</button>
+    <button class="tab-btn" data-tab="3"><span class="num">04</span> 물질의 전기적 성질</button>
+    <button class="tab-btn" data-tab="5"><span class="num">05</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="6"><span class="num">06</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="7"><span class="num">07</span> 정리하기</button>
+    <button class="tab-btn" data-tab="8"><span class="num">08</span> 우리 반</button>
+    <button class="tab-btn" data-tab="9"><span class="num">09</span> 칠판모드</button>
+  </nav>
+
+  <main>
+    <!-- =====================================================================
+         01 원소의 주기성 — 이야기 「빈칸이 있는 표」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 원소의 주기성 · 이야기 한 편</div>
+        <h2 class="display">빈칸이 있는 표</h2>
+        <p>1869년, <span data-view="who:드미트리 멘델레예프">멘델레예프</span>는 표에 빈칸을 남겨 두었고, 1871년에는 그 칸에 들어갈 <b>아직 발견되지도 않은 원소</b>의 원자량과 밀도까지 예측했습니다. 15년 뒤 그 칸이 채워졌고, 숫자는 거의 맞았습니다. 다섯 장면에 걸쳐 <span data-view="ptable:">주기율표</span>를 직접 훑고, 빈칸의 성질을 이웃으로 예측해 맞혀 봅니다.</p>
+        <span class="std-chip">10통과1-02-03</span><div class="std-note"><b>[10통과1-02-03]</b> 세상을 구성하는 원소들의 성질이 주기성을 나타내는 현상을 통해 자연의 규칙성을 도출하고, 지구와 생명체를 구성하는 주요 원소들이 결합을 형성하는 이유를 해석할 수 있다.</div><div class="terms"><b>주기성</b><b>원자가 전자</b><b>이온화 에너지</b><b>알칼리 금속</b><b>할로젠</b></div>
+      </div>
+
+      <div class="episode" id="ep1">
+        <section class="scene" data-title="비워 둔 칸">
+          <div class="story narr"><div class="who">📋</div><div class="say"><span class="name">이야기</span>1869년, 러시아의 <span data-view="commons:Mendeleev's periodic table (1869 year).jpg|퍼블릭 도메인|멘델레예프가 1869년에 처음 발표한 주기율표">멘델레예프</span>는 그때까지 알려진 원소 63가지를 원자량 순서로 늘어놓다가 이상한 것을 보았습니다. 성질이 비슷한 원소가 <b>일정한 간격을 두고 되풀이</b>되고 있었던 것입니다. 그는 줄을 맞추기 위해 몇 칸을 <b>비워 두었고</b>, 2년 뒤인 1871년에는 그중 규소 바로 아래 칸에 ‘에카규소’라는 임시 이름을 붙인 뒤 <b>원자량 72, 밀도 5.5</b>라고 예측해 적어 넣었습니다. 아무도 본 적 없는 원소였습니다. 1886년, 독일의 빈클러가 은광석에서 새 원소를 찾아내 <b>저마늄</b>이라 이름 붙였습니다. 그것이 바로 그 빈칸이었습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">원소 자료실 서윤</span>“조사관님, 오늘 맡으실 사건은 이겁니다. <b>보지도 않은 원소의 성질을 어떻게 맞혔는가.</b> 점쟁이가 아니라면, 표 안에 답이 있어야 합니다. 시작하기 전에 하나만 여쭐게요.”</div></div>
+          <figure class="hero-art"><img src="img/blank-cell.webp" alt="19세기 나무 책상 위에 작은 원소 카드들이 가로세로 줄을 맞춰 표처럼 깔려 있고, 가운데 한 칸만 비어 물음표가 은은하게 빛난다. 빈칸 옆 유리 접시에 은회색 금속 덩어리가 놓여 있고, 책상에는 놋쇠 저울, 촛불, 깃펜과 잉크병, 광물 시료병이 있다." width="900" height="900" loading="lazy"><figcaption><b>카드의 줄을 맞추다 보면 비어 있는 칸이 생깁니다</b> 성질이 비슷한 원소가 같은 줄에 오도록 카드를 늘어놓다 보면, 아직 발견되지 않은 원소의 자리가 빈칸으로 남습니다. 빈칸의 위·아래·양옆 이웃을 알면 그 칸에 들어갈 원소의 성질을 미리 짐작할 수 있습니다. 15년 뒤 그 칸을 채운 것이 은회색 반금속 저마늄입니다. <span class="art-note">⚠ 카드 배열은 상징으로 그린 것으로, 실제 1871년 표의 모양과는 다릅니다.</span></figcaption></figure>
+          <div class="case-file"><b class="k">증거물 ①</b> 멘델레예프의 1871년 예측 — 에카규소의 원자량 <b>72</b>, 밀도 <b>5.5 g/cm³</b> &nbsp;|&nbsp; <b class="k">증거물 ②</b> 1886년 빈클러가 실제로 잰 저마늄 — 원자량 <b>72.63</b>, 밀도 <b>5.32 g/cm³</b> &nbsp;|&nbsp; <b class="k">증거물 ③</b> 빈칸의 이웃 네 곳은 규소(위) · 주석(아래) · 갈륨(왼쪽) · 비소(오른쪽)</div>
+          <div class="gate loose" id="g1"></div>
+        </section>
+
+        <section class="scene" data-title="판독실 — 주기율표를 훑다">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">서윤</span>“먼저 표 자체를 읽어야 합니다. 원자 번호를 1부터 20까지 밀어 보세요. 가운데에는 그 원자의 <b>전자 껍질</b>이, 아래에는 원자 반지름과 이온화 에너지가 그려집니다. 어디서 무엇이 <b>되풀이</b>되는지 눈으로 찾아보세요.”</div></div>
+          <div class="pv" data-key="p1-2" data-form="6"><p class="pv-q">같은 주기(가로줄)에서 오른쪽으로 갈수록 원자 반지름은 어떻게 변할까요?</p><button class="pv-o" data-why="전자 수가 늘어도 같은 전자 껍질에 채워지므로 껍질 수는 그대로입니다. 대신 핵의 양전하가 커져 전자를 더 세게 당깁니다.">전자가 많아지니 커진다</button><button class="pv-o" data-ok>작아진다</button><button class="pv-o" data-why="껍질 수는 같지만 핵의 양전하가 커질수록 같은 껍질의 전자를 더 가까이 끌어당겨 원자가 작아집니다.">같은 주기는 껍질 수가 같으니 그대로다</button><p class="pv-a">같은 주기에서 오른쪽으로 갈수록 핵의 양전하가 커져 같은 껍질의 전자를 더 세게 당기므로 <b>원자 반지름이 작아집니다</b>. 아래로 내려가면 전자 껍질이 하나씩 늘어 커집니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="sketch"><canvas id="a-tab" width="900" height="280"></canvas></div>
+            <div class="canvas-wrap studio" data-kind="text"><canvas id="a-trend" width="900" height="340"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">원자 번호<span class="val" id="a-z-val">1 · 수소</span></div>
+                <input type="range" id="a-z" min="1" max="20" step="1" value="1">
+              </div>
+            </div>
+            <div class="info-card" id="a-tab-info"></div>
+          </div>
+          <div class="mission" id="m1-2"><span class="m-tag">미션</span>슬라이더를 밀어 세 가지를 모두 찾아내세요. 하나씩 찾을 때마다 저장됩니다.<ul><li id="m1-2a">원자가 전자가 <b>1개</b>인 자리를 <b>네 곳</b> 모두 지나가기</li><li id="m1-2b">이온화 에너지가 <b>가장 큰</b> 원소 찾기</li><li id="m1-2c">원자 반지름이 <b>가장 큰</b> 원소 찾기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="빈칸 예측실 — 에카규소">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">서윤</span>“이제 1871년의 멘델레예프가 되어 보세요. 빈칸의 <b>위·아래·왼쪽·오른쪽</b> 네 이웃의 값이 화면에 나와 있습니다. 성질이 표를 따라 <b>고르게</b> 변한다면, 빈칸의 값은 어디쯤에 있어야 할까요? 두 슬라이더를 움직여 예측값을 적어 내세요. ‘높다 · 낮다’로만 알려 드리겠습니다.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="text calc"><canvas id="a-eka" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">예측 · 원자량<span class="val" id="a-am-val">60.0</span></div>
+                <input type="range" id="a-am" min="60" max="86" step="0.2" value="60">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">예측 · 밀도 (g/cm³)<span class="val" id="a-de-val">4.00</span></div>
+                <input type="range" id="a-de" min="4" max="7" step="0.02" value="4">
+              </div>
+            </div>
+            <div class="info-card" id="a-eka-info"></div>
+          </div>
+          <div class="mission" id="m1-3"><span class="m-tag">미션</span>두 예측을 따로따로 맞히면 됩니다. 한쪽을 맞히면 바로 저장됩니다.<ul><li id="m1-3a">빈칸의 <b>원자량</b> 예측 맞히기 (네 이웃의 평균 자리)</li><li id="m1-3b">빈칸의 <b>밀도</b> 예측 맞히기 (네 이웃의 평균 자리)</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="반응 실험대 — 되풀이의 증거">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">서윤</span>“마지막입니다. 표의 <b>세로줄(족)</b>을 골라 아래로 내려가 보세요. 같은 세로줄의 원소는 원자가 전자 수가 같습니다. 그러면 물에 넣었을 때, 다른 원소와 만났을 때 <b>어떻게 행동하는지</b>도 닮아야 합니다. 정말 그런지 확인해 봅시다.”</div></div>
+          <div class="pv" data-key="p1-4" data-form="8"><p class="pv-q">같은 족에서 주기를 아래로 내려가면, 1족(알칼리 금속)과 17족(할로젠)의 반응성은 각각 어떻게 변할까요?</p><button class="pv-o" data-why="같은 경향일 것 같지만, 1족은 전자를 잃고 17족은 전자를 얻으며 반응합니다. 원자가 커지면 바깥 전자를 잃기는 쉬워지고 전자를 끌어와 얻기는 어려워집니다.">둘 다 커진다</button><button class="pv-o" data-why="아래로 갈수록 무거워져 둔해질 것 같지만, 반응성은 무게가 아니라 전자를 잃거나 얻기 쉬운 정도가 정합니다. 1족은 아래로 갈수록 전자를 더 쉽게 잃어 더 격렬하게 반응합니다.">둘 다 작아진다</button><button class="pv-o" data-ok>1족은 커지고, 17족은 작아진다</button><p class="pv-a">아래로 갈수록 원자가 커져 핵이 바깥 전자를 약하게 당깁니다. 그래서 전자를 <b>잃는</b> 1족은 반응성이 커지고, 전자를 <b>얻는</b> 17족은 반응성이 작아집니다.</p></div>
+          <div class="stage-card">
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">세로줄(족) 고르기</div>
+                <div class="seg" id="a-fam">
+                  <button class="on" data-f="g1">1족 · 알칼리 금속</button>
+                  <button data-f="g17">17족 · 할로젠</button>
+                  <button data-f="g18">18족 · 비활성 기체</button>
+                </div>
+              </div>
+            </div>
+            <div class="canvas-wrap studio"><canvas id="a-rx" width="900" height="372"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">몇 번째 가로줄(주기)까지 내려갈까<span class="val" id="a-per-val">2주기</span></div>
+                <input type="range" id="a-per" min="2" max="4" step="1" value="2">
+              </div>
+              <button type="button" class="btn sm" id="a-rx-play">⏸ 실험 장면 멈추기</button>
+            </div>
+            <div class="info-card" id="a-rx-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="s1-q"></div></div>
+          <div class="mission" id="m1-4"><span class="m-tag">미션</span>네 가지를 모두 끝내세요.<ul><li id="m1-4a">1족에서 물과 <b>가장 격렬하게</b> 반응하는 원소 찾기</li><li id="m1-4b">17족에서 <b>반응성이 가장 큰</b> 원소 찾기</li><li id="m1-4c">이온이 <b>되려 하지 않는</b> 세로줄 확인하기</li><li id="m1-4d">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 사건 해결">
+          <div class="ending">
+            <h4>📋 표의 빈칸은 ‘모르는 곳’이 아니라 ‘예측할 수 있는 곳’이었다</h4>
+            <p>원소를 원자 번호 순서로 늘어놓으면 <b>원자가 전자 수</b>가 1, 2, 3 … 7로 늘고, 바깥 껍질이 꽉 찬 18족에서 0이 된 뒤 다시 1로 돌아옵니다. 화학적 성질을 정하는 것이 바로 이 원자가 전자이므로, 성질도 함께 되풀이됩니다. 이것이 <b>주기성</b>이고, 같은 세로줄(족)에 있는 원소들이 서로 닮은 까닭입니다. 원자 반지름과 이온화 에너지 그래프가 톱니 모양이 되는 것도 새 주기가 시작될 때마다 전자 껍질이 하나씩 늘기 때문입니다.</p>
+            <p>성질이 규칙적으로 변한다면, 빈칸의 성질은 <b>이웃에서 계산해 낼 수</b> 있습니다. 규소·주석·갈륨·비소 네 이웃의 원자량 평균은 <b>72.9</b>, 밀도 평균은 <b>5.32 g/cm³</b>입니다. 1886년에 빈클러가 실제로 잰 저마늄의 값은 원자량 <b>72.63</b>, 밀도 <b>5.32 g/cm³</b> 였습니다. 멘델레예프의 표는 이미 알려진 것을 정리한 목록이 아니라, <b>아직 모르는 것을 맞히는 도구</b>였던 것입니다.</p>
+            <p>같은 세로줄이 같은 행동을 한다는 것도 확인했습니다. 1족 금속은 전자 한 개를 잘 내주어 물과 격렬하게 반응하고 아래로 갈수록 더 격렬해지며, 17족은 전자 한 개를 잘 빼앗아 위로 갈수록 반응성이 크고, 18족은 이미 안정해서 거의 반응하지 않습니다.</p>
+            <div class="vs" id="e1-vs"></div>
+            <span class="stamp">사건 파일 ① 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 이 화면의 ‘반응성 지수’는 1족은 1차 이온화 에너지, 17족은 전기음성도 하나만 보고 0~100으로 바꾼 <b>단순화한 눈금</b>입니다. 실제 반응의 격렬함은 녹는점, 생성물이 물에 녹는 정도, 반응열까지 함께 정해집니다. 또한 18족도 <b>완전히</b> 반응하지 않는 것은 아니어서, 제논은 1962년에 플루오린과 결합한 화합물(XeF₄ 등)이 실제로 만들어졌습니다. 멘델레예프의 표는 원자 번호가 아니라 <b>원자량</b> 순서였고, 원자 번호 순서라는 것은 1913년 <span data-view="who:헨리 모즐리 (물리학자)">모즐리</span>가 밝혔습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wk1"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 전자를 원자핵 둘레의 동그란 껍질 위에 놓인 점으로 그립니다. <b>실제로는</b> 전자가 정해진 원을 도는 구슬이 아니라 원자핵 둘레에 확률로 퍼져 있고, 껍질 그림만으로는 원자 번호 19번 이후 전자가 채워지는 순서를 모두 설명하기 어렵습니다.</li>
+      <li><b>모형에서는</b> 원자 반지름을 원소마다 하나의 값으로 보여 줍니다. <b>실제로는</b> 원자의 가장자리가 뚜렷하지 않아서, 재는 방법(공유 결합 반지름, 금속 결합 반지름 등)에 따라 값이 꽤 달라지고, 18족 원소는 다른 원소와 같은 방법으로 재기 어렵습니다.</li>
+      <li><b>모형에서는</b> 빈칸의 값을 위·아래·왼쪽·오른쪽 네 이웃의 평균으로 예측합니다. <b>실제로는</b> 성질이 표를 따라 늘 고르게 변하지는 않아서, 평균만으로는 잘 맞지 않는 성질과 원소도 많습니다.</li>
+      <li><b>모형에서는</b> 반응의 격렬함을 1족은 이온화 에너지, 17족은 전기음성도 하나만 보고 0~100의 눈금으로 바꿉니다. <b>실제로는</b> 녹는점, 생긴 물질이 물에 녹는 정도, 반응열 같은 여러 요인이 함께 작용합니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 멘델레예프의 예측값(1871년)과 빈클러가 잰 저마늄의 값(1886년)은 이야기 속 기록을 따랐습니다. 이 소단원의 실제 자료 카드: 미국 국립보건원 PubChem 주기율표(이온화 에너지는 NIST 원자 스펙트럼 자료), 사본은 이 단원의 data/elements.js.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-01.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-01.html">개념정리 학습지</a>(<a href="sheet-01.html?key=1">정답</a>) · <a href="form-01.html">형성평가</a>(<a href="form-01.html?key=1">정답</a> · <a href="form-01.html?show=1">칠판에 띄우기</a>)</p>
+    </section>
+
+    <!-- =====================================================================
+         02 화학 결합 — 이야기 「녹이면 통한다」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 화학 결합 · 이야기 한 편</div>
+        <h2 class="display">녹이면 통한다</h2>
+        <p>소금 덩어리는 전기가 통하지 않습니다. 그런데 녹이면 통합니다. 설탕은 녹여도 통하지 않습니다. 이 차이가 어디서 오는지, 원자가 전자를 직접 옮기고 나눠 보며 밝혀냅니다.</p>
+        <span class="std-chip">10통과1-02-04</span><div class="std-note"><b>[10통과1-02-04]</b> 인류의 생존에 필수적인 물, 산소, 소금 등이 만들어지는 결합의 차이를 이해하고 각 물질의 성질과 관련지어 설명할 수 있다.</div><div class="terms"><b>이온 결합</b><b>공유 결합</b><b>옥텟 규칙</b><b>전기 전도성</b></div>
+      </div>
+
+      <div class="episode" id="ep2">
+        <section class="scene" data-title="녹인 순간 바늘이 움직였다">
+          <div class="story narr"><div class="who">⚡</div><div class="say"><span class="name">이야기</span>1807년 런던, <span data-view="who:험프리 데이비">험프리 데이비</span>는 커다란 전지의 두 극을 고체 수산화 칼륨에 대 보았습니다. 아무 일도 일어나지 않았습니다. 그래서 그것을 <b>녹여서 액체로 만든 뒤</b> 다시 전극을 담갔습니다. 그러자 전류가 흐르면서 은빛 방울이 맺혔습니다. 인류가 처음으로 손에 쥔 <b>칼륨</b>이었습니다. 며칠 뒤 같은 방법으로 <b>나트륨</b>도 얻었습니다. 고체일 때는 통하지 않던 전기가, 녹이자 통한 것입니다.</div></div>
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">결합 분석실 도현</span>“조사관님, 부엌에 있는 소금으로도 같은 일이 일어납니다. 그런데 바로 옆에 있는 설탕은 녹여도 전기가 통하지 않아요. 둘 다 하얀 가루인데 말이죠. 먼저 짐작해 보시겠어요?”</div></div>
+          <div class="case-file"><b class="k">증거물 ①</b> 염화 나트륨 녹는점 <b>802 ℃</b> · 설탕(수크로스) 녹는점 약 <b>186 ℃</b> &nbsp;|&nbsp; <b class="k">증거물 ②</b> 소금 — 고체는 전기가 통하지 않지만 <b>녹인 것과 소금물</b>은 통한다 &nbsp;|&nbsp; <b class="k">증거물 ③</b> 설탕 — 고체도, 녹인 것도, 설탕물도 <b>전기가 통하지 않는다</b></div>
+          <div class="gate loose" id="g2"></div>
+        </section>
+
+        <section class="scene" data-title="조립대 — 전자를 옮기거나 나누거나">
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">도현</span>“원자는 가장 바깥 껍질에 전자를 <b>8개</b>(수소·헬륨은 2개) 채우면 안정해집니다. 그 상태가 되는 방법은 두 가지예요. 전자를 <b>주고받거나</b>, 아니면 <b>같이 쓰거나</b>. 물질을 고른 뒤 슬라이더로 전자 수를 맞춰 보세요. 안정해지는 순간 초록불이 켜집니다.”</div></div>
+          <div class="pv" data-key="p2-2" data-form="1"><p class="pv-q">금속인 나트륨과 비금속인 염소가 만나 안정해질 때, 전자는 어떻게 될까요?</p><button class="pv-o" data-ok>나트륨이 염소에게 전자를 준다</button><button class="pv-o" data-why="염소는 원자가 전자가 7개라 전자를 얻어야 8개를 채웁니다. 원자가 전자가 적은 나트륨이 전자를 내주는 쪽입니다.">염소가 나트륨에게 전자를 준다</button><button class="pv-o" data-why="전자쌍을 나눠 쓰는 공유 결합은 주로 비금속 원자끼리 만날 때 생깁니다. 금속과 비금속이 만나면 전자를 주고받아 이온이 됩니다.">두 원자가 전자쌍을 만들어 나눠 쓴다</button><p class="pv-a">나트륨은 전자를 잃어 Na⁺, 염소는 전자를 얻어 Cl⁻가 되고, 두 이온이 서로 끌어당겨 <b>이온 결합</b>을 이룹니다. 비금속끼리는 전자쌍을 나눠 쓰는 <b>공유 결합</b>을 합니다.</p></div>
+          <div class="stage-card">
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">만들어 볼 물질</div>
+                <div class="seg" id="b-pair">
+                  <button class="on" data-p="nacl">염화 나트륨 NaCl</button>
+                  <button data-p="mgo">산화 마그네슘 MgO</button>
+                  <button data-p="h2o">물 H₂O</button>
+                  <button data-p="ch4">메테인 CH₄</button>
+                  <button data-p="o2">산소 O₂</button>
+                </div>
+              </div>
+            </div>
+            <div class="canvas-wrap studio"><canvas id="b-make" width="900" height="372"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label"><span id="b-n-label">옮길 전자 수</span><span class="val" id="b-n-val">0개</span></div>
+                <input type="range" id="b-n" min="0" max="4" step="1" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="b-make-info"></div>
+          </div>
+          <div class="mission" id="m2-2"><span class="m-tag">미션</span>네 가지 물질을 모두 안정하게 만드세요. 하나씩 저장됩니다.<ul><li id="m2-2a">염화 나트륨 완성</li><li id="m2-2b">산화 마그네슘 완성</li><li id="m2-2c">물 완성</li><li id="m2-2d">메테인 완성</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="성질 시험대 — 언제 전기가 통하나">
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">도현</span>“이제 데이비의 실험을 되풀이해 봅시다. 물질을 고르고, 온도를 올려 녹이거나 물에 녹여 보세요. 오른쪽 <b>전구</b>가 켜지면 전기가 통한 겁니다. 왜 어떤 것만 켜지는지 보세요.”</div></div>
+          <figure class="hero-art"><img src="img/salt-lattice.webp" alt="소금밭을 블록처럼 잘라 낸 모형. 하얀 소금 껍질 위에 투명한 정육면체 소금 결정들이 놓여 있고, 앞쪽 결정 하나를 잘라 낸 속에는 작은 보라색 공과 큰 초록색 공이 가로·세로·높이로 번갈아 쌓인 격자가 보인다. 앞면 단면에는 소금층, 회색 진흙, 소금물 층이 있다." width="900" height="900" loading="lazy"><figcaption><b>소금 알갱이가 네모난 것은 속이 바둑판처럼 쌓였기 때문입니다</b> 염전에서 자란 소금 결정은 대개 정육면체 모양입니다. 속을 크게 확대하면 Na⁺와 Cl⁻가 가로·세로·높이 모든 방향으로 번갈아 놓인 거대한 격자이고, NaCl 한 쌍씩 떨어져 있는 분자는 없습니다. 같은 하얀 가루인 설탕과 이 속 구조의 차이가 전기에서 어떻게 드러나는지 시험대에서 확인해 보세요. <span class="art-note">⚠ 이온은 크게 확대해 그렸습니다. 실제 이온은 눈에 보이지 않을 만큼 작습니다.</span></figcaption></figure>
+          <div class="pv" data-key="p2-3" data-form="7"><p class="pv-q">설탕과 염화 나트륨을 각각 물에 녹이면, 전기가 통하는 것은 어느 쪽일까요?</p><button class="pv-o" data-why="물에 잘 녹으면 전기가 통할 것 같지만, 설탕은 녹아도 중성인 분자로 흩어질 뿐 전하를 띤 이온이 생기지 않습니다.">둘 다 통한다</button><button class="pv-o" data-ok>염화 나트륨 수용액만 통한다</button><button class="pv-o" data-why="순수한 물은 전기가 거의 통하지 않지만, 염화 나트륨이 녹으면 Na⁺와 Cl⁻가 물속을 돌아다니며 전하를 나릅니다.">둘 다 통하지 않는다</button><p class="pv-a"><b>이온 결합</b> 물질은 물에 녹거나 녹아서 액체가 되면 이온이 움직여 전기가 통합니다. <b>공유 결합</b>으로 된 분자 물질(설탕)은 녹아도 이온이 없어 통하지 않습니다.</p></div>
+          <div class="stage-card">
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">시험할 물질</div>
+                <div class="seg" id="b-sub">
+                  <button class="on" data-s="nacl">염화 나트륨</button>
+                  <button data-s="sugar">설탕</button>
+                  <button data-s="cu">구리</button>
+                  <button data-s="h2o">물</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">어떻게 할까</div>
+                <div class="seg" id="b-sol">
+                  <button class="on" data-w="dry">그대로</button>
+                  <button data-w="wet">물에 녹이기</button>
+                </div>
+              </div>
+            </div>
+            <div class="canvas-wrap studio" data-kind-pos="br"><canvas id="b-prop" width="900" height="576"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">온도<span class="val" id="b-t-val">20 ℃</span></div>
+                <input type="range" id="b-t" min="-40" max="1200" step="20" value="20">
+              </div>
+              <button type="button" class="btn sm" id="b-prop-play">⏸ 입자 멈추기</button>
+            </div>
+            <div class="info-card" id="b-prop-info"></div>
+          </div>
+          <div class="mission" id="m2-3"><span class="m-tag">미션</span>네 가지를 모두 확인하세요.<ul><li id="m2-3a">염화 나트륨을 <b>녹여서</b> 전기가 통하게 만들기</li><li id="m2-3b">염화 나트륨을 <b>물에 녹여서</b> 전기가 통하게 만들기</li><li id="m2-3c">설탕은 <b>녹여도</b> 전기가 통하지 않는 것 확인하기</li><li id="m2-3d">구리는 <b>녹여도</b> 여전히 전기가 통하는 것 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="감식실 — 이름 없는 시료 여섯">
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">도현</span>“마지막 일감입니다. 이름표 없는 시료 여섯 개의 <b>측정값만</b> 드릴게요. 녹는점과 전기 전도성만 보고 어떤 결합인지 가려내 보세요. 조사관님이 조금 전에 직접 만든 규칙이면 충분합니다.”</div></div>
+          <div class="stage-card"><div id="s2-sort"></div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="s2-q"></div></div>
+          <div class="mission" id="m2-4"><span class="m-tag">미션</span><ul><li id="m2-4a">시료 여섯 개를 결합의 종류에 따라 나누기</li><li id="m2-4b">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 사건 해결">
+          <div class="ending">
+            <h4>⚡ 전기를 나르는 것은 ‘움직일 수 있는 전하’다</h4>
+            <p>금속 원소와 비금속 원소가 만나면 전자를 <b>주고받아</b> 양이온과 음이온이 되고, 둘이 서로 끌어당겨 <b>이온 결합</b>이 됩니다. 염화 나트륨에서는 나트륨이 전자 하나를 내주어 Na⁺, 염소가 그것을 받아 Cl⁻가 됩니다. 이온들이 규칙적으로 빼곡히 쌓여 결정을 이루므로 녹는점이 <b>802 ℃</b>로 높고, 고체일 때는 이온이 제자리에 묶여 있어 전기가 통하지 않습니다. 그러나 <b>녹이거나 물에 녹이면</b> 이온이 풀려나 움직일 수 있게 되어 전기가 통합니다.</p>
+            <p>비금속 원소끼리 만나면 서로 전자를 내놓아 <b>같이 쓰는</b> <span data-view="phet:molecule-shapes|분자 모양">공유 결합</span>을 합니다. 물은 산소가 수소 두 개와 전자쌍을 하나씩 나누어 산소는 8개, 수소는 2개를 채웁니다. 이렇게 만들어진 <b>분자</b>는 전체가 전기적으로 중성이고 분자끼리는 약하게만 끌어당기므로, 녹는점이 낮고 녹여도 <b>움직일 수 있는 전하가 없어</b> 전기가 통하지 않습니다. 설탕이 그렇습니다.</p>
+            <p>구리는 또 다릅니다. 금속 원자들이 내놓은 전자가 <b>자유 전자</b>가 되어 금속 전체를 돌아다니므로, 고체든 액체든 늘 전기가 통합니다. 결국 ‘전기가 통하는가’는 물질이 아니라 <b>그 안에 움직일 수 있는 전하가 있는가</b>의 문제였습니다.</p>
+            <div class="vs" id="e2-vs"></div>
+            <span class="stamp">사건 파일 ② 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 전자를 점으로 그린 이 조립대는 <b><span data-view="law:옥텟 규칙">옥텟 규칙</span></b>을 눈에 보이게 만든 모형입니다. 실제 전자는 정해진 자리에 박힌 구슬이 아니라 확률로 퍼져 있고, 옥텟 규칙에서 벗어나는 물질도 많습니다(BF₃, PCl₅ 등). 또 이온 결합과 공유 결합은 칼로 자르듯 나뉘지 않고 <b>전기음성도 차이</b>에 따라 이어져 있습니다. 순수한 물이 전기를 거의 통하지 않는다고 한 것도 ‘거의’이며, 물 분자 일부가 스스로 이온으로 나뉘어 아주 약한 전류는 흐릅니다. 수돗물이 잘 통하는 것은 물 자체가 아니라 <b>녹아 있는 이온</b> 때문입니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wk2"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 전자를 원자 둘레의 정해진 자리에 놓인 점으로 그리고, 바깥 껍질을 8개(수소는 2개) 채우면 안정해진다고 판정합니다. <b>실제로는</b> 전자가 확률로 퍼져 있고, BF₃나 PCl₅처럼 옥텟 규칙에서 벗어나는 물질도 많습니다.</li>
+      <li><b>모형에서는</b> 결합을 이온 결합과 공유 결합 두 가지로 딱 나눕니다. <b>실제로는</b> 두 원자의 전기음성도 차이에 따라 그 사이가 이어져 있어서, 칼로 자르듯 나뉘지 않습니다.</li>
+      <li><b>모형에서는</b> 전구가 켜지는지 꺼지는지 둘 중 하나로 전기가 통하는지를 보여 줍니다. <b>실제로는</b> 전기가 통하는 정도는 연속적인 값이라, 순수한 물에도 아주 약한 전류가 흐르고, 수돗물이 잘 통하는 것은 녹아 있는 이온 때문입니다.</li>
+      <li><b>모형에서는</b> 설탕의 녹는점을 약 186 ℃ 하나로 둡니다. <b>실제로는</b> 설탕은 녹으면서 분해되기 시작해서, 가열하는 빠르기 같은 조건에 따라 녹는점이 조금씩 다르게 나옵니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값이고, 녹는점은 교과서·참고서에 실린 대표값이며, 염화 나트륨의 녹는점은 자료에 따라 조금씩 다른 값으로 실리기도 합니다. 바탕: 2022 개정 교육과정 통합과학1 교과서.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-02.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-02.html">개념정리 학습지</a>(<a href="sheet-02.html?key=1">정답</a>) · <a href="form-02.html">형성평가</a>(<a href="form-02.html?key=1">정답</a> · <a href="form-02.html?show=1">칠판에 띄우기</a>)</p>
+    </section>
+
+    <!-- =====================================================================
+         03 지각·생명체의 물질 — 이야기 「같은 부품, 다른 물건」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="2" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 지각·생명체의 물질 · 이야기 한 편</div>
+        <h2 class="display">같은 부품, 다른 물건</h2>
+        <p>운모는 손톱으로도 얇게 벗겨지는데, 같은 부품으로 만들어진 석영은 칼로도 긁히지 않습니다. 부품 하나가 어떻게 이어지느냐가 물질을 정합니다. 지각의 규산염과 생명체의 <span data-view="mol:4INS|인슐린 — 아미노산이 이어진 단백질">단백질</span>·핵산에서 같은 규칙을 찾아냅니다.</p>
+        <span class="std-chip">10통과1-02-05</span><div class="std-note"><b>[10통과1-02-05]</b> 지각과 생명체를 구성하는 물질들이 기본 단위체의 결합을 통해서 형성된다는 것을 규산염 광물, 단백질과 핵산의 예를 통해 설명할 수 있다.</div><div class="terms"><b>규산염 사면체</b><b>단위체</b><b>아미노산</b><b>단백질</b><b>핵산</b></div>
+      </div>
+
+      <div class="episode" id="ep3">
+        <section class="scene" data-title="손톱으로 벗겨지는 돌">
+          <div class="story narr"><div class="who">🪨</div><div class="say"><span class="name">이야기</span>책상 위에 광물 표본 다섯 개가 놓여 있습니다. <b>감람석</b>은 초록빛 알갱이로 부서지고, <b>휘석</b>은 거의 직각인 두 방향으로 쪼개지며, <b>운모</b>는 손톱만 걸어도 투명한 종이처럼 한 장씩 벗겨집니다. <b>각섬석</b>은 휘석과 닮았지만 약 120°로 벌어진 두 방향으로 쪼개집니다. <b>석영</b>은 쪼개지는 방향이 아예 없어 조개껍데기 자국을 내며 깨지고, 유리도 긁습니다. 성분표를 보면 다섯 개 모두 주성분이 <b>규소와 산소</b>입니다.</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지질 조사실 민주</span>“지각 부피의 90%가 넘는 광물이 모두 같은 부품 하나로 만들어집니다. 규소 하나를 산소 넷이 둘러싼 <b>규산염 사면체(SiO₄)</b>예요. 부품이 같은데 결과가 이렇게 다르다면, 다른 것은 무엇일까요?”</div></div>
+          <figure class="hero-art"><img src="img/mica-sheets.webp" alt="나무 받침 위에 광물 표본 다섯 개가 놓여 있다. 초록 감람석 알갱이, 검은 휘석과 각섬석, 투명한 육각기둥 석영, 그리고 가운데에 얇은 판이 책장처럼 한 장씩 들려 올라가는 운모. 운모 위 확대 원 안에는 회색 규소 공을 빨간 산소 공 넷이 둘러싼 파란 사면체들이 모서리를 나눠 평평한 판을 이루고, 그 판들이 틈을 두고 층층이 쌓여 있다." width="900" height="900" loading="lazy"><figcaption><b>운모가 종이처럼 벗겨지는 까닭은 광물 속 짜임에 있습니다</b> 다섯 광물 모두 규소 하나를 산소 넷이 둘러싼 사면체로 지어졌습니다. 운모에서는 사면체가 산소를 나눠 가지며 옆으로 이어져 넓은 판을 만들고, 판과 판 사이는 상대적으로 약하게 붙어 있어 그 틈을 따라 한 장씩 벗겨집니다. <span class="art-note">⚠ 확대 원 속 구조는 단순화한 그림이며 원자 크기·간격은 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="case-file"><b class="k">증거물 ①</b> 지각의 질량비 1위 산소 <b>46.6%</b>, 2위 규소 <b>27.7%</b> &nbsp;|&nbsp; <b class="k">증거물 ②</b> 다섯 광물의 규소 : 산소 개수비 — 감람석 <b>1 : 4</b>, 휘석 <b>1 : 3</b>, 각섬석 <b>1 : 2.75</b>, 운모 <b>1 : 2.5</b>, 석영 <b>1 : 2</b> &nbsp;|&nbsp; <b class="k">증거물 ③</b> 규소는 원자가 전자가 4개여서 결합을 <b>네 개</b>까지 만들 수 있다 — 탄소와 같다</div>
+          <div class="gate loose" id="g3"></div>
+        </section>
+
+        <section class="scene" data-title="사면체 조립대 — 산소를 몇 개나 나눠 쓸까">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">민주</span>“사면체 하나에는 산소가 4개 있습니다. 그 산소를 <b>옆 사면체와 몇 개나 나눠 쓰느냐</b>를 슬라이더로 정해 보세요. 나눠 쓴 산소는 두 사면체가 반씩 가진 셈이 되니, 규소 하나가 차지하는 산소 수가 줄어듭니다. 그 숫자가 곧 광물의 이름표입니다.”</div></div>
+          <div class="pv" data-key="p3-2" data-form="4"><p class="pv-q">이웃 사면체와 나눠 쓰는 산소 수를 늘리면, 규소 1개에 대한 산소 수는 어떻게 변할까요?</p><button class="pv-o" data-why="더 많이 연결되면 산소도 많아질 것 같지만, 나눠 쓰는 산소는 두 사면체가 반씩 가지므로 사면체 하나에 딸린 산소 몫은 오히려 줄어듭니다.">늘어난다</button><button class="pv-o" data-why="꼭짓점의 산소는 늘 4개이지만, 이웃과 나눠 쓰는 산소는 반 개씩만 셉니다. 그래서 나눠 쓸수록 규소 하나당 산소 수가 줄어듭니다.">사면체마다 산소가 4개이니 늘 4로 그대로다</button><button class="pv-o" data-ok>줄어든다</button><p class="pv-a">나눠 쓰는 산소는 두 사면체가 반씩 가지므로, 많이 나눠 쓸수록 규소 1개당 산소 수가 4에서 점점 줄어듭니다. 나눠 쓰는 방식에 따라 독립형·사슬형·판상형·망상형 같은 <b>규산염 광물의 구조</b>가 갈립니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-tet" width="900" height="372"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">이웃과 나눠 쓰는 산소 수<span class="val" id="c-share-val">0개</span></div>
+                <input type="range" id="c-share" min="0" max="4" step="1" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="c-tet-info"></div>
+          </div>
+          <div class="mission" id="m3-2"><span class="m-tag">미션</span>세 가지 구조를 찾아내세요.<ul><li id="m3-2a">규소 : 산소 = <b>1 : 3</b> 인 구조 찾기</li><li id="m3-2b">산소를 <b>모두</b> 나눠 써서 1 : 2가 되는 구조 찾기</li><li id="m3-2c">한 방향으로 <b>얇게 벗겨지는</b> 구조 찾기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="탄소 조립대 — 사슬과 고리">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">민주</span>“생명체 쪽으로 넘어갑니다. 탄소도 규소처럼 결합을 네 개 만들 수 있는데, 탄소끼리 서로 이어 붙는 힘이 훨씬 셉니다. 그래서 사슬도 되고 고리도 됩니다. 탄소 수를 바꿔 가며 <b>분자식과 끓는점</b>이 어떻게 달라지는지 보세요.”</div></div>
+          <div class="pv" data-key="p3-3" data-form="6"><p class="pv-q">사슬형 탄화수소에서 탄소 수를 늘리면 끓는점은 어떻게 변할까요?</p><button class="pv-o" data-ok>높아진다</button><button class="pv-o" data-why="분자가 커지면 성질이 약해질 것 같지만, 실제로는 분자가 클수록 분자 사이에 당기는 힘이 커져 떼어 내는 데 더 높은 온도가 필요합니다.">낮아진다</button><button class="pv-o" data-why="메테인·뷰테인 같은 연료 가스를 떠올리기 쉽지만, 탄소 수가 많아지면 휘발유 성분처럼 실온에서 액체인 탄화수소도 있습니다.">탄소 수와 상관없이 탄화수소는 모두 실온에서 기체다</button><p class="pv-a">탄소 수가 많을수록 분자 사이의 힘이 커져 <b>끓는점이 높아집니다</b>. 그래서 탄소 수가 적은 분자는 실온에서 기체이고, 탄소 수가 늘면 액체가 됩니다(훨씬 많아지면 양초의 파라핀처럼 고체도 됩니다). 탄소를 잇는 방식(사슬·고리)도 분자식과 성질을 바꿉니다.</p></div>
+          <div class="stage-card">
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">뼈대 모양</div>
+                <div class="seg" id="c-shape">
+                  <button class="on" data-k="chain">사슬형</button>
+                  <button data-k="ring">고리형</button>
+                </div>
+              </div>
+            </div>
+            <div class="canvas-wrap studio" data-kind="text"><canvas id="c-carb" width="900" height="360"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">탄소 개수<span class="val" id="c-n-val">1개</span></div>
+                <input type="range" id="c-n" min="1" max="10" step="1" value="1">
+              </div>
+            </div>
+            <div class="info-card" id="c-carb-info"></div>
+          </div>
+          <div class="mission" id="m3-3"><span class="m-tag">미션</span>세 가지를 확인하세요.<ul><li id="m3-3a">실온(25 ℃)에서 <b>액체</b>가 되는 가장 작은 사슬형 탄화수소 찾기</li><li id="m3-3b">탄소 8개 사슬형의 분자식이 <b>C₈H₁₈</b> 인 것 확인하기</li><li id="m3-3c">고리형은 같은 탄소 수에서 수소가 <b>2개 적다</b>는 것 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="단위체 계산실 — 다양성은 어디서 오나">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">민주</span>“단백질의 단위체는 <b>아미노산 20종</b>, 핵산의 단위체는 <b>염기 4종</b>의 뉴클레오타이드입니다. 종류가 이것뿐인데 생명체는 왜 이렇게 다양할까요? 몇 개를 이어 붙일지 정해 보면 답이 나옵니다.”</div></div>
+          <div class="stage-card">
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">무엇을 이어 붙일까</div>
+                <div class="seg" id="c-bio">
+                  <button class="on" data-b="pro">아미노산 20종 → 단백질</button>
+                  <button data-b="dna">뉴클레오타이드 4종 → DNA</button>
+                </div>
+              </div>
+            </div>
+            <div class="canvas-wrap studio" data-kind="calc"><canvas id="c-poly" width="900" height="380"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">이어 붙인 단위체 수<span class="val" id="c-len-val">2개</span></div>
+                <input type="range" id="c-len" min="2" max="26" step="1" value="2">
+              </div>
+            </div>
+            <div class="info-card" id="c-poly-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="s3-sort"></div></div>
+          <div class="mission" id="m3-4"><span class="m-tag">미션</span><ul><li id="m3-4a">아미노산으로 <b>1조 가지</b>(10¹²)를 넘기는 데 필요한 <b>가장 적은</b> 개수 찾기</li><li id="m3-4b">뉴클레오타이드로 같은 1조 가지를 넘기는 <b>가장 적은</b> 개수 찾기</li><li id="m3-4c">물질 일곱 개를 단위체별로 나누기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 사건 해결">
+          <div class="ending">
+            <h4>🪨 부품이 아니라 ‘이어 붙이는 방식’이 물질을 정한다</h4>
+            <p>규산염 사면체(SiO₄)는 꼭짓점의 산소를 이웃과 나눠 쓰면서 이어집니다. 하나도 나눠 쓰지 않으면 <b>독립형</b>(감람석, Si : O = 1 : 4), 두 개를 나눠 쓰면 <b>사슬형</b>(휘석, 1 : 3), 세 개면 <b>판상</b>(운모, 1 : 2.5), 네 개를 모두 나눠 쓰면 <b>망상</b>(석영·장석, 1 : 2)이 됩니다. 운모가 한 방향으로만 얇게 벗겨지는 것은 판과 판 사이의 결합이 약하기 때문이고, 석영이 단단한 것은 모든 방향으로 공유 결합이 이어져 약한 면이 없기 때문입니다. 부품은 하나인데 <b>연결 방식</b>이 광물을 갈랐습니다.</p>
+            <p>생명체도 똑같은 규칙으로 지어졌습니다. 탄소는 결합을 네 개 만들 수 있고 탄소끼리 튼튼히 이어져 사슬·가지·고리를 자유롭게 만듭니다. 그 위에 생명체는 단위체를 이어 붙여 큰 분자를 만듭니다. <b>아미노산</b> 20종이 이어지면 <b>단백질</b>, <b>뉴클레오타이드</b> 4종이 이어지면 <b>핵산(<span data-view="mol:1BNA|DNA 이중 나선">DNA</span>·RNA)</b>입니다.</p>
+            <p>종류가 20가지, 4가지뿐인데 다양성이 나오는 까닭은 <b>순서</b> 때문입니다. 아미노산을 10개만 이어 붙여도 20¹⁰ ≈ <b>10조 가지</b>, 염기를 20개 이어 붙이면 4²⁰ ≈ <b>1조 가지</b>가 됩니다. 사람의 단백질은 보통 아미노산 수백 개로 되어 있으니, 가능한 경우의 수는 사실상 끝이 없습니다. 지각도 생명체도 <b>적은 종류의 단위체를 여러 방식으로 잇는다</b>는 같은 설계도를 씁니다.</p>
+            <div class="vs" id="e3-vs"></div>
+            <span class="stamp">사건 파일 ③ 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 사면체 조립대는 나눠 쓰는 산소 수를 0~4의 정수로만 다루었지만, 실제 각섬석은 사슬 두 줄이 붙은 <b>복사슬</b>이라 사면체마다 나눠 쓰는 산소 수가 2와 3이 섞여 평균 2.5 입니다(Si₄O₁₁). 또 실제 광물에는 규소 자리에 알루미늄이 들어가기도 하고, 음전하를 맞추기 위해 철·마그네슘·칼슘 같은 양이온이 사이에 들어갑니다. 끓는점 값은 실제 <b>n-알케인</b>과 <b>사이클로알케인</b>의 1기압 측정값이며, 가지 달린 이성질체는 끓는점이 더 낮습니다. 서열 가짓수 계산은 20ⁿ, 4ⁿ으로 <b>모든 순서가 똑같이 가능하다</b>고 본 값이고, 실제로는 만들어져도 제 구실을 못 하는 서열이 훨씬 많습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wk3"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 사면체가 나눠 쓰는 산소 수를 0~4의 정수로만 다룹니다. <b>실제로는</b> 각섬석처럼 사슬 두 줄이 붙어 나눠 쓰는 산소 수가 2와 3이 섞인 구조도 있고, 규소 자리에 알루미늄이 들어가거나 철·마그네슘·칼슘 같은 양이온이 사이에 끼어 전하를 맞춥니다.</li>
+      <li><b>모형에서는</b> 탄소 사슬을 한 평면 위의 고른 지그재그로 그렸습니다. <b>실제로는</b> 탄소와 탄소 사이의 단일 결합을 축으로 돌 수 있어서, 사슬이 여러 모양으로 구부러지며 계속 모양을 바꿉니다.</li>
+      <li><b>모형에서는</b> 탄소가 한 줄로 이어진 사슬과 고리만 다룹니다. <b>실제로는</b> 같은 분자식이라도 가지가 달린 이성질체가 있고, 가지가 달리면 끓는점이 더 낮아집니다.</li>
+      <li><b>모형에서는</b> 단위체를 늘어놓는 모든 순서가 똑같이 가능하다고 보고 20ⁿ, 4ⁿ으로 가짓수를 셉니다. <b>실제로는</b> 만들어져도 제대로 접히거나 기능하지 못하는 서열이 훨씬 많고, 단백질은 서열이 정하는 입체 모양에 따라 하는 일이 달라집니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 끓는점은 n-알케인과 사이클로알케인의 1기압 측정값(교과서·참고서 수록값)이고, 지각의 질량비(산소 46.6%, 규소 27.7%)도 교과서 수록값입니다. 그 밖의 그림 수치는 수업용으로 정한 값입니다. 바탕: 2022 개정 교육과정 통합과학1 교과서.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-03.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-03.html">개념정리 학습지</a>(<a href="sheet-03.html?key=1">정답</a>) · <a href="form-03.html">형성평가</a>(<a href="form-03.html?key=1">정답</a> · <a href="form-03.html?show=1">칠판에 띄우기</a>)</p>
+    </section>
+
+    <!-- =====================================================================
+         04 물질의 전기적 성질 — 이야기 「거꾸로 가는 물질」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="3" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 물질의 전기적 성질 · 이야기 한 편</div>
+        <h2 class="display">거꾸로 가는 물질</h2>
+        <p>금속은 뜨거워지면 전기가 덜 통합니다. 그런데 어떤 물질은 뜨거워질수록 더 잘 통합니다. 그리고 그 물질에 불순물을 <b>일부러</b> 넣으면 전기가 수백만 배 잘 통합니다. 세상을 바꾼 이 거꾸로 가는 물질의 정체를 밝힙니다.</p>
+        <span class="std-chip">10통과1-02-06</span><div class="std-note"><b>[10통과1-02-06]</b> 지구를 구성하는 물질을 전기적 성질에 따라 구분할 수 있고, 물질의 전기적 성질을 응용하여 일상생활과 첨단기술에서 다양한 소재로 활용됨을 인식한다.</div><div class="terms"><b>도체</b><b>반도체</b><b>절연체</b><b>불순물 반도체</b><b>다이오드</b></div>
+      </div>
+
+      <div class="episode" id="ep4">
+        <section class="scene" data-title="1947년 12월, 저마늄 조각">
+          <div class="story narr"><div class="who">💡</div><div class="say"><span class="name">이야기</span>1947년 12월, 미국 벨 연구소. <span data-view="who:존 바딘">바딘</span>과 <span data-view="who:월터 하우저 브래튼">브래튼</span>은 <b>저마늄</b> 조각에 금을 입힌 얇은 조각 두 개를 아주 가까이 붙여 놓고 전압을 걸었습니다. 한쪽에 넣은 작은 신호가 다른 쪽에서 <b>크게 증폭되어</b> 나왔습니다. 첫 번째 트랜지스터였습니다. 이 저마늄은, 바로 78년 전에 <span data-view="who:드미트리 멘델레예프">멘델레예프</span>가 비워 두었던 그 칸의 원소였습니다. 지금 여러분의 스마트폰 안에는 이 장치의 자손이 <b>수백억 개</b> 들어 있습니다.</div></div>
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">소재 연구실 하준</span>“조사관님, 저마늄과 규소는 구리처럼 전기가 잘 통하지도, 유리처럼 안 통하지도 않습니다. 애매한 물질이죠. 그런데 바로 그 애매함이 쓸모였습니다. 첫 질문 드릴게요.”</div></div>
+          <figure class="hero-art"><img src="img/first-transistor.webp" alt="나무 실험대 위 금속 받침에 회색 저마늄 덩어리가 놓여 있고, 그 위를 투명한 삼각 쐐기가 거꾸로 누르고 있다. 쐐기 끝을 감싼 금박이 두 갈래로 저마늄에 닿아 있고 용수철이 쐐기를 눌러 준다. 구리 전선이 옆의 오실로스코프와 계기, 진공관, 전지 상자로 이어지고, 오실로스코프 화면에는 작은 물결 다음에 큰 물결이 보인다." width="900" height="900" loading="lazy"><figcaption><b>1947년의 첫 트랜지스터는 저마늄 위 금박 두 점이었습니다</b> 플라스틱 쐐기 끝에 감은 금박을 가운데만 갈라, 아주 가까운 두 점이 저마늄 표면에 닿게 했습니다. 한 점에 넣은 약한 신호가 다른 점에서 크게 키워져 나왔습니다. 반도체의 전기적 성질이 쓸모가 되는 순간이었습니다. <span class="art-note">⚠ 장치 크기와 배선은 보기 쉽게 다시 꾸민 상상도입니다.</span></figcaption></figure>
+          <div class="case-file"><b class="k">증거물 ①</b> 20 ℃ 비저항 — 구리 <b>1.7×10⁻⁸ Ω·m</b>, 순수한 규소 약 <b>2.3×10³ Ω·m</b>, 석영 유리 <b>10¹⁶ Ω·m</b> 이상 (스물넉 자리 차이) &nbsp;|&nbsp; <b class="k">증거물 ②</b> 구리선은 온도가 오르면 저항이 <b>커진다</b> &nbsp;|&nbsp; <b class="k">증거물 ③</b> 규소에 인을 100만 분의 1 넣으면 전기가 훨씬 잘 통한다</div>
+          <div class="gate loose" id="g4"></div>
+        </section>
+
+        <section class="scene" data-title="띠 간격 실험대">
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">하준</span>“물질 속 전자는 아무 데나 있을 수 없고 <b>띠</b> 안에만 있습니다. 전자로 꽉 찬 아래쪽 띠에서 텅 빈 위쪽 띠로 건너뛰어야 전류가 흐르는데, 그 사이의 틈을 <b>띠 간격</b>이라고 합니다. 틈의 너비와 온도를 바꿔 가며, 건너뛴 전자의 비율이 어떻게 달라지는지 보세요.”</div></div>
+          <div class="pv" data-key="p4-2" data-form="4"><p class="pv-q">반도체를 고른 뒤 온도만 올리면, 전도띠로 건너뛴 전자의 비율과 전기가 통하는 정도는 어떻게 될까요?</p><button class="pv-o" data-why="금속은 온도가 오르면 원자의 진동이 전자의 흐름을 방해해 덜 통합니다. 반도체는 띠 간격을 넘는 전자가 크게 늘어나는 효과가 훨씬 커서 오히려 더 잘 통합니다.">금속처럼 온도가 오르면 덜 통한다</button><button class="pv-o" data-ok>건너뛴 전자가 많아져 더 잘 통한다</button><button class="pv-o" data-why="띠 간격이 같아도 온도가 오르면 열에너지를 얻어 간격을 뛰어넘는 전자가 많아집니다.">띠 간격은 그대로이니 변하지 않는다</button><p class="pv-a">반도체는 온도가 오를수록 띠 간격을 건너뛰는 전자가 늘어 <b>전기가 더 잘 통합니다</b>. 온도가 오르면 덜 통하는 금속(도체)과 반대입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="d-band" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">띠 간격 E<sub>g</sub> (eV)<span class="val" id="d-gap-val">1.1</span></div>
+                <input type="range" id="d-gap" min="0" max="6" step="0.1" value="1.1">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">온도<span class="val" id="d-t-val">300 K</span></div>
+                <input type="range" id="d-t" min="100" max="1000" step="20" value="300">
+              </div>
+              <button type="button" class="btn sm" id="d-band-play">⏸ 전자 멈추기</button>
+            </div>
+            <div class="info-card" id="d-band-info"></div>
+          </div>
+          <div class="mission" id="m4-2"><span class="m-tag">미션</span>세 가지를 모두 만들어 보세요. 하나씩 저장됩니다.<ul><li id="m4-2a">띠 간격을 좁혀 <b>도체</b> 만들기</li><li id="m4-2b">띠 간격을 넓혀 <b>절연체</b> 만들기</li><li id="m4-2c">반도체를 고른 뒤 <b>온도만 올려</b> 건너뛴 전자 비율을 100만 분의 1보다 크게 만들기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="도핑실 — 일부러 넣는 불순물">
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">하준</span>“반도체가 쓸모 있어진 결정적 이유입니다. 규소는 원자가 전자가 4개라 이웃 넷과 결합을 꽉 채웁니다. 여기에 전자가 <b>하나 더 많은</b> 인이나, <b>하나 모자란</b> 붕소를 아주 조금 섞어 보세요. 무슨 일이 생기는지.”</div></div>
+          <div class="stage-card">
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">규소에 무엇을 섞을까</div>
+                <div class="seg" id="d-type">
+                  <button class="on" data-d="pure">순수한 규소</button>
+                  <button data-d="n">인(P) — 원자가 전자 5개</button>
+                  <button data-d="p">붕소(B) — 원자가 전자 3개</button>
+                </div>
+              </div>
+            </div>
+            <div class="canvas-wrap studio"><canvas id="d-dope" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">섞는 양 (1 cm³ 안의 불순물 원자 수)<span class="val" id="d-dop-val">10¹²개</span></div>
+                <input type="range" id="d-dop" min="12" max="19" step="0.5" value="12">
+              </div>
+              <button type="button" class="btn sm" id="d-dope-play">⏸ 나르개 멈추기</button>
+            </div>
+            <div class="info-card" id="d-dope-info"></div>
+          </div>
+          <div class="mission" id="m4-3"><span class="m-tag">미션</span>세 가지를 모두 확인하세요.<ul><li id="m4-3a">인을 섞어 전기가 <b>100만 배</b> 넘게 잘 통하게 만들기</li><li id="m4-3b">붕소를 섞어 <b>양공</b>이 전하를 나르는 물질(p형) 만들기</li><li id="m4-3c">순수한 규소에서는 나르개가 <b>고유 전자뿐</b>인 것 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="다이오드 시험대 — 한쪽으로만">
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">하준</span>“n형과 p형을 맞붙이면 <b>다이오드</b>가 됩니다. 전압의 방향을 바꿔 가며 전류가 얼마나 흐르는지 재 보세요. 이 한 가지 성질이 오늘날 모든 전자 기기의 바탕입니다.”</div></div>
+          <div class="pv" data-key="p4-4" data-form="7"><p class="pv-q">다이오드에 거는 전압의 방향을 반대(역방향)로 바꾸면 전류는 어떻게 될까요?</p><button class="pv-o" data-why="전선이나 저항은 방향과 상관없이 같은 크기로 흐르지만, 다이오드는 p형과 n형 반도체를 붙여 만든 것이라 방향에 따라 다르게 행동합니다.">방향만 바뀌고 같은 크기로 흐른다</button><button class="pv-o" data-why="역방향에서는 양공과 전자가 접합면에서 서로 멀어져 가운데에 나르개가 없는 층이 넓어집니다. 그래서 전류가 거의 흐르지 않습니다.">양공과 전자가 접합면에 더 많이 모여 더 크게 흐른다</button><button class="pv-o" data-ok>거의 흐르지 않는다</button><p class="pv-a">다이오드는 p형에 (+), n형에 (−)를 거는 <b>순방향</b>에서만 전류가 잘 흐르고, <b>역방향</b>에서는 거의 흐르지 않습니다. 이 성질로 교류를 한 방향 전류로 바꿉니다(<b>정류</b>).</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="d-diode" width="900" height="400"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">걸어 준 전압<span class="val" id="d-v-val">0.00 V</span></div>
+                <input type="range" id="d-v" min="-2" max="1" step="0.05" value="0">
+              </div>
+              <button type="button" class="btn sm" id="d-diode-play">⏸ 나르개 멈추기</button>
+            </div>
+            <div class="info-card" id="d-diode-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="s4-sort"></div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="s4-q"></div></div>
+          <div class="mission" id="m4-4"><span class="m-tag">미션</span>네 가지를 모두 끝내세요.<ul><li id="m4-4a">순방향으로 전압을 걸어 전류를 <b>1 mA 이상</b> 흘리기</li><li id="m4-4b">역방향에서는 전류가 <b>거의 흐르지 않는</b> 것 확인하기</li><li id="m4-4c">물질 아홉 개를 전기적 성질에 따라 나누기</li><li id="m4-4d">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 사건 해결">
+          <div class="ending">
+            <h4>💡 애매한 물질이라서 쓸모가 있었다</h4>
+            <p>전자는 물질 속에서 <b>띠</b> 안에만 있을 수 있습니다. 전자로 채워진 띠와 비어 있는 띠가 겹치거나 틈이 거의 없으면 <b>도체</b>(구리·은·철), 틈이 아주 넓어 상온에서는 아무도 건너뛰지 못하면 <b>절연체</b>(유리·고무·다이아몬드), 틈이 어중간하면 <b>반도체</b>(규소 1.12 eV, 저마늄 0.67 eV)입니다. 건너뛰는 전자의 비율은 온도에 따라 지수 함수로 늘어나므로, 반도체는 뜨거워질수록 전기가 <b>더 잘</b> 통합니다. 금속이 뜨거워질수록 저항이 커지는 것과 정반대입니다.</p>
+            <p>여기에 불순물을 일부러 넣으면(도핑) 성질을 마음대로 고를 수 있습니다. 원자가 전자가 5개인 <b>인</b>을 넣으면 남는 전자가 나르개가 되어 <b>n형</b>, 3개인 <b>붕소</b>를 넣으면 빈자리(양공)가 나르개가 되어 <b>p형</b>이 됩니다. 100만 분의 1 정도만 넣어도 전도도가 수백만 배 뜁니다. 둘을 맞붙인 <b>다이오드</b>는 순방향으로는 전류를 흘리고 역방향으로는 막아, 전류의 방향을 고르는 문이 됩니다. 발광 다이오드(LED), 태양 전지, 트랜지스터가 모두 여기서 나왔습니다.</p>
+            <p>전기적 성질을 다루는 기술은 지금도 자라고 있습니다. 특정 온도 아래에서 저항이 정확히 <b>0</b>이 되는 <b>초전도체</b>는 자기 공명 영상 장치(MRI)의 강한 전자석에 쓰이고, 탄소 원자가 육각형으로 한 겹만 깔린 <b>그래핀</b>은 전기가 아주 잘 통하면서도 얇고 휘어져 차세대 소재로 연구되고 있습니다. 물질의 전기적 성질을 <b>구분하는 것</b>에서 <b>설계하는 것</b>으로 넘어온 것입니다.</p>
+            <div class="vs" id="e4-vs"></div>
+            <span class="stamp">사건 파일 ④ 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 이 화면의 ‘건너뛴 전자 비율’은 exp(−E<sub>g</sub>/2k<sub>B</sub>T) 하나만 쓴 <b>정성적인 어림</b>입니다. 실제 고유 캐리어 농도에는 온도의 3/2 제곱에 비례하는 항이 함께 들어가고, 띠 간격 자체도 온도에 따라 조금 줄어듭니다. 다이오드 곡선은 이상적인 <span data-view="law:쇼클리 다이오드 방정식">쇼클리 식</span>(I = I₀(e<sup>V/V<sub>T</sub></sup> − 1), I₀ = 10⁻¹² A, V<sub>T</sub> = 0.026 V)이며, 실제 다이오드에는 직렬 저항과 항복 전압이 있어 역방향 전압이 아주 커지면 갑자기 전류가 흐릅니다. 도체·반도체·절연체를 띠 간격 0.3 eV와 3.0 eV로 자른 것도 <b>교과서용 어림선</b>이며, 실제로는 매끄럽게 이어집니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wk4"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 띠를 건너뛴 전자의 비율을 ‘exp(−Eg ÷ 2kT)’ 한 식으로만 셉니다. <b>실제로는</b> 온도에 따라 달라지는 다른 항도 함께 들어가고, 띠 간격 자체도 온도가 오르면 조금 줄어듭니다.</li>
+      <li><b>모형에서는</b> 띠 간격 0.3 eV와 3.0 eV를 기준으로 도체·반도체·절연체를 나눕니다. <b>실제로는</b> 이 경계가 교과서용 어림선이어서, 질화 갈륨(약 3.4 eV)처럼 띠 간격이 3 eV를 넘는데도 반도체로 쓰는 물질이 있습니다.</li>
+      <li><b>모형에서는</b> 섞어 넣은 불순물 원자 하나가 나르개(전자나 양공)를 하나씩 내놓는다고 둡니다. <b>실제로는</b> 상온에서는 대체로 그렇지만, 온도가 아주 낮으면 나르개가 줄어들고, 불순물을 너무 많이 넣으면 성질이 달라집니다.</li>
+      <li><b>모형에서는</b> 다이오드 전류를 이상적인 식 하나로 그렸습니다. <b>실제로는</b> 다이오드 안의 저항 때문에 순방향 전류가 식보다 덜 늘고, 역방향 전압이 아주 커지면 갑자기 큰 전류가 흐르는 항복이 일어납니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 비저항(구리 1.7×10⁻⁸ Ω·m, 순수한 규소 약 2.3×10³ Ω·m)과 띠 간격(규소 1.12 eV, 저마늄 0.67 eV)은 교과서·참고서에 실린 대표값이고, 그 밖의 그림 수치는 수업용으로 정한 값입니다. 바탕: 2022 개정 교육과정 통합과학1 교과서.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-04.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-04.html">개념정리 학습지</a>(<a href="sheet-04.html?key=1">정답</a>) · <a href="form-04.html">형성평가</a>(<a href="form-04.html?key=1">정답</a> · <a href="form-04.html?show=1">칠판에 띄우기</a>)</p>
+    </section>
+
+    <!-- ===================================================================== 05 수준별 문제 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 06 응용 실험실 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 07 정리하기 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 네 사건을 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>네 이야기의 결과가 아래에 모입니다. 네 사건을 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+      <div id="timeline"></div>
+    </section>
+
+    <!-- ===================================================================== 08 우리 반 -->
+    <section class="tab-panel" data-panel="8" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">08 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 해결한 사건과 찾아낸 답을 우리 반에 올리고, 친구들은 어떤 값을 찾았는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+    <!-- ===================================================================== 09 칠판모드 -->
+    <section class="tab-panel" data-panel="9" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">09 · 전자칠판으로 정리하기</div>
+        <h2 class="display">칠판모드</h2>
+        <p>소단원마다 전자칠판용 <b>칠판 강의 화면</b>, 혼자 넘겨 보는 <b>혼자 복습하기</b>, 빈칸 번호가 같은 <b>개념정리 학습지</b>, 10분 동안 확인하는 <b>형성평가</b>를 모았습니다. 칠판에 열리는 빈칸 번호와 학습지 빈칸 번호가 같아, 수업하며 함께 채우거나 수업 끝에 학습지로 확인할 수 있습니다.</p>
+      </div>
+      <div class="info-card" id="board-wrap" style="margin:0 0 16px"><span class="tag">칠판 정리</span>이야기 네 편을 소단원마다 칠판 강의 화면과 개념정리 학습지로 정리하고, 형성평가로 확인합니다.<div class="board-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)"><b>01 원소의 주기성 (원자가 전자 · 주기성 · 이온화 에너지 · 빈칸 예측)</b><div class="btn-row" style="margin-top:8px"><a class="btn" href="board-01.html" target="_blank" rel="noopener" style="text-decoration:none">📺 칠판 강의 화면</a><a class="btn" href="board-01.html?s=1" target="_blank" rel="noopener" style="text-decoration:none">🔁 혼자 복습하기</a><a class="btn" href="sheet-01.html" target="_blank" rel="noopener" style="text-decoration:none">📝 개념정리 학습지</a><a class="btn" href="form-01.html" target="_blank" rel="noopener" style="text-decoration:none">✅ 형성평가</a></div></div><div class="board-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)"><b>02 화학 결합 (옥텟 규칙 · 이온 결합 · 공유 결합 · 전기 전도성)</b><div class="btn-row" style="margin-top:8px"><a class="btn" href="board-02.html" target="_blank" rel="noopener" style="text-decoration:none">📺 칠판 강의 화면</a><a class="btn" href="board-02.html?s=1" target="_blank" rel="noopener" style="text-decoration:none">🔁 혼자 복습하기</a><a class="btn" href="sheet-02.html" target="_blank" rel="noopener" style="text-decoration:none">📝 개념정리 학습지</a><a class="btn" href="form-02.html" target="_blank" rel="noopener" style="text-decoration:none">✅ 형성평가</a></div></div><div class="board-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)"><b>03 지각·생명체의 물질 (규산염 사면체 · 탄소 화합물 · 단위체)</b><div class="btn-row" style="margin-top:8px"><a class="btn" href="board-03.html" target="_blank" rel="noopener" style="text-decoration:none">📺 칠판 강의 화면</a><a class="btn" href="board-03.html?s=1" target="_blank" rel="noopener" style="text-decoration:none">🔁 혼자 복습하기</a><a class="btn" href="sheet-03.html" target="_blank" rel="noopener" style="text-decoration:none">📝 개념정리 학습지</a><a class="btn" href="form-03.html" target="_blank" rel="noopener" style="text-decoration:none">✅ 형성평가</a></div></div><div class="board-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)"><b>04 물질의 전기적 성질 (띠 간격 · 도핑 · 다이오드 · 소재)</b><div class="btn-row" style="margin-top:8px"><a class="btn" href="board-04.html" target="_blank" rel="noopener" style="text-decoration:none">📺 칠판 강의 화면</a><a class="btn" href="board-04.html?s=1" target="_blank" rel="noopener" style="text-decoration:none">🔁 혼자 복습하기</a><a class="btn" href="sheet-04.html" target="_blank" rel="noopener" style="text-decoration:none">📝 개념정리 학습지</a><a class="btn" href="form-04.html" target="_blank" rel="noopener" style="text-decoration:none">✅ 형성평가</a></div></div></div>
+    </section>
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=645d418e"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="episodes.js?v=67fd3926"></script>
+<script src="worked.js?v=ccd5379a"></script>
+<script src="handoff.js?v=58bf0b9e"></script>
+<script src="quiz-items.js?v=a45a2ff6"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=d636683e"></script>
+<script src="../assets/inquiry.js?v=405fc23c"></script>
+<script src="inquiry-items.js?v=d161d939"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="data/elements.js?v=5775ae4c"></script>
+<script src="real-cases.js?v=af3a3b2d"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=b40c6749"></script>
+<script src="try-items.js?v=7702e62b"></script>
+<script src="scale-items.js?v=0297d34d"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

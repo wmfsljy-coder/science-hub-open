@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과학의 역사와 문화 — 인터랙티브 학습 도구</title>
+<link rel="icon" href="../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/hub-icon-192.png">
+<link rel="stylesheet" href="assets/theme.css?v=fdc7cbfc">
+<style>
+  body { display: block; }
+  .hero { padding: 64px 30px 30px; max-width: 1080px; margin: 0 auto; }
+  .hero .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); margin: 10px 0 14px; text-wrap: balance; }
+  .hero p { color: var(--mist); font-size: 15.5px; line-height: 1.7; max-width: 640px; margin: 0; }
+
+  .grid { max-width: 1080px; margin: 30px auto 20px; padding: 0 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .unit-card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; position: relative; overflow: hidden; }
+  .unit-card:hover { border-color: var(--teal-dim); transform: translateY(-2px); }
+  .unit-card .chapter { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 700; margin-bottom: 6px; }
+  .unit-card h3 { font-size: 20px; margin: 0 0 8px; }
+  .unit-card p { color: var(--mist); font-size: 13px; line-height: 1.6; margin: 0 0 14px; min-height: 60px; }
+  .unit-card .topics { display: flex; flex-wrap: wrap; gap: 6px; }
+  .unit-card .topics span { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--mist); }
+  .unit-card .go { position: absolute; top: 24px; right: 24px; color: var(--mist); font-size: 18px; }
+  .unit-card .count { position: absolute; bottom: 22px; right: 22px; font-size: 11px; color: var(--teal); font-weight: 700; }
+
+  .part-label { max-width: 1080px; margin: 0 auto; padding: 30px 30px 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); font-weight: 700; }
+  .tips { max-width: 1080px; margin: 16px auto 70px; padding: 0 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .tip-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .tip-card .num { font-family: Georgia, serif; font-size: 22px; color: var(--teal); font-weight: 700; }
+  .tip-card h4 { font-size: 14px; margin: 6px 0 4px; }
+  .tip-card p { font-size: 12.5px; color: var(--mist); line-height: 1.6; margin: 0; }
+  .back-link { max-width: 1080px; margin: 20px auto 0; padding: 0 30px; }
+  .back-link a { color: var(--mist); font-size: 12px; text-decoration: none; }
+  .back-link a:hover { color: var(--teal); }
+
+  .qr-note { margin-top: 18px; font-size: 13px; color: var(--mist); line-height: 1.7; }
+  .qr-block { margin-top: 22px; }
+  .qr-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+    border-radius: 10px; padding: 10px 16px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .qr-toggle:hover { border-color: var(--teal-dim); }
+  .qr-toggle .qr-caret { color: var(--mist); transition: transform .15s; display: inline-block; }
+  .qr-toggle.open .qr-caret { transform: rotate(180deg); }
+  .qr-panel {
+    margin-top: 12px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px; display: inline-flex; flex-direction: column;
+    align-items: center; gap: 10px; max-width: 260px;
+  }
+  .qr-panel[hidden] { display: none; }
+  .qr-panel .qr-code { background: #fff; padding: 10px; border-radius: 8px; line-height: 0; }
+  .qr-panel .qr-code svg { display: block; width: 160px; height: 160px; }
+  .qr-panel .qr-url { color: var(--mist); font-size: 11.5px; word-break: break-all; margin: 0; text-align: center; }
+  .qr-panel .qr-hint { color: var(--mist); font-size: 12px; margin: 0; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="back-link"><a href="../">← 지구과학 웹툴</a></div><script>try{if(localStorage.getItem("sth-teacher")!=="1")document.currentScript.previousElementSibling.remove()}catch(e){document.currentScript.previousElementSibling.remove()}</script>
+
+<div class="hero">
+  <div class="eyebrow">고등학교 과학의 역사와 문화 · 인터랙티브 학습 도구</div>
+  <h1 class="display">과학의 역사와 문화<br>과학사 스테이션</h1>
+  <p>인류 문명의 탄생부터 다가올 미래까지, 과학과 인간 사회가 함께 만들어 온 이야기를 카드·타임라인·비교 화면으로 직접 탐색하는 인터랙티브 학습 도구입니다. 아래에서 학습할 대단원을 선택하세요.</p>
+  <p class="qr-note">📱 학생 입장 QR은 아래 단원 카드의 <b>QR</b> 버튼이나 각 단원의 ‘00 들어가기’ 탭에서 띄웁니다. 학생은 그 단원에만 들어갑니다.</p>
+</div>
+
+<div class="grid">
+  <a class="unit-card" href="1/">
+    <div class="chapter">Ⅰ</div>
+    <h3 class="display">과학과 문명의<br>탄생과 통합</h3>
+    <p>이야기 네 편 — 범람을 예언한 별(문명의 탄생과 과학), 그림자로 잰 지구(고대 그리스의 과학), 지혜의 집에서 경복궁까지(중세의 종교와 과학), 8분의 오차(과학혁명과 과학자의 신념).</p>
+    <div class="topics"><span>4대 문명</span><span>그리스 철학자</span><span>중세 과학</span><span>과학혁명</span><span>천동설·지동설</span></div>
+    <div class="go">→</div>
+    <div class="count">이야기 4편</div>
+  </a>
+  <a class="unit-card" href="2/">
+    <div class="chapter">Ⅱ</div>
+    <h3 class="display">변화하는<br>과학과 세계</h3>
+    <p>이야기 네 편 — 빛이 휘었다(현대 과학과 과학자의 논쟁), 모네의 점, 가우디의 사슬(현대 예술과 과학), 보이지 않는 적과의 싸움(감염병과 과학), 경부선 400 km(교통수단과 과학기술의 빛과 그림자).</p>
+    <div class="topics"><span>연구 윤리</span><span>과학과 예술</span><span>감염병</span><span>교통의 발달</span><span>빛과 그림자</span></div>
+    <div class="go">→</div>
+    <div class="count">이야기 4편</div>
+  </a>
+  <a class="unit-card" href="3/">
+    <div class="chapter">Ⅲ</div>
+    <h3 class="display">과학과<br>인류의 미래</h3>
+    <p>이야기 네 편 — 양자 샴푸의 비밀(과학 문화와 과학 용어), 같은 ‘라’, 다른 소리(과학기술과 음악), 멀미 나는 가상 교실(초연결 사회와 가상현실), 풍력 발전기가 들어온다면(집단적 의사결정).</p>
+    <div class="topics"><span>과학 용어</span><span>시민 과학</span><span>배음과 AI 작곡</span><span>VR·AR</span><span>공론화</span></div>
+    <div class="go">→</div>
+    <div class="count">이야기 4편</div>
+  </a>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="assets/theme.js?v=b2adc505"></script>
+<script src="../assets/course-videos.js" defer></script>
+</body>
+</html>

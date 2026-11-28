@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태양계 행성의 겉보기 운동 — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+<style>
+  .phase-cell canvas { width: 34px !important; height: 34px !important; display: inline-block; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../">← 지구과학</a>
+      <div class="eyebrow">Ⅲ-1 · 태양계 천체</div>
+      <h1 class="display">태양계 행성의 <br>겉보기 운동</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 천구의 방위와 순행·역행</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 이각과 관측 조건</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span> 일식과 월식</button>
+    <button class="tab-btn" data-tab="4"><span class="num">04</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="5"><span class="num">05</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="6"><span class="num">06</span> 정리하기</button>
+    <button class="tab-btn" data-tab="7"><span class="num">07</span> 우리 반</button>
+  </nav>
+
+  <main>
+
+    <!-- =====================================================================
+         01 천구의 방위 · 순행과 역행 · 주전원 — 이야기 「거꾸로 가는 별」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 천구의 방위와 순행·역행 · 이야기 한 편</div>
+        <h2 class="display">거꾸로 가는 별</h2>
+        <p>천문 동아리가 한 해 가까이 같은 시각, 같은 하늘을 찍었습니다. <span data-view="star:Mars" data-ask="오늘 밤 화성은 저녁·한밤·새벽 가운데 언제 볼 수 있을까?">화성만</span> 별들 사이에서 가던 길을 되돌아왔습니다. 그런데 그 기록의 첫 줄에 이미 실수가 하나 숨어 있습니다.</p>
+        <span class="std-chip">12지구03-01</span><div class="std-note"><b>[12지구03-01]</b> 태양-지구-달 시스템에서의 식 현상을 이해하고 모형을 이용하여 태양계 행성의 겉보기 운동을 설명할 수 있다.</div><div class="terms"><b>천구</b><b>일주 운동</b><b>순행</b><b>역행</b><b>유</b><b>주전원</b></div>
+      </div>
+
+      <div class="episode" id="epA">
+        <section class="scene" data-title="관측 일지의 모순">
+          <div class="story narr"><div class="who">🔭</div><div class="say"><span class="name">이야기</span>천문 동아리 ‘남중’은 2024년 8월부터 매주 같은 시각에 남쪽 하늘을 찍었습니다. 배경 별자리는 그대로인데 <b>화성</b>만 사진마다 조금씩 자리를 옮깁니다. 그러다 겨울이 되자 화성이 <b>가던 길을 되돌아오기</b> 시작했습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">동아리 1학년</span>“선배님, 일지에 이렇게 적었어요. ‘12월 사진에서 화성이 별자리에 대해 <b>오른쪽</b>으로 옮겨 갔다. 그러므로 화성은 <b>동쪽</b>으로 갔다.’ 지도에서도 오른쪽이 동쪽이잖아요.”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“잠깐. 그 한 줄이 이 일지 전체를 뒤집을 수 있어요. 우리는 <b>남쪽 하늘</b>을 찍었죠? 그러면 먼저 하늘에서 동쪽이 어느 쪽인지부터 정하고 가야 합니다. 고르고 시작합시다.”</div></div>
+          <div class="case-file"><b class="k">일지에 적힌 것</b> 관측 기간 2024년 8월 ~ 2025년 여름 &nbsp;|&nbsp; 같은 시각, 같은 남쪽 하늘 &nbsp;|&nbsp; 배경 별자리는 그대로 &nbsp;|&nbsp; 화성만 자리를 옮김 &nbsp;|&nbsp; 12월~2월에 되돌아옴 &nbsp;|&nbsp; 같은 기간 <span data-view="star:Venus" data-ask="금성은 왜 한밤중에는 볼 수 없을까? 오늘은 저녁 하늘일까, 새벽 하늘일까?">금성도</span> 한 번 되돌아옴 (그런데 금성은 해 질 무렵에만 보임)</div>
+          <figure class="hero-art"><img src="img/retro-loop.webp" alt="학교 옥상을 블록처럼 잘라 낸 모형. 학생 두 명이 망원경을 남쪽 하늘로 향하고, 그 뒤에 세운 어두운 유리판 하늘에 붉은 점(화성)이 일주일 간격으로 찍혀 황도를 따라 이어지다가 한 번 고리를 그리며 되돌아간 뒤 다시 원래 방향으로 나아간다." width="900" height="900" loading="lazy"><figcaption><b>같은 시각, 같은 하늘을 매주 찍으면 화성이 고리를 그립니다</b> 배경 별자리는 그대로인데 화성만 조금씩 자리를 옮기다가, 어느 날부터 가던 길을 거슬러 올라가고 다시 돌아섭니다. 이 고리가 언제, 왜 생기는지가 이 이야기의 수수께끼입니다. <span class="art-note">⚠ 점의 간격과 고리의 크기는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="gate loose" id="a-gate"></div>
+        </section>
+
+        <section class="scene" data-title="하늘에 동서를 붙인다">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“하늘의 동서를 정하는 방법은 하나뿐입니다. <b>별이 실제로 어느 쪽에서 떠서 어느 쪽으로 지는지</b> 보는 것이죠. 지구가 서에서 동으로 자전하니까 천체는 <b>동쪽에서 떠서 서쪽으로</b> 집니다. 이건 바뀌지 않아요.”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“아래 화면은 남쪽을 바라본 하늘입니다. <b>천구 적도 위의 별</b> 하나를 놓았어요. 관측 시각과 그 별이 남중하는 시각을 움직이면, 별의 고도와 방위를 계산해 줍니다. 별을 지평선까지 데려가 보세요.”</div></div>
+          <div class="pv" data-key="p1-2"><p class="pv-q">남쪽 하늘을 바라보는 이 화면에서, 시각이 흐르면 별은 어느 쪽에서 떠서 어느 쪽으로 질까요?</p><button class="pv-o" data-why="북쪽이 위인 지도처럼 오른쪽을 동쪽으로 여기기 쉽지만, 남쪽을 바라보고 서면 왼손 쪽이 동쪽입니다.">오른쪽(동쪽)에서 떠서 왼쪽(서쪽)으로 진다</button><button class="pv-o" data-why="지구가 서에서 동으로 자전하기 때문에, 지구 위에 있는 우리에게는 하늘이 반대 방향, 곧 동에서 서로 도는 것처럼 보입니다.">오른쪽(서쪽)에서 떠서 왼쪽(동쪽)으로 간다 — 지구가 서→동으로 도니까</button><button class="pv-o" data-ok>왼쪽에서 떠서 오른쪽으로 진다</button><p class="pv-a">천체는 늘 <b>동쪽에서 떠서 서쪽으로</b> 집니다(일주 운동). 남쪽 하늘을 볼 때는 <b>왼쪽이 동쪽</b>, 오른쪽이 서쪽입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-c-sky" width="900" height="430"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">지금 시각<span class="val" id="a-time-val">21시 00분</span></div>
+                <input type="range" id="a-time" min="18" max="30" step="0.25" value="21">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">이 별이 남중하는 시각<span class="val" id="a-tran-val">22시 00분</span></div>
+                <input type="range" id="a-tran" min="18" max="30" step="0.25" value="22">
+              </div>
+              <div class="ctrl-group" style="flex:0 0 auto;min-width:0">
+                <div class="ctrl-label">화면에 이름표 붙이기</div>
+                <div class="toggle-row">
+                  <button type="button" class="chip" id="a-east-left">왼쪽이 동쪽</button>
+                  <button type="button" class="chip" id="a-east-right">오른쪽이 동쪽</button>
+                </div>
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--brand)"></span><span class="txt" id="a-sky-read">시간각: —</span></div>
+            </div>
+            <div class="info-card" id="a-sky-info"></div>
+          </div>
+          <div class="mission" id="m-a2"><span class="m-tag">미션</span>별을 지평선까지 데려가면 하늘의 동서가 저절로 드러납니다.<ul>
+            <li id="m-a2a">별이 <b>지평선에서 막 떠오르는</b> 순간 만들기 (시간각 −6시간)</li>
+            <li id="m-a2b">별이 <b>남중</b>하는 순간 만들기 (시간각 0)</li>
+            <li id="m-a2c">별이 <b>지평선으로 막 지는</b> 순간 만들기 (시간각 +6시간)</li>
+            <li id="m-a2d">떠오른 쪽에 <b>올바른 이름표</b> 붙이기</li>
+          </ul></div>
+          <div class="miscon">
+            <span class="tag">오개념 지도</span><br><b>남쪽 하늘을 볼 때는 왼쪽이 동쪽이다</b><br>북쪽을 위로 둔 지도에 익숙하면 오른쪽을 동쪽이라고 여기기 쉽습니다. 그런데 우리나라처럼 북반구 중위도에서는 천체의 움직임을 대개 <b>남쪽 하늘을 바라보며</b> 관찰하므로, 이때는 <b>왼쪽이 동쪽, 오른쪽이 서쪽</b>입니다.<cite>참고: 지구과학 교사용 교과서 오개념 지도 · 문장은 새로 씀</cite>
+          </div>
+        </section>
+
+        <section class="scene" data-title="여덟 달을 이어 붙인다">
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">동아리 1학년</span>“그럼 제 일지는 거꾸로 적힌 거네요. 화성은 동쪽이 아니라 <b>서쪽</b>으로 간 겁니다. 그런데 화성이 왜 갑자기 뒤로 가죠? 브레이크를 밟기라도 하나요?”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“아래 화면은 위가 <b>천구</b>(배경별과 황도), 아래가 <b>공전 궤도면</b>입니다. 날짜를 밀면 지구에서 행성으로 그은 <b>시선</b>이 천구에 자취를 남깁니다. 파란 자취는 순행(서→동), 붉은 자취는 역행(동→서), 노란 동그라미는 방향이 바뀌는 순간인 <b>유</b>입니다.”</div></div>
+          <div class="pv" data-key="p1-3"><p class="pv-q">하늘에서 화성이 거꾸로(동→서) 가는 동안, 공전 궤도면에서 실제 화성은 어떻게 움직일까요?</p><button class="pv-o" data-why="하늘에서 뒤로 가니 실제로도 뒤로 간다고 생각하기 쉽지만, 궤도면에서 화성이 방향을 바꾼 횟수는 0입니다. 되돌아가는 것은 지구에서 본 시선의 방향입니다.">잠시 멈췄다가 실제로 뒤로 돈다</button><button class="pv-o" data-ok>늘 같은 방향으로 공전한다</button><button class="pv-o" data-why="실제로는 바깥쪽을 도는 화성이 지구보다 느립니다. 안쪽에서 더 빨리 도는 지구가 화성을 앞지릅니다.">공전 방향은 같지만, 화성이 지구보다 빨라져 앞질러 간다</button><p class="pv-a">화성은 늘 같은 방향으로 공전합니다. 안쪽에서 더 빨리 도는 지구가 화성을 앞지르는 동안 시선의 방향이 되돌아가서, 하늘에서는 화성이 거꾸로 가는 <b>역행</b>이 보입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio">
+              <div class="badge-row"><span class="badge" id="a-date">—</span><span class="badge" id="a-state">—</span></div>
+              <canvas id="a-c-retro" width="900" height="640"></canvas>
+            </div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">2024-08-01 로부터<span class="val" id="a-day-val">0일</span></div>
+                <input type="range" id="a-day" min="0" max="760" step="2" value="0">
+              </div>
+              <div class="ctrl-group" style="flex:0 0 auto;min-width:0">
+                <div class="ctrl-label">따라갈 행성</div>
+                <div class="seg" id="a-planet">
+                  <button type="button" class="on" data-p="화성">화성</button>
+                  <button type="button" data-p="금성">금성</button>
+                  <button type="button" data-p="목성">목성</button>
+                </div>
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--coral)"></span><span class="txt" id="a-retro-read">겉보기 운동: —</span></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-box"><div class="lbl">궤도면에서 행성이 방향을 바꾼 횟수</div><div class="num" id="a-orbflip">0</div></div>
+              <div class="stat-box"><div class="lbl">하늘에서 방향이 바뀐 횟수 (유)</div><div class="num" id="a-skyflip">0</div></div>
+              <div class="stat-box"><div class="lbl">지금 겉보기 운동</div><div class="num" id="a-mode">—</div></div>
+              <div class="stat-box"><div class="lbl">이각</div><div class="num" id="a-elong">—</div></div>
+            </div>
+            <div class="legend-row">
+              <span><span class="sw" style="background:var(--brand)"></span>순행 (서→동)</span>
+              <span><span class="sw" style="background:var(--coral)"></span>역행 (동→서)</span>
+              <span><span class="sw" style="background:var(--amber)"></span>유 (방향이 바뀌는 순간)</span>
+              <span><span class="sw" style="background:var(--mist)"></span>시선</span>
+            </div>
+            <div class="info-card" id="a-retro-info"></div>
+          </div>
+          <div class="mission" id="m-a3"><span class="m-tag">미션</span>외행성과 내행성은 <b>역행하는 자리</b>가 다릅니다.<ul>
+            <li id="m-a3a">화성에서 <b>유를 두 번</b> 만들어 역행 구간을 통째로 지나가기</li>
+            <li id="m-a3b">화성이 <b>역행하는 동안</b> 이각이 <b>150° 이상</b>인 날 찾기</li>
+            <li id="m-a3c">금성으로 바꿔 금성에서도 <b>유를 두 번</b> 만들기</li>
+            <li id="m-a3d">금성이 <b>역행하는 날</b>에 서서 이각이 <b>30° 이하</b>임을 확인하기</li>
+          </ul></div>
+          <div class="miscon" id="a-mis" hidden>
+            <span class="tag">확인해 봅시다</span><br>
+            하늘에서 화성이 되돌아가는 동안에도, <b>궤도면에서 화성이 방향을 바꾼 횟수는 0</b>입니다.
+            역행은 행성이 실제로 뒤로 가는 현상이 아니라, <b>지구가 안쪽에서 더 빨리 돌며 행성을 앞질러 갈 때</b>
+            시선의 방향이 되돌아가는 현상입니다.
+            <cite>04번 탭에서 옛사람들이 이 현상을 어떻게 설명했는지 볼 수 있습니다</cite>
+          </div>
+          <p class="foot-note">위 상자는 화성에서 유가 두 번 나타나면 저절로 열립니다. 옛사람들의 설명은 <b>바로 다음 장면</b>에 있습니다.</p>
+        </section>
+
+        <section class="scene" data-title="옛사람의 답 — 주전원">
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">동아리 1학년</span>“지구가 앞지르기 때문이라는 건 알겠어요. 그런데 옛날 사람들은 지구가 가만히 있다고 믿었잖아요. 그럼 역행을 어떻게 설명했어요? 설명을 못 했으니까 틀린 거죠?”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“그게 이 이야기의 반전입니다. <b>설명했습니다.</b> 그것도 아주 잘요. <span data-view="who:클라우디오스 프톨레마이오스">프톨레마이오스</span>는 행성의 궤도 위에 작은 원 하나를 더 얹었어요. 그 작은 원이 <b>주전원</b>입니다. 왼쪽은 태양 중심 모형, 오른쪽은 주전원 모형입니다. 주전원 반지름을 바꿔 가며 두 모형이 가리키는 방향을 맞춰 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-c-epi" width="900" height="580"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">2024-08-01 로부터<span class="val" id="a-epiday-val">0일</span></div>
+                <input type="range" id="a-epiday" min="0" max="760" step="2" value="0">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">주전원 반지름 (지구 궤도 반지름의 몇 배)<span class="val" id="a-epir-val">0.85 배</span></div>
+                <input type="range" id="a-epir" min="0" max="2" step="0.01" value="0.85">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--violet)"></span><span class="txt" id="a-epi-read">두 모형의 최대 차이: —</span></div>
+            </div>
+            <div class="info-card" id="a-epi-info"></div>
+          </div>
+          <div class="mission" id="m-a4"><span class="m-tag">미션</span>주전원 반지름 하나로 두 모형을 포갤 수 있습니다.<ul>
+            <li id="m-a4a">두 모형이 가리키는 방향의 <b>최대 차이를 0.01° 아래로</b> 만들기</li>
+            <li id="m-a4b">날짜를 밀어 <b>유가 두 번</b> 나타나게 하기 (역행 한 번을 통째로 보기)</li>
+            <li id="m-a4c">주전원 반지름을 <b>0.70배 아래로</b> 줄여, 주전원 모형에서 역행이 사라지는 것 확인하기</li>
+          </ul></div>
+          <div class="miscon">
+            <span class="tag">과학 이야기</span><br>프톨레마이오스의 <span data-view="law:천동설">지구 중심설</span>에서는 해와 달, 행성이 모두 지구 둘레를 원을 그리며 돕니다. 행성이 잠시 거꾸로 가는 <b>역행</b>은, 큰 원 궤도 위에서 다시 작은 원(<b>주전원</b>)을 그리며 돈다고 보아 설명했습니다. 이 모형은 <span data-view="commons:Copernican heliocentrism diagram-2.jpg|퍼블릭 도메인|코페르니쿠스 『천구의 회전에 관하여』(1543)의 태양 중심 그림">코페르니쿠스의 태양 중심설</span>이 나오기까지 1400년 가까이 받아들여졌습니다.<cite>참고: 지구과학 교사용 교과서 · 문장은 새로 씀</cite>
+          </div>
+        </section>
+
+        <section class="scene" data-title="결말 — 역행은 추월이다">
+          <div class="ending">
+            <h4>🔭 화성은 한 번도 뒤로 간 적이 없다</h4>
+            <p>일지의 첫 줄부터 고쳐야 했습니다. <b>남쪽 하늘에서는 왼쪽이 동쪽, 오른쪽이 서쪽</b>입니다. 별은 왼쪽(동)에서 떠서 오른쪽(서)으로 지니까요. 그러니 12월 사진에서 화성이 오른쪽으로 옮겨 간 것은 <b>동에서 서로</b>, 곧 <b>역행</b>이었습니다.</p>
+            <p>그리고 궤도면의 계수기는 관측 기간 내내 <b>0</b>을 가리켰습니다. 화성은 단 한 번도 방향을 바꾸지 않았습니다. 안쪽 궤도에서 더 빨리 도는 <b>지구가 화성을 앞지르는 동안</b> 시선의 방향이 되돌아간 것뿐입니다. 그래서 외행성은 <b>충 부근</b>(이각 150° 이상)에서 역행하고, 내행성인 금성은 <b>내합 부근</b>(이각 30° 이하)에서 역행합니다 — 역행하는 자리가 아예 다릅니다.</p>
+            <p>반전은 마지막에 있었습니다. 지구가 돌지 않는다고 믿은 프톨레마이오스도 <b>주전원</b> 하나로 같은 하늘을 그려 냈습니다. 주전원 반지름을 지구 궤도 반지름과 같게 두면 두 모형의 차이는 <b>0.00°</b>입니다. 역행만으로는 두 모형을 가를 수 없었다는 뜻입니다. 승부는 다른 곳에서 났습니다.</p>
+            <div class="vs" id="a-vs"></div>
+            <span class="stamp">사건 파일 ① 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 궤도 계산은 <span data-view="law:케플러 궤도">케플러 궤도</span>(이심률과 궤도 경사까지 넣은 J2000 궤도 요소)로 했고, 섭동은 넣지 않았습니다. 그래서 유가 일어나는 날짜는 실제보다 하루 이틀 어긋날 수 있습니다. 천구 화면의 <b>황위는 보기 쉽게 세로로 확대</b>해 그렸습니다 — 실제 역행 고리는 이보다 훨씬 납작합니다. 일주 운동 화면은 <b>천구 적도 위의 별</b>(적위 0°)을 위도 36.5°에서 본 것으로 계산했으며, 대기에 의한 굴절과 지평선의 장애물은 넣지 않았습니다. 주전원 모형은 원 궤도만 쓰는 프톨레마이오스의 원형이 아니라, <b>이심률까지 살린 채</b> 주전원 반지름만 바꿀 수 있게 만든 것입니다. 실제 프톨레마이오스 체계는 원 궤도만으로 관측을 맞추려고 이심(離心)과 대심(對心) 같은 장치를 계속 덧붙여야 했습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkA"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 행성의 위치를 케플러 궤도(J2000 궤도 요소)로만 계산하고, 행성끼리 서로 끌어당기는 효과(섭동)는 넣지 않았습니다. <b>실제로는</b> 섭동 때문에 궤도가 조금씩 바뀌어, 방향이 바뀌는 날(유)이 계산과 하루 이틀 어긋날 수 있습니다.</li>
+      <li><b>모형에서는</b> 천구 화면에서 황도 위아래(황위) 방향을 보기 쉽게 세로로 늘려 그렸습니다. <b>실제로는</b> 역행하며 그리는 고리는 이보다 훨씬 납작하고, 해마다 모양이 다릅니다.</li>
+      <li><b>모형에서는</b> 일주 운동 화면은 천구 적도 위의 별(적위 0°)을 위도 36.5°에서 본 것으로 계산했고, 대기와 지평선의 장애물은 넣지 않았습니다. <b>실제로는</b> 지평선 가까이에서는 대기가 빛을 굴절시켜 별이 실제보다 조금 높게 보이므로, 계산보다 몇 분 일찍 뜨고 늦게 집니다. 산이나 건물이 있으면 보이는 시각은 더 줄어듭니다.</li>
+      <li><b>모형에서는</b> 주전원 모형은 이심률을 살린 채 주전원 반지름 하나만 바꿀 수 있게 만들었습니다. <b>실제로는</b> 프톨레마이오스 체계는 원만으로 관측을 맞추기 위해 이심원, 대심(등각속도점) 같은 장치를 덧붙여 썼습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 이 소단원의 실제 자료 카드: NASA 제트추진연구소(JPL) Horizons 시스템 — 지구 중심에서 본 화성의 적경·적위·겉보기 등급·거리, 2024-07-01~2025-07-01(5일 간격). 궤도 계산에는 J2000 궤도 요소를 썼습니다. 바탕: 2022 개정 교육과정 지구과학 교과서의 행성의 겉보기 운동, 지구 중심설과 태양 중심설.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 🎮 <a href="game-sky.html">천구 좌표 조준 미션</a></p>
+    </section>
+
+    <!-- =====================================================================
+         02 이각과 관측 — 이야기 「해 지고 나서 한 시간」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 이각과 관측 조건 · 이야기 한 편</div>
+        <h2 class="display">해 지고 나서 한 시간</h2>
+        <p>금성은 밤하늘에서 달 다음으로 밝습니다. 그런데 한밤중에 금성을 본 사람은 아무도 없습니다. 밝기로는 설명이 안 됩니다. 이 제약이 결국 두 우주관의 승부를 갈랐습니다.</p>
+        <span class="std-chip">12지구03-01</span><div class="std-note"><b>[12지구03-01]</b> 태양-지구-달 시스템에서의 식 현상을 이해하고 모형을 이용하여 태양계 행성의 겉보기 운동을 설명할 수 있다.</div><div class="terms"><b>이각</b><b>최대 이각</b><b>내행성</b><b>외행성</b><b>내합·외합</b><b>충</b><b>금성의 위상</b></div>
+      </div>
+
+      <div class="episode" id="epB">
+        <section class="scene" data-title="샛별과 개밥바라기">
+          <div class="story narr"><div class="who">🌆</div><div class="say"><span class="name">이야기</span>같은 동아리, 다음 주. 이번 과제는 ‘<b>하룻밤 동안 한 행성 따라가기</b>’입니다. 금성을 맡은 모둠이 해 진 뒤 서쪽 하늘에서 금성을 찾아 사진을 찍었습니다. 그리고 한밤중에 다시 나가 보았습니다. 금성이 없습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">금성 모둠</span>“구름도 없었어요. 화성 모둠은 자정에도 잘만 찍었다는데요. 금성이 화성보다 훨씬 밝은데 왜 저희만 못 찍죠?”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“밝기 문제가 아닙니다. 옛사람들은 초저녁 서쪽의 금성을 <b>개밥바라기</b>, 새벽 동쪽의 금성을 <b>샛별</b>이라 부르며 다른 별인 줄 알았어요. 그런데 그 둘이 같은 별이고, 한밤중에는 <b>절대로</b> 볼 수 없습니다. 왜 그럴까요?”</div></div>
+          <div class="case-file"><b class="k">모둠의 관측 기록</b> 해 진 직후 서쪽 하늘 — 금성 ○ &nbsp;|&nbsp; 자정 남쪽 하늘 — 금성 ✕, 화성 ○ &nbsp;|&nbsp; 해 뜨기 전 동쪽 하늘 — 금성 ○(다른 날) &nbsp;|&nbsp; 금성이 태양에서 가장 멀리 떨어져 보인 날에도 주먹 다섯 개 남짓</div>
+          <figure class="hero-art"><img src="img/evening-venus.webp" alt="풀밭 언덕을 블록처럼 잘라 낸 모형 위에 유리 하늘 돔이 덮여 있다. 해가 막 진 서쪽 지평선에 주황빛 노을이 남아 있고, 그 바로 위 낮은 곳에 아주 밝은 별 하나(금성)가 떠 있다. 학생 세 명이 삼각대에 카메라를 세우고 서쪽을 바라본다." width="900" height="900" loading="lazy"><figcaption><b>해가 진 직후, 서쪽 노을 바로 위에서만 금성이 빛납니다</b> 금성은 하늘에서 가장 밝은 행성인데도 늘 노을 가까이, 낮은 곳에만 나타납니다. 한밤중 높은 하늘에서는 왜 한 번도 볼 수 없는지 찾아봅시다. <span class="art-note">⚠ 언덕과 하늘 돔의 크기는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="gate loose" id="b-gate"></div>
+        </section>
+
+        <section class="scene" data-title="최대 이각을 계산한다">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“<b>이각</b>은 지구에서 볼 때 행성이 태양에서 떨어져 보이는 각거리입니다. 내행성은 이각이 아무리 커져도 한계가 있어요. 지구에서 그은 시선이 행성의 궤도에 <b>접할 때</b>가 그 한계입니다.”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“궤도를 원으로 어림하면 계산이 아주 단순해집니다. 행성의 궤도 반지름을 움직여 보세요. 접선이 만드는 각이 곧 <b>최대 이각</b>입니다.”</div></div>
+          <div class="pv" data-key="p2-2"><p class="pv-q">행성의 궤도 반지름을 1 AU보다 작은 범위에서 크게 하면, 최대 이각은 어떻게 될까요?</p><button class="pv-o" data-ok>커진다</button><button class="pv-o" data-why="궤도가 클수록 행성이 지구 궤도에 가까워져, 지구에서 그은 접선이 태양 쪽에서 더 크게 벌어집니다.">작아진다 — 궤도가 크면 행성이 멀어져 태양 가까이 붙어 보인다</button><button class="pv-o" data-why="90°는 행성 궤도가 지구 궤도만큼 커졌을 때의 끝값입니다. 지구 궤도 안쪽을 도는 내행성의 최대 이각은 늘 90°보다 작고, 궤도 반지름에 따라 달라집니다.">궤도 반지름과 상관없이 내행성의 최대 이각은 90°다</button><p class="pv-a">지구에서 그은 시선이 내행성 궤도에 접할 때가 <b>최대 이각</b>이고, 궤도를 원으로 보면 sin(최대 이각) = 궤도 반지름(AU)입니다. 궤도가 작은 수성은 최대 이각이 작아 태양 가까이에서만 보이고, 금성은 더 크게 벌어집니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="b-c-elong" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">행성의 궤도 반지름<span class="val" id="b-a-val">0.55 AU</span></div>
+                <input type="range" id="b-a" min="0.2" max="5.2" step="0.01" value="0.55">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--amber)"></span><span class="txt" id="b-elong-read">최대 이각: —</span></div>
+            </div>
+            <div class="info-card" id="b-elong-info"></div>
+          </div>
+          <div class="mission" id="m-b2"><span class="m-tag">미션</span>궤도 반지름 하나로 최대 이각이 정해집니다.<ul>
+            <li id="m-b2a">반지름을 <b>수성 자리(0.39 AU)</b>에 맞춰 최대 이각을 읽기</li>
+            <li id="m-b2b">반지름을 <b>금성 자리(0.72 AU)</b>에 맞춰 최대 이각을 읽기</li>
+            <li id="m-b2c">반지름을 <b>1.00 AU보다 크게</b> 해서, 외행성에는 최대 이각이 없다는 것 확인하기</li>
+          </ul></div>
+        </section>
+
+        <section class="scene" data-title="하루 중 언제 보이는가">
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">금성 모둠</span>“46°면 태양이 진 뒤 <b>세 시간</b>쯤 뒤에는 금성도 진다는 뜻이네요. 그런데 그날그날 몇 시까지 보이는지는 어떻게 알아요?”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“이각만 알면 다 나옵니다. 이각이 <b>동쪽(동방)</b>이면 행성이 태양보다 늦게 지니까 <b>초저녁 서쪽 하늘</b>, <b>서쪽(서방)</b>이면 태양보다 먼저 뜨니까 <b>새벽 동쪽 하늘</b>입니다. 오른쪽 막대가 시각별로 지평선 위에 얼마나 여유가 있는지 보여 줍니다. 마음에 드는 날짜는 표에 쌓아 두세요.”</div></div>
+          <div class="pv" data-key="p2-3"><p class="pv-q">금성이 태양의 동쪽에 있을 때(동방 이각), 금성은 언제 어느 하늘에서 볼 수 있을까요?</p><button class="pv-o" data-why="‘동방’이라는 이름 때문에 동쪽 하늘을 떠올리기 쉽지만, 태양보다 동쪽에 있으면 태양보다 늦게 집니다. 그래서 해가 진 뒤 서쪽 하늘에 남아 보입니다.">새벽 동쪽 하늘</button><button class="pv-o" data-why="내행성은 태양에서 최대 이각보다 멀리 떨어질 수 없어서, 태양 반대쪽인 한밤중 하늘에는 보이지 않습니다.">한밤중 남쪽 하늘</button><button class="pv-o" data-ok>초저녁 서쪽 하늘</button><p class="pv-a"><b>동방 이각</b>의 내행성은 태양보다 늦게 져서 <b>초저녁 서쪽 하늘</b>에, <b>서방 이각</b>이면 태양보다 먼저 떠서 <b>새벽 동쪽 하늘</b>에 보입니다. 내행성은 한밤중에는 볼 수 없습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio">
+              <div class="badge-row"><span class="badge" id="b-badge">—</span></div>
+              <canvas id="b-c-obs" width="900" height="470"></canvas>
+            </div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">날짜<span class="val" id="b-day-val">2024-10-15</span></div>
+                <input type="range" id="b-day" min="0" max="900" step="1" value="0">
+              </div>
+              <div class="ctrl-group" style="flex:0 0 auto;min-width:0">
+                <div class="ctrl-label">행성</div>
+                <div class="seg" id="b-planet">
+                  <button type="button" data-p="수성">수성</button>
+                  <button type="button" class="on" data-p="금성">금성</button>
+                  <button type="button" data-p="화성">화성</button>
+                  <button type="button" data-p="목성">목성</button>
+                </div>
+              </div>
+              <div class="ctrl-group" style="flex:0 0 auto;min-width:0">
+                <div class="ctrl-label">표</div>
+                <div class="btn-row"><button class="btn primary" type="button" id="b-add">이 날짜를 표에 추가</button></div>
+              </div>
+              <div class="readout"><span class="dot" id="b-dot" style="background:var(--violet)"></span><span class="txt" id="b-obs-read">—</span></div>
+            </div>
+            <div class="tbl-wrap">
+              <table class="obs">
+                <thead>
+                  <tr>
+                    <th rowspan="2">행성</th><th rowspan="2">날짜</th>
+                    <th colspan="2">이각</th>
+                    <th colspan="3">관측 가능 시각</th>
+                    <th rowspan="2">관측되는 모양</th>
+                  </tr>
+                  <tr><th>방향</th><th>크기(°)</th><th>초저녁</th><th>한밤중</th><th>새벽</th></tr>
+                </thead>
+                <tbody id="b-tbody"></tbody>
+              </table>
+            </div>
+            <div class="info-card" id="b-obs-info"></div>
+            <p class="foot-note">△ 는 그 시각에 행성이 지평선에 아주 가까워(고도 여유 1시간 미만) 실제로는 보기 어려운 경우입니다. 교과서(비상교육 지구과학) 156쪽 표의 여섯 줄이 기본으로 들어가 있습니다 — 도구가 계산한 값과 교과서 값을 맞춰 보세요.</p>
+          </div>
+          <div class="mission" id="m-b3"><span class="m-tag">미션</span>내행성과 외행성은 <b>보이는 시각</b>이 다릅니다.<ul>
+            <li id="m-b3a">금성이 <b>동방 최대 이각</b> 가까이(동쪽 44° 이상) 있는 날 찾기</li>
+            <li id="m-b3b">금성이 <b>서방 최대 이각</b> 가까이(서쪽 44° 이상) 있는 날 찾기</li>
+            <li id="m-b3c">화성이나 목성으로 바꿔, <b>한밤중에 관측되는</b> 날 찾기 (이각 150° 이상)</li>
+            <li id="m-b3d">표에 <b>세 줄 이상</b> 쌓기</li>
+          </ul></div>
+        </section>
+
+        <section class="scene" data-title="갈릴레이가 본 것">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“1610년, <span data-view="who:갈릴레오 갈릴레이">갈릴레이</span>가 망원경을 금성에 돌렸습니다. 그가 본 것은 <b>달처럼 차고 기우는 금성</b>이었어요. 그것도 모양이 바뀔 때 <b>크기까지</b> 함께 바뀌었습니다. 이게 왜 결정적이었을까요?”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“<span data-view="who:클라우디오스 프톨레마이오스">프톨레마이오스</span> 체계에서 금성은 <b>늘 지구와 태양 사이</b>에 있어야 했습니다. 그러면 금성의 밝은 면은 언제나 태양 쪽, 곧 우리 반대쪽을 향하죠. 두 모형이 예측하는 모양을 나란히 놓고 날짜를 밀어 보세요.”</div></div>
+          <div class="pv" data-key="p2-4"><p class="pv-q">태양 중심 모형에서 금성이 가장 크게 보이는 무렵, 금성의 모양은 어떨까요?</p><button class="pv-o" data-ok>가느다란 눈썹 모양(초승달·그믐달 모양)</button><button class="pv-o" data-why="가장 크고 밝을 때 가장 둥글 것 같지만, 보름에 가까운 모양일 때 금성은 태양 건너편(외합 근처)에 있어 지구에서 멀어 가장 작게 보입니다.">보름달처럼 둥근 모양</button><button class="pv-o" data-why="금성은 달처럼 위상이 바뀝니다. 반달 모양은 최대 이각 무렵 한때뿐입니다.">크기와 상관없이 늘 반달 모양</button><p class="pv-a">금성은 지구에 가까울 때(내합 근처) 크고 가늘게, 멀 때(외합 근처) 작고 둥글게 보입니다. 크기와 모양이 함께 바뀌는 <b>금성의 위상 변화</b>는 금성이 태양 둘레를 돈다는 증거로, 프톨레마이오스 모형으로는 설명할 수 없습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="b-c-phase" width="900" height="480"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">날짜<span class="val" id="b-pday-val">2024-10-15</span></div>
+                <input type="range" id="b-pday" min="0" max="900" step="1" value="0">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--teal)"></span><span class="txt" id="b-phase-read">—</span></div>
+            </div>
+            <div class="info-card" id="b-phase-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="b-q1"></div></div>
+          <div class="mission" id="m-b4"><span class="m-tag">미션</span>모양과 크기를 함께 보아야 판가름이 납니다.<ul>
+            <li id="m-b4a">태양 중심 모형에서 금성이 <b>보름에 가까운 모양</b>(밝은 비율 90 % 이상)이 되는 날 찾기</li>
+            <li id="m-b4b">금성이 <b>가장 크게 보이는</b> 날 찾기 (시직경 55″ 이상)</li>
+            <li id="m-b4c">두 모형의 밝은 비율이 <b>60 %p 이상</b> 벌어지는 날 찾기</li>
+            <li id="m-b4d">아래 물음에 답하기</li>
+          </ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 금성은 한밤중에 뜨지 않는다">
+          <div class="ending">
+            <h4>🌅 태양에서 46°까지가 금성이 갈 수 있는 전부다</h4>
+            <p>금성이 한밤중에 보이지 않는 까닭은 밝기가 아니라 <b>이각</b>이었습니다. 지구에서 그은 시선이 금성 궤도에 접할 때가 한계이므로 최대 이각은 <b>약 46°</b>(수성은 원 궤도로 어림하면 약 23°, 실제로는 이심률이 커서 18~28°)입니다. 태양보다 동쪽에 있으면 태양보다 늦게 져서 <b>초저녁 서쪽 하늘</b>, 서쪽에 있으면 태양보다 먼저 떠서 <b>새벽 동쪽 하늘</b> — 개밥바라기와 샛별은 같은 별이었습니다. 반대로 외행성은 이각이 180°까지 커질 수 있어서, <b>충</b> 부근이면 해 질 때 떠서 자정에 남중하고 해 뜰 때 집니다. 화성 모둠이 자정에 찍을 수 있었던 까닭입니다.</p>
+            <p>그리고 갈릴레이의 금성이 승부를 갈랐습니다. 지구 중심 모형에서 금성은 늘 지구와 태양 사이에 있어야 하므로 밝은 비율이 <b>35 %를 넘을 수 없습니다</b> — 영원히 초승달 모양입니다. 그런데 실제 금성은 <b>보름에 가까운 모양</b>까지 보여 주었고, 그때 크기는 가장 작았으며(먼 쪽), 가늘어질수록 크게 보였습니다(가까운 쪽). 이건 금성이 <b>태양 뒤편까지 돌아간다</b>는 뜻입니다. 주전원으로는 설명할 수 없는 관측이었습니다.</p>
+            <div class="vs" id="b-vs"></div>
+            <span class="stamp">사건 파일 ② 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 최대 이각 화면은 궤도를 <b>완전한 원</b>으로 어림해 sin⁻¹(행성 궤도 반지름 ÷ 지구 궤도 반지름)으로 계산했습니다. 금성은 궤도가 거의 원이라 46°가 실제(47° 안팎)와 잘 맞지만, <b>수성은 이심률이 0.21이나 되어</b> 실제 최대 이각이 18°에서 28° 사이에서 달라집니다(교과서는 흔히 약 28°로 싣습니다). 오른쪽 관측 막대는 <b>춘분·추분 무렵</b>처럼 해가 6시에 뜨고 18시에 지는 상황으로 단순하게 잡은 것이라, 계절에 따라 실제 시각은 달라집니다. 금성의 시직경은 반지름 6,052 km를 거리로 나누어 구했고, 대기의 산란 때문에 실제로는 가장 가까울 때 아주 가는 초승달만 보입니다. <b>외합</b> 부근의 ‘보름 금성’은 태양과 같은 방향이라 실제로는 관측하기 어렵고, 갈릴레이가 본 것은 보름에 가까운 <b>기운 모양</b>이었습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkB"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 행성의 궤도를 완전한 원으로 어림해 최대 이각을 sin⁻¹(행성 궤도 반지름 ÷ 지구 궤도 반지름)으로 계산합니다. <b>실제로는</b> 궤도가 타원이라 최대 이각은 그때마다 조금씩 다릅니다. 금성은 궤도가 거의 원이라 45°~47° 사이로 계산값과 가깝지만, 이심률이 큰 수성은 18°~28° 사이에서 크게 달라집니다.</li>
+      <li><b>모형에서는</b> 관측 막대는 해가 6시에 뜨고 18시에 지는 날(춘분·추분 무렵)로 단순하게 잡았습니다. <b>실제로는</b> 해가 뜨고 지는 시각은 계절과 위도에 따라 달라집니다. 또 황도가 지평선과 이루는 각이 계절마다 달라서, 이각이 같아도 행성이 지평선 위로 올라오는 높이가 다릅니다.</li>
+      <li><b>모형에서는</b> 금성의 겉보기 크기를 반지름 6,052 km를 거리로 나누어 구하고, 모든 날짜의 모양을 볼 수 있다고 둡니다. <b>실제로는</b> 외합 부근의 금성은 태양과 거의 같은 방향에 있어 관측하기 어렵고, 내합 부근도 태양 가까이에서 아주 가는 초승달 모양으로만 보입니다. 금성의 모양은 몇 달에 걸쳐 천천히 바뀌므로, 모양 변화를 제대로 보려면 관측을 오래 이어 가야 합니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 계산한 값입니다(금성 반지름 6,052 km 등). 관측 시각 표의 기본 여섯 줄은 교과서(비상교육 지구과학) 156쪽 표에서 옮겼습니다. 바탕: 2022 개정 교육과정 지구과학 교과서의 내행성과 외행성의 위치 관계, 금성의 위상 변화.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         03 식 현상 — 이야기 「그림자가 지나간 자리」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="2" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 일식과 월식 · 이야기 한 편</div>
+        <h2 class="display">그림자가 지나간 자리</h2>
+        <p>삭은 한 달에 한 번 옵니다. 그런데 일식은 지구 전체로 보아도 한 해에 두세 번뿐이고, 그것도 좁은 띠 위에서만 볼 수 있어 한 곳에서는 몇 해에 한 번 보기도 어렵습니다. 한 달에 한 번 있는 일이 왜 한 해에 두세 번으로 줄어드는지, 그리고 왜 어떤 일식은 검고 어떤 일식은 반지 모양인지 직접 만들어 봅니다.</p>
+        <span class="std-chip">12지구03-01</span><div class="std-note"><b>[12지구03-01]</b> 태양-지구-달 시스템에서의 식 현상을 이해하고 모형을 이용하여 태양계 행성의 겉보기 운동을 설명할 수 있다.</div><div class="terms"><b>삭·망</b><b>교점</b><b>황도면</b><b>백도면</b><b>식한</b><b>개기·부분·금환</b><b>본그림자</b></div>
+      </div>
+
+      <div class="episode" id="epC">
+        <section class="scene" data-title="한 달에 한 번인데 한 해에 두세 번">
+          <div class="story narr"><div class="who">🌑</div><div class="say"><span class="name">이야기</span>2024년 4월 8일, 북아메리카를 가로지르는 좁은 띠 위에 대낮의 어둠이 4분 동안 내려앉았습니다. 그 띠에서 100 km만 벗어나면 해는 일부만 가려졌습니다. 그리고 그해 10월 2일, 남아메리카 남쪽에서는 해가 완전히 가려지지 않고 <b>반지 모양</b>으로 남았습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">동아리 2학년</span>“이상해요. <b>삭</b>은 한 달에 한 번이잖아요. 삭이면 태양–달–지구가 한 줄로 서는 거니까, 일식도 한 달에 한 번이어야 하지 않나요? 그런데 지구 전체로 쳐도 한 해에 두세 번뿐이고, 우리 동네에서는 몇 해를 기다려도 못 보잖아요?”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“‘한 줄’이라는 말이 함정입니다. 삭은 <b>태양과 달의 황경이 같아지는 것</b>이지, 셋이 한 직선 위에 놓이는 것이 아니에요. 먼저 예상부터 고르고 들어갑시다.”</div></div>
+          <div class="case-file"><b class="k">기록된 사실</b> 삭은 평균 29.53일마다 &nbsp;|&nbsp; 2024-04-08 개기일식 &nbsp;|&nbsp; 2024-10-02 금환일식 &nbsp;|&nbsp; 2025-03-14 개기월식 &nbsp;|&nbsp; 2025-09-07 개기월식 &nbsp;|&nbsp; 개기일식이 보이는 띠의 폭은 대개 100~200 km &nbsp;|&nbsp; 달의 공전 궤도면은 황도면에 약 5.1° 기울어져 있음</div>
+          <div class="gate loose" id="c-gate"></div>
+        </section>
+
+        <section class="scene" data-title="5도의 기울기">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“달의 공전 궤도면(<b>백도면</b>)은 황도면에 약 <b>5.1°</b> 기울어져 있습니다. 두 면이 만나는 선을 <b>교점선</b>이라 하고, 달이 그 선을 지나는 자리를 <b>교점</b>이라 합니다. 달이 교점에서 멀리 떨어진 채로 삭이 되면, 달은 태양의 <b>위나 아래</b>를 지나가 버립니다.”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“달이 교점에서 얼마나 떨어져 있는지를 움직여 보세요. 그 각도에서 달의 <b>황위</b>가 계산됩니다. 그리고 기울기를 0°로 두면 어떤 일이 벌어지는지도 꼭 확인하세요.”</div></div>
+          <figure class="hero-art"><img src="img/moon-plane.webp" alt="흰 바탕 위 투명한 유리 상자 안에 꾸민 우주 모형. 상자 한가운데 지구가 있고, 지구를 지나는 노란 유리판이 수평으로 놓여 있다. 왼쪽 바깥의 태양은 이 판과 같은 높이에서 빛을 보내고, 지구와 달은 태양 쪽 절반만 밝다. 보라색 고리 모양의 달 궤도는 노란 판에 살짝 기울어져 있고, 태양 쪽에 있는 달은 판보다 조금 위에 떠 있어 달의 그림자가 지구 위쪽으로 지나간다. 지구 뒤로는 어두운 그림자가 길게 뻗어 있다." width="900" height="900" loading="lazy"><figcaption><b>지구와 달은 서로 다른 바닥 위를 돌고 있습니다</b> 지구가 태양 둘레를 도는 면(황도면)과 달이 지구 둘레를 도는 면(백도면)은 두 장의 유리판처럼 서로 조금 엇갈려 있습니다. 그림에서 달은 태양 쪽에 와 있지만 노란 판보다 살짝 위에 떠 있어서, 달의 그림자가 지구 위쪽으로 지나갑니다. 두 판이 만나는 선 근처에서는 무슨 일이 벌어지는지, 아래 모형에서 직접 찾아보세요. <span class="art-note">⚠ 천체의 크기와 거리, 두 면의 기울기는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="pv" data-key="p3-2"><p class="pv-q">백도면 기울기 5.1°(실제)에서, 달이 교점에서 멀리 떨어진 채로 삭이 되면 어떻게 될까요?</p><button class="pv-o" data-why="삭은 매달 오지만 일식은 한 해에 몇 번뿐입니다. 백도면이 황도면에 기울어 있어, 교점에서 먼 삭에는 달이 태양의 위나 아래로 비껴갑니다.">삭이므로 언제나 일식이 일어난다</button><button class="pv-o" data-why="달이 지구 그림자에 들어가는 것은 지구가 태양과 달 사이에 있는 망일 때입니다. 삭에는 달이 태양 쪽에 있어 지구 그림자에 들어갈 수 없습니다.">달이 지구의 그림자에 들어가 월식이 된다</button><button class="pv-o" data-ok>달이 태양의 위나 아래로 비껴가 일식이 일어나지 않는다</button><p class="pv-a">달의 궤도면(백도면)이 황도면에 약 5° 기울어 있어서, 달이 <b>교점</b> 가까이에 있을 때 삭이 되어야 <b>일식</b>, 망이 되어야 <b>월식</b>이 일어납니다. 그래서 식은 매달이 아니라 한 해에 몇 번만 일어납니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap" style="background:#e4eaf1">
+              <div class="badge-row"><span class="badge" id="c-badge">—</span></div>
+              <canvas id="c-c-tilt" width="900" height="650"></canvas>
+            </div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">달이 교점에서 떨어진 각<span class="val" id="c-lam-val">60°</span></div>
+                <input type="range" id="c-lam" min="-180" max="180" step="1" value="60">
+              </div>
+              <div class="ctrl-group" style="flex:0 0 auto;min-width:0">
+                <div class="ctrl-label">달의 위치</div>
+                <div class="seg" id="c-phase">
+                  <button type="button" class="on" data-k="new">삭 (태양 쪽)</button>
+                  <button type="button" data-k="full">망 (반대쪽)</button>
+                </div>
+              </div>
+              <div class="ctrl-group" style="flex:0 0 auto;min-width:0">
+                <div class="ctrl-label">백도면의 기울기</div>
+                <div class="seg" id="c-inc">
+                  <button type="button" class="on" data-i="5.1">5.1° (실제)</button>
+                  <button type="button" data-i="0">0° (기울지 않았다면)</button>
+                </div>
+              </div>
+              <button type="button" class="btn" id="c-tilt-play">▶ 달 공전 보기</button>
+              <div class="readout"><span class="dot" style="background:var(--violet)"></span><span class="txt" id="c-tilt-read">달의 황위: —</span></div>
+            </div>
+            <div class="info-card" id="c-tilt-info"></div>
+          </div>
+          <div class="mission" id="m-c2"><span class="m-tag">미션</span>5°가 있느냐 없느냐로 하늘이 완전히 달라집니다.<ul>
+            <li id="m-c2a">기울기를 <b>0°</b>로 두고 삭을 만들어, 교점에서 아무리 멀어도(60° 이상) 일식이 일어나는 것 확인하기</li>
+            <li id="m-c2b">기울기 <b>5.1°</b>에서 달을 교점에서 <b>90° 떨어진 자리</b>(황위가 가장 큰 자리)에 두어, 삭인데도 일식이 아닌 것 확인하기</li>
+            <li id="m-c2c">기울기 <b>5.1°</b>에서 <b>일식</b>이 일어나는 배치 만들기</li>
+            <li id="m-c2d">기울기 <b>5.1°</b>에서 <b>월식</b>이 일어나는 배치 만들기</li>
+          </ul></div>
+        </section>
+
+        <section class="scene" data-title="검은 해와 반지 모양의 해">
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">동아리 2학년</span>“교점 가까이에서 삭이 되면 일식이라는 건 알겠어요. 그런데 4월 8일은 해가 완전히 가려졌고 10월 2일은 반지가 남았어요. 같은 달, 같은 해인데요.”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“달도 지구도 <b>원이 아니라 타원</b> 궤도를 돕니다. 달이 가까우면 크게 보이고 멀면 작게 보이죠. 태양도 마찬가지고요. <b>달이 태양보다 크게 보이면 개기, 작게 보이면 금환</b>입니다. 두 거리를 움직여 직접 만들어 보세요. 본그림자가 지표에 만드는 띠의 폭까지 계산해 줍니다.”</div></div>
+          <div class="pv" data-key="p3-3"><p class="pv-q">지구에서 태양까지의 거리는 그대로 두고 달을 지구에서 더 멀리 보내면, 일식은 어떻게 바뀔까요?</p><button class="pv-o" data-why="그림자는 멀수록 커질 것 같지만, 달의 본그림자는 끝으로 갈수록 좁아지는 원뿔 모양입니다. 달이 멀어지면 본그림자 끝이 지표에 닿지 못합니다.">그림자가 넓게 퍼져 더 넓은 지역에서 개기 일식이 된다</button><button class="pv-o" data-ok>금환 일식 쪽으로 바뀐다</button><button class="pv-o" data-why="둘의 겉보기 크기는 비슷하지만 늘 같지는 않습니다. 달과 지구가 타원 궤도를 돌아 거리가 바뀌므로 겉보기 크기도 조금씩 달라집니다.">달과 태양의 겉보기 크기는 늘 같으므로 바뀌지 않는다</button><p class="pv-a">달이 멀어지면 겉보기 크기가 작아져 태양을 다 가리지 못하고 테두리가 남는 <b>금환 일식</b>이 됩니다. 달이 가깝고 태양이 멀수록 달이 태양보다 크게 보여 <b>개기 일식</b>이 됩니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="c-c-shadow" width="900" height="470"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">지구에서 달까지<span class="val" id="c-dm-val">380,700 km</span></div>
+                <input type="range" id="c-dm" min="356500" max="406700" step="100" value="380700">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">지구에서 태양까지<span class="val" id="c-ds-val">1억 4,960만 km</span></div>
+                <input type="range" id="c-ds" min="147100000" max="152100000" step="100000" value="149600000">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--amber)"></span><span class="txt" id="c-shadow-read">판정: —</span></div>
+            </div>
+            <div class="info-card" id="c-shadow-info"></div>
+          </div>
+          <div class="mission" id="m-c3"><span class="m-tag">미션</span>개기와 금환을 가르는 것은 <b>거리</b>입니다.<ul>
+            <li id="m-c3a"><b>개기 일식</b> 만들기 (본그림자 띠의 폭 50 km 이상)</li>
+            <li id="m-c3b"><b>금환 일식</b> 만들기 (본그림자가 지표에 닿지 못하고 50 km 이상 모자람)</li>
+            <li id="m-c3c">개기 일식의 띠를 <b>150 km 이상</b>으로 넓히기</li>
+            <li id="m-c3d">태양을 <b>가장 먼 자리(원일점)</b>에 두어, 개기 일식이 되기 가장 쉬운 조건 만들기</li>
+          </ul></div>
+        </section>
+
+        <section class="scene" data-title="다음 일식은 언제인가">
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">동아리 2학년</span>“그럼 <b>언제</b> 일식인지도 미리 알 수 있는 거 아니에요? 삭이 오는 주기랑 달이 교점을 지나는 주기만 알면요.”</div></div>
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">지도 교사</span>“바로 그겁니다. 삭에서 삭까지는 <b>29.53일</b>(삭망월), 교점에서 같은 교점까지는 <b>27.21일</b>(교점월). 두 주기가 어긋나 있어서, 식이 일어날 수 있는 기간(<b>식의 계절</b>)이 약 <b>173일</b>마다 돌아옵니다. 2024년 4월 8일 개기일식을 0번으로 두고, 삭과 망을 하나씩 넘겨 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio">
+              <div class="badge-row"><span class="badge" id="c-when-badge">—</span></div>
+              <canvas id="c-c-when" width="900" height="480"></canvas>
+            </div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">2024-04-08부터 몇 번째 달인가<span class="val" id="c-n-val">1번째</span></div>
+                <input type="range" id="c-n" min="0" max="36" step="1" value="1">
+              </div>
+              <div class="ctrl-group" style="flex:0 0 auto;min-width:0">
+                <div class="ctrl-label">그달의 어느 쪽을 볼까</div>
+                <div class="seg" id="c-sf">
+                  <button type="button" class="on" data-k="new">삭 (일식 차례)</button>
+                  <button type="button" data-k="full">망 (월식 차례)</button>
+                </div>
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--rose)"></span><span class="txt" id="c-when-read">—</span></div>
+            </div>
+            <div class="info-card" id="c-when-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="c-sort"></div></div>
+          <div class="mission" id="m-c4"><span class="m-tag">미션</span>두 주기의 어긋남이 식의 달력을 만듭니다.<ul>
+            <li id="m-c4a"><b>일식</b>이 일어나는 삭 찾기</li>
+            <li id="m-c4b"><b>삭인데 일식이 일어나지 않는</b> 달 찾기 (그때 달의 황위가 4° 이상)</li>
+            <li id="m-c4c"><b>월식</b>이 일어나는 망 찾기</li>
+            <li id="m-c4d">서로 다른 <b>식의 계절 세 곳</b>에서 식 찾기</li>
+            <li id="m-c4e">아래에서 일식·월식에 해당하는 것을 나누기</li>
+          </ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 5도가 만든 달력">
+          <div class="ending">
+            <h4>🌑 삭마다 일식이 아닌 까닭, 그리고 그림자가 가는 쪽</h4>
+            <p>답은 <b>5.1°</b> 였습니다. 백도면이 황도면에 기울어져 있어서, 삭이 되어도 달이 태양의 위나 아래를 비껴 지나갑니다. 달이 <b>교점 가까이</b>에 있을 때 삭이나 망이 되어야만 식이 일어나고, 그 한계가 <b>식한</b>입니다 — 교점에서 약 <b>16°</b> 안쪽(일식), 약 <b>11°</b> 안쪽(월식). 기울기를 0°로 두어 보면 삭마다 일식, 망마다 월식이 되어 한 달에 두 번씩 식이 일어납니다.</p>
+            <p>같은 일식인데 모양이 다른 까닭은 <b>거리</b>였습니다. 달이 가까워 크게 보이면 본그림자가 지표에 닿아 <b>개기 일식</b>이 되고(띠의 폭은 넓어야 200 km 남짓), 달이 멀어 작게 보이면 본그림자가 지표에 못 미쳐 <b>금환 일식</b>이 됩니다. 그리고 삭망월 29.53일과 교점월 27.21일이 어긋나 있어서 <b>식의 계절이 약 173일마다</b> 돌아옵니다 — 그래서 식은 몰려서 일어납니다.</p>
+            <div class="vs" id="c-vs"></div>
+            <span class="stamp">사건 파일 ③ 해결</span>
+          </div>
+          <div class="miscon">
+            <span class="tag">오개념 지도</span><br>
+            <b>일식 때 본그림자는 서쪽에서 동쪽으로 간다</b> — 달은 한 시간에 하늘을 0.5° 남짓 돌고 지구는 15°를 돌아서, 각도만 보면 지구가 훨씬 빠르니 그림자가 동쪽에서 서쪽으로 밀려갈 것 같습니다.
+            하지만 달은 약 38만 km 떨어진 큰 원을 돌기 때문에, 도는 각도는 작아도 실제로 1초에 움직이는 거리(약 1 km)는 지표가 자전으로 움직이는 거리(적도에서 약 0.46 km)보다 깁니다.
+            그래서 본그림자는 땅을 <b>서쪽에서 동쪽으로</b> 훑고 지나갑니다.
+            <cite>참고: 지구과학 교사용 교과서 오개념 지도 · 문장은 새로 씀</cite>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--rose)">
+              달의 공전 속도 약 <b>1.02 km/s</b> · 적도에서 지구의 자전 속도 약 <b>0.46 km/s</b>
+              → 본그림자는 지표를 <b>서에서 동으로</b> 약 0.56 km/s로 지나갑니다.
+            </div>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 식의 달력은 <b>삭망월 29.5306일 · 교점월 27.2122일</b> 두 주기만 쓴 단순 모형입니다. 2024년 4월 8일의 삭을 출발점으로 잡았기 때문에 실제 식 날짜와 <b>하루 안팎</b>으로 어긋날 수 있고, 달과 태양의 궤도 속도가 일정하지 않다는 점도 넣지 않았습니다. 식한을 일식 황위 1.4°, 월식 1.0°로 잡았는데 실제로는 ‘반드시 일어나는 한계’와 ‘일어날 수도 있는 한계’가 따로 있어, 경계 가까이에서는 이 모형이 틀립니다(2024년 9월 18일의 아주 작은 부분월식이 그런 경우입니다). 또 이 모형은 날짜만 맞힐 뿐 <b>개기인지 금환인지는 가리지 못합니다</b> — 그건 앞 장면에서 본 것처럼 그날의 거리가 정합니다. 그림자 계산은 달 반지름 1,737 km, 태양 반지름 696,000 km, 지구 반지름 6,378 km를 쓴 원뿔 모형이며, 본그림자가 지표에 비스듬히 닿을 때 띠가 더 넓어지는 효과는 넣지 않았습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkC"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 백도면의 기울기와 천체의 크기, 달까지의 거리를 알아보기 쉽게 과장해 그렸습니다. <b>실제로는</b> 달까지의 거리는 지구 지름의 약 30배이고, 5.1°는 아주 얕은 기울기입니다. 그래서 달의 그림자는 지구를 조금만 비껴가도 지구에 닿지 않습니다.</li>
+      <li><b>모형에서는</b> 식의 달력은 삭망월 29.5306일과 교점월 27.2122일 두 주기만 쓰고, 달과 지구의 공전 속도는 늘 일정하다고 둡니다. <b>실제로는</b> 궤도가 타원이라 공전 속도가 바뀌므로, 모형의 날짜는 실제 식 날짜와 하루 안팎 어긋날 수 있습니다.</li>
+      <li><b>모형에서는</b> 식이 일어나는 한계(식한)를 일식 황위 1.4°, 월식 1.0°라는 한 가지 값으로 둡니다. <b>실제로는</b> ‘반드시 일어나는 한계’와 ‘일어날 수도 있는 한계’가 따로 있어서, 경계 가까이에서는 모형이 틀립니다(2024년 9월 18일의 아주 작은 부분 월식이 그런 경우입니다).</li>
+      <li><b>모형에서는</b> 본그림자를 달·태양·지구를 공으로 본 원뿔로 계산하고, 그림자가 지표에 수직으로 닿는다고 둡니다. <b>실제로는</b> 본그림자가 지표에 비스듬히 닿는 곳에서는 띠가 더 넓어지고, 지구의 자전 때문에 그림자가 지표를 지나가는 속도도 곳마다 달라집니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 삭망월 29.5306일, 교점월 27.2122일, 달 반지름 1,737 km, 태양 반지름 696,000 km, 지구 반지름 6,378 km를 썼습니다. 2024년 4월 8일 개기 일식과 2024년 10월 2일 금환 일식은 실제로 일어난 식입니다. 그 밖의 그림 수치는 수업용으로 정한 값입니다. 바탕: 2022 개정 교육과정 지구과학 교과서의 일식과 월식, NASA 공개 일식 자료.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- ===================================================================== 04 수준별 문제 -->
+    <section class="tab-panel" data-panel="4" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 05 응용 실험실 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div class="info-card" style="margin:0 0 14px">🎮 <b>천구 좌표 조준 미션</b> — 1인칭 밤하늘에서 방위각·고도, 일주 운동, 적경·적위로 별을 조준하는 레벨형 게임입니다(레벨 1~4 + 자유). <a class="btn" href="game-sky.html">시작하기</a></div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 06 정리하기 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 세 사건을 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>세 이야기의 결과가 아래에 모입니다. 세 사건을 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+      <div id="timeline"></div>
+    </section>
+
+    <!-- ===================================================================== 07 우리 반 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 해결한 사건과 알아낸 값을 우리 반에 올리고, 친구들은 어떻게 풀었는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">다크 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=57df19a4"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="episodes.js?v=18919b60"></script>
+<script src="worked.js?v=1a020e1f"></script>
+<script src="handoff.js?v=8cd03a20"></script>
+<script src="quiz-items.js?v=1b89df2c"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=50803a47"></script>
+<script src="../assets/inquiry.js?v=405fc23c"></script>
+<script src="inquiry-items.js?v=bcc0c879"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="data/mars-2024.js?v=a51637ac"></script>
+<script src="real-cases.js?v=907c2fca"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=4378231c"></script>
+<script src="try-items.js?v=66dbb661"></script>
+<script src="scale-items.js?v=65d064da"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

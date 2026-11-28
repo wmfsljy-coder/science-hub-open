@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지구시스템과학1 — 관측 스테이션</title>
+<link rel="icon" href="../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/hub-icon-192.png">
+<link rel="stylesheet" href="assets/theme.css?v=fdc7cbfc">
+<style>
+  body { display: block; }
+  .hero { padding: 64px 30px 30px; max-width: 1080px; margin: 0 auto; }
+  .hero .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); margin: 10px 0 14px; text-wrap: balance; }
+  .hero p { color: var(--mist); font-size: 15.5px; line-height: 1.7; max-width: 640px; margin: 0; }
+  .hero a.back { color: var(--mist); font-size: 12.5px; text-decoration: none; }
+  .hero a.back:hover { color: var(--teal); }
+  .grid { max-width: 1080px; margin: 30px auto 80px; padding: 0 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .unit-card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; position: relative; overflow: hidden; }
+  .unit-card:hover { border-color: var(--teal-dim); transform: translateY(-2px); }
+  .unit-card .chapter { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 700; margin-bottom: 6px; }
+  .unit-card h3 { font-size: 19px; margin: 0 0 8px; }
+  .unit-card p { color: var(--mist); font-size: 13px; line-height: 1.6; margin: 0 0 14px; min-height: 60px; }
+  .unit-card .topics { display: flex; flex-wrap: wrap; gap: 6px; }
+  .unit-card .topics span { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--mist); }
+  .unit-card .go { position: absolute; top: 22px; right: 22px; color: var(--mist); font-size: 18px; }
+  .part-label { max-width: 1080px; margin: 0 auto; padding: 30px 30px 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="back" href="../earth-system/">← 지구시스템과학</a>
+  <div class="eyebrow" style="margin-top:14px">고등학교 지구시스템과학1 · 인터랙티브 학습 도구</div>
+  <h1 class="display">지구시스템과학1<br>관측 스테이션</h1>
+  <p>지구의 탄생과 진화, 판 구조 운동과 지구 내부 구조를 직접 조작하며 배웁니다.</p>
+</div>
+
+<div class="part-label">Ⅰ. 지구 탄생과 생동하는 지구</div>
+<div class="grid">
+  <a class="unit-card" href="1-1/">
+    <div class="chapter">Ⅰ-1</div>
+    <h3 class="display">지구의 탄생과 물질의 순환</h3>
+    <p>이야기 세 편 — 세 행성의 갈림길, 25억 년 된 줄무늬, 눈덩이 지구를 녹인 것.</p>
+    <div class="topics"><span>지구의 탄생</span><span>대산소화 사건</span><span>물질 순환</span></div>
+    <div class="go">→</div>
+  </a>
+  <a class="unit-card" href="1-2/">
+    <div class="chapter">Ⅰ-2</div>
+    <h3 class="display">판 구조 운동과 지구 내부</h3>
+    <p>이야기 네 편 — 대륙을 움직인 범인, 굽은 화산 열, 한라산과 백두산, 지구 속을 본 지진파.</p>
+    <div class="topics"><span>판구조론</span><span>화산 활동</span><span>지구 내부 구조</span></div>
+    <div class="go">→</div>
+  </a>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="assets/theme.js?v=b2adc505"></script>
+<script src="../assets/course-videos.js" defer></script>
+</body>
+</html>

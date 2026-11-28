@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합과학 — 관측 스테이션</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;500;600;700;800;900&display=swap');
+:root {
+--abyss: #eef6fb; --panel: #ffffff; --panel-2: #f4f9fb; --rail: #ffffff;
+--foam: #12203a; --mist: #5c7086; --teal: #14b8a6; --teal-dim: #0f766e;
+--coral: #ff9752; --cold: #3db7e8; --violet: #8b6bf0; --line: #dfeaf1; --ink: #12203a;
+}
+* { box-sizing: border-box; }
+body {
+margin: 0; background: var(--abyss); color: var(--ink);
+font-family: "Gothic A1", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+min-height: 100vh; -webkit-font-smoothing: antialiased;
+}
+.display { font-family: "Jua", "Gothic A1", sans-serif; font-weight: 400; letter-spacing: -.01em; }
+.hero { padding: 64px 30px 30px; max-width: 1080px; margin: 0 auto; }
+.hero a.back { color: var(--mist); font-size: 12.5px; text-decoration: none; font-weight: 700; }
+.hero a.back:hover { color: var(--teal-dim); }
+.hero .eyebrow { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-dim); font-weight: 800; margin-top: 14px; display: block; }
+.hero h1 { font-size: clamp(30px, 5vw, 46px); margin: 10px 0 14px; text-wrap: balance; font-weight: 400; }
+.hero p { color: var(--mist); font-size: 15.5px; line-height: 1.8; max-width: 640px; margin: 0; }
+
+.grid { max-width: 1080px; margin: 30px auto 80px; padding: 0 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.book-card {
+display: block; background: var(--panel); border: 3px solid var(--line); border-radius: 28px;
+padding: 26px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s, box-shadow .15s;
+position: relative; overflow: hidden; box-shadow: 0 10px 24px -8px rgba(18,32,58,.12), 0 2px 6px rgba(18,32,58,.06);
+}
+.book-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: 0 16px 34px -10px rgba(18,32,58,.2); }
+.book-card .icon-badge { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; }
+.book-card.c-coral .icon-badge { background: #ffe8d3; color: #c2590f; }
+.book-card.c-cold .icon-badge { background: #d9f0fb; color: #1179a6; }
+.book-card h3 { font-size: 21px; margin: 0 0 8px; font-weight: 400; }
+.book-card p { color: var(--mist); font-size: 13.5px; line-height: 1.7; margin: 0 0 16px; }
+.book-card .topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.book-card .topics span { font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--panel-2); border: 2px solid var(--line); color: var(--mist); }
+.book-card .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: #ccfbf1; color: var(--teal-dim); margin-top: 12px; }
+.book-card .go { position: absolute; top: 26px; right: 26px; color: var(--teal); font-size: 20px; font-weight: 900; }
+
+.theme-toggle { display: none; }
+
+.qr-block { margin-top: 22px; }
+.qr-toggle {
+display: inline-flex; align-items: center; gap: 8px;
+background: var(--panel); border: 2px solid var(--line); color: var(--ink);
+border-radius: 999px; padding: 10px 18px; font-size: 13.5px; font-weight: 800;
+cursor: pointer; font-family: inherit; box-shadow: 0 10px 24px -8px rgba(18,32,58,.12);
+}
+.qr-toggle:hover { border-color: var(--teal); }
+.qr-toggle .qr-caret { color: var(--mist); transition: transform .15s; display: inline-block; }
+.qr-toggle.open .qr-caret { transform: rotate(180deg); }
+.qr-panel {
+margin-top: 12px; background: var(--panel); border: 2px solid var(--line);
+border-radius: 20px; padding: 20px; display: inline-flex; flex-direction: column;
+align-items: center; gap: 10px; max-width: 260px; box-shadow: 0 10px 24px -8px rgba(18,32,58,.12);
+}
+.qr-panel[hidden] { display: none; }
+.qr-panel .qr-code { background: #fff; padding: 10px; border-radius: 12px; line-height: 0; border: 2px solid var(--line); }
+.qr-panel .qr-code svg { display: block; width: 160px; height: 160px; }
+.qr-panel .qr-url { color: var(--mist); font-size: 11.5px; word-break: break-all; margin: 0; text-align: center; }
+.qr-panel .qr-hint { color: var(--mist); font-size: 12px; margin: 0; text-align: center; }
+</style>
+<!-- 학생 화면 막기: 이 과목 목록은 교사용. 교사 허브를 연 기기(sth-teacher=1)·?open=1 에서만 보인다. 학생에게는 안내만. -->
+<style>html.sth-student body > *:not(.gate-note) { display: none !important; }
+.gate-note { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; box-sizing: border-box; font-family: "Gothic A1", -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+.gate-note > div { max-width: 520px; background: #fff; border: 2px solid #dfe7ef; border-radius: 22px; padding: 28px 26px; color: #1d2b3a; }
+.gate-note b { display: block; font-size: 12px; letter-spacing: .08em; color: #0f766e; }
+.gate-note h1 { font-size: 26px; font-weight: 700; margin: 8px 0 12px; line-height: 1.35; }
+.gate-note p { color: #5b6b7b; font-size: 15px; line-height: 1.8; margin: 0; }</style>
+<script>(function () {
+  var t = false; try { t = localStorage.getItem("sth-teacher") === "1"; } catch (e) {}
+  if (/[?&]open=1/.test(location.search) || t) return;
+  document.documentElement.classList.add("sth-student");
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.className = "gate-note";
+    n.innerHTML = "<div><b>학생 안내</b><h1>선생님이 알려 준 단원 주소로 들어가세요</h1><p>이 화면은 선생님이 수업할 단원을 고르는 곳이에요. 수업 시간에 받은 단원 주소(링크)로 들어가면 바로 시작할 수 있어요.</p></div>";
+    document.body.insertBefore(n, document.body.firstChild);
+  });
+})();</script>
+</head>
+<body>
+
+<div class="hero">
+<a class="back" href="../">← 지구과학 웹툴</a><script>try{if(localStorage.getItem("sth-teacher")!=="1")document.currentScript.previousElementSibling.remove()}catch(e){document.currentScript.previousElementSibling.remove()}</script>
+<span class="eyebrow">고등학교 통합과학 · 인터랙티브 학습 도구</span>
+<h1 class="display">통합과학<br>관측 스테이션</h1>
+<p>통합과학은 1권과 2권으로 나뉘며, 과학의 다섯 영역(물질과 규칙성, 시스템과 상호작용, 변화와 다양성, 환경과 에너지, 과학과 미래 사회)을 통합적으로 다룹니다. 아래에서 학습할 책을 선택하세요.</p>
+<div class="qr-block"><a class="qr-toggle" href="../qr/?s=%ED%86%B5%ED%95%A9%EA%B3%BC%ED%95%99"><span>📱 단원별 학생 입장 QR</span><span class="qr-caret">→</span></a></div>
+</div>
+
+<div class="grid">
+<a class="book-card c-coral" href="../integrated-science-1/">
+<div class="icon-badge">🧪</div>
+<h3 class="display">통합과학1</h3>
+<p>과학의 기초, 물질과 규칙성, 시스템과 상호작용을 다룹니다. 원소의 생성부터 지구시스템, 역학·생명 시스템까지 폭넓게 학습합니다.</p>
+<div class="topics"><span>과학의 기본량</span><span>주기율표</span><span>지구시스템</span><span>운동량 보존</span><span>유전정보 흐름</span></div>
+<span class="status-pill">● 7개 단원 완성</span>
+<div class="go">→</div>
+</a>
+<a class="book-card c-cold" href="../integrated-science-2/">
+<div class="icon-badge">⚛️</div>
+<h3 class="display">통합과학2</h3>
+<p>변화와 다양성, 환경과 에너지, 과학과 미래 사회를 다룹니다. 생물다양성과 화학 변화부터 에너지 전환, 과학 기술의 쟁점까지 학습합니다.</p>
+<div class="topics"><span>대멸종</span><span>산과 염기</span><span>생태계 평형</span><span>에너지 효율</span><span>과학 윤리</span></div>
+<span class="status-pill">● 6개 단원 완성</span>
+<div class="go">→</div>
+</a>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+</body>
+</html>

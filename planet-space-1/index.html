@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>행성우주과학1 — 관측 스테이션</title>
+<link rel="icon" href="../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/hub-icon-192.png">
+<link rel="stylesheet" href="assets/theme.css?v=fdc7cbfc">
+<style>
+  body { display: block; }
+  .hero { padding: 64px 30px 30px; max-width: 1080px; margin: 0 auto; }
+  .hero .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); margin: 10px 0 14px; text-wrap: balance; }
+  .hero p { color: var(--mist); font-size: 15.5px; line-height: 1.7; max-width: 640px; margin: 0; }
+  .hero a.back { color: var(--mist); font-size: 12.5px; text-decoration: none; }
+  .hero a.back:hover { color: var(--teal); }
+  .grid { max-width: 1080px; margin: 30px auto 80px; padding: 0 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .unit-card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; position: relative; overflow: hidden; }
+  .unit-card:hover { border-color: var(--teal-dim); transform: translateY(-2px); }
+  .unit-card .chapter { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 700; margin-bottom: 6px; }
+  .unit-card h3 { font-size: 19px; margin: 0 0 8px; }
+  .unit-card p { color: var(--mist); font-size: 13px; line-height: 1.6; margin: 0 0 14px; min-height: 60px; }
+  .unit-card .topics { display: flex; flex-wrap: wrap; gap: 6px; }
+  .unit-card .topics span { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--mist); }
+  .unit-card .go { position: absolute; top: 22px; right: 22px; color: var(--mist); font-size: 18px; }
+  .part-label { max-width: 1080px; margin: 0 auto; padding: 30px 30px 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="back" href="../planet-space/">← 행성우주과학</a>
+  <div class="eyebrow" style="margin-top:14px">고등학교 행성우주과학1 · 인터랙티브 학습 도구</div>
+  <h1 class="display">행성우주과학1<br>관측 스테이션</h1>
+  <p>우주 탐사와 태양 활동, 태양계 천체의 운동과 외계 행성계 탐사를 직접 조작하며 배웁니다.</p>
+</div>
+
+<div class="part-label">Ⅰ. 우주 탐사와 행성계</div>
+<div class="grid">
+  <a class="unit-card" href="1-1/">
+    <div class="chapter">Ⅰ-1</div>
+    <h3 class="display">우주 탐사와 태양 활동</h3>
+    <p>이야기 세 편 — 22분 늦게 닿는 명령, 8분 20초 뒤의 첫 신호, 빗나가게 하라.</p>
+    <div class="topics"><span>우주 탐사</span><span>태양 활동</span><span>흑점 주기</span></div>
+    <div class="go">→</div>
+  </a>
+  <a class="unit-card" href="1-2/">
+    <div class="chapter">Ⅰ-2</div>
+    <h3 class="display">태양계 천체와 외계 행성</h3>
+    <p>이야기 세 편 — 8분의 오차, 명왕성의 자격 심사, 별이 흔들렸다.</p>
+    <div class="topics"><span>케플러 법칙</span><span>행성의 분류</span><span>생명 가능 지대</span></div>
+    <div class="go">→</div>
+  </a>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="assets/theme.js?v=b2adc505"></script>
+<script src="../assets/course-videos.js" defer></script>
+</body>
+</html>

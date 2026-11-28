@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>천구 좌표 조준 미션 — 태양계 행성의 겉보기 운동</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<style>
+  .g-wrap { max-width: 1100px; margin: 0 auto; padding: 18px 18px 40px; box-sizing: border-box; }
+  .g-top { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-weight: 800; font-size: 14px; }
+  .g-back { color: #1c7ed6; text-decoration: none; font-weight: 900; }
+  .g-back:hover { text-decoration: underline; }
+  .g-unit { color: var(--mist); }
+  .g-head h1 { font-size: 30px; margin: 10px 0 4px; letter-spacing: -.02em; color: var(--ink); }
+  .g-sub { margin: 0 0 12px; color: var(--mist); font-size: 15px; line-height: 1.6; }
+  .g-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .g-levels { display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-lv { font: inherit; font-weight: 900; font-size: 15px; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+  .g-lv small { font-size: 12px; font-weight: 700; color: var(--mist); }
+  .g-lv[aria-pressed=true] { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+  .g-lv[aria-pressed=true] small { color: #c7d2fe; }
+  .g-lv:disabled { opacity: .5; cursor: not-allowed; }
+  #g-cv { touch-action: none; cursor: grab; display: block; }
+  #g-cv:active { cursor: grabbing; }
+  #g-cv:focus-visible { outline: 3px solid #1c7ed6; outline-offset: 2px; }
+  .g-play { padding: 14px 20px 20px; }
+  .g-ctl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 12px; }
+  .g-pad, .g-face, .g-tog { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .g-ctl .lab { font-size: 13px; font-weight: 900; color: var(--mist); }
+  .g-k { font: inherit; font-weight: 900; font-size: 15px; min-width: 44px; min-height: 40px; padding: 6px 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .g-k:hover { border-color: #1c7ed6; }
+  .g-k[aria-pressed=true] { background: #e0f2fe; border-color: #1c7ed6; color: #0b4a85; }
+  .g-goal { font-size: 18px; font-weight: 800; line-height: 1.6; margin: 0 0 10px; color: var(--ink); }
+  .g-story { background: #fffbea; border: 2px solid #f3d27a; border-radius: 14px; padding: 12px 16px; font-size: 15.5px; line-height: 1.75; color: #3b2f0b; margin-bottom: 6px; }
+  .g-story ol, .g-story ul { margin: 6px 0 0; padding-left: 24px; }
+  .g-cap { font-size: 14px; font-weight: 900; color: var(--ink); margin: 12px 0 6px; }
+  .g-cmp { font-size: 14.5px; line-height: 1.7; background: #eef2ff; border-radius: 12px; padding: 8px 12px; color: #12203a; }
+  .g-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
+  .g-opt { text-align: left; font: inherit; font-weight: 800; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: #12203a; cursor: pointer; }
+  .g-opt:hover { border-color: #1e3a8a; background: #eef2ff; }
+  .g-btns { margin-top: 14px; }
+  .g-fb { margin-top: 12px; font-size: 15.5px; line-height: 1.75; border-radius: 14px; color: #12203a; }
+  .g-fb:not(:empty) { padding: 14px 16px; background: #eef1f5; border: 2px solid #dfe5ee; }
+  .g-fb.ok { background: #e7f7f0; border-color: #9fdcc4; }
+  .g-fb.bad { background: #fff4e6; border-color: #f6c69c; }
+  .g-sum { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px dashed #0f9f76; }
+  .g-foot { margin-top: 16px; font-size: 13px; color: var(--mist); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; line-height: 1.6; }
+  .g-wipe { font: inherit; font-size: 12.5px; font-weight: 800; border: 1.5px solid var(--line); background: transparent; color: var(--mist); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    .g-wrap { padding: 12px 10px 30px; }
+    .g-head h1 { font-size: 24px; }
+    .g-play { padding: 12px; }
+    .g-goal { font-size: 16px; }
+    .g-lv { padding: 6px 10px; font-size: 14px; }
+    .g-k { min-width: 40px; font-size: 14px; padding: 5px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="g-wrap">
+  <header class="g-head">
+    <div class="g-top"><a class="g-back" href="./">← 단원으로 돌아가기</a><span class="g-unit">지구과학Ⅱ · Ⅲ-1 태양계 행성의 겉보기 운동 · 천구의 방위</span></div>
+    <h1>🎮 천구 좌표 조준 미션</h1>
+    <p class="g-sub">서울 부근(위도 37.5°N)에서 밤하늘을 둘러보며 별을 조준해 보세요. 방위각·고도(지평 좌표), 일주 운동, 적경·적위(적도 좌표)만 있으면 풀 수 있습니다. 하늘을 끌거나 화살표 키로 둘러보고, 별을 누르면 그쪽으로 돌아봅니다.</p>
+    <div class="g-bar"><div class="g-levels" id="g-levels"></div><button type="button" class="btn" id="g-reset">↺ 다시 하기</button></div>
+  </header>
+  <div class="stage-card">
+    <div class="canvas-wrap" style="background:#dfe6f0"><canvas id="g-cv" width="900" height="560" tabindex="0" aria-label="남쪽·북쪽 하늘을 1인칭으로 보는 밤하늘과 흰 판정 카드. 목표와 판정 내용은 아래 글로도 나옵니다."></canvas></div>
+    <div class="g-play">
+      <div class="g-ctl">
+        <div class="g-pad"><span class="lab">둘러보기</span><button type="button" class="g-k" id="g-left" aria-label="왼쪽으로 3도">◀</button><button type="button" class="g-k" id="g-up" aria-label="위로 3도">▲</button><button type="button" class="g-k" id="g-down" aria-label="아래로 3도">▼</button><button type="button" class="g-k" id="g-right" aria-label="오른쪽으로 3도">▶</button></div>
+        <div class="g-face"><span class="lab">바라보기</span><button type="button" class="g-k" data-face="0">북</button><button type="button" class="g-k" data-face="90">동</button><button type="button" class="g-k" data-face="180">남</button><button type="button" class="g-k" data-face="270">서</button><button type="button" class="g-k" data-face="z">천정</button></div>
+        <div class="g-tog"><span class="lab">격자</span><button type="button" class="g-k" id="g-hz" aria-pressed="true">지평 좌표</button><button type="button" class="g-k" id="g-eq" aria-pressed="false">적도 좌표</button></div>
+      </div>
+      <p class="g-goal" id="g-goal"></p>
+      <div class="g-story" id="g-story" hidden></div>
+      <div id="g-quiz" hidden></div>
+      <div class="btn-row g-btns">
+        <button type="button" class="btn primary" id="g-check">🎯 조준 판정</button>
+        <button type="button" class="btn" id="g-show" hidden>정답 보기</button>
+        <button type="button" class="btn primary" id="g-next" hidden>다음 ▶</button>
+      </div>
+      <div class="g-fb" id="g-fb" aria-live="polite"></div>
+    </div>
+  </div>
+  <footer class="g-foot"><span>⚠ 별의 크기는 밝기를 나타내려고 키웠습니다. 별의 위치는 실제 밝은 별의 적경·적위(J2000)를 위도 37.5°N·동경 127°E에서 계산했습니다(세차·대기 굴절은 넣지 않아 실제와 1° 안쪽으로 다를 수 있습니다). 진행 기록은 이 기기에만 저장됩니다.</span><button type="button" class="g-wipe" id="g-wipe">기록 지우기</button></footer>
+</div>
+<script src="../assets/theme.js?v=f0b96aff"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="game-sky.js?v=1"></script>
+</body>
+</html>

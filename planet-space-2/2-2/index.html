@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>은하와 우주 — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+<style>
+  .data-mini-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0 0; }
+  .data-mini-table th, .data-mini-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: center; }
+  .data-mini-table th { background: var(--card-2); color: var(--mist); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../../planet-space/">← 행성우주과학</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅱ-2 · 은하와 우주</div>
+      <h1 class="display">우리은하와<br>우주의 구조</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 성단과 우리은하</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 성간 티끌</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span> 은하의 질량과 암흑 물질</button>
+    <button class="tab-btn" data-tab="3"><span class="num">04</span> 적색 편이 탐사와 우주의 구조</button>
+    <button class="tab-btn" data-tab="4"><span class="num">05</span> 실제 자료</button>
+    <button class="tab-btn" data-tab="5"><span class="num">06</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="6"><span class="num">07</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="7"><span class="num">08</span> 정리하기</button>
+    <button class="tab-btn" data-tab="8"><span class="num">09</span> 우리 반</button>
+  </nav>
+
+  <main>
+
+    <!-- =====================================================================
+         01 성단과 우리은하 — 이야기 「하늘 한쪽에 몰린 공들」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 성단과 우리은하 · 이야기 한 편</div>
+        <h2 class="display">하늘 한쪽에 몰린 공들</h2>
+        <p>공 모양 성단들은 왜 <span data-view="sky:Sgr A*|30" data-ask="우리은하의 중심 쪽 하늘은 다른 곳보다 별이 많아 보일까, 적어 보일까?">궁수자리</span> 쪽 하늘에만 잔뜩 모여 있을까요? 1918년 <span data-view="who:할로 섀플리">섀플리</span>는 이 쏠림 하나로 태양이 우리은하의 중심이 아니라는 것을 밝혀냈습니다. 성단의 나이와 거리를 직접 재고, 은하의 중심을 찾아 보세요.</p>
+        <span class="std-chip">12행우03-01</span><div class="std-note"><b>[12행우03-01]</b> 성단의 C-M도를 이용하여 성단의 나이와 거리를 비교하고, 맥동변광성의 주기-광도 관계를 이용하여 우리은하의 구조와 규모를 추론할 수 있다.</div><p class="std-note" style="margin-top:6px">※ 성취기준은 2022 개정 과학과 교육과정 원문입니다.</p><div class="terms"><b>산개 성단</b><b>구상 성단</b><b>C-M도</b><b>주계열 이탈점</b><b><span data-view="law:주기-광도 관계">주기-광도 관계</span></b><b>헤일로</b></div>
+      </div>
+
+      <div class="episode" id="epA">
+        <section class="scene" data-title="한쪽으로 쏠린 공들">
+          <div class="story narr"><div class="who">🔭</div><div class="say"><span class="name">이야기</span>1918년, <span data-place=34.2239,-118.0575,15,s>윌슨산 천문대</span>. 하늘 전체에 흩어져 있어야 할 <b>구상 성단</b>이 이상하게도 한쪽으로 쏠려 있었습니다. 알려진 성단의 3분의 1이 궁수자리 한 귀퉁이에 몰려 있었던 것입니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">섀플리</span>“산개 성단은 <span data-view="sky:Sgr A*|120|P/Mellinger/color" data-ask="은하수 띠는 하늘에서 어떤 모양으로 이어질까? 군데군데 검은 곳이 있을까?">은하수 띠</span>를 따라 고르게 늘어서 있습니다. 그런데 구상 성단만 유독 한쪽입니다. 우리가 하늘 한가운데에 있다면 이럴 수가 없어요. 관측 조수, 먼저 이 성단들이 <b>어떤 무리이고 얼마나 멀리 있는지</b>부터 재 주십시오.”</div></div>
+          <div class="case-file"><b class="k">1918년의 관측 기록</b> 산개 성단 — 별 수십~수천 개, 느슨하고 푸른 무리, 은하수 띠를 따라 고르게 &nbsp;|&nbsp; 구상 성단 — 별 수만~수백만 개, 공 모양으로 빽빽하고 붉은 무리, 궁수자리 쪽에 크게 치우침 &nbsp;|&nbsp; 성단까지의 거리는 아직 아무도 모른다</div>
+          <div class="gate loose" id="a-gate"></div>
+        </section>
+
+        <section class="scene" data-title="두 무리의 색등급도">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">섀플리</span>“성단의 별들을 <b>색(가로)과 밝기(세로)</b>로 찍은 그림을 C-M도라고 합니다. 한 성단의 별들은 같은 때에 함께 태어났으니, 이 그림이 곧 성단의 <b>나이표</b>입니다. 무거운 별부터 먼저 주계열을 떠나거든요. 나이를 바꿔 가며 <b>주계열 이탈점</b>이 어디로 가는지 보십시오.”</div></div>
+          <div class="pv" data-key="p1-2"><p class="pv-q">성단의 나이를 점점 많게 하면, 색등급도에서 주계열이 끝나는 곳(주계열 이탈점)은 어떻게 움직일까요?</p><button class="pv-o" data-why="늙으면 별이 커지고 밝아지니 위로 갈 것 같지만, 무겁고 밝은 별부터 먼저 주계열을 떠납니다. 그래서 남은 주계열의 꼭대기는 점점 내려옵니다.">위쪽(밝고 파란 쪽)으로 올라간다</button><button class="pv-o" data-why="주계열에 머무는 시간은 별의 질량마다 다릅니다. 시간이 흐르면 무거운 별부터 차례로 빠져나가므로 이탈점은 계속 옮겨 갑니다.">주계열은 변하지 않으므로 그대로다</button><button class="pv-o" data-ok>아래쪽(어둡고 붉은 쪽)으로 내려간다</button><p class="pv-a">무거운 별일수록 수명이 짧아 먼저 주계열을 떠나므로, 나이가 많을수록 <b>주계열 이탈점</b>이 아래(어둡고 붉은 쪽)로 내려옵니다. 이탈점의 위치로 성단의 <b>나이</b>를 알 수 있습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-c-cmd" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">성단의 나이<span class="val" id="a-age-val">537백만 년</span></div>
+                <input type="range" id="a-age" min="0" max="98" step="1" value="65">
+              </div>
+            </div>
+            <div class="info-card" id="a-cmd-info"></div>
+          </div>
+          <div class="mission" id="m1-2"><span class="m-tag">미션</span>나이를 바꿔 가며 주계열 이탈점의 질량을 찾아내세요.<ul><li id="m1-2a">이탈점이 태양 질량의 <b>5배 이상</b>인 젊은 성단</li><li id="m1-2b">이탈점이 태양 질량의 <b>약 2배</b>인 중년 성단</li><li id="m1-2c">이탈점이 태양 질량의 <b>1배 이하</b>로 내려간 늙은 성단</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="주계열을 겹쳐 거리를 재다">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“성단의 별들은 모두 같은 거리에 있습니다. 그러니 표준 주계열을 <b>통째로 위아래로 옮겨</b> 관측점과 겹쳐 보면, 얼마나 내려야 맞는지가 곧 <b>거리 지수 m − M</b>이에요. 이것을 주계열 맞추기라고 합니다. 세 성단의 거리를 구해 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc" data-kind-pos="br"><canvas id="a-c-fit" width="900" height="440"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="a-fit-read"></div>
+              <div style="display:grid;gap:14px">
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측 대상<span class="val" id="a-cl-val">히아데스</span></div>
+                <div class="seg" id="a-cl"><button type="button" class="on" data-s="0">히아데스</button><button type="button" data-s="1">플레이아데스</button><button type="button" data-s="2">M13</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 놓아 본 거리<span class="val" id="a-d-val">10 pc</span></div>
+                <input type="range" id="a-d" min="0" max="100" step="1" value="0">
+              </div>
+              </div>
+            </div>
+            <div class="info-card" id="a-fit-info"></div>
+          </div>
+          <div class="mission" id="m1-3"><span class="m-tag">미션</span>표준 주계열이 관측점과 겹치는 거리를 세 성단 모두 찾아내세요.<ul><li id="m1-3a">히아데스 (산개 성단)</li><li id="m1-3b">플레이아데스 (산개 성단)</li><li id="m1-3c"><span data-view="sky:M13|0.5" data-ask="구상 성단의 별들은 가운데로 갈수록 어떻게 모여 있을까?">M13</span> (구상 성단)</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="심장 박동으로 거리를 재다">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“주계열 맞추기는 별을 하나하나 찍어야 해서 아주 먼 성단에는 쓰기 어렵습니다. 그때 쓰는 것이 <b>맥동변광성</b>이에요. 세페이드는 <b>주기가 길수록 실제로 더 밝다</b>는 관계가 있어서, 밝기가 오르내리는 <b>주기만 재면 절대 등급을 알 수 있습니다.</b> 관측된 광도곡선에 내 모형 곡선을 포개 보세요.”</div></div>
+          <div class="pv" data-key="p1-4"><p class="pv-q">세페이드 나와 다는 겉보기 등급이 거의 같은데, 다의 변광 주기가 더 깁니다. 더 멀리 있는 것은 어느 쪽일까요?</p><button class="pv-o" data-why="주기가 긴 별을 어두운 별로 거꾸로 생각하면 이렇게 됩니다. 실제로는 주기가 긴 세페이드가 더 밝습니다. 더 밝은 별이 같은 밝기로 보인다면 더 멀리 있는 것입니다.">세페이드 나</button><button class="pv-o" data-ok>세페이드 다</button><button class="pv-o" data-why="겉보기 밝기에는 별의 실제 밝기와 거리가 함께 들어 있습니다. 주기로 알아낸 실제 밝기가 다르면 거리도 다릅니다.">겉보기 등급이 같으므로 같은 거리</button><p class="pv-a">세페이드는 주기가 길수록 실제로 밝습니다(<b>주기-광도 관계</b>). 주기로 절대 등급을 알고 겉보기 등급과 견주면(<b>거리 지수</b>) 거리가 나옵니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc"><canvas id="a-c-cep" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측 대상<span class="val" id="a-cep-val">세페이드 가</span></div>
+                <div class="seg" id="a-cep"><button type="button" class="on" data-s="0">세페이드 가</button><button type="button" data-s="1">세페이드 나</button><button type="button" data-s="2">세페이드 다</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내 모형의 변광 주기<span class="val" id="a-per-val">1.58일</span></div>
+                <input type="range" id="a-per" min="0" max="100" step="1" value="10">
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button type="button" class="btn sm" id="a-play">⏸ 맥동 멈추기</button></div>
+            <div class="info-card" id="a-cep-info"></div>
+          </div>
+          <div class="mission" id="m1-4"><span class="m-tag">미션</span>세 세페이드의 주기를 모두 맞혀 거리를 알아내세요.<ul><li id="m1-4a">세페이드 가</li><li id="m1-4b">세페이드 나</li><li id="m1-4c">세페이드 다</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="공들의 중심을 찾아서">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">섀플리</span>“이제 구상 성단들의 거리를 모두 구했습니다. 이것을 지도 위에 찍고, <b>이 공들이 둘러싸고 있는 한 점</b>을 찾으면 됩니다. 성단들이 그 점을 중심으로 고르게 퍼져 있다면, 그곳이 바로 우리은하의 중심일 겁니다. 태양에서 궁수자리 쪽으로 중심을 밀어 보십시오.”</div></div>
+          <figure class="hero-art"><img src="img/milky-way-halo.webp" alt="투명한 유리 상자 안의 어두운 우주에 우리은하 모형이 납작하게 누워 있다. 노르스름한 중심부와 푸른 나선팔이 보이고, 원반의 위와 아래로 금빛의 작은 공 모양 별 무리 수십 개가 공 모양으로 넓게 흩어져 있다." width="900" height="900" loading="lazy"><figcaption><b>우리은하는 납작한 원반만이 아니라 별 공들에 둘러싸여 있습니다</b> 우리은하의 별 대부분은 얇은 원반과 그 가운데 불룩한 부분에 모여 있습니다. 그런데 원반 위아래로는 늙은 별 수십만 개가 공처럼 뭉친 구상 성단 150여 개가 커다란 공 모양으로 흩어져 있습니다. 이 성단들이 무엇을 둘러싸고 있는지 따져 보면, 은하 지도에서 우리가 선 자리가 드러납니다. <span class="art-note">⚠ 은하와 성단의 크기, 성단의 수는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind-pos="br"><canvas id="a-c-cen" width="900" height="690"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 놓아 본 은하 중심 (태양에서 궁수자리 방향)<span class="val" id="a-cen-val">0.0 kpc</span></div>
+                <input type="range" id="a-cen" min="0" max="20" step="0.5" value="0">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">나선팔이 감긴 정도(피치각)<span class="val" id="a-pit-val">20°</span></div>
+                <input type="range" id="a-pit" min="5" max="35" step="1" value="20">
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button type="button" class="btn sm" id="a-cen-play">⏸ 은하 회전 멈추기</button></div>
+            <div class="info-card" id="a-cen-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="a-sort"></div></div>
+          <div class="mission" id="m1-5"><span class="m-tag">미션</span><ul><li id="m1-5a">성단들의 치우침이 사라지는 자리에 중심을 놓으세요.</li><li id="m1-5b">아래에서 우리은하의 각 부분에 무엇이 있는지 나누세요.</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 태양은 변두리에 있었다">
+          <div class="ending">
+            <h4>🌌 우리는 중심이 아니라 변두리에 있다</h4>
+            <p>구상 성단이 한쪽에 몰려 보인 것은 그쪽에만 성단이 있어서가 아니라, <b>성단들이 둘러싼 중심이 태양이 아니었기 때문</b>입니다. 섀플리는 성단 속 변광성으로 거리를 재어, 그 중심이 <b>궁수자리 방향으로 아주 멀리</b> 떨어져 있음을 밝혔습니다. 오늘날 측정값은 <b>약 8 kpc(2만 6천 광년)</b>입니다. <span data-view="commons:Copernican heliocentrism diagram-2.jpg|퍼블릭 도메인|코페르니쿠스 『천구의 회전에 관하여』(1543)의 태양 중심 그림">코페르니쿠스</span>가 지구를 태양계의 중심에서 밀어냈다면, 섀플리는 태양계를 은하의 중심에서 밀어낸 셈입니다.</p>
+            <p>같은 조사로 우리은하의 생김새도 드러났습니다. 늙고 붉은 별과 <b>구상 성단</b>은 공 모양의 <b>헤일로</b>와 <b>팽대부</b>에, 젊고 푸른 별·산개 성단·성간 물질은 얇은 <b>원반</b>의 나선팔에 있습니다. C-M도의 주계열 이탈점이 그 나이 차이를 그대로 보여 주었습니다.</p>
+            <div class="vs" id="a-vs"></div>
+            <span class="stamp">사건 파일 ① 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 이 화면의 별 수명은 <b>수명(백만 년) ≈ 10,000 × 질량<sup>−2.5</sup></b>라는 간단한 어림식이고, 성단의 거리도 모형 자료에서 구한 값입니다(<span data-view="sky:M45|2.5" data-ask="플레이아데스의 별들은 무슨 색일까? 별 둘레에 무엇이 보일까?">플레이아데스</span>는 132 pc로 나오지만 오늘날 측정값은 약 136 pc입니다). 또 섀플리 자신이 1918년에 내놓은 은하 중심까지의 거리와 은하 지름(약 30만 광년)은 오늘날 값(8 kpc, 약 10만 광년)보다 두세 배 컸습니다. <b>왜 그렇게 커졌을까요?</b> 그 까닭은 다음 이야기에서 밝혀집니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkA"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>C-M도 장면의</b> 성단 별들은 컴퓨터로 흩뿌려 만든 점이고, 주계열에서 벗어나는 자리(전향점)는 나이만 넣으면 나오는 식 하나로 정해집니다. <b>실제</b> 성단의 C-M도에는 측정 오차, 쌍성, 성단 앞뒤에 있는 다른 별들이 섞여 있어 점이 더 흩어지고, 전향점의 위치는 별의 화학 조성에 따라서도 달라집니다.</li>
+      <li><b>주계열 맞추기 장면은</b> 모든 성단에 같은 표준 주계열을 겹쳐 거리를 구합니다. <b>실제로</b> 성단마다 화학 조성이 달라 주계열의 위치가 조금씩 다르고, 성간 티끌 때문에 별이 어둡고 붉게 보이는 효과도 함께 고쳐야 합니다.</li>
+      <li><b>세페이드 장면은</b> 주기–광도 관계를 직선 하나로 두고, 광도 곡선도 늘 같은 모양으로 그립니다. <b>실제</b> 세페이드 변광성은 이 직선 둘레에 조금씩 흩어져 있고, 성간 티끌에 의한 소광도 고쳐야 정확한 거리를 얻을 수 있습니다.</li>
+      <li><b>구상 성단 분포 장면의</b> 성단 위치는 컴퓨터로 뽑아 만든 것이고, 모든 성단의 거리를 정확히 안다고 둡니다. <b>실제로</b> 섀플리가 처음 구한 은하 중심까지의 거리는 성간 소광을 고려하지 않은 것 등의 까닭으로 지금 알려진 값보다 꽤 멀었고, 원반의 티끌 뒤에 가려 보이지 않는 구상 성단도 있습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다. 바탕 개념: 2022 개정 교육과정 행성우주과학 교과서의 우리은하의 구조(성단의 색등급도, 변광성으로 잰 거리, 구상 성단의 분포) 내용.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         02 성간 물질 — 이야기 「사라진 빛」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 성간 티끌 · 이야기 한 편</div>
+        <h2 class="display">사라진 빛</h2>
+        <p>1930년, 트럼플러는 산개 성단 100여 개를 두 가지 방법으로 재다가 도저히 말이 안 되는 결과를 얻습니다. 먼 성단일수록 몸집이 커지는 것이었습니다. 어긋난 두 자를 맞추다가 그는 별과 별 사이를 채운 무언가를 찾아냅니다.</p>
+        <span class="std-chip">12행우03-02</span><div class="std-note"><b>[12행우03-02]</b> 성간 소광 자료를 통해 성간 티끌의 존재를 추론하고, 성간 티끌의 특징을 설명할 수 있다.</div><div class="terms"><b>성간 소광</b><b>성간 적색화</b><b>색초과</b><b>방출성운</b><b>반사성운</b><b>암흑성운</b></div>
+      </div>
+
+      <div class="episode" id="epB">
+        <section class="scene" data-title="먼 성단일수록 뚱뚱하다">
+          <div class="story narr"><div class="who">📐</div><div class="say"><span class="name">이야기</span>1930년, <span data-place=37.3432,-121.6452,15,s>릭 천문대</span>의 트럼플러는 산개 성단 100여 개의 거리를 <b>두 가지 방법</b>으로 구하고 있었습니다. 하나는 성단 속 별들의 <b>밝기</b>로 구한 거리, 다른 하나는 성단의 <b>겉보기 각지름</b>으로 구한 거리였습니다.</div></div>
+          <div class="story"><div class="who">🧔‍♂️</div><div class="say"><span class="name">트럼플러</span>“밝기로 구한 거리에 각지름을 곱하면 성단의 <b>실제 지름</b>이 나옵니다. 그런데 이상합니다. <b>먼 성단일수록 지름이 자꾸 커집니다.</b> 우주가 먼 곳에만 큰 성단을 만들어 둘 리는 없지요. 그렇다면 둘 중 하나가 틀렸다는 뜻입니다.”</div></div>
+          <div class="case-file"><b class="k">트럼플러의 자료(1930)</b> 성단의 실제 지름은 대개 서로 비슷하다 &nbsp;|&nbsp; 그런데 밝기로 구한 거리를 쓰면, 3 kpc 성단의 지름이 0.5 kpc 성단보다 두 배 넘게 크다 &nbsp;|&nbsp; 각지름 측정은 단순하고 틀릴 여지가 거의 없다</div>
+          <figure class="hero-art"><img src="img/dust-reddening.webp" alt="검은 받침대 위 긴 유리 진열장 안에 작은 빛구슬로 만든 공 모양 성단 네 개가 앞에서 뒤로 점점 멀리 서 있다. 가운데부터 뒤쪽까지 갈색 티끌 구름이 차 있어, 가장 가까운 성단은 희고 푸르게 밝지만 멀리 있는 성단일수록 어둡고 붉은 주황빛이다. 진열장 앞 끝에는 작은 놋쇠 망원경이 성단 줄을 바라본다." width="900" height="900" loading="lazy"><figcaption><b>먼 성단은 거리만으로 설명되지 않을 만큼 어둡고 붉게 보입니다</b> 멀리 있는 성단이 어둡게 보이는 것은 당연합니다. 그런데 거리만으로는 설명되지 않을 만큼 어둡고 색까지 붉어진다면, 별빛이 오는 길에 무슨 일이 있었던 걸까요? 이 모형의 갈색 구름이 이 이야기에서 밝혀낼 범인입니다. <span class="art-note">⚠ 티끌의 짙기와 성단 사이 거리는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="gate loose" id="b-gate"></div>
+        </section>
+
+        <section class="scene" data-title="빛이 조금씩 갉아먹히고 있었다">
+          <div class="story"><div class="who">🧔‍♂️</div><div class="say"><span class="name">트럼플러</span>“만약 별빛이 오는 길에 <b>조금씩 깎여</b> 어두워진다면, 우리는 그 별을 실제보다 <b>멀다</b>고 잘못 계산하게 됩니다. 멀수록 더 많이 깎일 테니 오차도 멀수록 커지겠지요. 1 kpc를 지날 때마다 몇 등급씩 깎이는지 넣어 보면서, 네 성단의 지름이 같아지는 값을 찾아 주십시오.”</div></div>
+          <div class="pv" data-key="p2-2"><p class="pv-q">별빛이 오는 길에 어두워지는 양(소광량)을 0에서 점점 크게 잡아 거리를 다시 계산하면, 먼 성단의 계산된 지름은 어떻게 될까요?</p><button class="pv-o" data-ok>작아진다</button><button class="pv-o" data-why="소광을 넣으면 무엇인가 더해져 커질 것 같지만, 소광 때문에 어두워진 만큼을 빼고 나면 별은 실제로 더 가까이 있는 것이 됩니다. 가까울수록 같은 각지름의 실제 크기는 작습니다.">커진다</button><button class="pv-o" data-why="실제 지름은 하늘에서 본 각지름에 거리를 곱해 구합니다. 거리가 바뀌면 지름도 함께 바뀝니다.">지름은 하늘에서 본 크기로만 정하므로 그대로다</button><p class="pv-a"><b>성간 소광</b>을 고려하지 않으면 거리가 실제보다 멀게 계산되어 먼 성단일수록 지름이 부풀려집니다. 소광을 보정하면 거리가 줄어 먼 성단의 지름이 작아지고 성단들의 크기가 비슷해집니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="b-c-tru" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">1 kpc를 지날 때 깎이는 밝기(소광량)<span class="val" id="b-ext-val">0.00 등급/kpc</span></div>
+                <input type="range" id="b-ext" min="0" max="2" step="0.05" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="b-tru-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="b-q1"></div></div>
+          <div class="mission" id="m2-2"><span class="m-tag">미션</span><ul><li id="m2-2a">네 성단의 지름이 모두 비슷해지는 소광량을 찾으세요.</li><li id="m2-2b">아래 물음에 답하세요.</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="파란빛이 먼저 사라진다">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">분광 관측 담당</span>“깎이는 정도가 <b>파장마다 다르다</b>는 것이 결정적인 증거였어요. 짧은 파란빛이 긴 붉은빛보다 훨씬 많이 깎입니다. 그래서 별빛은 어두워질 뿐 아니라 <b>붉어집니다</b>. 스펙트럼형으로 알아낸 <b>원래 색</b>과 실제 <b>관측된 색</b>의 차이가 바로 <b>색초과 E(B−V)</b>예요. 관측된 색과 맞을 때까지 색초과를 넣어 보세요.”</div></div>
+          <div class="pv" data-key="p2-3"><p class="pv-q">두꺼운 티끌 구름 너머에 숨은 별을 보려면, 어떤 빛으로 관측하는 것이 가장 유리할까요?</p><button class="pv-o" data-why="에너지가 큰 빛이 더 잘 뚫고 나올 것 같지만, 티끌은 파장이 짧은 빛일수록 더 많이 흡수·산란합니다. 자외선은 가장 많이 깎입니다.">에너지가 큰 자외선</button><button class="pv-o" data-ok>파장이 긴 적외선</button><button class="pv-o" data-why="모든 빛이 똑같이 깎인다면 별빛은 어두워지기만 하고 색은 그대로여야 합니다. 실제로는 파란빛이 더 많이 깎여 별빛이 붉어집니다.">파장과 상관없이 모두 똑같이 가려진다</button><p class="pv-a">성간 소광은 <b>파장이 짧을수록</b> 크고 길수록 작습니다. 그래서 티끌을 지나온 별빛은 붉어지고(<b>성간 적색화</b>, 색초과), 티끌 너머는 <b>적외선</b>으로 봐야 잘 보입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc"><canvas id="b-c-red" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측 대상<span class="val" id="b-star-val">별 가 (B0형)</span></div>
+                <div class="seg" id="b-star"><button type="button" class="on" data-s="0">별 가 (B0형)</button><button type="button" data-s="1">별 나 (A0형)</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 넣어 본 색초과 E(B−V)<span class="val" id="b-e-val">0.00</span></div>
+                <input type="range" id="b-e" min="0" max="1.5" step="0.01" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="b-red-info"></div>
+          </div>
+          <div class="mission" id="m2-3"><span class="m-tag">미션</span>두 별의 색초과를 찾아 소광량과 참거리를 구하세요.<ul><li id="m2-3a">별 가 (B0형 주계열)</li><li id="m2-3b">별 나 (A0형 주계열)</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="티끌과 가스가 만드는 세 얼굴">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">분광 관측 담당</span>“빛을 깎는 티끌은 눈에 보이기도 합니다. 성운이 바로 그것이에요. 그런데 같은 성간 물질인데도 <b>곁에 있는 별이 얼마나 뜨거운가</b>에 따라 전혀 다르게 보입니다. 별의 온도를 올려 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="b-c-neb" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">성운 곁에 있는 별의 표면 온도<span class="val" id="b-t-val">15,000 K</span></div>
+                <input type="range" id="b-t" min="0" max="100" step="1" value="62">
+              </div>
+            </div>
+            <div class="info-card" id="b-neb-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="b-sort"></div></div>
+          <div class="mission" id="m2-4"><span class="m-tag">미션</span><ul><li id="m2-4a">성운이 <b>스스로 붉게 빛나는</b> 온도를 찾으세요.</li><li id="m2-4b">성운이 <b>파랗게 비쳐 보이는</b> 온도를 찾으세요.</li><li id="m2-4c">아래 관측 기록 6개를 세 성운으로 나누세요.</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 우주는 비어 있지 않았다">
+          <div class="ending">
+            <h4>🌫️ 별과 별 사이는 텅 빈 곳이 아니었다</h4>
+            <p>어긋난 두 자가 가리킨 것은 <b>성간 티끌</b>이었습니다. 별빛은 오는 길에 티끌에 가로막혀 어두워지고(<b><span data-view="law:소광">성간 소광</span></b>), 파란빛이 더 많이 깎여 붉게 보입니다(<b><span data-view="law:성간적색화">성간 적색화</span></b>). 트럼플러가 얻은 값은 1 kpc마다 약 <b>0.7등급</b>이었고, 오늘날에도 은하면 방향으로는 1 kpc마다 1등급 안팎이 깎입니다. 보정하지 않으면 별과 성단을 모두 실제보다 <b>멀다</b>고 잘못 재게 됩니다.</p>
+            <p>이것이 앞 이야기의 수수께끼도 풀어 줍니다. <span data-view="who:할로 섀플리">섀플리</span>가 우리은하를 실제보다 <b>세 배나 크게</b> 본 까닭은, 성간 소광을 몰라 성단들의 거리를 지나치게 멀게 잡았기 때문입니다. 한편 티끌은 방해꾼만은 아닙니다. 별이 태어나는 재료이자, 방출성운·반사성운·암흑성운으로 자기 존재를 드러내는 주인공이기도 합니다.</p>
+            <div class="vs" id="b-vs"></div>
+            <span class="stamp">사건 파일 ② 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 소광량은 보는 방향에 따라 크게 다릅니다. 은하면 쪽은 1 kpc마다 1등급이 넘기도 하고, 은하면과 수직인 방향은 거의 없습니다. 이 화면은 한 방향에서 소광이 고르게 쌓인다고 단순화했습니다. 또 소광 곡선은 정확히 1/파장에 비례하지는 않아서, 실제로는 <b>A(V) ≈ 3.1 × E(B−V)</b>라는 관측값을 씁니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkB"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>트럼플러 장면은</b> 성간 티끌이 원반 안에 고르게 퍼져 있어 거리에 비례해 일정하게 어두워진다고 보고, 같은 종류의 성단은 실제 지름이 모두 같다고 둡니다. <b>실제</b> 티끌은 구름처럼 뭉쳐 있어 방향에 따라 소광량이 크게 다르고, 성단의 크기도 성단마다 다릅니다.</li>
+      <li><b>적색화 장면은</b> 소광량이 색초과의 3.1배라는 관계를 언제나 쓰고, 파장에 따른 소광은 몇 개 파장의 대표값을 이은 곡선으로 나타냈습니다. <b>실제로</b> 3.1은 우리은하의 평균적인 값이고, 티끌 알갱이의 크기에 따라 방향마다 다른 값이 나옵니다.</li>
+      <li><b>성운 장면은</b> 가까운 별의 온도 하나로 방출 성운·반사 성운·암흑 성운이 정해지도록 단순하게 나누었습니다. <b>실제로</b> 한 성운 안에 스스로 빛을 내는 부분, 별빛을 반사하는 부분, 어두운 티끌 띠가 함께 보이기도 하고, 암흑 성운은 뒤쪽에 밝은 배경이 있어야 검게 드러납니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다. 바탕 개념: 2022 개정 교육과정 행성우주과학 교과서의 성간 물질(성간 소광과 적색화, 성운) 내용.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         03 은하의 질량과 암흑 물질 — 이야기 「보이지 않는 것의 무게」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="2" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 은하의 질량과 암흑 물질 · 이야기 한 편</div>
+        <h2 class="display">보이지 않는 것의 무게</h2>
+        <p>1970년대, <span data-view="who:베라 루빈">베라 루빈</span>은 안드로메다 은하 바깥쪽 별들의 속도를 재다가 아무도 예상하지 못한 그래프를 얻습니다. 태양계의 규칙을 먼저 확인하고, 관측 곡선을 맞춰 보이지 않는 물질의 무게를 달아 보세요.</p>
+        <span class="std-chip">12행우03-03</span><div class="std-note"><b>[12행우03-03]</b> 은하의 회전 속도 곡선을 이용하여 질량 분포를 이해하고 은하에 빛을 내지 않는 물질의 존재를 추론할 수 있다.</div><div class="terms"><b>회전 속도 곡선</b><b><span data-view="law:케플러의 행성운동법칙">케플러 운동</span></b><b>암흑 물질</b><b>헤일로</b></div>
+      </div>
+
+      <div class="episode" id="epC">
+        <section class="scene" data-title="바깥으로 갈수록 느려져야 한다">
+          <div class="story narr"><div class="who">🌀</div><div class="say"><span class="name">이야기</span>1970년대, 베라 루빈과 켄트 포드는 <span data-view="sky:M31|3" data-ask="안드로메다 은하는 하늘에서 보름달보다 클까, 작을까?">안드로메다 은하</span>의 스펙트럼을 은하 바깥쪽까지 끈질기게 찍고 있었습니다. 별빛의 <span data-view="law:도플러 효과">도플러 이동</span>을 재면, 그 별이 은하 중심을 <b>얼마나 빠르게 도는지</b> 알 수 있습니다.</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">루빈</span>“은하의 빛은 대부분 중심 가까이에서 나옵니다. 질량도 거기 몰려 있을 테니, 바깥쪽 별은 태양계의 바깥 행성처럼 <b>느리게</b> 돌아야 합니다. 그런데… 우리가 얻은 그래프는 그렇지 않았습니다.”</div></div>
+          <div class="case-file"><b class="k">두 가지 예상</b> 질량이 중심에 몰려 있다면 바깥 속도는 거리의 제곱근에 반비례해 줄어든다 &nbsp;|&nbsp; 질량이 바깥까지 계속 더해진다면 속도는 줄지 않는다 &nbsp;|&nbsp; 안드로메다의 별빛은 중심에서 멀어질수록 빠르게 사라진다</div>
+          <figure class="hero-art"><img src="img/dark-halo.webp" alt="유리 돔 안 가는 기둥 위에 노르스름한 중심부와 푸른 나선팔을 가진 납작한 나선 은하 모형이 놓여 있고, 그 은하를 은하보다 훨씬 큰 반투명 보라색 공이 감싸고 있다." width="900" height="900" loading="lazy"><figcaption><b>은하의 별빛은 대부분 빛나는 원반에 모여 있습니다</b> 은하의 별빛은 대부분 납작한 원반, 특히 가운데에 모여 있습니다. 그렇다면 질량도 빛이 있는 곳에만 있을까요? 은하를 감싼 보라색 공은 이 이야기에서 회전 속도로 찾아낼 ‘보이지 않는 것’의 자리를 미리 그려 둔 것입니다. <span class="art-note">⚠ 헤일로는 실제로는 보이지 않고 경계도 뚜렷하지 않습니다.</span></figcaption></figure>
+          <div class="gate loose" id="c-gate"></div>
+        </section>
+
+        <section class="scene" data-title="태양계에서 규칙을 확인하다">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“먼저 규칙을 눈으로 확인합시다. 태양계는 질량이 거의 전부 한가운데(태양)에 있는 계예요. 이때 공전 속도는 <b>v = 29.8 ÷ √(거리/1 AU) km/s</b>가 됩니다. 세 행성의 공전 속도를 직접 계산해서 넣어 보세요.”</div></div>
+          <div class="pv" data-key="p3-2"><p class="pv-q">태양계에서 태양으로부터 먼 행성일수록 공전 속도는 어떻게 될까요?</p><button class="pv-o" data-why="궤도가 커서 더 먼 길을 가야 하니 빨리 달려야 할 것 같지만, 멀수록 태양의 중력이 약해서 오히려 천천히 돕니다.">빨라진다</button><button class="pv-o" data-ok>느려진다</button><button class="pv-o" data-why="모든 행성이 같은 빠르기로 돌 것 같지만, 행성을 붙잡아 돌게 하는 태양의 중력은 멀수록 약합니다. 약한 중력으로 궤도를 유지하려면 더 천천히 돌아야 하므로 거리마다 공전 속도가 다릅니다.">모든 행성이 같은 속도로 돈다</button><p class="pv-a">질량이 가운데에 몰려 있으면 공전 속도는 거리의 제곱근에 반비례해 줄어듭니다(<b>케플러 회전</b>). 은하도 질량이 중심에만 있다면 바깥 별들이 이렇게 느려져야 합니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="calc"><canvas id="c-c-kep" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측 대상<span class="val" id="c-pl-val">지구</span></div>
+                <div class="seg" id="c-pl"><button type="button" class="on" data-s="0">지구</button><button type="button" data-s="1">목성</button><button type="button" data-s="2">해왕성</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 계산한 공전 속도<span class="val" id="c-v-val">0.0 km/s</span></div>
+                <input type="range" id="c-v" min="0" max="40" step="0.1" value="0">
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button type="button" class="btn sm" id="c-kplay">⏸ 공전 멈추기</button></div>
+            <div class="info-card" id="c-kep-info"></div>
+          </div>
+          <div class="mission" id="m3-2"><span class="m-tag">미션</span>세 행성의 공전 속도를 모두 맞히세요.<ul><li id="m3-2a">지구 (1.00 AU)</li><li id="m3-2b">목성 (5.20 AU)</li><li id="m3-2c">해왕성 (30.07 AU)</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="관측 곡선을 맞춰라">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">루빈</span>“이것이 우리가 얻은 관측점입니다. 중심에서 20 kpc나 떨어진 곳에서도 속도가 줄지 않아요. 보이는 별과 가스만 넣은 곡선은 한참 아래를 지납니다. 눈에 보이지 않는 물질이 은하를 <b>공처럼 둘러싸고</b> 있다고 가정하고, 그 세기를 조절해 관측점과 맞춰 보세요.”</div></div>
+          <div class="pv" data-key="p3-3"><p class="pv-q">헤일로를 넣지 않고 보이는 별과 가스만으로 그린 회전 곡선은, 중심에서 멀어질수록 어떻게 될까요?</p><button class="pv-o" data-why="보이는 물질은 대부분 안쪽에 몰려 있어서, 바깥에서는 더 보탤 질량이 거의 없습니다. 그래서 관측과 달리 속도가 떨어집니다.">관측처럼 바깥에서도 거의 일정하다</button><button class="pv-o" data-why="바퀴처럼 한 덩어리로 돈다면 바깥이 빠르겠지만, 은하의 별들은 각자 안쪽 질량의 중력에 끌려 돕니다. 안쪽 질량이 더 늘지 않으면 바깥은 느려집니다.">바깥으로 갈수록 점점 빨라진다</button><button class="pv-o" data-ok>어느 정도 오른 뒤 바깥으로 갈수록 줄어든다</button><p class="pv-a">보이는 물질만으로는 바깥으로 갈수록 속도가 줄어야 하지만(케플러 회전과 비슷), 관측한 회전 곡선은 바깥에서도 거의 <b>평평</b>합니다. 이를 설명하는 가장 널리 받아들여지는 생각은 은하를 넓게 감싼 보이지 않는 질량, 곧 <b>암흑 물질</b>이 있다는 것입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-c-rot" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">암흑 물질 헤일로의 세기<span class="val" id="c-h-val">0 km/s</span></div>
+                <input type="range" id="c-h" min="0" max="250" step="5" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="c-rot-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="c-q1"></div></div>
+          <div class="mission" id="m3-3"><span class="m-tag">미션</span><ul><li id="m3-3a">관측점과 잘 맞는 헤일로의 세기를 찾으세요.</li><li id="m3-3b">아래 물음에 답하세요.</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="질량은 어디에 있나">
+          <div class="story"><div class="who">👩‍🏫</div><div class="say"><span class="name">천문대 선생님</span>“속도를 알면 질량을 알 수 있습니다. 반지름 r 안쪽의 질량은 <b>M = v²r / G</b>예요. 관측 속도로 구한 질량에서 보이는 물질의 질량을 빼면 남는 것이 <b><span data-view="law:암흑물질">암흑 물질</span></b>입니다. 거리를 바꿔 가며 둘의 양을 견주어 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc"><canvas id="c-c-mass" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">은하 중심에서의 거리<span class="val" id="c-rr-val">3.0 kpc</span></div>
+                <input type="range" id="c-rr" min="1" max="25" step="0.5" value="3">
+              </div>
+            </div>
+            <div class="info-card" id="c-mass-info"></div>
+          </div>
+          <div class="mission" id="m3-4"><span class="m-tag">미션</span><ul><li id="m3-4a">암흑 물질의 양이 보이는 물질과 <b>같아지는</b> 거리를 찾으세요.</li><li id="m3-4b">거리를 20 kpc 바깥까지 넓혀 그곳의 비율을 확인하세요.</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 은하의 대부분은 보이지 않는다">
+          <div class="ending">
+            <h4>⚖️ 빛이 없는 곳에도 질량은 있었다</h4>
+            <p><span data-view="law:은하 회전 곡선">회전 속도 곡선</span>은 <b>그 반지름 안쪽에 얼마나 많은 질량이 있는지</b>를 알려 주는 저울입니다. 바깥으로 갈수록 별빛은 거의 사라지는데도 속도가 줄지 않았다는 것은, 빛을 내지 않는 물질이 <b>바깥까지 계속 더해지고 있다</b>는 뜻입니다. 이것이 <b>암흑 물질</b>이고, 은하를 공처럼 둘러싼 그 분포를 <b>암흑 물질 헤일로</b>라고 부릅니다.</p>
+            <p>중심 가까이에서는 보이는 물질이 우세하지만, 6 kpc 쯤에서 둘이 같아지고, 20 kpc 바깥에서는 암흑 물질이 보이는 물질의 <b>두세 배</b>가 됩니다. 은하의 질량은 대부분 우리가 볼 수 없는 것으로 이루어져 있습니다.</p>
+            <div class="vs" id="c-vs"></div>
+            <span class="stamp">사건 파일 ③ 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 이 화면의 보이는 물질 분포와 헤일로 모형은 우리은하와 비슷하게 맞춘 <b>단순한 모형</b>입니다. 실제 회전 곡선은 은하마다 다르고, 원반·팽대부·기체를 따로 계산해야 합니다. 또 암흑 물질의 증거는 회전 곡선 하나만이 아니라 은하단의 운동, <span data-view="law:중력렌즈">중력 렌즈</span>, <span data-view="law:우주 마이크로파 배경">우주 배경 복사</span>에서도 나옵니다. 암흑 물질이 <b>무엇인지</b>는 아직 밝혀지지 않았습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkC"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>케플러 회전 장면은</b> 행성이 태양 둘레를 원 궤도로 돈다고 보고 공전 속도를 계산합니다. <b>실제</b> 행성의 궤도는 조금 찌그러진 타원이어서, 태양에 가까울 때 더 빠르고 멀 때 더 느립니다.</li>
+      <li><b>회전 곡선 장면의</b> 관측 점은 모형 곡선에 작은 흔들림을 더해 만든 값이고, 보이는 물질과 암흑 물질 헤일로를 각각 식 하나로 나타냈습니다. <b>실제</b> 우리은하의 회전 속도는 수소 기체가 내는 전파(21 cm선)와 별의 움직임으로 재는데, 우리가 은하 안에 있어서 중심에서 멀어질수록 오차가 커집니다.</li>
+      <li><b>질량 분포 장면은</b> 질량이 공 모양으로 고르게 퍼져 있다고 보고, 회전 속도와 반지름만으로 그 안쪽의 질량을 구합니다. <b>실제</b> 보이는 물질의 상당 부분은 납작한 원반에 모여 있어서, 이렇게 구한 값은 어림값입니다.</li>
+      <li><b>모형은</b> 회전 곡선이 바깥에서도 떨어지지 않는 까닭을 암흑 물질 헤일로로 설명합니다. <b>실제로</b> 암흑 물질이 무엇인지는 아직 밝혀지지 않았고, 중력 법칙을 고쳐서 설명하려는 연구도 있습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다. 바탕 개념: 2022 개정 교육과정 행성우주과학 교과서의 우리은하의 회전과 암흑 물질 내용.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         04 적색 편이 탐사와 우주 거대 구조 — 이야기 「막대 인간이 나타났다」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="3" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 적색 편이 탐사와 우주의 구조 · 이야기 한 편</div>
+        <h2 class="display">막대 인간이 나타났다</h2>
+        <p>하늘 사진만 보면 은하는 아무렇게나 흩어져 있습니다. 그런데 1,100개 은하의 스펙트럼을 하나하나 찍어 깊이를 넣자, 사람 모양을 닮은 뜻밖의 그림이 나타났습니다. 우주는 균일하지 않았습니다.</p>
+        <span class="std-chip">12행우03-04</span><span class="std-chip">12행우03-05</span><div class="std-note"><b>[12행우03-04]</b> 대규모로 이루어진 외부은하의 적색 편이 탐사의 성과를 이해하고, 은하의 공간 분포를 파악함에 있어서 분광 관측 자료의 중요성을 인식할 수 있다.<br><b>[12행우03-05]</b> 은하의 공간 분포 자료를 통해 은하의 집단을 이해하고, 은하 장성, 보이드 등 우주의 거시적인 구조를 현대 우주론과 관련지어 설명할 수 있다.</div><div class="terms"><b>적색 편이</b><b>허블 법칙</b><b>은하군·은하단·초은하단</b><b>필라멘트</b><b>은하 장성</b><b>보이드</b></div>
+      </div>
+
+      <div class="episode" id="epD">
+        <section class="scene" data-title="사진에는 깊이가 없다">
+          <div class="story narr"><div class="who">📷</div><div class="say"><span class="name">이야기</span>하늘 사진 속 은하들은 그저 흩어진 점들입니다. 어떤 점이 가깝고 어떤 점이 먼지, 사진만으로는 알 수 없습니다. 사진은 3차원 우주를 <b>납작하게 눌러 놓은 그림자</b>이기 때문입니다.</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">CfA 탐사팀</span>“그래서 우리는 은하를 <b>하나씩</b> 분광기에 걸었습니다. 1,100개가 넘는 은하의 스펙트럼을 찍어 <span data-view="law:적색편이">적색 편이</span>를 재고, <span data-view="law:허블-르메트르 법칙">허블 법칙</span>으로 거리를 붙였지요. 그렇게 깊이를 넣은 순간 — 아무도 예상하지 못한 것이 나타났습니다.”</div></div>
+          <div class="case-file"><b class="k">CfA 적색 편이 탐사(1986)</b> 좁고 긴 하늘 띠 하나를 골라 그 안의 밝은 은하를 모두 분광 관측 &nbsp;|&nbsp; 사람 모양을 닮은 구조가 나와 ‘막대 인간’이라는 별명이 붙음 &nbsp;|&nbsp; 1989년에는 길이 수억 광년의 <b>은하 장성(Great Wall)</b>이 확인됨</div>
+          <figure class="hero-art"><img src="img/redshift-wedge.webp" alt="검은 원형 받침대 위에 부채꼴 쐐기 판이 놓여 있고, 좁은 끝에 작은 지구가 있다. 판 위에는 수많은 하늘색 빛점이 실과 벽처럼 이어져 그물 무늬를 이루고, 그 사이에 빛점이 거의 없는 어두운 빈 곳들이 있다. 가운데에는 빛점이 세로로 길게 몰린 덩어리가 있다." width="900" height="900" loading="lazy"><figcaption><b>깊이를 넣자 은하들이 그물처럼 늘어서 있었습니다</b> 은하마다 적색 편이를 재어 거리를 넣으면, 지구에서 바깥으로 펼쳐진 부채꼴 지도가 됩니다. 은하들은 실처럼 이어진 필라멘트와 벽(장성)에 모여 있고, 그 사이에는 은하가 거의 없는 보이드가 있습니다. 가운데의 길쭉한 덩어리가 ‘막대 인간’의 몸통으로 보였던 은하단입니다. <span class="art-note">⚠ 은하의 수와 무늬는 그림으로 꾸민 것입니다.</span></figcaption></figure>
+          <div class="gate loose" id="d-gate"></div>
+        </section>
+
+        <section class="scene" data-title="선이 붉은 쪽으로 밀려 있다">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">CfA 탐사팀</span>“은하 스펙트럼에는 칼슘이 만든 어두운 선이 있습니다. 실험실에서 이 선의 파장은 <b>393.4 nm</b>예요. 관측된 스펙트럼에서 같은 선이 어디에 있는지 눈금을 맞춰 보세요. 밀려난 만큼이 <b>적색 편이 z</b>이고, <b>v = c z</b>, <b>d = v / H₀</b>로 거리가 나옵니다.”</div></div>
+          <div class="pv" data-key="p4-2"><p class="pv-q">더 먼 은하일수록 스펙트럼 속 칼슘 흡수선은 실험실에서 잰 자리와 견주어 어떻게 보일까요?</p><button class="pv-o" data-why="같은 원소가 내는 선이라도 광원이 멀어지면 파장이 길어져 보입니다(도플러 효과). 선이 밀린 정도가 은하의 움직임을 알려 줍니다.">같은 칼슘이므로 실험실과 같은 자리에 있다</button><button class="pv-o" data-ok>파장이 긴 붉은 쪽으로 더 많이 밀려 있다</button><button class="pv-o" data-why="가까워지는 천체라면 파란 쪽으로 밀리지만, 먼 은하들은 거의 모두 우리에게서 멀어지고 있습니다. 그래서 붉은 쪽으로 밀립니다.">파장이 짧은 파란 쪽으로 밀려 있다</button><p class="pv-a">먼 은하일수록 <b>적색 편이</b>가 크고 후퇴 속도가 빠릅니다. 후퇴 속도가 거리에 비례한다는 <b>허블 법칙</b>(v = H₀r)으로 거리를 구할 수 있습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="model calc"><canvas id="d-c-spec" width="900" height="440"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="d-spec-read"></div>
+              <div style="display:grid;gap:14px">
+              <div class="ctrl-group">
+                <div class="ctrl-label">관측 대상<span class="val" id="d-gal-val">은하 가</span></div>
+                <div class="seg" id="d-gal"><button type="button" class="on" data-s="0">은하 가</button><button type="button" data-s="1">은하 나</button><button type="button" data-s="2">은하 다</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 읽은 칼슘 선의 파장<span class="val" id="d-lam-val">393.4 nm</span></div>
+                <input type="range" id="d-lam" min="393.4" max="410" step="0.2" value="393.4">
+              </div>
+              </div>
+            </div>
+            <div class="info-card" id="d-spec-info"></div>
+          </div>
+          <div class="mission" id="m4-2"><span class="m-tag">미션</span>세 은하의 칼슘 선에 눈금을 맞춰 후퇴 속도와 거리를 구하세요.<ul><li id="m4-2a">은하 가</li><li id="m4-2b">은하 나</li><li id="m4-2c">은하 다</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="깊이를 넣자 나타난 것">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">CfA 탐사팀</span>“이제 같은 하늘 띠를 두 가지로 봅니다. 왼쪽은 <b>사진</b>, 오른쪽은 적색 편이로 깊이를 넣은 <b>쐐기 지도</b>예요. 얼마나 어두운 은하까지 스펙트럼을 찍을지를 정해 보세요. 어디까지 내려가야 구조가 드러날까요?”</div></div>
+          <div class="pv" data-key="p4-3"><p class="pv-q">한계 등급을 높여 더 어두운 은하까지 지도에 넣으면, 쐐기 모양 지도 속 은하들의 분포는 어떻게 보일까요?</p><button class="pv-o" data-why="우주가 아주 큰 규모에서 고르다는 생각에서 나오기 쉽지만, 수백 Mpc 안에서는 은하가 고르지 않게 모여 있습니다. 자료가 많아질수록 그 무늬가 더 뚜렷해집니다.">은하가 늘어날수록 고르게 퍼져 무늬가 사라진다</button><button class="pv-o" data-ok>은하가 줄과 벽처럼 모인 곳과 텅 빈 곳이 드러난다</button><button class="pv-o" data-why="한계 등급을 높이면 어두운 은하, 곧 먼 은하까지 들어옵니다. 늘어나는 것은 오히려 먼 쪽의 은하입니다.">가까운 쪽에만 은하가 늘어나고 먼 쪽은 비어 있다</button><p class="pv-a">분광 자료가 충분히 쌓이면 은하들이 거대한 벽처럼 늘어선 <b>장성(은하 장성)</b>과 은하가 거의 없는 <b>보이드</b>가 드러납니다. 우주의 거대 구조는 그물처럼 생겼습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind-pos="br"><canvas id="d-c-wedge" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">분광 관측을 하는 한계 등급<span class="val" id="d-lim-val">14.0 등급</span></div>
+                <input type="range" id="d-lim" min="12" max="16" step="0.5" value="14">
+              </div>
+            </div>
+            <div class="info-card" id="d-wedge-info"></div>
+          </div>
+          <div class="mission" id="m4-3"><span class="m-tag">미션</span><ul><li id="m4-3a">한계 등급을 <b>13.0 이하</b>로 낮춰, 자료가 적으면 무엇이 보이지 않는지 확인하세요.</li><li id="m4-3b">한계 등급을 <b>15.5 이상</b>까지 올려 장성과 빈 곳을 드러내세요.</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="규모의 사다리">
+          <div class="story"><div class="who">👨‍🏫</div><div class="say"><span class="name">우주론 선생님</span>“이제 한 걸음 물러나 봅시다. 들여다보는 상자의 크기를 키우면, 은하가 만드는 <b>집단의 계단</b>이 차례로 보입니다. 은하군에서 시작해 거대 구조까지 올라가 보세요.”</div></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio" data-kind="sketch"><canvas id="d-c-scale" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">들여다보는 상자의 한 변<span class="val" id="d-sc-val">6.5 Mpc</span></div>
+                <input type="range" id="d-sc" min="0" max="100" step="1" value="27">
+              </div>
+            </div>
+            <div class="info-card" id="d-scale-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="d-sort"></div></div>
+          <div class="mission" id="m4-4"><span class="m-tag">미션</span>네 규모를 모두 거쳐 올라간 뒤, 설명을 알맞은 구조에 나누세요.<ul><li id="m4-4a">은하군 규모 (화면 폭 5 Mpc 이하)</li><li id="m4-4b">은하단 규모 (화면 폭 8~30 Mpc)</li><li id="m4-4c">초은하단 규모 (화면 폭 60~250 Mpc)</li><li id="m4-4d">설명 8개를 네 구조로 나누기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 우주는 그물처럼 생겼다">
+          <div class="ending">
+            <h4>🕸️ 은하는 벽과 실을 이루고, 그 사이는 비어 있다</h4>
+            <p>은하의 공간 분포를 알아내려면 <b>사진만으로는 안 됩니다.</b> 사진은 방향만 알려 줄 뿐 깊이를 지워 버리기 때문입니다. 은하 하나하나의 <b>스펙트럼</b>을 찍어 적색 편이를 재고 허블 법칙으로 거리를 붙여야 비로소 3차원 지도가 됩니다. 분광 관측 자료가 우주의 지도를 만든 셈입니다.</p>
+            <p>그렇게 그린 지도에서 우주는 고르지 않았습니다. 은하는 <b>은하군 → 은하단 → 초은하단</b>으로 모이고, 더 큰 규모에서는 실처럼 이어진 <b>필라멘트</b>와 벽처럼 펼쳐진 <b>은하 장성</b>, 그리고 은하가 거의 없는 <b>보이드</b>가 그물처럼 얽힙니다. 현대 우주론은 이 그물이 초기 우주의 아주 작은 밀도 차이가 <b>중력으로 자라나</b> 만들어진 것이라고 설명합니다. 그리고 수억 광년보다 더 큰 눈으로 보면, 우주는 다시 어디나 비슷해집니다.</p>
+            <div class="vs" id="d-vs"></div>
+            <span class="stamp">사건 파일 ④ 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 적색 편이로 구한 거리에는 은하 자신의 운동(중력에 끌려 움직이는 속도)이 섞여 들어갑니다. 그래서 은하단이 쐐기 지도에서 길쭉하게 늘어나 보이는 ‘신의 손가락’ 현상이 생깁니다. 이 화면은 그 효과를 넣지 않았고, 허블 상수는 H₀ = 70 km/s/Mpc로 두었습니다. 또 z가 커지면 v = cz는 더 이상 맞지 않습니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkD"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>적색 편이 장면은</b> 후퇴 속도를 ‘적색 편이 × 빛의 속력’으로 계산합니다. <b>실제</b> 이 식은 가까운 은하에서만 잘 맞고, 가까운 은하는 우주 팽창 말고도 저마다 움직이는 속도(초속 수백 km)가 있어서 안드로메다은하처럼 오히려 다가오는 은하도 있습니다.</li>
+      <li><b>쐐기 지도 장면의</b> 은하는 컴퓨터로 뽑아 만든 점이고, 허블 상수를 70 km/s/Mpc 하나로 두어 속도를 거리로 바꿉니다. <b>실제</b> 지도에서는 먼 곳의 어두운 은하가 관측에서 빠지고, 은하단 속 은하들이 빠르게 움직여서 은하단이 시선 방향으로 길쭉하게 늘어나 보이기도 합니다.</li>
+      <li><b>규모의 사다리 장면은</b> 은하군·은하단·초은하단의 크기를 대표값으로 적고, 은하의 배치는 컴퓨터로 만들었습니다. <b>실제로</b> 이런 집단에는 뚜렷한 경계가 없어서, 초은하단의 범위는 은하들의 움직임을 분석하는 방법에 따라 다르게 그려집니다.</li>
+      <li><b>모형은</b> 허블 상수를 정해진 값 하나로 둡니다. <b>실제로</b> 허블 상수는 재는 방법에 따라 약 67과 약 73 km/s/Mpc로 조금 다르게 나와, 아직 풀리지 않은 문제로 남아 있습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 정한 값입니다. 바탕 개념: 2022 개정 교육과정 행성우주과학 교과서의 외부 은하와 우주의 팽창, 우주의 거대 구조 내용. 이 소단원의 실제 자료 카드: Pantheon+ Ia형 초신성 자료(Scolnic et al. 2022, ApJ 938, 113; Brout et al. 2022) — 적색 편이 0.01~0.08의 초신성.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- ===================================================================== 05 실제 자료 -->
+    <section class="tab-panel" data-panel="4" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 진짜 관측값으로</div>
+        <h2 class="display">실제 자료</h2>
+        <p>이야기에서 배운 생각을 <b>과학자들이 실제로 잰 자료</b>에 대어 봅니다. 가이아 위성 자료로 플레이아데스 성단까지의 거리를, 나선 은하 NGC 3198의 회전 곡선으로 암흑 물질을, 슬론 디지털 전천 탐사(SDSS)의 적색 편이 지도로 우주의 거대 구조를 확인합니다. 사례마다 <b>먼저 예상하고 → 자료를 직접 읽어 값을 구한 뒤 → 판정받고 → 까닭을 확인</b>합니다. 자료 사본은 이 단원의 <code>data/</code> 폴더에 출처·받은 날짜와 함께 들어 있어, 바깥 누리집이 열리지 않아도 수업할 수 있습니다.</p>
+      </div>
+      <div id="obs"></div>
+    </section>
+
+    <!-- ===================================================================== 06 수준별 문제 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 07 응용 실험실 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 08 정리하기 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">08 · 네 사건을 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>네 이야기의 결과가 아래에 모입니다. 네 사건을 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+      <div id="timeline"></div>
+    </section>
+
+    <!-- ===================================================================== 09 우리 반 -->
+    <section class="tab-panel" data-panel="8" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">09 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 해결한 사건과 알아낸 값을 우리 반에 올리고, 친구들은 어떻게 풀었는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=5bb01df7"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="episodes.js?v=15b75378"></script>
+<script src="worked.js?v=8fddf17e"></script>
+<script src="handoff.js?v=3e4a8265"></script>
+<script src="quiz-items.js?v=082b875b"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=71ca1227"></script>
+<script src="../assets/inquiry.js?v=405fc23c"></script>
+<script src="inquiry-items.js?v=b5327ccd"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="data/hubble-sn.js?v=67508120"></script>
+<script src="real-cases.js?v=66bef22e"></script>
+<script src="data/obs-pleiades.js?v=4c1e7ba8"></script>
+<script src="data/obs-rotation.js?v=5f32ec85"></script>
+<script src="data/obs-sdss.js?v=407f40d2"></script>
+<script src="obs-cases.js?v=326adca6"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=8729b92f"></script>
+<script src="try-items.js?v=467d5ccf"></script>
+<script src="scale-items.js?v=f06f746b"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

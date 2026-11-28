@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지구의 역사 — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+<style>/* 무대 읽음판(어두운 바탕) 위의 옛 한 줄 읽음판 글자 */ .readout .txt{color:var(--stage-ink)} .readout .txt b{color:var(--stage-yellow)}  .hero-art { margin: 16px 0 0; border-radius: 22px; overflow: hidden; background: linear-gradient(#f6f8fb, #dfe6ee); border: 3px solid var(--line); box-shadow: var(--shadow-card); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+  .hero-art img { width: 100%; display: block; }
+  .hero-art figcaption { padding: 18px 22px; font-size: 14px; line-height: 1.75; color: #12203a; }
+  .hero-art figcaption b { display: block; font-size: 17px; margin-bottom: 6px; }
+  @media (max-width: 760px) { .hero-art { grid-template-columns: 1fr; } }
+</style>
+<style>
+  .data-mini-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0 0; }
+  .data-mini-table th, .data-mini-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: center; }
+  .data-mini-table th { background: var(--card-2); color: var(--mist); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../">← 지구과학</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅱ-1 · 지구의 역사</div>
+      <h1 class="display">지층과<br>지질 시대</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 상대연령과 퇴적구조</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 절대연령과 지층 대비</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span> 지질 시대와 화석</button>
+    <button class="tab-btn" data-tab="4"><span class="num">04</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="5"><span class="num">05</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="6"><span class="num">06</span> 정리하기</button>
+    <button class="tab-btn" data-tab="7"><span class="num">07</span> 우리 반</button>
+  </nav>
+
+  <main>
+
+    <!-- =====================================================================
+         01 상대연령 법칙 · 퇴적암과 퇴적구조 — 이야기 「절벽에 적힌 순서」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 상대연령과 퇴적구조 · 이야기 한 편</div>
+        <h2 class="display">절벽에 적힌 순서</h2>
+        <p>도로 공사로 잘려 나간 산비탈에서 지층 단면 하나가 통째로 드러났습니다. 글자는 한 자도 없지만, 이 절벽에는 수억 년 동안 일어난 사건이 순서대로 적혀 있습니다. 읽는 법을 아는 사람에게만요.</p>
+        <span class="std-chip">12지구02-01</span><div class="std-note"><b>[12지구02-01]</b> 지층 형성의 선후 관계를 결정짓는 법칙들을 활용하여 상대 연령을 비교하고, 방사성 동위 원소를 이용한 광물의 절대 연령 자료로 암석의 절대 연령을 구할 수 있다.</div><div class="terms"><b>상대연령</b><b>수평 퇴적</b><b>지층 누중</b><b>관입</b><b>부정합</b><b>퇴적구조</b></div>
+      </div>
+
+      <div class="episode" id="epA">
+        <section class="scene" data-title="글자 없는 기록">
+          <div class="story narr"><div class="who">⛰️</div><div class="say"><span class="name">이야기</span>국도를 넓히려고 산비탈을 깎아 내자, 높이 30 m가 넘는 <b>지층 단면</b>이 드러났습니다. 색이 다른 암석층이 비스듬히 누워 있고, 그 위로 다른 층들이 덮여 있으며, 전체를 가로질러 굳은 흰 암맥이 하나 박혀 있습니다.</div></div>
+          <div class="story"><div class="who">🧑‍🔧</div><div class="say"><span class="name">공사 감독</span>“문화재·지질 조사가 끝나야 공사를 다시 할 수 있답니다. 조사관님, 이 절벽에서 <b>무슨 일이 먼저 있었고 무슨 일이 나중이었는지</b> 순서만 정리해 주시면 됩니다. 며칠이나 걸릴까요?”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">지질 조사관</span>“시료를 실험실에 보내 <b>절대연령</b>을 재면 몇 주가 걸립니다. 하지만 <b>순서</b>만 알면 되신다면 오늘 안에 됩니다. 절대연령 말고 <b>상대연령</b>을 읽으면 되니까요. 그런데 이 절벽에는 함정이 하나 있어 보입니다.”</div></div>
+          <div class="case-file"><b class="k">절벽에서 눈에 띄는 것</b> 비스듬히 기울어진 아래쪽 지층 세 장 &nbsp;|&nbsp; 그 위를 덮은 거의 수평인 지층 두 장 &nbsp;|&nbsp; 둘 사이의 울퉁불퉁한 경계면 &nbsp;|&nbsp; 전체를 가로지르는 흰 암맥 &nbsp;|&nbsp; 암맥 속에 박힌 석회암 조각 &nbsp;|&nbsp; 셰일층에서 쏟아져 나온 <b>고사리 화석</b>(동물 화석은 한 점도 없음)</div>
+          <div class="gate loose" id="a-gate"></div>
+        </section>
+
+        <section class="scene" data-title="위아래를 가리는 자">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">지질 조사관</span>“순서를 읽는 출발점은 <b><span data-view="law:중첩의 법칙">지층 누중의 법칙</span></b>입니다. 아래가 먼저, 위가 나중. 그런데 이 법칙에는 ‘<b>지층이 역전되지 않았다면</b>’이라는 단서가 붙어요. 그러니 먼저 <b>어느 쪽이 위였는지</b>부터 증명해야 합니다.”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">지질 조사관</span>“그 증거가 <b>퇴적구조</b>입니다. 퇴적구조는 퇴적물이 쌓이던 순간의 환경이 굳어 버린 흔적이에요. 먼저 퇴적구조 하나가 어떻게 만들어지는지, <b>입자가 가라앉는 속도</b>부터 계산해 봅시다.”</div></div>
+          <div class="pv" data-key="p1-2"><p class="pv-q">입자를 더 곱게(지름을 작게) 하면, 같은 깊이의 바닥까지 가라앉는 데 걸리는 시간은 어떻게 될까요?</p><button class="pv-o" data-ok>훨씬 길어진다</button><button class="pv-o" data-why="작으면 날렵하게 내려갈 것 같지만, 물속에서는 입자가 작을수록 무게에 비해 물의 저항을 크게 받습니다. 그래서 고운 입자일수록 천천히 가라앉습니다.">짧아진다 — 작고 가벼워서 물을 쉽게 뚫고 내려간다</button><button class="pv-o" data-why="공기 저항이 거의 없을 때는 무게와 상관없이 함께 떨어지지만, 물속에서는 저항이 커서 입자 크기에 따라 가라앉는 속도가 크게 달라집니다.">크기와 상관없이 같다 — 무거운 공과 가벼운 공도 함께 떨어진다</button><p class="pv-a">고운 입자가 물속에서 가라앉는 속도는 입자 지름의 제곱에 비례합니다(지름이 절반이면 속도는 4분의 1, 스토크스 법칙). 굵은 입자일수록 빨리 가라앉으므로, 한 번의 흐름이 지나가면 굵은 입자가 먼저, 고운 입자가 나중에 쌓여 아래는 굵고 위는 고운 <b>점이층리</b>가 생깁니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="a-c-fall" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">입자 지름<span class="val" id="a-grain-val">0.500 mm</span></div>
+                <input type="range" id="a-grain" min="10" max="2000" step="10" value="500">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">물의 깊이<span class="val" id="a-depth-val">50 m</span></div>
+                <input type="range" id="a-depth" min="5" max="200" step="5" value="50">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--teal)"></span><span class="txt" id="a-fall-read">가라앉는 데 걸리는 시간: —</span></div>
+              <button type="button" class="btn sm" id="a-fall-play">⏸ 움직임 멈추기</button>
+            </div>
+            <div class="info-card" id="a-fall-info"></div>
+          </div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">지질 조사관</span>“이제 진짜 자를 씁시다. 아래 화면의 지층에는 퇴적구조가 하나씩 들어 있습니다. <b>지층 뒤집기</b>를 켜면 지각 변동으로 역전된 상태가 됩니다. 구조만 보고 <b>어느 쪽이 위(젊은 쪽)</b>인지 판정해 보세요.”</div></div>
+          <div class="stage-card">
+            <div data-kind="sketch" class="canvas-wrap studio"><canvas id="a-c-updown" width="900" height="400"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">퇴적구조</div>
+                <div class="seg" id="a-str">
+                  <button type="button" class="on" data-s="cross">사층리</button>
+                  <button type="button" data-s="graded">점이층리</button>
+                  <button type="button" data-s="mud">건열</button>
+                  <button type="button" data-s="ripple">연흔</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">지각 변동</div>
+                <div class="toggle-row">
+                  <button type="button" class="chip" id="a-flip">지층 뒤집기</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내 판정 — 위(젊은 쪽)는?</div>
+                <div class="toggle-row">
+                  <button type="button" class="chip" id="a-ans-top">그림의 위쪽</button>
+                  <button type="button" class="chip" id="a-ans-bot">그림의 아래쪽</button>
+                </div>
+              </div>
+            </div>
+            <div class="info-card" id="a-updown-info"></div>
+          </div>
+          <div class="mission" id="m1-2"><span class="m-tag">미션</span>가라앉는 속도가 곧 지층의 무늬가 됩니다.<ul><li id="m1-2a">입자를 아주 곱게 해, 바닥에 닿는 데 <b>하루(24시간)가 넘게</b> 걸리게 만들기</li><li id="m1-2b">입자를 굵게 해, <b>1분 안에</b> 바닥에 닿게 만들기</li><li id="m1-2c">네 가지 <b>퇴적구조를 모두</b> 살펴보기</li><li id="m1-2d"><b>뒤집힌 지층</b>에서 위쪽이 어디인지 올바로 판정하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="빠진 시간 — 부정합">
+          <div class="story"><div class="who">🧑‍🔧</div><div class="say"><span class="name">공사 감독</span>“조사관님, 아래 지층하고 위 지층 사이의 저 울퉁불퉁한 선은 뭡니까? 그냥 층 하나 바뀌는 자리 아닌가요?”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">지질 조사관</span>“아닙니다. 저건 <b>없어진 시간</b>이에요. 땅이 솟아올라 물 밖으로 나오면 쌓이는 대신 <b>깎입니다.</b> 그러다 다시 가라앉아 그 위에 새로 쌓이면, 두 지층 사이에는 몇천만 년이 통째로 비어 있게 되지요. 이것이 <b><span data-view="law:부정합">부정합</span></b>입니다.”</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">지질 조사관</span>“직접 만들어 봅시다. 지층을 얼마나 <b>기울였는지</b>, 물 밖에서 얼마나 <b>오래 깎였는지</b>에 따라 부정합의 종류가 달라집니다. 침식 속도는 1년에 0.01 mm로 두겠습니다.”</div></div>
+          <figure class="hero-art"><img src="img/unconformity.webp" alt="해안 절벽을 블록처럼 잘라 낸 모형. 아래 지층 위를 자갈 띠가 울퉁불퉁하게 가로지르고, 그 위에 새 지층과 풀밭이 있다." width="900" height="900" loading="lazy"><figcaption><b>절벽 속 울퉁불퉁한 자갈 띠는 사라진 시간의 흔적입니다</b> 자갈이 박힌 울퉁불퉁한 띠가 부정합면입니다. 그 아래와 위 사이에 몇천만 년이 비어 있습니다. <span class="art-note">⚠ 지층 두께와 자갈 크기는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="pv" data-key="p1-3"><p class="pv-q">부정합면 아래 지층과 위 지층이 서로 나란하지 않게(비스듬히 만나게) 되려면 어떻게 해야 할까요?</p><button class="pv-o" data-why="오래 깎이면 사라지는 두께가 늘어날 뿐입니다. 아래 지층이 기울지 않았다면 그 위에 새로 쌓인 지층과 여전히 나란합니다(평행 부정합).">물 밖에서 깎이는 기간을 아주 길게 한다</button><button class="pv-o" data-ok>아래 지층을 기울인 뒤 깎이게 한다</button><button class="pv-o" data-why="부정합면은 평행 부정합에서도 울퉁불퉁합니다. 위아래 지층이 비스듬히 만나는지는 침식면의 모양이 아니라 아래 지층이 기울었는지가 정합니다.">부정합면을 울퉁불퉁하게 깎는다</button><p class="pv-a">지각 변동으로 아래 지층이 기울어진 뒤 깎이고 다시 쌓이면 위아래 지층이 비스듬히 만나는 <b>경사 부정합</b>이 됩니다. 기울지 않은 채 깎였다 쌓이면 <b>평행 부정합</b>, 침식이 화강암 같은 기반암까지 닿으면 <b>난정합</b>입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap" style="background:#e4eaf1"><canvas id="a-c-unc" width="900" height="540"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">지각 변동으로 기울어진 각도<span class="val" id="a-tilt-val">0°</span></div>
+                <input type="range" id="a-tilt" min="0" max="40" step="5" value="0">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">물 밖에서 깎인 기간<span class="val" id="a-erode-val">0만 년</span></div>
+                <input type="range" id="a-erode" min="0" max="4000" step="100" value="0">
+              </div>
+              <button type="button" class="btn primary" id="a-unc-play">▶ 과정 다시 보기</button>
+              <div class="readout" hidden><span class="dot" style="background:var(--coral)"></span><span class="txt" id="a-unc-read">깎여 나간 두께: 0 m</span></div>
+            </div>
+            <div class="info-card" id="a-unc-info"></div>
+          </div>
+          <div class="mission" id="m1-3"><span class="m-tag">미션</span>세 가지 부정합을 모두 만들어 보세요. 아래 지층 다섯 장의 두께는 모두 합해 200 m이고, 그 아래는 화강암 기반암입니다.<ul><li id="m1-3a"><b>평행 부정합</b> 만들기 (기울지 않은 채 깎였다가 다시 쌓인 경우)</li><li id="m1-3b"><b>경사 부정합</b> 만들기 (기울어진 뒤 깎였다가 다시 쌓인 경우)</li><li id="m1-3c"><b>난정합</b> 만들기 (침식이 화강암 기반암까지 닿은 경우)</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="절벽의 순서를 복원한다">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">지질 조사관</span>“이제 도구가 다 모였습니다. 절벽 단면의 각 부분을 눌러 증거를 확인하세요. <b>자른 쪽이 나중</b>이라는 것, 그리고 <b>남의 조각을 품고 있는 쪽이 나중</b>이라는 것만 기억하면 됩니다.”</div></div>
+          <div class="stage-card">
+            <div data-kind="sketch" class="canvas-wrap studio"><canvas id="a-c-sec" width="900" height="560"></canvas></div>
+            <div class="info-card" id="a-sec-info">절벽 단면에서 알아보고 싶은 부분을 눌러 보세요.</div>
+          </div>
+          <div class="story"><div class="who">🧑‍🔧</div><div class="say"><span class="name">공사 감독</span>“그런데 아까부터 마음에 걸리는 게 있는데요. 셰일층에서 나온 건 <b>고사리 화석</b>뿐이잖습니까. 화석으로 순서를 따지는 건 ‘<b>동물</b>군천이의 법칙’이라던데, 식물만 나오면 그 법칙은 못 쓰는 거 아닙니까?”</div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="a-q1"></div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">지질 조사관</span>“자, 마지막입니다. 이 절벽에서 일어난 일을 <b>일어난 차례대로</b> 늘어놓아 보세요.”</div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="a-order"></div></div>
+          <div class="mission" id="m1-4"><span class="m-tag">미션</span><ul><li id="m1-4a">절벽 단면의 <b>여덟 곳을 모두</b> 눌러 증거 확인하기</li><li id="m1-4b">고사리 화석에 대한 물음에 답하기</li><li id="m1-4c">사건을 <b>일어난 순서대로</b> 늘어놓기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 절벽이 적어 둔 여섯 문장">
+          <div class="ending">
+            <h4>⛰️ 잘린 쪽이 먼저, 자른 쪽이 나중</h4>
+            <p>이 절벽의 함정은 <b>아래쪽 지층 무리가 뒤집혀 있었다</b>는 것이었습니다. 지층 누중의 법칙은 ‘역전되지 않았다면’이라는 조건 위에서만 성립합니다. 사층리가 <b>위쪽에서 잘려 나가고</b>, 건열의 쐐기가 <b>아래로 갈수록 뾰족</b>해지는 방향을 읽어 위아래를 먼저 정한 다음에야 순서를 말할 수 있었습니다.</p>
+            <p>나머지는 세 개의 법칙이 정리해 주었습니다. 퇴적물은 처음에는 <b>수평으로</b> 쌓이므로 기울어진 지층은 나중에 지각 변동을 겪은 것이고(<b>수평 퇴적의 법칙</b>), 남의 지층을 <b>가로질러 자른</b> 암맥은 잘린 지층보다 나중이며(<b>관입의 법칙</b>), 암맥 안에 <b>석회암 조각(포획암)</b>이 박혀 있다는 것은 석회암이 먼저 있었다는 뜻입니다. 그리고 두 지층 무리 사이의 울퉁불퉁한 면은 <b>부정합면</b>, 곧 통째로 사라진 시간이었습니다.</p>
+            <div class="vs" id="a-vs"></div>
+            <span class="stamp">사건 파일 ① 해결</span>
+          </div>
+          <div class="miscon loose"><span class="tag">오개념 지도</span><br><b>화석이 차례로 바뀌는 것은 동물만의 일이 아니다</b><br>지층을 따라 화석의 종류가 일정한 순서로 바뀌어 나타나는 것은 동물만의 일이 아닙니다. <b>식물도 시대에 따라 진화하며 바뀌어 왔기</b> 때문에, 이 규칙을 생물 전체로 넓혀 <b>‘생물군 천이의 법칙’</b>이라고 부르기도 합니다.<cite>참고: 지구과학 교사용 교과서 오개념 지도 · 문장은 새로 씀</cite></div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 침강 속도는 <b><span data-view="law:스토크스의 법칙">스토크스 법칙</span></b>으로 계산했습니다. 이 식은 아주 고운 입자에만 잘 맞고, 굵은 모래처럼 빠르게 가라앉는 입자에서는 물의 저항이 달라져 <b>실제보다 훨씬 빠른 값</b>이 나옵니다(1 mm 모래의 실제 침강 속도는 초속 10 cm 안팎입니다). 침식 속도 ‘1년에 0.01 mm’도 지역과 기후에 따라 수십 배씩 달라지는 값을 하나로 고정한 것입니다. 또 실제 절벽에서 지층의 역전을 판정할 때는 퇴적구조 하나만 보지 않고 여러 증거를 함께 씁니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkA"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 입자가 가라앉는 속도를 스토크스 법칙 한 가지 식으로 계산하고, 물의 온도와 입자의 모양·밀도는 정해 둔 값으로 둡니다. <b>실제로는</b> 이 식은 아주 고운 입자에만 잘 맞습니다. 굵은 모래는 물의 저항이 달라져 식으로 구한 값보다 훨씬 느리게 가라앉고(지름 1 mm 모래는 초속 10 cm 안팎), 물이 차가울수록 점성이 커져 고운 입자도 더 천천히 가라앉습니다.</li>
+      <li><b>모형에서는</b> 지층마다 퇴적구조가 하나씩 뚜렷하게 들어 있어서, 구조 하나만 보고 위아래를 가립니다. <b>실제로는</b> 절벽의 퇴적구조는 흐릿하거나 일부만 남아 있는 경우가 많아서, 여러 층의 여러 증거를 함께 맞춰 보고 판정합니다.</li>
+      <li><b>모형에서는</b> 기울어진 각도 하나와 물 밖에서 깎인 기간 하나만 정하면 부정합이 만들어지고, 침식 속도는 1년에 0.01 mm로 고정되어 있습니다. <b>실제로는</b> 침식 속도는 지역·기후·암석에 따라 수십 배씩 달라집니다. 또 지층은 한 번 기울기만 하는 것이 아니라 휘어지거나(습곡) 끊어지기도(단층) 하고, 솟아오르고 가라앉는 일이 여러 번 되풀이되기도 합니다.</li>
+      <li><b>모형에서는</b> 절벽 단면을 깨끗한 2차원 그림으로 보여 주고, 지층 두께와 자갈 크기를 보기 쉽게 키웠습니다. <b>실제로는</b> 노두는 풍화되거나 흙·풀에 덮여 일부만 드러나는 일이 많고, 여러 곳의 노두를 이어 붙여서야 전체 순서를 복원할 수 있습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다(지층 다섯 장의 두께 합 200 m, 침식 속도 1년에 0.01 mm 등). 바탕: 2022 개정 교육과정 지구과학 교과서의 지층 누중·수평 퇴적·관입·부정합의 법칙과 퇴적구조, 지구과학 교사용 교과서 오개념 지도.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 🎮 <a href="game-strata.html">지층 순서 퍼즐</a></p>
+    </section>
+
+    <!-- =====================================================================
+         02 절대연령과 반감기 · 지층 대비 — 이야기 「반으로, 또 반으로」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 절대연령과 지층 대비 · 이야기 한 편</div>
+        <h2 class="display">반으로, 또 반으로</h2>
+        <p>순서는 알아냈습니다. 그런데 “몇 년 전이냐”는 물음에는 순서만으로 답할 수 없습니다. 실험실에는 저절로 줄어드는 시계가 있습니다. 다만 시계마다 잴 수 있는 시간의 폭이 다릅니다.</p>
+        <span class="std-chip">12지구02-01</span><div class="std-note"><b>[12지구02-01]</b> 지층 형성의 선후 관계를 결정짓는 법칙들을 활용하여 상대 연령을 비교하고, 방사성 동위 원소를 이용한 광물의 절대 연령 자료로 암석의 절대 연령을 구할 수 있다.</div><div class="terms"><b>절대연령</b><b>반감기</b><b>방사성 동위원소</b><b>모원소와 자원소</b><b>지층 대비</b><b>건층</b></div>
+      </div>
+
+      <div class="episode" id="epB">
+        <section class="scene" data-title="시료 네 개가 도착했다">
+          <div class="story narr"><div class="who">🧪</div><div class="say"><span class="name">이야기</span>연대 측정 실험실. 오늘 아침 상자 네 개가 들어왔습니다. 유적에서 나온 <b>숯</b> 한 덩어리, <span data-view="model:b7311544e1d84d8ca258b24a32678f0e|Virtual Museums of Małopolska(CC0)">공룡 발자국</span> 지층 바로 위에서 떼어 온 <b>응회암</b>, 산 속 <b>화강암</b>, 그리고 사막에서 주운 <b>운석</b> 조각.</div></div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">실습 연구원</span>“전부 탄소-14로 재면 되는 거 아닌가요? 뉴스에서 화석 나이를 잴 때 늘 <span data-view="law:방사성 탄소 연대 측정">탄소 연대 측정</span>이라고 하던데요.”</div></div>
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">연대 측정실장</span>“그 말부터 확인하고 갑시다. 탄소-14의 <span data-view="law:반감기">반감기</span>는 <b>5,730년</b>입니다. <span data-view="model:cf48487de55d454b8adc92dce2840a0d|티라노사우루스 두개골 · Digital Atlas of Ancient Life(CC0)">공룡</span>이 살던 때는 <b>수천만 년</b> 전이고요. 자, 예상부터.”</div></div>
+          <figure class="hero-art"><img src="img/dating-lab.webp" alt="연대 측정 실험실 모형. 왼쪽 지층 블록에는 공룡 발자국이 찍힌 층 바로 위에 흰 응회암 층이 덮여 있고, 오른쪽 실험대에는 숯, 응회암, 분홍 화강암, 검은 껍질의 운석 조각이 한 칸씩 놓여 있으며 뒤에 질량 분석기가 있다." width="900" height="900" loading="lazy"><figcaption><b>시료 넷, 나이는 제각각입니다</b> 숯은 약 1만 2천 년, 공룡 발자국 층을 덮은 응회암은 약 7,000만 년, 화강암은 약 20억 년, 운석은 약 45억 6천만 년 된 돌입니다. 실험대의 기계는 시료 속 원소의 양을 재는 질량 분석기입니다. 이 넷을 모두 같은 방법으로 잴 수 있을까요? <span class="art-note">⚠ 지층 두께와 시료의 크기는 실제 비율이 아닙니다.</span></figcaption></figure>
+          <div class="case-file"><b class="k">오늘의 시료</b> ㉠ 유적의 숯 (약 1만 2천 년) &nbsp;|&nbsp; ㉡ 공룡 지층 위의 응회암 (약 7,000만 년) &nbsp;|&nbsp; ㉢ 화강암 (약 20억 년) &nbsp;|&nbsp; ㉣ 운석 (약 45억 6천만 년)</div>
+          <div class="gate loose" id="b-gate"></div>
+        </section>
+
+        <section class="scene" data-title="반으로, 또 반으로">
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">연대 측정실장</span>“원리는 놀랄 만큼 단순합니다. 방사성 원소(<b>모원소</b>)는 저절로 다른 원소(<b>자원소</b>)로 바뀌는데, 그 양이 <b>절반으로 줄어드는 데 걸리는 시간</b>이 늘 일정해요. 그것이 <b>반감기</b>입니다. 온도를 올리든 압력을 주든 바뀌지 않습니다.”</div></div>
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">연대 측정실장</span>“그러니 우리가 잴 것은 딱 하나, <b>모원소가 얼마나 남았는가</b>입니다. 남은 비율을 움직여 보면서, 그것이 반감기 몇 번에 해당하는지 확인하세요.”</div></div>
+          <div class="pv" data-key="p2-2"><p class="pv-q">남은 모원소의 비율을 100 %에서 점점 줄여 가면, 반감기 한 번이 지날 때마다 줄어드는 모원소의 양은 어떻게 될까요?</p><button class="pv-o" data-why="일정한 양씩 줄어드는 직선을 떠올리기 쉽지만, 반감기마다 줄어드는 것은 처음 양이 아니라 그때 남아 있는 양의 절반입니다. 그래서 모원소는 0에 가까워질 뿐 반감기 두 번에 다 없어지지 않습니다.">늘 처음 양의 50 %씩 줄어, 반감기 두 번이면 모원소가 다 없어진다</button><button class="pv-o" data-why="자원소가 많아져도 모원소의 붕괴 빠르기는 바뀌지 않습니다. 반감기는 온도·압력·주변 물질과 상관없이 일정합니다.">자원소가 쌓일수록 붕괴가 빨라져, 줄어드는 양이 점점 커진다</button><button class="pv-o" data-ok>남은 양의 절반씩 줄어서, 줄어드는 양이 점점 작아진다</button><p class="pv-a">반감기마다 남은 모원소의 절반이 자원소로 바뀌어 100 % → 50 % → 25 % … 로 줄어듭니다. 줄어드는 양이 점점 작아지는 곡선이므로, 남은 비율만 알면 지나간 <b>반감기 횟수</b>를 읽고 <b>절대 연령</b>을 계산할 수 있습니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="b-c-half" width="900" height="450"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">남아 있는 모원소<span class="val" id="b-left-val">80.00 %</span></div>
+                <input type="range" id="b-left" min="1" max="100" step="0.25" value="80">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">쓰고 있는 방사성 동위원소</div>
+                <div class="seg" id="b-iso">
+                  <button type="button" data-i="C14">¹⁴C</button>
+                  <button type="button" class="on" data-i="K40">⁴⁰K</button>
+                  <button type="button" data-i="U238">²³⁸U</button>
+                </div>
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--violet)"></span><span class="txt" id="b-half-read">절대연령: —</span></div>
+            </div>
+            <div class="info-card" id="b-half-info"></div>
+          </div>
+          <div class="mission" id="m2-2"><span class="m-tag">미션</span>남은 모원소의 비율만으로 지나간 반감기 횟수를 읽어 내세요.<ul><li id="m2-2a">모원소와 자원소가 <b>1 : 1</b>이 되게 만들기 (반감기 1번)</li><li id="m2-2b">모원소와 자원소가 <b>1 : 7</b>이 되게 만들기 (반감기 3번)</li><li id="m2-2c">¹⁴C를 골라 남은 모원소를 <b>5 % 아래</b>로 내리고, ‘측정 한계’ 경고가 뜨는 것 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="어떤 시계를 쓸 것인가">
+          <div class="story"><div class="who">👨‍🔬</div><div class="say"><span class="name">연대 측정실장</span>“시계는 세 개가 있습니다. 반감기가 <b>5,730년</b>인 ¹⁴C, <b>12억 5천만 년</b>인 ⁴⁰K, <b>44억 7천만 년</b>인 ²³⁸U. 재려는 나이가 반감기에 견주어 <b>너무 길면</b> 모원소가 남지 않아 못 재고, <b>너무 짧으면</b> 자원소가 거의 생기지 않아 못 잽니다.”</div></div>
+          <div class="story"><div class="who">🧑‍🎓</div><div class="say"><span class="name">실습 연구원</span>“그러니까 초시계로 한 해를 재려 해도 안 되고, 달력으로 100 m 달리기를 재려 해도 안 된다는 말씀이군요.”</div></div>
+          <div class="stage-card">
+            <div data-kind="calc" class="canvas-wrap studio"><canvas id="b-c-pick" width="900" height="440"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">시료 고르기</div>
+                <div class="seg" id="b-sample">
+                  <button type="button" class="on" data-k="0">㉠ 숯</button>
+                  <button type="button" data-k="1">㉡ 응회암</button>
+                  <button type="button" data-k="2">㉢ 화강암</button>
+                  <button type="button" data-k="3">㉣ 운석</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">써 볼 동위원소</div>
+                <div class="seg" id="b-iso2">
+                  <button type="button" class="on" data-i="C14">¹⁴C (5,730년)</button>
+                  <button type="button" data-i="K40">⁴⁰K (12.5억 년)</button>
+                  <button type="button" data-i="U238">²³⁸U (44.7억 년)</button>
+                </div>
+              </div>
+            </div>
+            <div class="info-card" id="b-pick-info"></div>
+          </div>
+          <div class="mission" id="m2-3"><span class="m-tag">미션</span>시계가 맞아야 잴 수 있습니다.<ul><li id="m2-3a">네 시료 <b>모두</b>에 대해 ‘잴 수 있다’ 판정을 받아 보기</li><li id="m2-3b">㉡ 응회암을 <b>¹⁴C</b>로 재 보고, 모원소가 남지 않아 못 재는 것 확인하기</li><li id="m2-3c">㉠ 숯을 <b>⁴⁰K</b>로 재 보고, 자원소가 거의 생기지 않아 못 재는 것 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="떨어진 두 지역을 잇는 법">
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">지층 대비 담당</span>“절대연령은 아무 층에서나 잴 수 있는 게 아닙니다. 화산재가 굳은 <b>응회암</b>처럼 <b>짧은 시간에 넓은 지역에 한꺼번에 쌓인 층</b>이라야 값이 제대로 나와요. 그런 층은 멀리 떨어진 두 지역을 잇는 기준, 곧 <b>건층(열쇠층)</b>이 됩니다.”</div></div>
+          <div class="story"><div class="who">🧑‍🏫</div><div class="say"><span class="name">지층 대비 담당</span>“가 지역과 나 지역, 두 곳 모두에서 같은 응회암 두 장이 나왔습니다. 아래 응회암은 <b>7,400만 년 전</b>, 위 응회암은 <b>6,900만 년 전</b>. 두 층 사이는 <b>500만 년</b>이라는 뜻이지요. 그런데 그 사이에 쌓인 지층의 두께는 두 지역이 딴판입니다.”</div></div>
+          <div class="pv" data-key="p2-4"><p class="pv-q">두 응회암 사이(같은 500만 년)의 지층이 가 지역은 두껍고 나 지역은 얇습니다. 두 지역의 퇴적 속도는 어떻게 다를까요?</p><button class="pv-o" data-why="두꺼우면 오래 쌓였다고 생각하기 쉽지만, 위아래 응회암의 절대 연령이 두 지역에서 같으므로 흐른 시간은 똑같이 500만 년입니다. 두께 차이는 시간이 아니라 속도 차이입니다.">두께가 다르므로 가 지역에서 더 오랜 시간이 흘렀다 — 속도는 같다</button><button class="pv-o" data-ok>가 지역의 퇴적 속도가 더 빠르다</button><button class="pv-o" data-why="시간이 같아도 퇴적물이 얼마나 많이 들어오는지는 곳마다 다릅니다. 강 하구처럼 퇴적물 공급이 많은 곳은 빨리, 먼 바다처럼 적은 곳은 느리게 쌓입니다.">같은 시간 동안 쌓였으므로 퇴적 속도도 같다</button><p class="pv-a">두께 = 퇴적 속도 × 시간입니다. 같은 500만 년이라도 퇴적 속도가 빠른 곳은 두껍게 쌓입니다. 그래서 지층의 두께만으로는 시간을 비교할 수 없고, 넓은 지역에 한꺼번에 쌓인 응회암 같은 <b>건층(열쇠층)</b>으로 두 지역을 이어야(<b>지층 대비</b>) 합니다.</p></div>
+          <div class="stage-card">
+            <div data-kind="model calc" class="canvas-wrap studio"><canvas id="b-c-corr" width="900" height="500"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">조사할 지역</div>
+                <div class="seg" id="b-site">
+                  <button type="button" class="on" data-k="0">가 지역 (두께 250 m)</button>
+                  <button type="button" data-k="1">나 지역 (두께 60 m)</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">내가 넣은 퇴적 속도<span class="val" id="b-rate-val">0.030 mm/년</span></div>
+                <input type="range" id="b-rate" min="2" max="100" step="1" value="30">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--teal)"></span><span class="txt" id="b-corr-read">계산한 두께: —</span></div>
+            </div>
+            <div class="info-card" id="b-corr-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="b-sort"></div></div>
+          <div class="mission" id="m2-4"><span class="m-tag">미션</span>같은 500만 년인데 왜 두께가 다를까요.<ul><li id="m2-4a">가 지역의 두께 250 m가 나오도록 <b>퇴적 속도</b> 맞히기</li><li id="m2-4b">나 지역의 두께 60 m가 나오도록 <b>퇴적 속도</b> 맞히기</li><li id="m2-4c">아래에서 대비에 쓸 수 있는 것과 없는 것을 나누기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 시계마다 잴 수 있는 시간이 다르다">
+          <div class="ending">
+            <h4>⏳ 절반이 되는 데 걸리는 시간은 언제나 같다</h4>
+            <p>모원소가 남은 비율 하나만 재면 <b>지나간 반감기 횟수</b>가 나오고, 거기에 반감기를 곱하면 <b>절대연령</b>이 나옵니다. 50 %면 1번, 25 %면 2번, 12.5 %면 3번. 반감기는 온도나 압력으로 바뀌지 않기 때문에 이 시계는 언제 어디서나 같은 속도로 갑니다.</p>
+            <p>다만 시계마다 잴 수 있는 폭이 다릅니다. 반감기 5,730년인 <b>¹⁴C</b> 로는 길어야 수만 년까지가 한계여서, 공룡 시대 암석에 쓰면 모원소가 아예 남아 있지 않습니다. 반대로 반감기가 수십억 년인 <b>⁴⁰K·²³⁸U</b>를 몇천 년짜리 숯에 쓰면 자원소가 거의 생기지 않아 잴 수가 없습니다. 그리고 멀리 떨어진 두 지역은 <b>건층(응회암 같은 열쇠층)</b>과 <b>표준 화석</b>으로 이어 붙입니다. 같은 500만 년 사이에 가 지역은 250 m, 나 지역은 60 m가 쌓였습니다 — <b>두께가 같은 시간을 뜻하지는 않습니다.</b></p>
+            <div class="vs" id="b-vs"></div>
+            <span class="stamp">사건 파일 ② 해결</span>
+          </div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 반감기 값은 ¹⁴C 5,730년, ⁴⁰K 12.5억 년, ²³⁸U 44.7억 년을 썼습니다. 교과서에 따라 ⁴⁰K를 13억 년, ²³⁸U를 45억 년으로 반올림해 싣기도 합니다. ‘반감기의 1/50~10배가 잴 수 있는 범위’라는 기준은 실제 측정에서 쓰는 어림이며, 장비의 정밀도에 따라 달라집니다. 또 이 화면은 처음에 자원소가 하나도 없었다고 가정했지만, 실제 암석에는 처음부터 들어 있던 자원소가 있어 그 몫을 따로 빼 주어야 합니다. 퇴적 속도도 실제로는 시기마다 크게 달라지므로, 두께를 일정한 속도로 나눈 값은 <b>평균</b>일 뿐입니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkB"></div></div>
+        </section>
+      </div>
+      <div id="life-atom"></div>
+      <div class="info-card jinhae" style="margin:14px 0;border-left:5px solid #f472b6">📍 <b>우리 동네 진해에서는 — 진해 암석의 나이</b><br>한국지질자원연구원의 진해 지질조사보고서(2021)에 실린 진해 일대 암석의 절대연령은 이렇습니다: 웅산안산암 약 9,710만 년, 성포리층(퇴적암) 약 9,510만 년, 화강섬록암 약 9,020만 년, 진해만 연안 저지대의 화강암 약 7,460만 년, 천자봉 현무암 약 1,000만 년(K-Ar). 성포리층은 뒤에 마그마가 파고들어(관입) 그 열로 단단한 혼펠스로 바뀌었습니다.<br><b>🤔 절대연령이 없어도 ‘성포리층이 화강섬록암보다 먼저’라는 것을 상대연령의 어떤 법칙으로 알 수 있을까요? 이 암석들은 모두 같은 지질 시대일까요?</b><br><span style="font-size:12px;color:var(--mist)">출처: <a href="https://data.kigam.re.kr/data/RP-62475" target="_blank" rel="noopener">한국지질자원연구원 「진해·동두말도폭 지질조사보고서」(2021)</a> · <a href="https://ko.wikipedia.org/wiki/%EC%B0%BD%EC%9B%90%EC%8B%9C%EC%9D%98_%EC%A7%80%EC%A7%88" target="_blank" rel="noopener">위키백과 「창원시의 지질」(보고서 인용)</a></span></div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 암석이 처음 만들어질 때 자원소가 하나도 없었고, 그 뒤로 모원소와 자원소가 암석 밖으로 드나들지 않았다고 둡니다. <b>실제로는</b> 처음부터 들어 있던 자원소 몫을 따로 빼 주어야 하고, 열이나 풍화로 원소가 빠져나가면 나이가 틀리게 나옵니다. 예를 들어 ⁴⁰K가 붕괴해 생긴 아르곤은 기체라서, 암석이 다시 뜨거워지면 빠져나가 나이가 실제보다 젊게 나옵니다.</li>
+      <li><b>모형에서는</b> ¹⁴C 연대를 남은 비율과 반감기만으로 바로 계산합니다. <b>실제로는</b> 대기 속 ¹⁴C의 비율이 시대마다 조금씩 달랐기 때문에, 계산한 값을 나이테 같은 다른 기록과 견주어 보정한 뒤에 씁니다.</li>
+      <li><b>모형에서는</b> ‘반감기의 1/50~10배’ 안이면 잴 수 있다고 판정합니다. <b>실제로는</b> 이 범위는 실제 측정에서 쓰는 어림이며, 잴 수 있는 한계는 장비의 정밀도와 시료의 양에 따라 달라집니다.</li>
+      <li><b>모형에서는</b> 두 응회암 사이의 퇴적 속도를 일정한 값 하나로 두고 ‘두께 = 속도 × 시간’으로 계산합니다. <b>실제로는</b> 퇴적 속도는 시기마다 크게 달라지고, 쌓인 퇴적물은 위에서 눌려 다져지며 두께가 줄어듭니다. 쌓이지 않았거나 깎여 나간 기간이 사이에 끼어 있을 수도 있어서, 이렇게 구한 값은 평균일 뿐입니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 반감기는 ¹⁴C 5,730년, ⁴⁰K 12.5억 년, ²³⁸U 44.7억 년을 썼습니다(교과서에 따라 13억 년, 45억 년으로 반올림하기도 합니다). 시료의 나이와 응회암의 연대, 두 지역의 두께는 수업용으로 정한 값입니다. 바탕: 2022 개정 교육과정 지구과학 교과서의 방사성 동위 원소와 절대연령, 지층 대비.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- =====================================================================
+         03 지질 시대와 화석 — 이야기 「다섯 번의 대멸종과 화석 달력」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="2" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 지질 시대와 화석 · 이야기 한 편</div>
+        <h2 class="display">다섯 번의 대멸종과 화석 달력</h2>
+        <p>박물관이 ‘공룡관’을 통째로 고쳐 짓습니다. 전시 목록을 받아 든 학예사가 고개를 갸웃합니다. 이 목록에는 공룡이 아닌 것이 세 종류나 섞여 있고, 46억 년을 한 방에 담을 방법도 아직 없습니다.</p>
+        <span class="std-chip">12지구02-02</span><div class="std-note"><b>[12지구02-02]</b> 지질시대를 기(紀) 수준에서 구분하고, 지층과 화석을 통해 지질시대의 생물과 환경 변화를 해석할 수 있다.</div><div class="terms"><b>지질 시대</b><b>표준 화석</b><b>시상 화석</b><b>대멸종</b><b>기(紀)</b></div>
+      </div>
+
+      <div class="episode" id="epC">
+        <section class="scene" data-title="공룡관 전시 목록">
+          <div class="story narr"><div class="who">🦕</div><div class="say"><span class="name">이야기</span>시립 자연사 박물관, 개관 준비 회의. 새 ‘공룡관’의 전시 목록이 스크린에 떠 있습니다. 티라노사우루스, 트리케라톱스, 하늘을 나는 <b>익룡</b>, 바다의 <b>어룡</b>과 <b>수장룡</b>. 그리고 방 한가운데에는 <b>46억 년 지구 연표</b>를 놓을 예정입니다.</div></div>
+          <div class="story"><div class="who">👩‍🎨</div><div class="say"><span class="name">전시 기획자</span>“공룡관이니까 중생대 큰 파충류는 다 넣었습니다. 하늘·땅·바다 세 구역으로 나누면 아이들이 좋아할 거예요.”</div></div>
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">학예사</span>“기획은 좋습니다. 그런데 안내판 문구는 조심해야 합니다. 먼저 하나 정하고 갑시다.”</div></div>
+          <figure class="hero-art"><img src="img/dino-hall.webp" alt="공룡관 건물을 잘라 낸 모형. 왼쪽에는 티라노사우루스와 트리케라톱스 골격, 천장에는 익룡, 오른쪽 물빛 전시장에는 어룡과 목이 긴 수장룡 모형이 있고, 바닥 가운데에는 거의 회색이고 끝부분만 초록·주황·보라로 나뉜 나선형 띠가 놓여 있다." width="900" height="900" loading="lazy"><figcaption><b>공룡 전시실의 천장과 물빛 전시장에도 거대한 파충류가 있습니다</b> 전시실 한쪽에는 땅의 공룡, 천장에는 익룡, 물빛 전시장에는 어룡과 수장룡이 있습니다. 바닥의 나선형 띠는 46억 년 지구 연표입니다. 띠의 거의 전부가 회색이고, 고생대·중생대·신생대는 끝부분의 짧은 색 띠뿐입니다. <span class="art-note">⚠ 색 띠의 길이는 실제 시대 길이의 비율과 다릅니다.</span></figcaption></figure>
+          <div class="case-file"><b class="k">회의에서 정해야 할 것</b> 공룡관에 넣을 것과 뺄 것 &nbsp;|&nbsp; 46억 년을 한 방에 담는 방법 &nbsp;|&nbsp; ‘다섯 번의 대멸종’ 코너의 주인공 &nbsp;|&nbsp; 시대를 가르는 기준이 될 표준 화석 고르기</div>
+          <div class="gate loose" id="c-gate"></div>
+        </section>
+
+        <section class="scene" data-title="46억 년을 1년으로 줄이면">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">학예사</span>“46억 년은 숫자로는 아무도 못 느낍니다. 그러니 <b>1월 1일 0시에 지구가 태어나고 12월 31일 밤 24시가 지금</b> 인 달력으로 줄여 봅시다. 날짜를 옮기면 그때가 몇 년 전인지 계산해 줍니다.”</div></div>
+          <div class="stage-card">
+            <div data-kind="calc" class="canvas-wrap studio"><canvas id="c-c-cal" width="900" height="470"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">달력의 날짜<span class="val" id="c-day-val">1월 1일</span></div>
+                <input type="range" id="c-day" min="1" max="365" step="1" value="1">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">그날의 시각<span class="val" id="c-hour-val">0시 00분</span></div>
+                <input type="range" id="c-hour" min="0" max="24" step="0.5" value="0">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--brand)"></span><span class="txt" id="c-cal-read">지금 이 시각은 —</span></div>
+            </div>
+            <div class="info-card" id="c-cal-info"></div>
+          </div>
+          <div class="mission" id="m3-2"><span class="m-tag">미션</span>세 시대의 시작을 달력 위에서 찾아내세요.<ul><li id="m3-2a"><b>고생대</b>가 시작된 때(5억 3,880만 년 전)에 서 보기</li><li id="m3-2b"><b>중생대</b>가 시작된 때(2억 5,190만 년 전)에 서 보기</li><li id="m3-2c"><b>신생대</b>가 시작된 때(6,600만 년 전)에 서 보기</li><li id="m3-2d"><b>12월 31일</b>로 가서, 사람이 나타난 때(밤 11시 30분 이후)를 확인하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="다섯 번, 거의 다 지워졌다">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">학예사</span>“지질 시대를 <b>대(代)와 기(紀)</b>로 가르는 기준은 암석의 색깔이 아니라 <b>생물계의 큰 변화</b>입니다. 특히 <b>대멸종</b>이 시대의 경계가 되지요. 시간 슬라이더를 움직여 다섯 번의 대멸종을 모두 찾아보세요.”</div></div>
+          <div class="story"><div class="who">👩‍🎨</div><div class="say"><span class="name">전시 기획자</span>“다섯 번 중에 가장 컸던 건 역시 공룡이 사라진 그 사건이겠죠?”</div></div>
+          <div class="pv" data-key="p3-3"><p class="pv-q">대멸종으로 생물 종류의 수가 뚝 떨어진 뒤, 시간이 흐르면 곡선은 어떻게 될까요?</p><button class="pv-o" data-why="‘대멸종 = 모두 사라짐’으로 생각하기 쉽지만, 가장 컸던 대멸종 때도 살아남은 생물이 있었습니다. 그 생물들이 그 뒤 생물의 조상이 되었습니다.">모든 생물이 사라져 0이 된 뒤, 생물이 처음부터 새로 생긴다</button><button class="pv-o" data-why="사라진 종은 돌아오지 않지만, 살아남은 생물이 비어 버린 자리로 퍼지며 새로운 종이 많이 생겨납니다. 그래서 생물 종류의 수는 다시 늘어납니다.">한 번 줄어든 뒤에는 다시 늘어나지 않는다</button><button class="pv-o" data-ok>시간이 지나며 다시 늘어난다</button><p class="pv-a">대멸종 뒤에는 살아남은 생물이 빈자리를 채우며 새 무리가 번성합니다(페름기 말 뒤의 파충류·공룡, 백악기 말 뒤의 포유류). 이렇게 생물계가 크게 바뀌는 때가 고생대·중생대·신생대를 가르는 <b>지질 시대의 경계</b>가 됩니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-c-ext" width="900" height="470"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">지금 보고 있는 때<span class="val" id="c-t-val">541백만 년 전</span></div>
+                <input type="range" id="c-t" min="0" max="541" step="1" value="541">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--rose)"></span><span class="txt" id="c-ext-read">멸종률: —</span></div>
+            </div>
+            <div class="info-card" id="c-ext-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="c-q1"></div></div>
+          <div class="mission" id="m3-3"><span class="m-tag">미션</span><ul><li id="m3-3a">다섯 번의 대멸종을 <b>모두</b> 찾아 서 보기</li><li id="m3-3b">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="좋은 표준 화석의 조건">
+          <div class="story"><div class="who">🧑‍🔬</div><div class="say"><span class="name">학예사</span>“마지막입니다. 시대를 가르는 데 쓰는 화석을 <b>표준 화석</b>이라고 합니다. 그런데 아무 화석이나 되는 게 아니에요. <b>얼마나 짧게 살았는지</b>와 <b>얼마나 넓게 퍼졌는지</b>, 두 가지가 동시에 맞아야 합니다.”</div></div>
+          <div class="pv" data-key="p3-4"><p class="pv-q">화석이 나오는 대륙 수는 그대로 두고, 그 생물이 살았던 기간을 길게 늘리면 표준 화석으로서의 쓸모는 어떻게 될까요?</p><button class="pv-o" data-ok>줄어든다</button><button class="pv-o" data-why="흔하게 나오면 좋을 것 같지만, 여러 시대의 지층에 두루 나오는 화석은 그 지층이 어느 시대인지 좁혀 주지 못합니다.">커진다 — 오래 살았으니 여러 지층에서 많이 나와 찾기 쉽다</button><button class="pv-o" data-why="넓게 퍼진 것만으로는 부족합니다. 짧은 기간에만 살았어야 그 화석이 나온 지층을 한 시대로 콕 집을 수 있습니다.">대륙 수만 맞으면 살았던 기간은 상관없다</button><p class="pv-a">좋은 <b>표준 화석</b>은 짧은 기간 동안 살았고 넓은 지역에 퍼졌던 생물의 화석입니다. 삼엽충(고생대)과 암모나이트(중생대)는 무리 전체로는 오래 살았지만, 종마다 살았던 기간이 짧고 널리 퍼져 있어 지층의 시대를 좁혀 줍니다. 오래 살고 좁은 환경에서만 산 생물의 화석은 시대보다 그때의 환경을 알려 주는 <b>시상 화석</b>에 알맞습니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="c-c-index" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">이 생물이 살았던 기간<span class="val" id="c-span-val">5,000만 년</span></div>
+                <input type="range" id="c-span" min="50" max="20000" step="50" value="5000">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">화석이 나오는 대륙 수<span class="val" id="c-area-val">5곳</span></div>
+                <input type="range" id="c-area" min="1" max="6" step="1" value="5">
+              </div>
+              <div class="readout"><span class="dot" style="background:var(--amber)"></span><span class="txt" id="c-index-read">판정: —</span></div>
+            </div>
+            <div class="info-card" id="c-index-info"></div>
+          </div>
+          <div class="story"><div class="who">👩‍🎨</div><div class="say"><span class="name">전시 기획자</span>“조건은 알겠습니다. 그럼 실제 화석들을 시대별로 나눠 주세요. 안내판에 시대와 그때의 환경까지 같이 적어야 하거든요.”</div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="c-sort"></div></div>
+          <div class="mission" id="m3-4"><span class="m-tag">미션</span>너무 오래 살아도, 너무 좁게 퍼져도 표준 화석이 되지 못합니다.<ul><li id="m3-4a"><b>좋은 표준 화석</b> 조건 만들기</li><li id="m3-4b">살았던 기간을 <b>1억 년 이상</b>으로 늘려, 시대를 가르지 못하게 되는 것 확인하기</li><li id="m3-4c">나오는 대륙을 <b>1곳</b>으로 줄여, 다른 지역과 대비할 수 없게 되는 것 확인하기</li><li id="m3-4d">아래에서 표준 화석을 시대별로 나누기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 공룡관에서 빼야 할 것 셋">
+          <div class="ending">
+            <h4>🦕 익룡·어룡·수장룡은 공룡이 아니다</h4>
+            <p>전시 목록에서 세 종류를 ‘공룡’이라는 이름표에서 빼기로 했습니다. 하늘의 <b>익룡</b>, 바다의 <b>어룡</b>과 <b>수장룡</b>은 모두 중생대에 번성한 큰 파충류이지만 공룡은 아닙니다. 대신 ‘<b>공룡과 같은 시대를 살았던 파충류</b>’ 구역을 따로 만들기로 했습니다.</p>
+            <p>46억 년을 1년으로 줄이면 고생대는 <b>11월 중순</b>에야 시작되고, 공룡이 사라진 것은 <b>12월 26일</b>, 사람은 <b>12월 31일 밤 11시 반</b>이 넘어서야 나타납니다. 그 사이 생물은 <b>다섯 번</b>이나 거의 지워졌고, 가장 컸던 것은 공룡이 사라진 백악기 말이 아니라 <b>고생대가 끝난 페름기 말</b>이었습니다. 지질 시대를 대와 기로 가르는 기준이 바로 이 생물계의 큰 변화이고, 그 변화를 지층에서 읽어 내는 열쇠가 <b>짧게 살고 넓게 퍼진</b> 표준 화석입니다.</p>
+            <div class="vs" id="c-vs"></div>
+            <span class="stamp">사건 파일 ③ 해결</span>
+          </div>
+          <div class="miscon loose"><span class="tag">오개념 지도</span><br><b>하늘의 익룡, 바다의 어룡은 공룡이 아니다</b><br>‘공룡’이라는 이름은 공룡상목이라는 한 갈래에만 씁니다. 다리를 몸 아래로 곧게 뻗어 <b>땅 위를 걸어 다닌</b> 파충류들입니다. 같은 시대에 하늘을 날던 <b>익룡</b>이나 바다에 살던 <b>어룡·수장룡</b>은 공룡과 다른 무리의 파충류입니다. ‘중생대의 큰 파충류 = 공룡’이 아닙니다.<cite>참고: 지구과학 교사용 교과서 오개념 지도 · 문장은 새로 씀</cite></div>
+          <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 지질 시대의 경계 연대는 국제층서위원회가 새 측정값이 나올 때마다 조금씩 고칩니다(이 화면은 고생대 시작 5억 3,880만 년 전, 중생대 2억 5,190만 년 전, 신생대 6,600만 년 전을 썼습니다). 다양성 곡선은 해양 생물 <b>속(屬)</b>의 수를 본떠 만든 <b>모형</b>이며 실제 자료가 아닙니다. 멸종률 값도 연구마다 크게 달라, 여기서는 널리 인용되는 속 기준의 어림값을 썼습니다. 다만 <b>페름기 말이 가장 컸다</b>는 순위는 어느 자료에서나 같습니다. ‘살았던 기간 1,000만 년 이하, 대륙 4곳 이상’이라는 기준도 이해를 돕기 위해 정한 선입니다.</div>
+          <div class="stage-card" style="padding:6px 0 4px"><div id="wkC"></div></div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>모형에서는</b> 생물 다양성 곡선을 해양 생물 속(屬)의 수를 본떠 만든 매끈한 곡선으로 그렸습니다. <b>실제로는</b> 화석 기록은 시기마다 들쭉날쭉하고, 화석이 잘 남고 많이 연구된 시기일수록 수가 많아지는 치우침이 있습니다(이 소단원의 실제 자료 카드에서 직접 볼 수 있습니다).</li>
+      <li><b>모형에서는</b> 멸종률을 한 가지 어림값으로 보여 줍니다. <b>실제로는</b> 멸종률은 속으로 세는지 종으로 세는지, 어떤 자료를 쓰는지에 따라 연구마다 크게 다릅니다. 또 다섯 번 말고도 규모가 작은 멸종이 여러 번 있었고, 데본기 후기 멸종처럼 한 번의 사건이 아니라 오랜 기간에 걸친 여러 차례의 멸종으로 보는 의견도 있습니다.</li>
+      <li><b>모형에서는</b> 지질 시대의 경계를 정해진 연대 하나로 두고 46억 년을 1년 달력에 고르게 줄였습니다. <b>실제로는</b> 경계 연대에는 측정 오차가 있고, 국제층서위원회가 새 측정값이 나올 때마다 조금씩 고칩니다. 지구의 나이 약 46억 년도 운석과 달 암석으로 잰 어림값입니다.</li>
+      <li><b>모형에서는</b> ‘살았던 기간 1,000만 년 이하, 대륙 4곳 이상’이면 좋은 표준 화석으로 판정합니다. <b>실제로는</b> 정해진 숫자 기준은 없습니다. 짧은 기간에 살았고 넓게 퍼졌을 뿐 아니라, 개체 수가 많아 화석이 흔하고 알아보기 쉬운 것일수록 좋은 표준 화석이 됩니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 경계 연대는 국제층서위원회 연대표의 값(고생대 시작 5억 3,880만 년 전, 중생대 2억 5,190만 년 전, 신생대 6,600만 년 전)을 썼고, 다양성 곡선과 멸종률은 수업용 모형입니다. 이 소단원의 실제 자료 카드: 고생물학 데이터베이스(Paleobiology Database, PBDB) — 동물(Metazoa) 화석 기록에서 절(stage)마다 센 속(genus) 수와 그 절에서 마지막으로 나온 속의 비율(2026-10-03 받음, CC BY 4.0).</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다.</p>
+    </section>
+
+    <!-- ===================================================================== 04 수준별 문제 -->
+    <section class="tab-panel" data-panel="4" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 05 응용 실험실 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div class="info-card" style="margin:0 0 14px">🎮 <b>지층 순서 퍼즐</b> — 절벽 단면을 읽고 지층·관입·단층·부정합이 일어난 순서를 맞히는 레벨형 게임입니다(레벨 1~4 + 자유 단면). <a class="btn" href="game-strata.html">시작하기</a></div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 06 정리하기 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 세 사건을 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>세 이야기의 결과가 아래에 모입니다. 세 사건을 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+    </section>
+
+    <!-- ===================================================================== 07 우리 반 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 해결한 사건과 알아낸 값을 우리 반에 올리고, 친구들은 어떻게 풀었는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=57df19a4"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="../assets/life-kit.js?v=138042b2"></script>
+<script src="life-items.js?v=f9ab1e9b"></script>
+<script src="episodes.js?v=85715fa8"></script>
+<script src="worked.js?v=5e02388d"></script>
+<script src="handoff.js?v=7436dd44"></script>
+<script src="quiz-items.js?v=bd7f26b7"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=1ca13aef"></script>
+<script src="../assets/inquiry.js?v=405fc23c"></script>
+<script src="inquiry-items.js?v=49c500db"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="data/pbdb-diversity.js?v=42c1b544"></script>
+<script src="real-cases.js?v=29164b8c"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=31aa779f"></script>
+<script src="try-items.js?v=4503b3ac"></script>
+<script src="scale-items.js?v=0922d938"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

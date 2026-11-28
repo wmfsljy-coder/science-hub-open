@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko" data-compact>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과학 기술의 활용 — 관측 스테이션</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/hub-icon-192.png">
+<link rel="stylesheet" href="../assets/theme.css?v=fdc7cbfc">
+<link rel="stylesheet" href="../assets/story.css?v=b8579806">
+</head>
+<body>
+
+<div class="app">
+  <nav class="rail" id="rail">
+    <div class="brand">
+      <a class="home" href="../">← 통합과학2</a>
+      <div class="eyebrow" style="margin-top:8px">Ⅲ-1 · 과학과 미래 사회</div>
+      <h1 class="display">과학 기술의<br>활용</h1>
+    </div>
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span> 감염병을 추적하라</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span> 기술 발전과 빅데이터</button>
+    <button class="tab-btn" data-tab="3"><span class="num">03</span> 수준별 문제</button>
+    <button class="tab-btn" data-tab="4"><span class="num">04</span> 응용 실험실</button>
+    <button class="tab-btn" data-tab="5"><span class="num">05</span> 정리하기</button>
+    <button class="tab-btn" data-tab="6"><span class="num">06</span> 우리 반</button>
+    <button class="tab-btn" data-tab="7"><span class="num">07</span> 칠판모드</button>
+  </nav>
+
+  <main>
+    <!-- =====================================================================
+         01 감염병을 추적하라 — 이야기 「펌프의 손잡이를 떼어라」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="0">
+      <div class="stage-head">
+        <div class="eyebrow">01 · 감염병의 진단과 추적 · 이야기 한 편</div>
+        <h2 class="display">펌프의 손잡이를 떼어라</h2>
+        <p>1854년 런던에서 실제로 있었던 일로 시작합니다. 지도 한 장으로 감염원을 찾아내고, 170년 뒤의 진단 기술(PCR·신속항원검사)과 전파 모형으로 새 감염병의 유행 곡선을 의료 역량 아래로 눌러 보세요. 장면마다 미션이 있습니다. 막히면 건너뛰었다가 돌아와도 됩니다.</p>
+        <span class="std-chip">10통과2-03-01</span><div class="std-note"><b>[10통과2-03-01]</b> 감염병의 진단, 추적 등을 사례로 과학의 유용성을 설명하고, 미래 사회 문제 해결에서 과학의 필요성에 대해 논증할 수 있다.</div><div class="terms"><b>감염병의 진단</b><b>역학 조사(추적)</b><b>PCR과 Ct 값</b><b>민감도·특이도</b><b>감염 재생산 지수 R</b></div>
+      </div>
+
+      <div class="episode" id="ep1">
+        <section class="scene" data-title="1854년 8월, 런던 소호">
+          <div class="story narr"><div class="who">🕯️</div><div class="say"><span class="name">이야기</span>1854년 8월 31일 밤, 런던 소호의 <b><span data-place=51.5132,-0.1367,18,r>브로드가</span>(Broad Street)</b> 일대에서 콜레라가 터졌습니다. 멀쩡하던 사람이 심한 설사와 탈수로 하루 만에 숨졌고, <b>열흘 사이에 500명 넘게</b> 목숨을 잃었습니다. 세균이 병을 일으킨다는 사실이 밝혀지기 전이라, 당시 의사들 대부분은 썩은 것에서 피어오르는 <b>나쁜 공기(악취)</b>가 병을 옮긴다고 믿었습니다.</div></div>
+          <div class="story"><div class="who">🎩</div><div class="say"><span class="name">의사 존 스노</span>“새로 온 조수로군. 나는 공기 탓이라는 말을 믿지 않네. 콜레라 환자는 폐가 아니라 <b>장</b>부터 탈이 나거든. 집집을 돌며 사망자가 나온 주소를 모두 적어 왔으니, 자네가 이걸 지도에 옮겨 주게. 그 전에, 자네 생각은 어떤가?”</div></div>
+          <div class="case-file"><b class="k">사건 기록</b> 1854년 8월 31일 시작 · 열흘 동안 사망 500명 이상(최종 616명) · 주민 상당수가 동네를 떠남 &nbsp;|&nbsp; <b class="k">단서</b> 주민들은 집에 수도가 없어 <b>길거리의 공동 펌프</b>에서 물을 길어 마심</div>
+          <div class="gate loose" id="g1"></div>
+        </section>
+
+        <section class="scene" data-title="지도 위의 검은 막대 — 어느 펌프인가">
+          <div class="story"><div class="who">🎩</div><div class="say"><span class="name">존 스노</span>“사망자 한 명을 막대 하나로, 죽은 사람이 살던 집 앞에 그려 넣었네. 이 동네에는 공동 펌프가 다섯 개 있지. 사람들은 보통 <b>가장 가까운 펌프</b>에서 물을 긷는다네. 펌프를 하나씩 골라, 그 펌프가 가장 가까운 집들에서 몇 명이 죽었는지 세어 보게.”</div></div>
+          <figure class="hero-art" data-kind-pos="bl"><img src="img/soho-pump.webp" alt="1854년 런던 소호의 한 구역을 땅째 블록처럼 잘라 낸 모형. 자갈길 사이로 벽돌집들이 늘어서 있고, 길모퉁이의 쇠 펌프 아래로 벽돌로 쌓은 우물이 땅속 자갈층까지 내려가는 모습이 앞면 단면에 보인다. 사람들이 양동이를 들고 펌프 앞에 줄을 서 있다." width="900" height="900" loading="lazy"><figcaption><b>런던 길모퉁이의 펌프 아래에는 얕은 우물이 숨어 있었습니다</b> 1854년 소호의 집들에는 수도가 없었습니다. 사람들은 길거리 공동 펌프의 손잡이를 저어, 땅속 자갈층에 고인 물을 길어 마셨습니다. 다섯 펌프 가운데 어느 펌프 둘레에 사망자가 몰렸는지, 아래 모형에서 직접 세어 보세요.</figcaption></figure>
+          <div class="stage-card">
+            <div class="canvas-wrap" style="background:#e4eaf1" data-kind="sketch" data-kind-pos="br"><canvas id="a-map" width="900" height="660"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">조사할 펌프 (지도의 펌프를 눌러도 됩니다)</div>
+                <div class="seg" id="a-pumps">
+                  <button type="button" data-i="0">브로드가</button>
+                  <button type="button" data-i="1">말버러가</button>
+                  <button type="button" data-i="2">워릭가</button>
+                  <button type="button" data-i="3">루퍼트가</button>
+                  <button type="button" data-i="4">딘가</button>
+                </div>
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button class="btn primary" id="a-handle" type="button">🔧 이 펌프의 손잡이를 떼자고 건의하기</button><button class="btn" id="a-map-play" type="button">⏸ 움직임 멈추기</button></div>
+            <div class="info-card" id="a-map-info">펌프를 하나 골라 조사를 시작하세요.</div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="a-q1"></div></div>
+          <div class="mission" id="m1-2"><span class="m-tag">미션</span>오염된 펌프를 찾아내세요.<ul><li id="m1-2a">다섯 펌프를 모두 조사해 ‘집 100채당 사망자 수’를 비교하기</li><li id="m1-2b">범인 펌프를 골라 손잡이를 떼자고 건의하기</li><li id="m1-2c">지도의 이상한 점(펌프 바로 옆인데 사망자가 없는 곳)을 설명하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="170년 뒤 — 보이지 않는 것을 2배씩 불려라">
+          <div class="story narr"><div class="who">🧬</div><div class="say"><span class="name">이야기</span><span data-view="commons:Snow-cholera-map-1.jpg|퍼블릭 도메인|존 스노가 직접 그린 소호의 콜레라 사망자 지도(1854)">스노</span>는 병원체를 끝내 보지 못했습니다. 지금은 다릅니다. 여러분은 20XX년, 신종 호흡기 감염병 ‘X’가 번지기 시작한 도시의 <b>질병 대응 센터</b>에 배치되었습니다. 첫 일은 <b>진단</b>입니다. 면봉에 묻은 <span data-view="mol:6VXX|코로나19 바이러스의 스파이크 단백질">바이러스</span> 유전자는 너무 적어서 그대로는 검출되지 않습니다.</div></div>
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">진단 팀장 서윤</span>“그래서 <b>PCR(중합 효소 연쇄 반응)</b>을 써요. 온도를 올렸다 내리는 주기를 한 번 돌 때마다 표적 유전자가 <b>2배</b>로 복제돼요. 형광 신호가 검출 기준선을 넘는 순간의 주기 수가 <b>Ct 값</b>이에요. 처음 양과 주기 수를 바꿔 가며 직접 확인해 보세요.”</div></div>
+          <div class="pv" data-key="p1-3" data-form="5"><p class="pv-q">처음 검체에 들어 있는 유전자 수를 더 많게 하면, 신호가 기준선을 처음 넘는 주기(Ct)는 어떻게 될까요?</p><button class="pv-o" data-why="양이 많으면 시간이 더 걸릴 것 같지만, 처음부터 많으면 기준선에 닿을 만큼 불어나는 데 필요한 2배 횟수가 줄어듭니다.">유전자가 많으면 다 불리는 데 오래 걸려 Ct가 커진다</button><button class="pv-o" data-ok>Ct가 작아진다</button><button class="pv-o" data-why="기준선(검출에 필요한 양)은 같지만 출발하는 양이 다르므로, 거기에 이르기까지의 주기 수가 달라집니다.">기준선은 늘 같으니 Ct도 변하지 않는다</button><p class="pv-a">PCR은 주기마다 유전자를 약 2배로 불립니다. 처음 양이 많을수록 일찍 기준선을 넘어 <b>Ct 값</b>이 작습니다. Ct가 작을수록 검체 속 병원체 유전자가 많다는 뜻입니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-pcr" width="900" height="400"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="a-pcr-read"></div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">검체 속 처음 유전자 수<span class="val" id="a-pcr-n-val">1,000개</span></div>
+                <input type="range" id="a-pcr-n" min="1" max="7" step="0.1" value="3">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">증폭 주기 수<span class="val" id="a-pcr-c-val">0회</span></div>
+                <input type="range" id="a-pcr-c" min="0" max="45" step="1" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="a-pcr-info"></div>
+          </div>
+          <div class="mission" id="m1-3"><span class="m-tag">미션</span>Ct 값을 읽어 내세요.<ul><li id="m1-3a">유전자가 <b>10개</b>뿐인 검체: 신호가 기준선을 <b>처음 넘는</b> 주기(Ct)에 정확히 멈추기</li><li id="m1-3b">Ct 값이 그보다 정확히 <b>10 작은</b> 검체 만들기: 처음 유전자 수를 조절하고, 그 Ct 주기에 멈추기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="15분 검사의 함정 — 양성이면 정말 감염일까">
+          <div class="story"><div class="who">👩‍🔬</div><div class="say"><span class="name">서윤</span>“PCR은 정확하지만 몇 시간이 걸려요. 그래서 15분이면 되는 <b>신속항원검사</b>를 시민 1만 명에게 돌리려 해요. 이 검사의 <b>민감도</b>(감염자를 양성으로 잡아내는 비율)는 80%, <b>특이도</b>(비감염자를 음성으로 판정하는 비율)는 98%라고 가정합시다. 지금 시민의 <b>1%</b>가 감염되어 있다면, 결과표는 어떻게 나올까요? 직접 계산해 채워 보세요.”</div></div>
+          <div class="stage-card" style="padding:16px 18px">
+            <div style="overflow-x:auto">
+              <table class="obs">
+                <thead><tr><th>시민 10,000명</th><th>검사 양성</th><th>검사 음성</th><th>합계</th></tr></thead>
+                <tbody>
+                  <tr><td class="l">실제 감염자</td><td><input type="number" id="a-tp" style="width:84px" aria-label="감염자 중 양성"> 명</td><td><input type="number" id="a-fn" style="width:84px" aria-label="감염자 중 음성"> 명 <span style="color:var(--mist)">(위음성)</span></td><td class="num">100</td></tr>
+                  <tr><td class="l">비감염자</td><td><input type="number" id="a-fp" style="width:84px" aria-label="비감염자 중 양성"> 명 <span style="color:var(--mist)">(위양성)</span></td><td><input type="number" id="a-tn" style="width:84px" aria-label="비감염자 중 음성"> 명</td><td class="num">9,900</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="toggle-row" style="margin:14px 0 0"><button class="btn primary" id="a-rt-check" type="button">표 확인하기</button></div>
+            <div class="info-card" id="a-rt-msg" style="margin:14px 0 0">민감도 80% = 감염자 100명 중 양성이 나오는 사람의 비율, 특이도 98% = 비감염자 9,900명 중 음성이 나오는 사람의 비율입니다.</div>
+          </div>
+          <div class="pv" data-key="p1-4" data-form="8"><p class="pv-q">민감도와 특이도는 그대로 두고 유병률(검사받는 사람 가운데 실제 감염자의 비율)을 낮추면, ‘양성이 나온 사람이 진짜 감염자일 확률’은 어떻게 될까요?</p><button class="pv-o" data-why="정확도가 같으면 결과도 같을 것 같지만, 감염자가 적어지면 진짜 양성은 줄고 비감염자에게서 나오는 거짓 양성의 비중이 커집니다.">검사의 정확도가 그대로이니 변하지 않는다</button><button class="pv-o" data-why="감염자가 드물면 양성 가운데 비감염자의 거짓 양성이 차지하는 몫이 오히려 커집니다.">감염자가 드물수록 양성이 더 믿을 만해진다</button><button class="pv-o" data-ok>낮아진다</button><p class="pv-a">같은 검사라도 유병률이 낮은 집단에서는 거짓 양성의 비중이 커져 <b>양성 예측도</b>가 낮아집니다. 그래서 검사 결과는 누구를 검사했는지와 함께 해석해야 합니다.</p></div>
+          <div class="stage-card" style="margin-top:14px">
+            <div class="canvas-wrap studio" data-kind="calc"><canvas id="a-rt" width="900" height="400"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="a-rt-read"></div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">유병률 (지금 감염되어 있는 시민의 비율)<span class="val" id="a-rt-p-val">1%</span></div>
+                <input type="range" id="a-rt-p" min="1" max="50" step="1" value="1">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">민감도<span class="val" id="a-rt-se-val">80%</span></div>
+                <input type="range" id="a-rt-se" min="50" max="100" step="1" value="80">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">특이도<span class="val" id="a-rt-sp-val">98%</span></div>
+                <input type="range" id="a-rt-sp" min="80" max="100" step="1" value="98">
+              </div>
+            </div>
+            <div class="info-card" id="a-rt-info"></div>
+          </div>
+          <div class="mission" id="m1-4"><span class="m-tag">미션</span><ul><li id="m1-4a">결과표의 네 칸을 직접 계산해 채우기</li><li id="m1-4b">민감도 80%·특이도 98%는 그대로 두고, ‘양성인 사람이 진짜 감염자일 확률’이 <b>90% 이상</b>이 되는 <b>가장 낮은</b> 유병률 찾기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="유행 곡선을 눌러라 — 감염 재생산 지수 R">
+          <div class="story"><div class="who">🧑‍💼</div><div class="say"><span class="name">센터장</span>“역학 조사 결과가 나왔습니다. 감염병 X는 아무 대책이 없을 때 환자 한 명이 평균 <b>3명</b>을 감염시킵니다. 이 값을 <b><span data-view="law:기초감염재생산수">기초 감염 재생산 지수</span>(R₀)</b>라고 하지요. 인구 10만 명인 우리 시의 병상과 의료진으로는 <b>동시에 앓는 환자 5,000명</b>까지만 감당할 수 있습니다. 그대로 두면 어떻게 되는지 보고, 대책을 세워 주십시오.”</div></div>
+          <div class="pv" data-key="p1-5" data-form="6"><p class="pv-q">사람들 사이의 접촉을 줄이면, 유행 곡선의 봉우리(동시에 앓는 환자 수의 최대치)는 어떻게 될까요?</p><button class="pv-o" data-ok>봉우리가 낮아지고 더 늦게 온다</button><button class="pv-o" data-why="접촉이 줄면 한 사람이 옮기는 사람 수(재생산 지수 R)가 줄어, 한꺼번에 앓는 사람의 수 자체가 줄어듭니다.">봉우리 높이는 같고 오는 시기만 늦어진다</button><button class="pv-o" data-why="R이 작아지면 유행이 더 일찍 꺾여 끝까지 걸리지 않는 사람이 많아집니다. R을 1 미만으로 낮추면 유행이 스스로 꺼집니다.">걸릴 사람은 결국 다 걸리므로 곡선은 변하지 않는다</button><p class="pv-a">접촉 감소나 백신 접종으로 <b>감염 재생산 지수 R</b>을 낮추면 봉우리가 낮아지고 늦춰집니다. R이 1보다 작아지면 유행은 스스로 줄어듭니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="a-sir" width="900" height="420"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="a-sir-read"></div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">접촉 감소 (거리 두기·마스크·격리)<span class="val" id="a-sir-c-val">0%</span></div>
+                <input type="range" id="a-sir-c" min="0" max="80" step="5" value="0">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">백신 접종률<span class="val" id="a-sir-v-val">0%</span></div>
+                <input type="range" id="a-sir-v" min="0" max="90" step="5" value="0">
+              </div>
+            </div>
+            <div class="info-card" id="a-sir-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="a-q2"></div></div>
+          <div class="mission" id="m1-5"><span class="m-tag">미션</span>방역 대책을 설계하세요.<ul><li id="m1-5a">동시 환자의 최대치를 의료 역량(<b>5,000명</b>) 아래로 누르기. 단, 일상이 멈추지 않도록 접촉 감소는 <b>40% 이하</b>로!</li><li id="m1-5b">실제 재생산 지수 R을 <b>1 미만</b>으로 만들어 유행이 스스로 꺼지는 것 확인하기 (방법은 자유)</li><li id="m1-5c">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 과학은 무엇을 해냈나">
+          <div class="story"><div class="who">🧑‍💼</div><div class="say"><span class="name">센터장</span>“유행이 잡히고 있습니다. 보고서를 쓰기 전에, 1854년의 <span data-view="who:존 스노 (의사)">스노</span>와 우리가 쓴 과학의 도구들을 역할별로 정리해 주세요. 병에 걸렸는지 알아내는 <b>진단</b>, 어디서 어떻게 퍼지는지 밝히는 <b>추적</b>, 앞일을 내다보고 막는 <b>예측·예방</b>입니다.”</div></div>
+          <div class="stage-card"><div id="a-sort"></div></div>
+          <div id="e1-wrap" hidden>
+            <div class="ending" style="margin-top:16px">
+              <h4>🔧 손잡이 하나가 도시를 구했다</h4>
+              <p>1854년 9월 7일 스노는 지역 위원회에 자료를 내밀었고, 다음 날 <b>브로드가 펌프의 손잡이가 떼어졌습니다.</b> 뒤이은 조사에서 펌프 우물 바로 옆, 브로드가 40번지의 정화조가 새고 있었고 그 집에서 콜레라에 걸린 아기의 기저귀를 빤 물이 흘러들었다는 사실이 밝혀졌습니다. 콜레라균이 확인된 것은 그로부터 약 30년 뒤(1883년, <span data-view="who:로베르트 코흐">로베르트 코흐</span>)입니다. 스노는 <b>병원체를 보지 못하고도 데이터만으로 감염원을 찾아낸</b> 셈이고, 이 일은 <b>역학</b>의 출발점으로 꼽힙니다.</p>
+              <p>오늘날에는 PCR이 보이지 않는 병원체를 몇 시간 만에 찾아내고, 검사의 민감도·특이도를 따져 결과를 해석하며, 전파 모형으로 유행을 미리 계산해 대책을 고릅니다. 감염병·기후 변화·식량 문제처럼 <b>미래 사회의 문제는 ‘느낌’이 아니라 측정과 데이터, 모형으로 풀어야</b> 합니다. 과학이 필요한 까닭입니다.</p>
+              <div class="vs" id="e1-vs"></div>
+              <span class="stamp">사건 파일 ① 해결</span>
+            </div>
+            <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 스노 자신도 기록했듯, 손잡이를 뗄 무렵에는 주민이 많이 떠나 유행이 이미 수그러들고 있었습니다. 그래도 물이 원인이라는 그의 결론은 옳았습니다. 장면 2의 지도는 실제 지도의 경향을 본떠 만든 <b>단순화한 가상 분포</b>이고, PCR의 기준선·고원 값, 검사의 민감도·특이도, 전파 모형(접종자는 모두 면역, 모든 사람이 고르게 섞임, 감염 기간 7일)도 원리를 보이려고 <b>단순화한 값</b>입니다. 실제 Ct 값은 검사 장비와 시약에 따라 달라 서로 다른 검사끼리 그대로 비교할 수 없습니다.</div>
+            <div class="stage-card" style="padding:6px 0 4px"><div id="wk1"></div></div>
+          </div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>소호 지도는</b> 스노의 실제 지도를 그대로 옮긴 것이 아니라, 그 경향을 본떠 컴퓨터로 만든 가상의 집·사망자 분포이고 높이는 과장했습니다. 펌프까지의 거리도 곧은 선으로 잽니다. <b>실제</b> 스노는 집집을 찾아다니며 사망자와 마신 물을 조사했고, 펌프까지 실제로 걸어가는 길을 따라 거리를 따졌습니다.</li>
+      <li><b>PCR 장면은</b> 주기마다 DNA가 정확히 2배가 되다가 시약이 바닥나면 멈추는 식 하나로 계산합니다. <b>실제로는</b> 한 주기에 2배보다 조금 덜 늘어나기도 하고, Ct 값은 검사 장비와 시약에 따라 달라 서로 다른 검사끼리 그대로 비교할 수 없습니다.</li>
+      <li><b>신속항원검사 장면은</b> 민감도와 특이도를 한 값으로 고정하고 1만 명 모두에게 똑같이 적용합니다. <b>실제</b> 민감도는 몸속 바이러스의 양, 증상이 나타난 뒤 지난 날수, 검체를 채취하는 솜씨에 따라 달라집니다.</li>
+      <li><b>전파 모형은</b> 인구 10만 명이 모두 고르게 섞여 만나고, 감염 기간이 7일이며, 접종한 사람은 모두 면역이 된다고 가정합니다. <b>실제로는</b> 사람마다 만나는 사람 수가 다르고(가정·학교·직장), 백신의 예방 효과도 100%가 아니며 시간이 지나면 약해지기도 합니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 바탕 자료: 존 스노의 1854년 런던 소호 콜레라 조사, 2022 개정 교육과정 통합과학2 교과서의 과학 기술과 감염병 예방 내용. 이 소단원의 실제 자료 카드: 미국 질병통제예방센터(CDC) ILINet 전국 독감 의사환자 비율(가중), 2016년 40주 ~ 2025년 20주(카네기멜런 대학 Delphi Epidata API로 받음).</p>
+      </details>
+      <div id="life-epi"></div>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-01.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-01.html">개념정리 학습지</a>(<a href="sheet-01.html?key=1">정답</a>) · <a href="form-01.html">형성평가</a>(<a href="form-01.html?key=1">정답</a> · <a href="form-01.html?show=1">칠판에 띄우기</a>)</p>
+    </section>
+
+    <!-- =====================================================================
+         02 기술 발전과 빅데이터 — 이야기 「240만 장의 엽서」
+         ===================================================================== -->
+    <section class="tab-panel" data-panel="1" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">02 · 과학 기술의 발전과 빅데이터 · 이야기 한 편</div>
+        <h2 class="display">240만 장의 엽서</h2>
+        <p>1936년 미국, 240만 명에게 물은 조사가 5만 명에게 물은 조사에 참패했습니다. 데이터는 많을수록 좋은 것 아니었을까요? 새 기술이 퍼지는 S자 곡선에서 실마리를 찾고, 표본을 직접 뽑아 보고, 오늘날 빅데이터의 쓸모와 그림자까지 따라가 봅니다.</p>
+        <span class="std-chip">10통과2-03-02</span><div class="std-note"><b>[10통과2-03-02]</b> 빅데이터를 과학기술사회에서 사용하고 있는 사례를 조사하고, 빅데이터 활용의 장점과 문제점을 추론할 수 있다.</div><div class="terms"><b>빅데이터</b><b>정보 산출</b><b>과학 기술 발전</b><b>기술 확산(S자 곡선)</b><b>편향된 데이터</b><b>개인 정보</b></div>
+      </div>
+
+      <div class="episode" id="ep2">
+        <section class="scene" data-title="사상 최대의 여론 조사">
+          <div class="story narr"><div class="who">📮</div><div class="say"><span class="name">이야기</span>1936년 미국 대통령 선거. 인기 주간지 <b>《리터러리 다이제스트》</b>는 <b>1,000만 명</b>에게 모의 투표 엽서를 보내 <b>약 240만 장</b>을 돌려받았습니다. 당시로서는 상상하기 힘든 ‘빅데이터’였습니다. 결과는 공화당 랜던 후보 57%, 현직 대통령 루스벨트 43%. 한편 신생 조사 회사를 차린 <b><span data-view="who:조지 갤럽">조지 갤럽</span></b>은 고작 <b>약 5만 명</b>을 조사하고는 정반대로 루스벨트의 승리를 예고했습니다.</div></div>
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">데이터 분석가 지안</span>“신입 분석가님, 환영해요. 우리 팀 첫 교육은 늘 이 사건으로 시작합니다. 주소는 <b>전화번호부, 자동차 등록 명부, 잡지 구독자 명단</b>에서 뽑았대요. 결과를 보기 전에 먼저 걸어 보세요.”</div></div>
+          <figure class="hero-art" data-kind-pos="bl"><img src="img/postcard-poll.webp" alt="1936년 엽서 여론 조사를 블록처럼 잘라 낸 모형. 가운데 앞벽을 뗀 분류실에 흰 엽서가 산더미처럼 쌓여 있고 직원들이 두 상자에 나누어 담는다. 왼쪽 부유한 거리에는 큰 집마다 자동차와 전화선이 있고 엽서가 분류실로 쏟아져 들어오며, 오른쪽 소박한 거리의 작은 집들에는 자동차도 전화선도 없고 날아오는 엽서도 몇 장뿐이다." width="900" height="900" loading="lazy"><figcaption><b>1936년 여론 조사에는 엽서 240만 장이 모였습니다</b> 주소는 전화번호부·자동차 등록 명부·잡지 구독자 명단에서 뽑았습니다. 대공황이 한창이던 1936년, 전화와 자동차를 가진 집은 형편이 넉넉한 쪽에 몰려 있었습니다. 엽서 240만 장이 모두 같은 길목에서 왔다면, 수가 많다고 전체를 닮을까요? <span class="art-note">⚠ 두 동네의 크기와 엽서 수는 보기 쉽게 과장했습니다.</span></figcaption></figure>
+          <div class="case-file"><b class="k">다이제스트</b> 응답 약 240만 명 → 랜던 57% : 루스벨트 43% 예측 &nbsp;|&nbsp; <b class="k">갤럽</b> 약 5만 명 → 루스벨트 승리 예측 &nbsp;|&nbsp; <b class="k">명부</b> 전화번호부 · 자동차 등록 명부 · 구독자 명단</div>
+          <div class="gate loose" id="g2"></div>
+        </section>
+
+        <section class="scene" data-title="단서 — 새 기술은 S자로 퍼진다">
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">지안</span>“결과부터 말하면 루스벨트가 <b>약 61%</b>를 얻어 48개 주 가운데 46개 주에서 이겼어요. 240만 명이 틀린 거죠. 실마리는 ‘전화’와 ‘자동차’에 있어요. 먼저 과학 기술이 사회를 바꿔 온 큰 흐름부터 순서대로 놓아 보고, 새 기술 하나가 사람들 사이에 <b>어떤 모양으로 퍼지는지</b> 봅시다.”</div></div>
+          <div class="stage-card"><div id="b-order"></div></div>
+          <div class="stage-card" style="margin-top:14px">
+            <div class="canvas-wrap studio"><canvas id="b-scurve" width="900" height="410"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">기술 선택 (확산 속도가 다른 세 가지 모형)</div>
+                <div class="seg" id="b-tech">
+                  <button type="button" class="on" data-i="0">스마트폰(빠른 확산)</button>
+                  <button type="button" data-i="1">전기(느린 확산)</button>
+                  <button type="button" data-i="2">인터넷(중간 확산)</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">도입 후 경과 연수<span class="val" id="b-year-val">10년</span></div>
+                <input type="range" id="b-year" min="0" max="40" step="1" value="10">
+              </div>
+            </div>
+            <div class="info-card" id="b-scurve-info"></div>
+          </div>
+          <div class="stage-card" style="margin-top:14px"><div id="b-q1"></div></div>
+          <div class="mission" id="m2-2"><span class="m-tag">미션</span><ul><li id="m2-2a">과학 기술 발전의 다섯 장면을 시대 순서대로 놓기</li><li id="m2-2b">세 기술 각각에서 보급률이 <b>처음 90%를 넘는 해</b>를 찾아 멈추기 <span id="b-scv-prog"></span></li><li id="m2-2c">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="재현 실험 — 240만 명 대 5만 명">
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">지안</span>“1936년은 대공황 한가운데였고, 전화나 자동차가 있는 집은 <b>형편이 넉넉한 쪽</b>이었어요. 가상의 유권자 집단으로 재현해 봅시다. 전체 유권자 가운데 <b>전화·자동차 보유층은 35%</b>, 이들의 루스벨트 지지율은 40%이고, 나머지 65%인 비보유층의 지지율은 72%라고 하죠. 표본의 <b>크기</b>와 <b>구성</b>을 바꿔 가며 뽑아 보세요.”</div></div>
+          <div class="pv" data-key="p2-3" data-form="4"><p class="pv-q">보유층(전화·자동차를 가진 사람)이 많이 몰린 명부에서 표본을 뽑을 때, 뽑는 사람 수를 크게 늘리면 예측은 어떻게 될까요?</p><button class="pv-o" data-why="표본을 늘리면 우연에 따른 흔들림(오차 범위)은 줄지만, 명부 자체가 한쪽으로 치우쳐 있으면 그 치우침은 그대로 남습니다.">사람 수가 많을수록 실제 결과에 가까워진다</button><button class="pv-o" data-ok>덜 흔들릴 뿐, 실제 결과와 벌어진 차이(치우침)는 줄지 않는다</button><button class="pv-o" data-why="표본을 늘린다고 치우침이 커지지는 않습니다. 같은 명부라면 치우친 정도는 그대로이고, 예측이 그 치우친 값 근처에 더 촘촘히 모일 뿐입니다.">사람이 많을수록 실제 결과에서 점점 더 멀어진다</button><p class="pv-a">표본이 커지면 <b>오차 범위</b>는 줄지만, 명부가 한쪽으로 치우친 <b>표본 편향</b>은 없어지지 않습니다. 크기보다 ‘고르게 뽑았는가’가 중요합니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="b-poll" width="900" height="420"></canvas></div>
+            <div class="controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label">표본의 크기<span class="val" id="b-poll-n-val">1,000명</span></div>
+                <input type="range" id="b-poll-n" min="0" max="7" step="1" value="2">
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">표본 속 전화·자동차 보유층의 비율<span class="val" id="b-poll-s-val">90%</span></div>
+                <input type="range" id="b-poll-s" min="0" max="100" step="5" value="90">
+              </div>
+            </div>
+            <div class="toggle-row" style="margin:0 20px 14px;"><button class="btn primary" id="b-poll-run" type="button">📮 이 조건으로 표본 뽑기</button><button class="btn" id="b-poll-clear" type="button">기록 지우기</button></div>
+            <div class="info-card" id="b-poll-info">조건을 정하고 표본을 뽑아 보세요. 같은 조건으로 여러 번 뽑으면 예측이 얼마나 흔들리는지 보입니다.</div>
+          </div>
+          <div class="mission" id="m2-3"><span class="m-tag">미션</span>두 조사를 재현하세요.<ul><li id="m2-3a"><b>다이제스트식</b>: 보유층 비율 85% 이상인 명부에서 <b>240만 명</b>을 뽑기 → 예측이 어디에 찍히는지 확인</li><li id="m2-3b"><b>갤럽식</b>: <b>5만 명 이하</b>의 표본으로 ‘치우침 2%p 이하’이면서 ‘오차 범위 ±1%p 이하’인 조사 설계하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="오늘의 빅데이터 — 수집에서 활용까지">
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">지안</span>“지금 우리는 엽서 대신 센서, 누리 소통망(SNS), 카드 결제, 위치 기록에서 데이터를 모아요. 너무 크고 빠르고 다양해서 예전 방식으로는 다룰 수 없는 데이터, 그게 <b>빅데이터</b>죠. 빅데이터에서 쓸모 있는 정보가 나오기까지는 <b>수집 → 저장·정리 → 분석 → 활용</b>의 단계를 거칩니다. 우리 팀의 업무 기록을 단계별로 나눠 보세요.”</div></div>
+          <div class="stage-card"><div id="b-sort1"></div></div>
+          <div class="stage-card" style="margin-top:14px"><div id="b-q2"></div></div>
+          <div class="mission" id="m2-4"><span class="m-tag">미션</span><ul><li id="m2-4a">업무 기록 8건을 네 단계로 분류하기</li><li id="m2-4b">아래 물음에 답하기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="이름을 지웠는데 — 익명 데이터의 함정">
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">지안</span>“마지막 과제예요. 가상의 도시 주민 <b>2,000명의 진료 기록</b>을 감염병 연구자들에게 공개하려 합니다. 이름과 주민 번호는 지웠어요. 그런데 1990년대 미국에서 연구자 라타냐 스위니가, ‘익명’으로 공개된 진료 기록을 선거인 명부와 맞춰 보아 주지사의 기록을 찾아낸 일이 있어요. 그는 <b>우편 번호·성별·생년월일 세 가지만으로 미국인의 약 87%가 단 한 명으로 특정된다</b>는 것도 보였죠. 어떤 항목을 얼마나 자세히 공개할지 정해 주세요.”</div></div>
+          <div class="pv" data-key="p2-5" data-form="7"><p class="pv-q">이름을 지운 진료 기록에 사는 곳·생년월일·성별을 더 자세히 공개할수록, ‘단 한 명’으로 좁혀지는 사람의 비율은 어떻게 될까요?</p><button class="pv-o" data-ok>늘어난다</button><button class="pv-o" data-why="이름이 없어도 여러 정보를 겹치면 조건에 맞는 사람이 한 명뿐인 경우가 생깁니다. 그러면 다른 자료와 맞춰 보아 누구인지 알아낼 수 있습니다.">이름을 지웠으니 아무리 자세히 공개해도 누구인지 알 수 없다</button><button class="pv-o" data-why="같은 동네, 같은 생일, 같은 성별을 모두 가진 사람은 아주 드뭅니다. 흔한 정보도 여러 개를 겹치면 사람을 콕 집어낼 수 있습니다.">정보 하나하나는 흔하니 거의 변하지 않는다</button><p class="pv-a">이름을 지워도 여러 정보를 결합하면 개인을 다시 알아내는 <b>재식별</b>이 가능합니다. 연구에 쓸 만큼만 정보를 덜 자세히 공개해 쓸모와 <b>개인 정보 보호</b> 사이의 균형을 찾아야 합니다.</p></div>
+          <div class="stage-card">
+            <div class="canvas-wrap studio"><canvas id="b-priv" width="900" height="420"></canvas></div>
+            <div class="sim-side">
+              <div class="readout" id="b-priv-read"></div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">사는 곳</div>
+                <div class="seg" id="b-pv-loc"><button type="button" class="on" data-l="0">공개 안 함</button><button type="button" data-l="1">구(5개)</button><button type="button" data-l="2">동(40개)</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">태어난 날</div>
+                <div class="seg" id="b-pv-bir"><button type="button" class="on" data-l="0">공개 안 함</button><button type="button" data-l="1">출생 연도</button><button type="button" data-l="2">연·월·일</button></div>
+              </div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">성별</div>
+                <div class="seg" id="b-pv-sex"><button type="button" class="on" data-l="0">공개 안 함</button><button type="button" data-l="1">공개</button></div>
+              </div>
+            </div>
+            <div class="info-card" id="b-priv-info"></div>
+          </div>
+          <div class="mission" id="m2-5"><span class="m-tag">미션</span>쓸모와 안전 사이의 균형을 찾으세요.<ul><li id="m2-5a">세 항목을 모두 가장 자세히 공개하면 몇 %가 ‘단 한 명’으로 좁혀지는지 확인하기</li><li id="m2-5b">연구에 쓸 수 있도록 <b>정보량 3점 이상</b>을 지키면서, 단 한 명으로 특정되는 사람을 <b>1% 이하</b>로 만들기</li></ul></div>
+        </section>
+
+        <section class="scene" data-title="결말 — 빅데이터의 두 얼굴">
+          <div class="story"><div class="who">🧑‍💻</div><div class="say"><span class="name">지안</span>“교육은 여기까지예요. 끝으로, 빅데이터 활용의 <b>장점</b>과 <b>문제점</b>을 갈라서 정리해 봅시다. 오늘 직접 겪은 일들이 섞여 있을 거예요.”</div></div>
+          <div class="stage-card"><div id="b-sort2"></div></div>
+          <div id="e2-wrap" hidden>
+            <div class="ending" style="margin-top:16px">
+              <h4>📮 많다고 옳은 것은 아니다</h4>
+              <p>《리터러리 다이제스트》는 240만 명의 응답으로도 결과를 크게 빗나갔고, 이 일로 신뢰를 잃어 얼마 뒤 다른 잡지에 합쳐졌습니다. 표본이 커지면 <b>우연한 오차</b>는 줄어들지만, 데이터를 모으는 길목이 한쪽으로 치우쳐 생긴 <b>편향</b>은 아무리 많이 모아도 그대로 남습니다. 새 기술은 S자 곡선을 그리며 퍼지므로, 곡선의 중간쯤에서는 그 기술의 사용자(전화 가입자, 특정 앱 이용자)가 사회 전체를 대표하지 못한다는 점도 기억해야 합니다.</p>
+              <p>빅데이터는 감염병 확산 예측, 정밀한 기상 예보, 맞춤형 추천처럼 <b>더 빠르고 정확한 예측과 의사 결정</b>을 가능하게 합니다. 동시에 <b>개인 정보 침해</b>, <b>편향된 데이터가 만드는 잘못된 결론</b>, 데이터를 가진 쪽으로 힘이 쏠리는 문제도 함께 옵니다. 데이터가 <b>어디서, 누구에게서, 어떻게</b> 모였는지 묻는 일이 분석의 첫걸음입니다.</p>
+              <div class="vs" id="e2-vs"></div>
+              <span class="stamp">사건 파일 ② 해결</span>
+            </div>
+            <div class="info-card" style="margin:0 0 14px">📎 과학자의 눈: 재현 실험의 집단 비율(35%)과 지지율(40%·72%)은 결과가 실제 선거와 비슷하게 나오도록 정한 <b>가상의 값</b>입니다. 실제 다이제스트 조사에서는 명부의 치우침과 더불어, 엽서를 <b>돌려보낸 사람만</b> 집계된 ‘무응답 편향’도 컸다고 분석됩니다. 갤럽이 쓴 방법도 오늘날의 무작위 추출과는 달랐고, 그 역시 1948년 선거 예측에서는 틀렸습니다. S자 곡선과 익명 데이터 화면도 원리를 보이기 위한 <b>단순화한 모형</b>입니다.</div>
+            <div class="stage-card" style="padding:6px 0 4px"><div id="wk2"></div></div>
+          </div>
+        </section>
+      </div>
+      <details class="model-gap"><summary>🔍 이 모형이 실제와 다른 점</summary>
+      <ul>
+      <li><b>S자 곡선은</b> 기술이 모두 같은 모양의 곡선(로지스틱 곡선)을 따라, 기술 시설에서 가까운 집부터 차례로 퍼진다고 그립니다. <b>실제</b> 보급 속도는 값, 정부 정책, 지역에 따라 다르고, 더 새로운 기술에 밀려 보급이 도중에 멈추거나 줄기도 합니다.</li>
+      <li><b>재현 실험의</b> 마을은 두 무리(보유층 35%, 비보유층 65%)로만 나뉘고, 무리마다의 지지율도 결과가 실제 선거와 비슷하게 나오도록 정한 가상의 값입니다. <b>실제</b> 다이제스트 조사에서는 명부의 치우침과 함께, 엽서를 돌려보낸 사람만 집계된 ‘무응답 편향’도 컸다고 분석됩니다.</li>
+      <li><b>익명 데이터 장면은</b> 가상 주민 2,000명의 동네·생년월일·성별을 고르게 무작위로 정했습니다. <b>실제</b> 인구는 나이와 동네가 고르게 퍼져 있지 않고, 공개된 다른 자료와 맞춰 보는 방법도 있어서 다시 알아낼 위험이 이 모형보다 클 수도 작을 수도 있습니다.</li>
+      </ul>
+      <p class="gap-src"><b>자료 출처</b> · 그림의 수치는 수업용으로 단순하게 정한 값입니다. 바탕 자료: 2022 개정 교육과정 통합과학2 교과서의 빅데이터와 과학 기술 내용. 이 소단원의 실제 자료 카드: 리터러리 다이제스트 1936년 10월 31일 호의 최종 집계, 실제 일반 투표 득표율, 갤럽 예측. 출처: Squire (1988), Public Opinion Quarterly 52, 125–133.</p>
+      </details>
+      <p class="teacher-note">교사용: 주소 끝에 <a href="?open=1">?open=1</a>을 붙이면 교사 미리 보기로 열립니다. · 전자칠판용 <a href="board-02.html">칠판 강의 화면</a> · 빈칸 번호가 같은 <a href="sheet-02.html">개념정리 학습지</a>(<a href="sheet-02.html?key=1">정답</a>) · <a href="form-02.html">형성평가</a>(<a href="form-02.html?key=1">정답</a> · <a href="form-02.html?show=1">칠판에 띄우기</a>)</p>
+    </section>
+
+    <!-- ===================================================================== 03 수준별 문제 -->
+    <section class="tab-panel" data-panel="3" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">03 · 기본 · 발전 · 심화</div>
+        <h2 class="display">수준별 문제</h2>
+        <p>이 단원의 학습 목표를 세 단계로 확인합니다. <b>1단계 기본</b>은 용어와 핵심 개념, <b>2단계 발전</b>은 자료 해석과 계산, <b>3단계 심화</b>는 처음 보는 상황에 적용하고 근거를 들어 설명하기입니다. 자기 수준에 맞는 단계부터 시작하세요. 두 번 틀리면 정답과 해설을 볼 수 있습니다.</p>
+      </div>
+      <div id="quiz"></div>
+    </section>
+
+    <!-- ===================================================================== 04 응용 실험실 -->
+    <section class="tab-panel" data-panel="4" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">04 · 배운 것을 처음 보는 상황에</div>
+        <h2 class="display">응용 실험실</h2>
+        <p>이야기에서 찾아낸 개념을 전혀 다른 상황에 써 봅니다. 사례마다 <b>먼저 예상하고 → 직접 조작해 → 판정받고 → 까닭을 확인</b>합니다. 세 번 틀리면 풀이를 볼 수 있습니다.</p>
+      </div>
+      <div id="lab"></div>
+    </section>
+
+    <!-- ===================================================================== 05 정리하기 -->
+    <section class="tab-panel" data-panel="5" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">05 · 두 사건을 하나로</div>
+        <h2 class="display">정리하기</h2>
+        <p>두 이야기의 결과가 아래에 모입니다. 두 사건을 꿰는 한 문장을 쓰고 <b>답안 복사</b>를 눌러 제출하세요. 쓰는 동안 자동으로 저장됩니다.</p>
+      </div>
+      <div class="stage-card" style="padding:6px 0 4px"><div id="wk"></div></div>
+      <div id="timeline"></div>
+    </section>
+
+    <!-- ===================================================================== 06 우리 반 -->
+    <section class="tab-panel" data-panel="6" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">06 · 같은 반 친구들과 나누기</div>
+        <h2 class="display">우리 반</h2>
+        <p>내가 해결한 사건과 찾아낸 답을 우리 반에 올리고, 친구들은 어떤 대책과 설계를 골랐는지 살펴보세요. <b>올리기 버튼을 눌렀을 때만</b> 공유됩니다. 실명 대신 별명을 쓰세요.</p>
+      </div>
+      <div class="stage-card"><div id="share"></div></div>
+    </section>
+    <!-- ===================================================================== 07 칠판모드 -->
+    <section class="tab-panel" data-panel="7" hidden>
+      <div class="stage-head">
+        <div class="eyebrow">07 · 전자칠판으로 정리하기</div>
+        <h2 class="display">칠판모드</h2>
+        <p>소단원마다 전자칠판용 <b>칠판 강의 화면</b>, 혼자 넘겨 보는 <b>혼자 복습하기</b>, 빈칸 번호가 같은 <b>개념정리 학습지</b>, 10분 동안 확인하는 <b>형성평가</b>를 모았습니다. 칠판에 열리는 빈칸 번호와 학습지 빈칸 번호가 같아, 수업하며 함께 채우거나 수업 끝에 학습지로 확인할 수 있습니다.</p>
+      </div>
+      <div class="info-card" id="board-wrap" style="margin:0 0 16px"><span class="tag">칠판 정리</span>이야기 두 편을 소단원마다 칠판 강의 화면과 개념정리 학습지로 정리하고, 형성평가로 확인합니다.<div class="board-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)"><b>01 감염병을 추적하라 (역학 조사 · PCR과 진단 · 감염 재생산 지수)</b><div class="btn-row" style="margin-top:8px"><a class="btn" href="board-01.html" target="_blank" rel="noopener" style="text-decoration:none">📺 칠판 강의 화면</a><a class="btn" href="board-01.html?s=1" target="_blank" rel="noopener" style="text-decoration:none">🔁 혼자 복습하기</a><a class="btn" href="sheet-01.html" target="_blank" rel="noopener" style="text-decoration:none">📝 개념정리 학습지</a><a class="btn" href="form-01.html" target="_blank" rel="noopener" style="text-decoration:none">✅ 형성평가</a></div></div><div class="board-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.25)"><b>02 기술 발전과 빅데이터 (S자 곡선 · 편향과 오차 범위 · 빅데이터와 개인 정보)</b><div class="btn-row" style="margin-top:8px"><a class="btn" href="board-02.html" target="_blank" rel="noopener" style="text-decoration:none">📺 칠판 강의 화면</a><a class="btn" href="board-02.html?s=1" target="_blank" rel="noopener" style="text-decoration:none">🔁 혼자 복습하기</a><a class="btn" href="sheet-02.html" target="_blank" rel="noopener" style="text-decoration:none">📝 개념정리 학습지</a><a class="btn" href="form-02.html" target="_blank" rel="noopener" style="text-decoration:none">✅ 형성평가</a></div></div></div>
+    </section>
+  </main>
+</div>
+
+<button class="theme-toggle" id="themeToggle">라이트 모드</button>
+<script src="../assets/theme.js?v=b2adc505"></script>
+<script src="../assets/scope.js?v=cecf172a"></script>
+<script src="../assets/kit.js?v=abf6f6c9"></script>
+<script src="../assets/story.js?v=cd80882e"></script>
+<script src="../assets/quiz.js?v=7e92c12e"></script>
+<script src="../assets/lab.js?v=8e2a04e0"></script>
+<script src="../assets/share-config.js?v=645d418e"></script>
+<script src="../assets/share.js?v=3065265a"></script>
+<script src="../assets/account.js?v=1daee8a4"></script>
+<script src="../assets/life-kit.js?v=138042b2"></script>
+<script src="life-items.js?v=081c1e14"></script>
+<script src="episodes.js?v=7e19f921"></script>
+<script src="worked.js?v=1adb4db1"></script>
+<script src="handoff.js?v=bdded52b"></script>
+<script src="quiz-items.js?v=4856438a"></script>
+<script src="../assets/review.js?v=c07fe051"></script>
+<script src="../assets/peer.js?v=189eb21c"></script>
+<script src="../assets/qboard.js?v=676a0d96"></script>
+<script src="lab-cases.js?v=91b13ad8"></script>
+<script src="../assets/link.js?v=48d3d217"></script>
+<script src="scale-items.js?v=6e7596e6"></script>
+<script src="data/flu-us.js?v=04f47291"></script>
+<script src="real-cases.js?v=9a26763b"></script>
+<script src="../assets/precheck.js?v=6e00687c"></script>
+<script src="precheck-items.js?v=c1186ecf"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

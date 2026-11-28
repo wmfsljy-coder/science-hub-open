@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 지진파와 지구 내부 구조 (지구시스템과학1 Ⅰ-2 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  @keyframes traceIn { from { stroke-dashoffset: 3000; } to { stroke-dashoffset: 0; } }
+  .current .art .trace { stroke-dasharray: 3000; animation: traceIn 2.4s ease both; }
+  .lines p { margin-bottom: 12px; }
+  .tight p { font-size: 28px; margin-bottom: 8px; }
+  .lines.tight p { font-size: 27px; margin-bottom: 10px; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 28px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  #s-check1 .opt, #s-check2 .opt { font-size: 29px; padding: 14px 24px; }
+  .halo { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="지진 기록지: 잔잔하던 선에 작은 떨림(P파)이 먼저 오고, 한참 뒤 큰 흔들림(S파)이 온다">
+      <rect x="120" y="120" width="1360" height="300" rx="20" fill="#f8f4ea" opacity=".95"/>
+      <g stroke="#e0d6c2" stroke-width="2"><path d="M120 200 H1480 M120 270 H1480 M120 340 H1480"/></g>
+      <path class="trace" d="M140 270 H420 L428 262 L436 280 L444 258 L452 284 L460 262 L468 278 L476 264 L484 276 L492 266 L500 274 L520 266 L540 276 L560 266 L580 274 L600 266 L620 274 L640 268 L660 272 L680 268 L700 272 L760 270 L780 200 L800 350 L820 170 L840 370 L860 190 L880 352 L900 210 L920 330 L940 226 L960 314 L980 240 L1000 300 L1020 250 L1040 290 L1060 258 L1080 282 L1100 262 L1120 278 L1160 266 L1200 274 L1240 268 H1460" fill="none" stroke="#1c2433" stroke-width="4"/>
+      <g data-step="1" font-size="26" font-weight="800" fill="#c9d1df">
+        <path d="M420 120 V90 M760 120 V90" stroke="#ffd43b" stroke-width="4"/>
+        <text x="420" y="78" text-anchor="middle" fill="#ffd43b">P파 도착 · 초기 미동</text><text x="760" y="78" text-anchor="middle" fill="#ff8a80">S파 도착 · 주요동</text>
+        <path d="M430 450 H750" stroke="#c9d1df" stroke-width="3"/><path d="M430 440 V460 M750 440 V460" stroke="#c9d1df" stroke-width="3"/>
+        <text x="590" y="494" text-anchor="middle">PS시</text>
+      </g>
+      <text x="1560" y="514" fill="#9aa4b5" font-size="18" text-anchor="end">⚠ 기록 모양은 단순하게 그린 모식도</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구시스템과학1 · Ⅰ-2 판 구조 운동과 지구 내부 구조 · 04</p>
+    <h1>지진파와 지구 내부 구조</h1>
+    <p class="sub" data-step="1">가장 깊이 판 구멍은 12 km 남짓, 지구 중심까지는 6,371 km</p>
+  </div>
+  <aside class="script">
+    <p>새벽 2시 14분, 관측소의 지진계 바늘이 잘게 떨리기 시작했습니다. 오늘은 이 기록 한 장으로 진앙을 찾고, 지구 속까지 그려 봅니다.</p>
+    <p data-at="1">사람이 뚫어 본 가장 깊은 구멍은 지구 반지름의 500분의 1도 안 됩니다. 그런데 우리는 중심까지 그려 놓았어요. 어떻게?</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="아무도 가 보지 않은 지구 속" data-part="도입">
+  <p class="kicker">도입 · 지진 분석관의 질문</p>
+  <h2>아무도 가 본 적 없는 지구 속, 어떤 모습일까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>기록지 한 장이면 진앙까지의 <b>거리</b>, 관측소 세 곳이면 진앙의 <b>위치</b>. 그리고 지진파를 지구 속으로 쏘아 보면…</p>
+      <p class="big mt">지구 속은 어떻게 생겼을까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 중심까지 한결같은 단단한 고체 덩어리다</div>
+        <div class="opt">㉡ 겉은 고체인데 속의 일부는 액체다</div>
+        <div class="opt">㉢ 속은 텅 비어 있거나 기체로 차 있다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지진 분석관 은서의 질문입니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다. 오늘 마지막 장면에서 지진파가 대신 답해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>P파와 S파</b><span>먼저 오는 작은 떨림, 뒤이은 큰 흔들림</span></div>
+    <div class="card"><b>PS시</b><span>두 파의 도착 시각 차이</span></div>
+    <div class="card"><b>진앙</b><span>지진이 시작된 곳 바로 위 지표</span></div>
+    <div class="card"><b>그림자대</b><span>지진파가 도달하지 않는 곳</span></div>
+    <div class="card"><b>불연속면</b><span>지진파 속도가 갑자기 바뀌는 깊이</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~15번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 P파와 S파 -->
+<section class="slide" id="s-wave" data-title="P파와 S파" data-part="① P파와 S파">
+  <p class="kicker">① P파와 S파 · 같은 순간에 출발한 두 파</p>
+  <h2>밀고 당기는 파, 흔드는 파</h2>
+  <svg viewBox="0 0 1400 250" width="1400" height="250" aria-label="P파는 매질 입자가 진행 방향과 같은 방향으로 촘촘했다 성겼다 하며 밀고 당기고, S파는 입자가 진행 방향에 수직으로 위아래로 흔들린다">
+    <defs>
+      <marker id="s4-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+      <marker id="s4-b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+    </defs>
+    <rect x="0" y="0" width="1400" height="110" rx="16" fill="#f2f5f9"/><rect x="0" y="130" width="1400" height="120" rx="16" fill="#f2f5f9"/>
+    <g data-step="1" id="s4-p"></g>
+    <g data-step="2" id="s4-s"></g>
+  </svg>
+  <div class="tight mt">
+    <p data-step="1">P파: 매질을 앞뒤로 밀고 당기는 <b class="blank" data-n="1" data-step="1">종파</b> · 약 6 km/s(지각) · 고체·액체·기체 모두 통과</p>
+    <p data-step="2">S파: 진행 방향에 수직으로 흔드는 <b class="blank" data-n="2" data-step="2">횡파</b> · 약 3~4 km/s · <b class="blank" data-n="3" data-step="2">고체</b>만 통과</p>
+    <p data-step="3">먼저 오는 작은 떨림(P파) = <b class="blank" data-n="4" data-step="3">초기 미동</b> · 뒤이은 큰 흔들림(S파) = 주요동</p>
+    <p class="small" data-step="3">지표를 따라 퍼지는 표면파는 가장 느리지만 진폭이 가장 커서 피해를 크게 낸다</p>
+  </div>
+  <aside class="script">
+    <p>지진이 일어나는 순간 P파와 S파는 함께 출발합니다.</p>
+    <p data-at="1">P파는 용수철을 밀었다 당겼다 하듯 매질을 진행 방향으로 밀고 당기는 빈칸 1번, 종파입니다. 고체·액체·기체를 모두 지나요.</p>
+    <p data-at="2">S파는 줄을 위아래로 흔들듯 진행 방향에 수직으로 흔드는 빈칸 2번, 횡파. 그리고 빈칸 3번, 고체만 지납니다. 오늘 내내 쓰는 성질이에요.</p>
+    <p data-at="3">P파가 더 빠르니 먼저 도착하는 작은 떨림이 빈칸 4번, 초기 미동. P파가 먼저 출발해서가 아니라 더 빨라서입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 주시 곡선 -->
+<section class="slide soft" id="s-tt" data-title="PS시로 거리 읽기" data-part="① P파와 S파">
+  <p class="kicker">① P파와 S파 · 주시 곡선 (단원 화면 값)</p>
+  <h2>멀수록 두 파의 간격이 벌어진다</h2>
+  <div class="cols" style="grid-template-columns:780px 1fr;align-items:center">
+    <svg id="ttSvg" viewBox="0 0 780 450" width="780" height="450" aria-label="진앙 거리에 따른 P파와 S파의 도착 시간 그래프. 진앙 거리 4,000 km에서 P파는 6.3분, S파는 11.5분에 도착해 PS시는 5.2분이다"></svg>
+    <div class="lines">
+      <p class="small" data-step="1">진앙 거리에 따른 도착 시간 그래프 = 주시 곡선</p>
+      <p data-step="1">P파와 S파의 도착 시각 차이 → <b class="blank" data-n="5" data-step="1">PS시</b></p>
+      <p data-step="2">진앙에서 멀수록 PS시가 길어진다</p>
+      <p data-step="3">우리 관측소 PS시 5.2분 → 진앙 거리 <b class="blank" data-n="6" data-step="3">4,000</b> km</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 주시 곡선입니다. 가로는 진앙까지의 거리, 세로는 지진이 난 뒤 도착하기까지 걸린 시간이에요.</p>
+    <p data-at="1">같은 거리에서 S파가 늦게 옵니다. 그 차이가 빈칸 5번, PS시.</p>
+    <p data-at="2">P파가 더 빠르니 멀리 갈수록 차이가 벌어집니다. 그래서 PS시만 재면 거리를 알 수 있어요.</p>
+    <p data-at="3">우리 관측소 기록은 PS시 5.2분. 4,000 km에서 P파 6.3분, S파 11.5분, 차이 5.2분입니다. 빈칸 6번, 4,000 km. 하지만 아직 방향은 모릅니다.</p>
+  </aside>
+</section>
+
+<!-- 6 확인 1 -->
+<section class="slide" id="s-check1" data-title="PS시가 길면" data-part="① P파와 S파">
+  <p class="kicker">① P파와 S파 · 확인</p>
+  <h2>어느 관측소의 PS시가 더 길다면?</h2>
+  <div class="opts" style="max-width:1300px">
+    <div class="opt wrong" data-step="1">① 그 관측소가 진앙에 더 가깝다</div>
+    <div class="opt right" data-step="1">② 그 관측소가 진앙에서 더 멀다</div>
+    <div class="opt wrong" data-step="1">③ 그 지진의 규모가 더 크다</div>
+    <div class="opt wrong" data-step="1">④ P파가 S파보다 늦게 출발했다</div>
+  </div>
+  <aside class="script">
+    <p>짝과 30초 이야기한 뒤 번호를 들게 합니다.</p>
+    <p data-at="1">정답은 ②. PS시는 거리에 따라 정해집니다. 규모는 흔들림의 크기와 관련 있고, 두 파는 같은 순간에 출발합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 진앙 찾기 -->
+<section class="slide" id="s-epi" data-title="세 관측소가 그린 원" data-part="② 진앙 찾기">
+  <p class="kicker">② 진앙 찾기 · 세 관측소의 기록 (단원 화면 미션)</p>
+  <h2>원 세 개가 만나는 한 점</h2>
+  <div class="cols" style="grid-template-columns:700px 1fr;align-items:center">
+    <svg id="epiSvg" viewBox="0 0 700 470" width="700" height="470" aria-label="세 관측소를 중심으로 각각 800 km, 1,500 km, 2,600 km를 반지름으로 그린 원이 한 점에서 만난다. 그 점이 진앙이다"></svg>
+    <div class="lines">
+      <p data-step="1">㉮ PS시 1.20분 → 800 km</p>
+      <p data-step="2">㉯ PS시 2.10분 → 1,500 km</p>
+      <p data-step="3">㉰ PS시 3.45분 → 2,600 km</p>
+      <p data-step="4">관측소마다 거리를 반지름으로 원을 그리면, 세 원이 만나는 한 점 → <b class="blank" data-n="7" data-step="4">진앙</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>거리 하나로는 ‘어느 쪽’인지 모릅니다. 관측소를 중심으로 그 거리를 반지름으로 원을 그리면, 진앙은 그 원 위 어딘가예요.</p>
+    <p data-at="1">㉮ 관측소는 PS시 1.20분, 주시 곡선에서 800 km.</p>
+    <p data-at="2">㉯는 2.10분, 1,500 km. 두 원은 두 점에서 만납니다.</p>
+    <p data-at="3">㉰는 3.45분, 2,600 km.</p>
+    <p data-at="4">세 원이 만나는 한 점이 빈칸 7번, 진앙입니다. 실제 지진 관측에서도 이렇게 진앙을 정합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 그림자대 -->
+<section class="slide" id="s-shadow" data-title="지진파 그림자대" data-part="③ 지구 내부">
+  <p class="kicker">③ 지구 내부 · 지구 속으로 쏘아 보다</p>
+  <h2>파가 도착하지 않는 곳이 있다</h2>
+  <div class="cols" style="grid-template-columns:620px 1fr;align-items:center;gap:30px">
+    <svg id="shSvg" viewBox="0 0 620 500" width="620" height="500" aria-label="지구 단면. 진원에서 각거리 103도까지는 P파와 S파가 모두 도달하고, 103도부터 142도까지는 P파도 S파도 도달하지 않으며, 142도부터 180도까지는 P파만 도달한다"></svg>
+    <div class="lines tight">
+      <p data-step="1">진원에서 각거리 <b class="blank" data-n="8" data-step="1">103</b>°까지: P파·S파 모두 도달</p>
+      <p data-step="2">103°~<b class="blank" data-n="9" data-step="2">142</b>°: P파도 S파도 없다 (P파 그림자대)</p>
+      <p data-step="3">142°~180°: P파만 도달 · S파는 103°부터 반대편까지 전혀 없다</p>
+      <p data-step="4">S파는 고체만 지난다 → 그 길목에 액체인 <b class="blank" data-n="10" data-step="4">외핵</b></p>
+      <p data-step="5">P파는 핵에서 속도가 뚝 떨어져 안쪽으로 <b class="blank" data-n="11" data-step="5">굴절</b> → 103°~142°에 못 온다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>큰 지진이 나면 지진파는 지구 속을 뚫고 반대편까지 갑니다. 그런데 1910년대에 어떤 각거리의 관측소에는 파가 오지 않는다는 것이 발견됐어요. 각거리는 진원에서 지구 중심을 끼고 잰 각입니다.</p>
+    <p data-at="1">빈칸 8번, 103°까지는 P파와 S파가 모두 옵니다.</p>
+    <p data-at="2">103°부터 빈칸 9번, 142°까지는 둘 다 오지 않습니다.</p>
+    <p data-at="3">142°보다 먼 곳에는 P파만 옵니다. S파는 103°부터 반대편까지 전혀 오지 않아요.</p>
+    <p data-at="4">S파는 고체만 지나니, 그 길목에 액체가 있다는 뜻입니다. 빈칸 10번, 외핵.</p>
+    <p data-at="5">P파는 핵으로 들어가며 속도가 크게 느려져 안쪽으로 빈칸 11번, 굴절합니다. 그래서 그림자대가 생겨요. 그림 속 경로는 단순화한 모식도입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 확인 2 -->
+<section class="slide" id="s-check2" data-title="S파가 사라진 까닭" data-part="③ 지구 내부">
+  <p class="kicker">③ 지구 내부 · 확인</p>
+  <h2>103°보다 먼 곳에 S파가 전혀 오지 않는 까닭은?</h2>
+  <div class="opts" style="max-width:1300px">
+    <div class="opt wrong" data-step="1">① 거리가 너무 멀어 S파가 약해졌다</div>
+    <div class="opt right" data-step="1">② S파가 지나지 못하는 액체 외핵이 길목에 있다</div>
+    <div class="opt wrong" data-step="1">③ 맨틀이 액체라서 S파가 멈췄다</div>
+    <div class="opt wrong" data-step="1">④ 내핵이 S파를 모두 되돌려 보냈다</div>
+  </div>
+  <aside class="script">
+    <p>짝과 30초 이야기한 뒤 번호를 들게 합니다.</p>
+    <p data-at="1">정답은 ②. 더 먼 142°~180°에는 P파가 오니, 거리 때문이 아닙니다. 맨틀은 고체라서 S파가 103°까지는 옵니다. 지구 속 대부분이 녹아 있다는 생각, 맨틀이 마그마라는 생각을 여기서 바로잡아 주세요.</p>
+  </aside>
+</section>
+
+<!-- 10 속도 곡선 -->
+<section class="slide soft" id="s-vel" data-title="속도가 갑자기 바뀌는 깊이" data-part="③ 지구 내부">
+  <p class="kicker">③ 지구 내부 · 깊이에 따른 지진파 속도 (단원 화면 단순 모형)</p>
+  <h2>속도가 갑자기 바뀌는 깊이 = 층의 경계</h2>
+  <svg id="velSvg" viewBox="0 0 1400 340" width="1400" height="340" aria-label="깊이에 따른 P파와 S파 속도 그래프. 약 35 km에서 두 파가 빨라지고, 약 2,900 km에서 P파가 느려지며 S파가 사라지고, 약 5,100 km에서 P파가 다시 빨라지고 S파가 되살아난다"></svg>
+  <div class="tight">
+    <p data-step="1">약 35 km(대륙): P파·S파가 갑자기 빨라진다 → <b class="blank" data-n="12" data-step="1">모호면</b> (지각 | 맨틀)</p>
+    <p data-step="2">약 2,900 km: P파가 느려지고 S파가 사라진다 → <b class="blank" data-n="13" data-step="2">구텐베르크면</b> (맨틀 | 외핵)</p>
+    <p data-step="3">약 5,100 km: P파가 다시 빨라지고 S파가 되살아난다 → <b class="blank" data-n="14" data-step="3">레만면</b> (외핵 | 내핵)</p>
+  </div>
+  <aside class="script">
+    <p>지구 속 깊이별 지진파 속도입니다. 표준 지구 모형의 값을 층마다 직선으로 이은 단순한 모형이에요.</p>
+    <p data-at="1">약 35 km에서 두 파가 모두 갑자기 빨라집니다. 빈칸 12번, 모호면. 대륙 기준이고, 해양 지각은 5~10 km로 훨씬 얇습니다.</p>
+    <p data-at="2">약 2,900 km에서 P파는 뚝 떨어지고 S파는 0이 됩니다. 빈칸 13번, 구텐베르크면. 그림자대를 만든 그 경계예요.</p>
+    <p data-at="3">약 5,100 km에서 P파가 다시 빨라지고 S파가 되살아납니다. 빈칸 14번, 레만면. 1936년 덴마크의 잉에 레만이 P파 그림자대 안의 약한 P파로 찾아냈습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 네 층 -->
+<section class="slide" id="s-layers" data-title="가 보지 않고 그린 지도" data-part="③ 지구 내부">
+  <p class="kicker">③ 지구 내부 · 지구 내부의 네 층</p>
+  <h2>지각 · 맨틀 · 외핵 · 내핵</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;align-items:center">
+    <svg viewBox="0 0 640 470" width="640" height="470" aria-label="지구 단면의 위쪽 절반: 얇은 지각, 두꺼운 고체 맨틀, 액체 외핵, 고체 내핵. 경계는 약 35 km, 약 2,900 km, 약 5,100 km">
+      <path d="M20 450 A300 300 0 0 1 620 450 Z" fill="#7a5a3a"/>
+      <path d="M26 450 A294 294 0 0 1 614 450 Z" fill="#f3a87c"/>
+      <path d="M156 450 A164 164 0 0 1 484 450 Z" fill="#ffd27a"/>
+      <path d="M263 450 A57 57 0 0 1 377 450 Z" fill="#fff6dc" stroke="#d9c49a" stroke-width="2"/>
+      <g data-step="1">
+        <text x="320" y="230" font-size="24" font-weight="900" fill="#7a3b14" text-anchor="middle">맨틀 · 고체</text>
+        <text x="320" y="258" font-size="19" font-weight="800" fill="#7a3b14" text-anchor="middle">부피의 약 82%, 천천히 대류</text>
+        <path d="M470 160 L540 100" stroke="#161b28" stroke-width="3"/><text x="545" y="94" font-size="20" font-weight="900" fill="#161b28">지각</text>
+      </g>
+      <g data-step="2">
+        <text x="320" y="345" font-size="23" font-weight="900" fill="#7a4b00" text-anchor="middle">외핵 · 액체</text>
+        <text x="320" y="372" font-size="18" font-weight="800" fill="#7a4b00" text-anchor="middle">철·니켈, 대류 → 지구 자기장</text>
+      </g>
+      <g data-step="3"><text x="320" y="430" font-size="20" font-weight="900" fill="#5c3a00" text-anchor="middle">내핵 · 고체</text></g>
+      <g font-size="18" font-weight="800" fill="#5f6b80"><text x="20" y="470">약 35 km</text><text x="150" y="470">약 2,900 km</text><text x="400" y="470">약 5,100 km</text></g>
+      <text x="636" y="22" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 지각 두께는 과장, 나머지는 비율대로</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">지각과 맨틀은 고체 (맨틀은 아주 천천히 대류)</p>
+      <p data-step="2">외핵은 액체 · 그 대류가 지구 자기장을 만든다 (이야기 ①의 복각)</p>
+      <p data-step="3">엄청난 압력 때문에 다시 고체가 된 중심 → <b class="blank" data-n="15" data-step="3">내핵</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지진파로 그린 지구 속 지도입니다. 반지름은 6,371 km예요.</p>
+    <p data-at="1">지각은 아주 얇고, 맨틀은 고체입니다. 고체이지만 아주 오랜 시간에 걸쳐 천천히 대류해요.</p>
+    <p data-at="2">외핵은 액체 철·니켈. 이 액체의 대류가 지구 자기장을 만들고, 그 자기장이 첫 번째 이야기에서 대륙을 추적한 복각의 정체였습니다.</p>
+    <p data-at="3">중심은 온도가 더 높은데도 엄청난 압력 때문에 다시 고체입니다. 빈칸 15번, 내핵. 첫 추리 ㉡이 가장 가까웠네요.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>지진파가 그린, 가 보지 않은 지도</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>P파</b>는 종파로 고체·액체·기체를, <b>S파</b>는 횡파로 고체만 지난다 · P파가 먼저 온다</li>
+    <li data-k="2" data-step="2"><b>PS시</b>로 진앙 거리를, 관측소 세 곳의 원으로 <b>진앙</b>의 위치를 찾는다</li>
+    <li data-k="3" data-step="3">S파는 103°부터, P파는 103°~142°에 오지 않는다 → 액체 <b>외핵</b>과 굴절</li>
+    <li data-k="4" data-step="4">모호면 · 구텐베르크면 · 레만면 → 지각 · 맨틀 · 외핵(액체) · 내핵(고체)</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 첫 추리 ㉠㉡㉢ 가운데 무엇이 맞았는지, 다른 두 개는 어떤 증거로 반박되는지 말하게 합니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 액체를 지나지 못하는 지진파는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ P파</div>
+        <div class="opt right" data-step="1">㉡ S파</div>
+        <div class="opt wrong" data-step="1">㉢ 둘 다 지나지 못한다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 맨틀과 외핵의 경계는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 모호면</div>
+        <div class="opt right" data-step="2">㉡ 구텐베르크면</div>
+        <div class="opt wrong" data-step="2">㉢ 레만면</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 그래서 S파 그림자대가 외핵이 액체라는 증거가 됩니다.</p>
+    <p data-at="2">2번은 ㉡. 약 2,900 km입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 단원 정리" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「지구 속을 본 지진파」</h2>
+  <div class="cols">
+    <div class="card"><h3>직접 찾아 보세요</h3><p>PS시 5.2분의 진앙 거리 찾기, 세 관측소의 원으로 진앙 찾기, 각거리를 훑어 그림자대 찾기, 속도가 바뀌는 경계 세 곳 찾기가 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>단원 정리 · Ⅰ-2 판 구조 운동과 지구 내부 구조</h3><p>수준별 문제와 응용 실험실(옐로스톤의 발자국, 지진 조기 경보의 사각지대)로 단원 전체를 다시 확인합니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다. 단원 전체를 정리하는 수준별 문제 탭도 안내합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D2R = Math.PI / 180;
+  function t(x, y, s, txt, o) { o = o || {}; return "<text x='" + x + "' y='" + y + "' font-size='" + s + "' font-weight='" + (o.w || 800) + "' fill='" + (o.c || "#161b28") + "'" + (o.a ? " text-anchor='" + o.a + "'" : "") + (o.halo ? " class='halo'" : "") + ">" + txt + "</text>"; }
+
+  /* P파·S파 입자 운동 */
+  (function () {
+    var p = "", s = "", i;
+    for (i = 0; i < 46; i++) { var x0 = 200 + i * 24, x = x0 + 9 * Math.sin(i * 0.55); p += "<line x1='" + x.toFixed(1) + "' y1='30' x2='" + x.toFixed(1) + "' y2='80' stroke='#1462d8' stroke-width='4'/>"; }
+    p += t(30, 64, 26, "P파", { w: 900, c: "#1462d8" }) + "<path d='M1250 100 L1360 100' stroke='#161b28' stroke-width='5' marker-end='url(#s4-a)'/>";
+    p += t(120, 100, 18, "진행 →", { c: "#5f6b80" }) + "<path d='M560 102 L520 102' stroke='#d9302c' stroke-width='4' marker-end='url(#s4-b)' marker-start='url(#s4-b)'/>" + t(580, 106, 18, "입자: 앞뒤로", { c: "#d9302c" });
+    for (i = 0; i <= 46; i++) { var xs = 200 + i * 24, ys = 190 + 34 * Math.sin(i * 0.42); s += "<circle cx='" + xs + "' cy='" + ys.toFixed(1) + "' r='7' fill='#e8590c'/>"; }
+    s += t(30, 198, 26, "S파", { w: 900, c: "#e8590c" }) + "<path d='M1250 240 L1360 240' stroke='#161b28' stroke-width='5' marker-end='url(#s4-a)'/>";
+    s += "<path d='M560 160 L560 222' stroke='#d9302c' stroke-width='4' marker-end='url(#s4-b)' marker-start='url(#s4-b)'/>" + t(578, 160, 18, "입자: 위아래로", { c: "#d9302c" });
+    document.getElementById("s4-p").innerHTML = p; document.getElementById("s4-s").innerHTML = s;
+  })();
+
+  /* 주시 곡선 — 단원 화면 값 */
+  var ANCH = [0, 1000, 2000, 4000, 6000, 8000, 10000], PM = [0, 2.0, 3.5, 6.3, 9.0, 10.2, 11.5], SM = [0, 3.5, 6.2, 11.5, 16.5, 19.0, 22.0];
+  (function () {
+    var svg = document.getElementById("ttSvg"), X0 = 90, X1 = 740, Y0 = 380, Y1 = 40, h = "";
+    function X(d) { return X0 + d / 10000 * (X1 - X0); }
+    function Y(m) { return Y0 - m / 24 * (Y0 - Y1); }
+    [5, 10, 15, 20].forEach(function (m) { h += "<line x1='" + X0 + "' y1='" + Y(m) + "' x2='" + X1 + "' y2='" + Y(m) + "' stroke='#e8edf4' stroke-width='2'/>" + t(X0 - 12, Y(m) + 7, 20, m, { a: "end", c: "#5f6b80" }); });
+    [0, 2000, 4000, 6000, 8000, 10000].forEach(function (d) { h += t(X(d), Y0 + 30, 19, d.toLocaleString(), { a: "middle" }); });
+    h += t(X0 - 80, 24, 20, "도착 시간 (분)", { c: "#5f6b80", w: 900 }) + t(X1, Y0 + 60, 20, "진앙 거리 (km)", { a: "end", c: "#5f6b80", w: 900 });
+    h += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X1 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='4'/><line x1='" + X0 + "' y1='" + Y1 + "' x2='" + X0 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='4'/>";
+    function curve(arr, col) { return "<polyline points='" + ANCH.map(function (d, i) { return X(d).toFixed(1) + "," + Y(arr[i]).toFixed(1); }).join(" ") + "' fill='none' stroke='" + col + "' stroke-width='5'/>"; }
+    h += "<g data-step='1'>" + curve(PM, "#1462d8") + curve(SM, "#e8590c") + t(X(8600), Y(10.6) + 34, 22, "P파", { c: "#1462d8", w: 900 }) + t(X(7000), Y(17.8) - 14, 22, "S파", { c: "#e8590c", w: 900 }) + "</g>";
+    h += "<g data-step='3'><line x1='" + X(4000) + "' y1='" + Y(6.3) + "' x2='" + X(4000) + "' y2='" + Y(11.5) + "' stroke='#161b28' stroke-width='5'/><line x1='" + X(4000) + "' y1='" + Y(11.5) + "' x2='" + X(4000) + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='2' stroke-dasharray='8 6'/>";
+    h += "<circle cx='" + X(4000) + "' cy='" + Y(6.3) + "' r='8' fill='#1462d8'/><circle cx='" + X(4000) + "' cy='" + Y(11.5) + "' r='8' fill='#e8590c'/>" + t(X(4000) + 14, Y(8.9) + 8, 22, "PS시 5.2분", { w: 900, halo: true }) + "</g>";
+    svg.innerHTML = h;
+  })();
+
+  /* 세 관측소의 원 — 단원 화면 미션 값 (거리 800 · 1,500 · 2,600 km) */
+  (function () {
+    var svg = document.getElementById("epiSvg"), SC = 0.1, E = [400, 210], h = "";
+    var ST = [["㉮", 800, -20, "#1462d8", 1], ["㉯", 1500, 205, "#198a4a", 2], ["㉰", 2600, 55, "#6741d9", 3]];
+    h += "<rect x='0' y='0' width='700' height='470' rx='18' fill='#f2f5f9'/>";
+    ST.forEach(function (s) {
+      var x = E[0] + s[1] * SC * Math.cos(s[2] * D2R), y = E[1] + s[1] * SC * Math.sin(s[2] * D2R);
+      h += "<g data-step='" + s[4] + "'><circle cx='" + x.toFixed(1) + "' cy='" + y.toFixed(1) + "' r='" + (s[1] * SC) + "' fill='none' stroke='" + s[3] + "' stroke-width='4'/>";
+      h += "<rect x='" + (x - 12) + "' y='" + (y - 12) + "' width='24' height='24' fill='" + s[3] + "'/>" + t(x + 18, y - 14, 22, s[0], { c: s[3], w: 900, halo: true }) + "</g>";
+    });
+    h += "<g data-step='4'><circle cx='" + E[0] + "' cy='" + E[1] + "' r='13' fill='#d9302c' stroke='#fff' stroke-width='4'/>" + t(E[0] - 20, E[1] - 20, 24, "진앙", { c: "#d9302c", w: 900, a: "end", halo: true }) + "</g>";
+    h += t(690, 462, 18, "⚠ 평면에 그린 모식도", { c: "#5f6b80", a: "end", w: 700 });
+    svg.innerHTML = h;
+  })();
+
+  /* 그림자대 — 진원에서 본 각거리, 핵 반지름 3,481 km 비율 */
+  (function () {
+    var svg = document.getElementById("shSvg"), cx = 300, cy = 260, R = 200, rc = R * 3481 / 6371, ri = R * 1221 / 6371, h = "";
+    function P(th, r) { return [cx + r * Math.sin(th * D2R), cy - r * Math.cos(th * D2R)]; }
+    function arc(t1, t2, r, col, w, side) {
+      var a = P(side * t1, r), b = P(side * t2, r), large = (t2 - t1) > 180 ? 1 : 0, sweep = side > 0 ? 1 : 0;
+      return "<path d='M" + a[0].toFixed(1) + " " + a[1].toFixed(1) + " A" + r + " " + r + " 0 " + large + " " + sweep + " " + b[0].toFixed(1) + " " + b[1].toFixed(1) + "' fill='none' stroke='" + col + "' stroke-width='" + w + "'/>";
+    }
+    h += "<circle cx='" + cx + "' cy='" + cy + "' r='" + R + "' fill='#f3a87c'/><circle cx='" + cx + "' cy='" + cy + "' r='" + rc + "' fill='#ffd27a'/><circle cx='" + cx + "' cy='" + cy + "' r='" + ri + "' fill='#fff6dc'/>";
+    h += t(cx, cy + 6, 19, "핵", { a: "middle", c: "#7a4b00", w: 900 });
+    /* 맨틀만 지나는 경로: 각거리가 클수록 깊이 내려가고, 103°에서 핵을 스친다 */
+    var rays = "";
+    [30, 60, 85, 103].forEach(function (th) {
+      [1, -1].forEach(function (sd) {
+        var a = P(0, R), b = P(sd * th, R), half = th / 2, chord = R * Math.cos(half * D2R), mid = (th === 103 ? rc : chord - 0.0765 * R * Math.sin(half * D2R) / Math.sin(51.5 * D2R));
+        var c = P(sd * half, 2 * mid - chord);
+        rays += "<path d='M" + a[0] + " " + a[1] + " Q" + c[0].toFixed(1) + " " + c[1].toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1) + "' fill='none' stroke='#fff' stroke-width='3'/>";
+      });
+    });
+    var e1 = P(18, rc), e2 = P(150, rc), e3 = P(165, R), f1 = P(-18, rc), f2 = P(-150, rc), f3 = P(-165, R), s0 = P(0, R);
+    rays += "<path d='M" + s0[0] + " " + s0[1] + " L" + e1[0] + " " + e1[1] + " L" + e2[0] + " " + e2[1] + " L" + e3[0] + " " + e3[1] + "' fill='none' stroke='#1462d8' stroke-width='3' stroke-dasharray='9 6'/>";
+    rays += "<path d='M" + s0[0] + " " + s0[1] + " L" + f1[0] + " " + f1[1] + " L" + f2[0] + " " + f2[1] + " L" + f3[0] + " " + f3[1] + "' fill='none' stroke='#1462d8' stroke-width='3' stroke-dasharray='9 6'/>";
+    h += "<g data-step='1'>" + rays + "</g>";
+    h += "<circle cx='" + cx + "' cy='" + (cy - R) + "' r='10' fill='#d9302c'/>" + t(cx, cy - R - 18, 20, "진원", { a: "middle", c: "#d9302c", w: 900 });
+    [1, -1].forEach(function (sd) {
+      h += "<g data-step='1'>" + arc(0, 103, R + 14, "#198a4a", 12, sd) + "</g>";
+      h += "<g data-step='2'>" + arc(103, 142, R + 14, "#d9302c", 12, sd) + "</g>";
+      h += "<g data-step='3'>" + arc(142, 180, R + 14, "#1462d8", 12, sd) + "</g>";
+    });
+    [[103, 1], [142, 2]].forEach(function (q) {
+      var p1 = P(q[0], R + 4), p2 = P(q[0], R + 40);
+      h += "<g data-step='" + q[1] + "'><line x1='" + p1[0] + "' y1='" + p1[1] + "' x2='" + p2[0] + "' y2='" + p2[1] + "' stroke='#161b28' stroke-width='3'/>" + t(p2[0] + 6, p2[1] + 8, 21, q[0] + "°", { w: 900, halo: true }) + "</g>";
+    });
+    h += "<g font-size='19' font-weight='900'><g data-step='1'><rect x='8' y='14' width='26' height='12' fill='#198a4a'/><text x='42' y='26' fill='#198a4a'>P파·S파 도달</text></g><g data-step='2'><rect x='8' y='40' width='26' height='12' fill='#d9302c'/><text x='42' y='52' fill='#d9302c'>둘 다 없음</text></g><g data-step='3'><rect x='8' y='66' width='26' height='12' fill='#1462d8'/><text x='42' y='78' fill='#1462d8'>P파만 도달</text></g></g>";
+    h += t(612, 494, 18, "⚠ 경로는 단순화한 모식도", { a: "end", c: "#5f6b80", w: 700 });
+    svg.innerHTML = h;
+  })();
+
+  /* 깊이에 따른 속도 — 단원 화면 단순 모형 */
+  (function () {
+    var svg = document.getElementById("velSvg"), X0 = 100, X1 = 1360, Y0 = 280, Y1 = 30, h = "";
+    function lerp(a, b, f) { return a + (b - a) * f; }
+    function vP(d) { if (d < 35) return 6.0 + d * 0.026; if (d < 2890) return lerp(8.1, 13.7, (d - 35) / 2855); if (d < 5150) return lerp(8.0, 10.4, (d - 2890) / 2260); return lerp(11.0, 11.3, (d - 5150) / 1221); }
+    function vS(d) { if (d < 35) return 3.5 + d * 0.011; if (d < 2890) return lerp(4.5, 7.3, (d - 35) / 2855); if (d < 5150) return 0; return lerp(3.5, 3.7, (d - 5150) / 1221); }
+    function X(d) { return X0 + d / 6371 * (X1 - X0); }
+    function Y(v) { return Y0 - v / 14 * (Y0 - Y1); }
+    [4, 8, 12].forEach(function (v) { h += "<line x1='" + X0 + "' y1='" + Y(v) + "' x2='" + X1 + "' y2='" + Y(v) + "' stroke='#e2e7ef' stroke-width='2'/>" + t(X0 - 12, Y(v) + 7, 20, v, { a: "end", c: "#5f6b80" }); });
+    [0, 1000, 2000, 3000, 4000, 5000, 6000].forEach(function (d) { h += t(X(d), Y0 + 28, 19, d.toLocaleString(), { a: "middle" }); });
+    h += t(X0 - 90, 20, 20, "속도 (km/s)", { c: "#5f6b80", w: 900 }) + t(X1, Y0 + 54, 20, "깊이 (km)", { a: "end", c: "#5f6b80", w: 900 });
+    h += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X1 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='4'/><line x1='" + X0 + "' y1='" + Y1 + "' x2='" + X0 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='4'/>";
+    function seg(f, a, b, col) { var p = []; for (var k = 0; k <= 40; k++) { var d = a + (b - a) * k / 40; p.push(X(d).toFixed(1) + "," + Y(f(d)).toFixed(1)); } return "<polyline points='" + p.join(" ") + "' fill='none' stroke='" + col + "' stroke-width='5'/>"; }
+    var S = [[0, 34.9], [35, 2889.9], [2890, 5149.9], [5150, 6371]];
+    S.forEach(function (q) { h += seg(vP, q[0], q[1], "#1462d8"); if (vS(q[0]) > 0) h += seg(vS, q[0], q[1], "#e8590c"); });
+    h += "<line x1='" + X(2890) + "' y1='" + Y(0) + "' x2='" + X(5150) + "' y2='" + Y(0) + "' stroke='#e8590c' stroke-width='6'/>";
+    h += t(X(1500), Y(12.2) - 10, 22, "P파", { c: "#1462d8", w: 900, halo: true }) + t(X(1500), Y(6.2) - 12, 22, "S파", { c: "#e8590c", w: 900, halo: true }) + t(X(4020), Y(0.3) - 12, 20, "S파 0 (액체)", { c: "#e8590c", w: 900, a: "middle", halo: true });
+    [[35, "모호면", 1], [2890, "구텐베르크면", 2], [5150, "레만면", 3]].forEach(function (q) {
+      h += "<g data-step='" + q[2] + "'><line x1='" + X(q[0]) + "' y1='" + Y1 + "' x2='" + X(q[0]) + "' y2='" + Y0 + "' stroke='#d9302c' stroke-width='3' stroke-dasharray='8 6'/>" + t(X(q[0]) + 8, Y1 + 18, 21, q[1], { c: "#d9302c", w: 900, halo: true }) + "</g>";
+    });
+    svg.innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>
