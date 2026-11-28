@@ -14,7 +14,7 @@ var ZRD = (window.REAL_CW155 || {}).rainDayPct || [];
 var Z_MIN = 0; ZRD.forEach(function (v, i) { if (v < ZRD[Z_MIN]) Z_MIN = i; });
 var Z_MAX = 0; ZRD.forEach(function (v, i) { if (v > ZRD[Z_MAX]) Z_MAX = i; });
 var Z_RAT = ZRD.length ? ZRD[Z_MAX] / ZRD[Z_MIN] : 3;
-var SRC_Z = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 1991 ~ 2020년 달마다 비가 0.1 mm 이상 온 날의 비율. 공개 일별 자료에는 구름의 양이 없어, 비 온 날로 ‘흐린 밤’을 어림했습니다. 사본은 data/cw155.js.</small>";
+var SRC_Z = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 1991 ~ 2020년 달마다 비가 0.1 mm 이상 온 날의 비율. 공개 일별 자료에는 구름의 양이 없어, 비 온 날로 ‘흐린 밤’을 어림했습니다. 사본은 data/cw155.js.</small>";
 
 /* 스튜디오 말투 그림 도구(../assets/kit.js) */
 var K = window.sthKit, LT = K.LT;
@@ -126,7 +126,7 @@ window.sthLab({
   {
     id: "r3", sec: "01", tag: "실제 자료 · 관측 계획", title: "별 보기 관측회는 몇 월에 열까", short: "관측회 날 잡기",
     who: "🔭", name: "천문 동아리",
-    say: "“우리 학교 천문 동아리가 별 관측회를 엽니다. 별은 맑은 밤에만 보이니, 날씨가 나쁜 날이 적은 달을 골라야 해요. 아래는 진해와 가까운 <b>창원기상대</b>에서 30년(1991 ~ 2020) 동안 달마다 <b>비가 온 날의 비율</b>입니다. 가장 많은 달은 가장 적은 달의 몇 배인지 구해, 관측회 달을 정해 주세요.”",
+    say: "“우리 학교 천문 동아리가 별 관측회를 엽니다. 별은 맑은 밤에만 보이니, 날씨가 나쁜 날이 적은 달을 골라야 해요. 아래는 예시로 고른 <b>창원기상대</b>(기상청 155)에서 30년(1991 ~ 2020) 동안 달마다 <b>비가 온 날의 비율</b>입니다. 가장 많은 달은 가장 적은 달의 몇 배인지 구해, 관측회 달을 정해 주세요.”",
     predict: {
       q: "우리 동네에서 비 오는 날이 가장 잦은 달은 언제일까요?",
       options: ["㉠ 1월 — 겨울", "㉡ 4월 — 봄비", "㉢ 7월 — 장마"],
@@ -158,7 +158,7 @@ window.sthLab({
       cv.canvas._redraw = draw;
       api.slider({ label: "가장 잦은 달 ÷ 가장 드문 달", min: 1, max: 6, step: 0.1, value: 1, fmt: function (x) { return x.toFixed(1) + " 배"; }, onInput: function (x) { k = x; api.changed(); draw(); } });
       api.info("비율 = 그달에 비가 온 날 ÷ 그달의 날 수. " + SRC_Z
-        + "<div data-link='{\"id\":\"kma-cw155-wx\",\"title\":\"창원 일별 날씨(기상 현상)\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=9\",\"ask\":\"지난달을 골라 ‘박무 · 연무 · 비’ 같은 기상 현상이 하나도 없는 날이 며칠인지 세어 오세요. 별 보기 좋은 날로 쓸 수 있을까요?\"}'></div>");
+        + "<div data-link='{\"id\":\"kma-cw155-wx\",\"title\":\"(예시 지점) 창원 일별 날씨(기상 현상)\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=9\",\"ask\":\"지난달을 골라 ‘박무 · 연무 · 비’ 같은 기상 현상이 하나도 없는 날이 며칠인지 세어 오세요. 별 보기 좋은 날로 쓸 수 있을까요?\"}'></div>");
       draw();
       return {
         judge: function () {

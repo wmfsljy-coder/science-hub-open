@@ -19,7 +19,7 @@ function zDg(md) { for (var i = 0; i < ZDG.length; i++) if (ZDG[i][0] === md) re
 var ZPK = 0; ZH.forEach(function (r, i) { if (r[1] > ZH[ZPK][1]) ZPK = i; });
 var Z_NB = ZH.length > 4 ? (ZH[ZPK - 2][1] + ZH[ZPK - 1][1] + ZH[ZPK + 1][1] + ZH[ZPK + 2][1]) / 4 : 38.45, Z_GAP = ZH.length ? ZH[ZPK][1] - Z_NB : 1.95;
 function zMd(md) { return +md.slice(0, 2) + "월 " + (+md.slice(3)) + "일"; }
-var SRC_Z = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료 — 창원(155)·대구(143) 2026년 날마다 최고 기온. 사본은 data/cw155.js, data/cw-dg-2026.js.</small>";
+var SRC_Z = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료 — 창원(155)·대구(143) 2026년 날마다 최고 기온. 사본은 data/cw155.js, data/cw-dg-2026.js.</small>";
 
 function chart(H, ctx, W, CH, a, b, pick) {
   H.paper(ctx, W, CH);
@@ -170,7 +170,7 @@ window.sthLab({
     id: "r3", sec: "03", tag: "실제 자료 · 데이터 품질", title: "40.4 °C는 잘못 잰 값일까", short: "이상값 확인",
     kindPos: "tr",
     who: "📍", name: "창원기상대(기상청)",
-    say: "“2026년 " + (ZH.length ? zMd(ZH[ZPK][0]) : "8월 1일") + ", 진해와 가까운 <b>창원기상대</b>의 낮 최고 기온은 <b>" + (ZH.length ? ZH[ZPK][1] : 40.4) + " °C</b>로 1985년 관측을 시작한 뒤 가장 높았습니다. 자료를 정리하다 보면 이렇게 튀는 값을 만나요. 기계 고장으로 잘못 잰 값이면 지워야 하고, 진짜 극단이면 꼭 남겨야 합니다. 먼저 <b>그날 값이 앞뒤 이틀(나흘)의 평균보다 몇 °C 높은지</b> 구해 주세요.”",
+    say: "“2026년 " + (ZH.length ? zMd(ZH[ZPK][0]) : "8월 1일") + ", 예시로 고른 <b>창원기상대</b>(기상청 155)의 낮 최고 기온은 <b>" + (ZH.length ? ZH[ZPK][1] : 40.4) + " °C</b>로 1985년 관측을 시작한 뒤 가장 높았습니다. 자료를 정리하다 보면 이렇게 튀는 값을 만나요. 기계 고장으로 잘못 잰 값이면 지워야 하고, 진짜 극단이면 꼭 남겨야 합니다. 먼저 <b>그날 값이 앞뒤 이틀(나흘)의 평균보다 몇 °C 높은지</b> 구해 주세요.”",
     predict: {
       q: "다른 값과 동떨어진 값(이상값)을 만났을 때 가장 먼저 할 일은?",
       options: ["㉠ 평균을 흐리니 바로 지운다", "㉡ 앞뒤 날, 가까운 다른 관측소 같은 다른 증거와 견주어 진짜인지 확인한다", "㉢ 가장 눈에 띄니 그대로 크게 발표한다"],
@@ -211,7 +211,7 @@ window.sthLab({
     cv.canvas._redraw = draw;
       api.slider({ label: "그날 − 앞뒤 이틀 평균", min: 0, max: 6, step: 0.1, value: 0, fmt: function (x) { return "+" + x.toFixed(1) + " °C"; }, onInput: function (x) { k = x; api.changed(); draw(); } });
       api.info("앞뒤 이틀 = 그날 앞의 이틀과 뒤의 이틀, 모두 나흘입니다. " + SRC_Z
-        + "<div data-link='{\"id\":\"kma-cw155-aug\",\"title\":\"창원 2026년 8월 일별 기온\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&yy=2026&mm=8&obs=1\",\"ask\":\"8월 1일의 최고 기온과 최저 기온을 확인하고, 지점을 부산으로 바꿔 같은 날 값을 찾아 오세요.\"}'></div>");
+        + "<div data-link='{\"id\":\"kma-cw155-aug\",\"title\":\"(예시 지점) 창원 2026년 8월 일별 기온\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&yy=2026&mm=8&obs=1\",\"ask\":\"8월 1일의 최고 기온과 최저 기온을 확인하고, 지점을 부산으로 바꿔 같은 날 값을 찾아 오세요.\"}'></div>");
       draw();
       return {
         judge: function () {

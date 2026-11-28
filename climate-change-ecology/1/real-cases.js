@@ -1,7 +1,7 @@
 /* 기후변화와 환경생태 Ⅰ 기후와 환경생태의 특성 — 실제 자료
    r1 같은 위도인데 왜 이렇게 다를까 — 영국 콘월과 캐나다 세인트존스의 1월 기온
    r2 우리 동네는 얼마나 따뜻해졌나 — 부산 연평균 기온 44년의 추세
-   r3 우리 동네 계절 — 창원의 여름은 며칠 길어졌나(기상청 창원 155)
+   r3 예시 지역 계절 — 창원의 여름은 며칠 길어졌나(기상청 창원 155)
    자료: data/climate-points.js (NASA POWER), data/cw155.js (기상청 창원 155) */
 (function () {
 "use strict";
@@ -24,7 +24,7 @@ var CW_ST0 = cwAvgS(CWA, function (r) { return cwDoy(r[1]); }), CW_ST1 = cwAvgS(
 var CW_EN0 = cwAvgS(CWA, function (r) { return cwDoy(r[2]); }), CW_EN1 = cwAvgS(CWB, function (r) { return cwDoy(r[2]); });
 var CW_L0 = cwAvgS(CWA, function (r) { return r[3]; }), CW_L1 = cwAvgS(CWB, function (r) { return r[3]; }), CW_DL = CW_L1 - CW_L0;
 var CW_Y0 = CWS.length ? CWS[0][0] : 1986, CW_YL = CWS.length ? CWS[CWS.length - 1][0] : 2025;
-var SRC_CW = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 일평균 기온(" + CW_Y0 + " ~ " + CW_YL + "). 기상청이 계절을 나눌 때 쓰는 기준(일평균 20 °C, 9일 이동 평균)을 본떠, 9일 이동 평균이 처음 20 °C에 이른 날부터 마지막으로 20 °C 이상인 날까지를 여름으로 셌습니다. 사본은 data/cw155.js.</small>";
+var SRC_CW = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 일평균 기온(" + CW_Y0 + " ~ " + CW_YL + "). 기상청이 계절을 나눌 때 쓰는 기준(일평균 20 °C, 9일 이동 평균)을 본떠, 9일 이동 평균이 처음 20 °C에 이른 날부터 마지막으로 20 °C 이상인 날까지를 여름으로 셌습니다. 사본은 data/cw155.js.</small>";
 
 var K = window.sthKit, LT = K.LT;
 function rcard(ctx, x, w, h, title, rows, big) {
@@ -135,11 +135,11 @@ window.sthLab({
       + "남방노랑나비·연분홍실잠자리처럼 남쪽에 살던 곤충이 우리나라에서 점점 북쪽으로 발견되는 것도 이런 기온 변화와 관련이 있습니다. ※ 격자 평균값이라 도시의 열섬 효과는 거의 들어 있지 않습니다."
   },
   {
-    id: "r3", sec: "03", tag: "실제 자료 · 우리 동네 계절", title: "창원의 여름은 며칠 길어졌나", short: "여름 길이",
+    id: "r3", sec: "03", tag: "실제 자료 · 예시 지역 계절", title: "창원의 여름은 며칠 길어졌나", short: "여름 길이",
     kind: "obs calc",
     kindPos: "br",
     who: "📍", name: "창원기상대(기상청)",
-    say: "“기상청은 하루 평균 기온이 <b>20 °C 이상</b>인 때를 여름으로 봅니다. 하루하루는 들쭉날쭉하니 앞뒤 나흘씩 아홉 날을 평균(9일 이동 평균)해서 따져요. 아래 점 하나가 한 해이고, 아래 칸은 <b>여름이 시작한 날</b>, 위 칸은 <b>끝난 날</b>이에요. 검은 막대는 10년 평균입니다. 진해와 가까운 <b>창원기상대</b>의 처음 10년과 마지막 10년을 비교해, 여름이 며칠 길어졌는지 구해 주세요.”",
+    say: "“기상청은 하루 평균 기온이 <b>20 °C 이상</b>인 때를 여름으로 봅니다. 하루하루는 들쭉날쭉하니 앞뒤 나흘씩 아홉 날을 평균(9일 이동 평균)해서 따져요. 아래 점 하나가 한 해이고, 아래 칸은 <b>여름이 시작한 날</b>, 위 칸은 <b>끝난 날</b>이에요. 검은 막대는 10년 평균입니다. 예시로 고른 <b>창원기상대</b>(기상청 155)의 처음 10년과 마지막 10년을 비교해, 여름이 며칠 길어졌는지 구해 주세요.”",
     predict: {
       q: "여름이 길어졌다면, 어느 쪽에서 길어졌을까요?",
       options: ["㉠ 시작은 그대로이고 끝만 늦어졌다", "㉡ 시작이 당겨지고 끝도 늦어졌는데, 시작 쪽이 더 많이 당겨졌다", "㉢ 끝은 그대로이고 시작만 당겨졌다"],
@@ -181,7 +181,7 @@ window.sthLab({
       cv.canvas._redraw = draw;
       api.slider({ label: "여름이 길어진 날 수", min: 0, max: 25, step: 1, value: 0, fmt: function (x) { return "+" + x + "일"; }, onInput: function (x) { dd = x; api.changed(); draw(); } });
       api.info("시작이 며칠 당겨졌는지와 끝이 며칠 늦어졌는지를 따로 구해 더하세요. 해마다 길이가 크게 달라서(가장 짧은 해와 긴 해가 한 달 넘게 차이) 10년씩 묶어 평균을 냅니다. " + SRC_CW
-        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"올해 5월 말과 10월 초를 골라, 하루 평균 기온이 20 °C를 넘은 날이 며칠인지 세어 오세요. 올해 여름은 아직 이어지고 있을까요?\"}'></div>");
+        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"(예시 지점) 창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"올해 5월 말과 10월 초를 골라, 하루 평균 기온이 20 °C를 넘은 날이 며칠인지 세어 오세요. 올해 여름은 아직 이어지고 있을까요?\"}'></div>");
       draw();
       return {
         judge: function () {

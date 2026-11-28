@@ -44,7 +44,7 @@
   };
   var ORDER = ["h50", "h10", "r10", "d10", "s100"];
   var PLACE = [
-    { k: "jinhae", ico: "🌸", name: "진해 바닷가", ex: "우리 학교가 있는 창원 진해구 해안", as: "coast" },
+    { k: "local", ico: "🌸", name: "우리 지역 바닷가", ex: "남해안의 한 바닷가 도시(예시)", as: "coast" },
     { k: "city", ico: "🏙", name: "내륙 도시", ex: "서울·대구 같은 곳" },
     { k: "coast", ico: "🏖", name: "해안 저지대", ex: "부산 해안·다카·자카르타 같은 곳" },
     { k: "dry", ico: "🏜", name: "건조해지는 지역", ex: "지중해 연안·호주 남부·아프리카 남부 같은 곳" }
@@ -75,7 +75,7 @@
     return Math.min(0.95, e.p0 * lerp(WL, e.f, Math.max(0, T)));
   }
   /* 한 사람의 한평생: 해마다 가장 센 사건 하나를 칸에 칠하고, 모든 사건을 센다 */
-  function kindOf(place) { var p = PLACE.filter(function (x) { return x.k === place; })[0]; return (p && p.as) || place; }   /* 진해 = 해안으로 셈 */
+  function kindOf(place) { var p = PLACE.filter(function (x) { return x.k === place; })[0]; return (p && p.as) || place; }   /* 우리 지역 바닷가 = 해안으로 셈 */
   function live(sc, place, seed) {
     var P0 = place; place = kindOf(place);
     var rnd = rng(seed), yrs = [], cnt = {};
@@ -137,7 +137,7 @@
     css();
     var SK = "life_" + (o.id || "x"), st = (window.sthState && window.sthState(SK)) || {};
     function save() { if (window.sthState) window.sthState(SK, st); }
-    var pick = { sc: st.sc || "2-4.5", pl: st.pl || "jinhae" };
+    var pick = { sc: st.sc || "2-4.5", pl: st.pl || "local" };
     var box = el("div", "cl-box");
     /* 지금 연도·생년은 고를 수 있다(처음 값은 오늘 날짜 · 고른 학년). 해가 바뀌어도 고르기만 하면 나이가 맞는다 */
     function grades(now) { var sy = now === TODAY.getFullYear() && TODAY.getMonth() < 2 ? now - 1 : now; return [{ k: 1, born: sy - 16, name: "고1" }, { k: 2, born: sy - 17, name: "고2" }]; }

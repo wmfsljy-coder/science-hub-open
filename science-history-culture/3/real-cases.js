@@ -19,7 +19,7 @@ function zD(i) { var t = new Date(Date.UTC(2001, 0, 1) + i * 864e5); return (t.g
 var ZGY = ZG.map(function (r) { var a = zI(r[1]) + 1; return { y: r[0], open: a, full: a + 6 }; });   /* 개화 ≈ 600 °C 날 + 1, 만개 ≈ 개화 + 6 */
 function zOk(d) { return ZGY.filter(function (g) { return g.open <= d && g.full >= d && g.full <= d + 9; }).length; }
 var Z_BEST = 0; for (var zd = zI("03-15"); zd <= zI("04-10"); zd++) Z_BEST = Math.max(Z_BEST, zOk(zd));
-var SRC_Z = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 날마다 최고 기온으로 해마다 ‘600 °C 법칙’ 날짜를 셈. 개화는 그 다음 날, 만개(만발)는 개화 엿새 뒤로 어림(2023년 진해: 3월 21일 개화 → 3월 27일 만발, 창원기상대). 2026년 군항제는 3월 27일 ~ 4월 5일. 사본은 data/bloom.js.</small>";
+var SRC_Z = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 날마다 최고 기온으로 해마다 ‘600 °C 법칙’ 날짜를 셈. 개화는 그 다음 날, 만개(만발)는 개화 엿새 뒤로 어림(2023년 진해: 3월 21일 개화 → 3월 27일 만발, 창원기상대). 2026년 군항제는 3월 27일 ~ 4월 5일. 사본은 data/bloom.js.</small>";
 
 window.sthLab({
   mount: "real", key: "real", result: "rReal", label: "실제 자료",

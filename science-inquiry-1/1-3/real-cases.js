@@ -73,7 +73,7 @@ var SRC2 = "<small>출처: 미국 항공우주국(NASA) POWER 자료 서비스 �
 var CWP = (window.REAL_CW155 || {}).monthP || [], CWH = (window.REAL_CW155 || {}).heavyM || [];   /* 1991~2020 달별 강수 평균 mm, 1986~2025 달별 호우일 */
 var CW_TOT = CWP.reduce(function (s, v) { return s + v; }, 0), CW_SUM = (CWP[5] || 0) + (CWP[6] || 0) + (CWP[7] || 0), CW_SH = CW_TOT ? CW_SUM / CW_TOT * 100 : 51;
 var CW_HT = CWH.reduce(function (s, v) { return s + v; }, 0), CW_HS = (CWH[5] || 0) + (CWH[6] || 0) + (CWH[7] || 0) + (CWH[8] || 0);
-var SRC_CW = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 일강수량을 달마다 더해 1991 ~ 2020년 30년 평균을 냈습니다(한 해 합 " + Math.round(CW_TOT).toLocaleString() + " mm — 기상청 평년값 1,534.1 mm와 같음). 호우일(하루 80 mm 이상)은 1986 ~ 2025년. 사본은 data/cw155.js.</small>";
+var SRC_CW = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 일강수량을 달마다 더해 1991 ~ 2020년 30년 평균을 냈습니다(한 해 합 " + Math.round(CW_TOT).toLocaleString() + " mm — 기상청 평년값 1,534.1 mm와 같음). 호우일(하루 80 mm 이상)은 1986 ~ 2025년. 사본은 data/cw155.js.</small>";
 
 window.sthLab({
   mount: "real", key: "real", result: "rReal", label: "실제 자료",
@@ -178,9 +178,9 @@ window.sthLab({
       + "같은 그릇, 같은 방법으로 오랫동안 잰 기록이 있어야 기후가 바뀌는지를 알 수 있습니다. 측우기는 ‘표준화된 측정’의 좋은 예입니다."
   },
   {
-    id: "r3", sec: "02", tag: "실제 자료 · 우리 동네 비", title: "창원의 비는 언제 내리나", short: "창원 비",
+    id: "r3", sec: "02", tag: "실제 자료 · 예시 지역 비", title: "창원의 비는 언제 내리나", short: "창원 비",
     who: "📍", name: "창원기상대(기상청)",
-    say: "“위에서는 서울의 비를 보았지요. 이번에는 진해와 가까운 <b>창원기상대</b>(마산합포구 가포동)가 빗물받이로 직접 잰 기상청 기록입니다. 막대는 1991 ~ 2020년 30년 동안 달마다 내린 비의 평균, 막대 아래 숫자는 하루에 80 mm 넘게 쏟아진 <b>호우일</b>이 40년 동안 그 달에 며칠 있었는지예요. <b>6 ~ 8월에 내리는 비가 한 해 비의 몇 %</b>인지 구해 서울과 비교해 주세요.”",
+    say: "“위에서는 서울의 비를 보았지요. 이번에는 예시로 고른 <b>창원기상대</b>(기상청 155)가 빗물받이로 직접 잰 기상청 기록입니다. 막대는 1991 ~ 2020년 30년 동안 달마다 내린 비의 평균, 막대 아래 숫자는 하루에 80 mm 넘게 쏟아진 <b>호우일</b>이 40년 동안 그 달에 며칠 있었는지예요. <b>6 ~ 8월에 내리는 비가 한 해 비의 몇 %</b>인지 구해 서울과 비교해 주세요.”",
     predict: {
       q: "남해안의 창원은 서울과 견주어 여름(6 ~ 8월)에 비가 몰리는 정도가 어떨까요?",
       options: ["㉠ 서울보다 더 여름에 몰린다", "㉡ 서울보다 덜 몰린다 — 봄비와 9월 비가 많아 한 해에 더 고르게 내린다", "㉢ 서울과 똑같다"],
@@ -211,7 +211,7 @@ window.sthLab({
       cv.canvas._redraw = draw;
       api.slider({ label: "창원 6 ~ 8월 비의 몫", min: 20, max: 80, step: 1, value: 40, fmt: function (x) { return x + " %"; }, onInput: function (x) { p = x; api.changed(); draw(); } });
       api.info("빨간 막대 셋을 더하고 열두 막대 전체의 합으로 나누세요. " + SRC_CW
-        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"올해 7월을 골라 비가 가장 많이 온 날과 그날의 강수량을 찾아 오세요.\"}'></div>");
+        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"(예시 지점) 창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"올해 7월을 골라 비가 가장 많이 온 날과 그날의 강수량을 찾아 오세요.\"}'></div>");
       draw();
       return {
         judge: function () {

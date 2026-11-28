@@ -1,7 +1,7 @@
 /* 통합과학2 Ⅱ-2 에너지 전환과 활용 — 실제 자료
    r1 우리 학교에 햇빛이 가장 많이 오는 달 — 장마 때문에 여름이 아니다
    r2 학교 지붕 태양광, 한 해 몇 kWh를 만들까 — 에너지 효율과 전환
-   자료: data/power-jinhae-monthly.js (NASA POWER, 창원 진해 부근 2015~2024 월별 일사량) */
+   자료: data/power-local-monthly.js (NASA POWER, 예시 지점 2015~2024 월별 일사량) */
 (function () {
 "use strict";
 var P = window.REAL_POWER_MONTHLY || { sw: [], swClear: [], precip: [] };
@@ -11,7 +11,7 @@ var DAYS = [0, 31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 var YEAR = 0; for (var m = 1; m <= 12; m++) YEAR += SW[m] * DAYS[m];             /* kWh/m² · 년 */
 var BEST = 1; for (m = 2; m <= 12; m++) if (SW[m] > SW[BEST]) BEST = m;
 var AREA = 100, EFF = 0.20, PR_ = 0.8, OUT = YEAR * AREA * EFF * PR_;             /* kWh/년 */
-var SRC = "<small>출처: NASA 랭글리 연구소 POWER 프로젝트, 창원 진해 부근(북위 35.13°, 동경 128.70°) 2015~2024 월평균 지표 일사량(ALLSKY_SFC_SW_DWN, 구름 낀 날 포함)·맑은 하늘 일사량·강수량. 위성 관측과 재분석 자료로 만든 격자값입니다. 사본은 data/power-jinhae-monthly.js.</small>";
+var SRC = "<small>출처: NASA 랭글리 연구소 POWER 프로젝트, 예시 지점(남해안, 북위 35.13°, 동경 128.70° — 우리 지역 위도·경도로 바꿔 받아 보세요) 2015~2024 월평균 지표 일사량(ALLSKY_SFC_SW_DWN, 구름 낀 날 포함)·맑은 하늘 일사량·강수량. 위성 관측과 재분석 자료로 만든 격자값입니다. 사본은 data/power-local-monthly.js.</small>";
 
 var K = window.sthKit, LT = K.LT;
 function lt(ctx, s, x, y, o) { o = o || {}; if (!o.c) o.c = LT.ink; K.t(ctx, s, x, y, o); }
@@ -60,7 +60,7 @@ window.sthLab({
   doneNote: "정리하기 탭에서 실제 자료로 에너지 전환과 효율을 설명해 보세요.",
   cases: [
   {
-    id: "r1", sec: "03", tag: "실제 자료 · 우리 동네 일사량", title: "우리 학교에 햇빛이 가장 많이 오는 달", short: "가장 밝은 달",
+    id: "r1", sec: "03", tag: "실제 자료 · 예시 지역 일사량", title: "우리 학교에 햇빛이 가장 많이 오는 달", short: "가장 밝은 달",
     who: "☀️", name: "학교 에너지 동아리",
     say: "“학교 옥상에 태양광 패널을 놓자는 건의가 나왔어요. NASA가 위성 관측으로 만든 자료에서 <b>우리 학교 근처</b>의 10년(2015~2024) 월평균 일사량을 받아 왔습니다. 패널이 가장 많은 전기를 만들 <b>달</b>을 찾아 주세요.”",
     predict: {
@@ -81,7 +81,7 @@ window.sthLab({
       api.seg({ label: "보기", value: "real", options: [{ v: "real", t: "실제(구름 포함)" }, { v: "clear", t: "구름 없을 때도 함께" }], onPick: function (x) { clear = x === "clear"; draw(); } });
       api.info("막대는 구름 낀 날까지 모두 넣은 실제 값입니다. " + SRC
         + "<div data-link='{\"id\":\"nasa-power\",\"title\":\"NASA POWER 자료 보기\",\"src\":\"NASA 랭글리 연구소\",\"url\":\"https://power.larc.nasa.gov/data-access-viewer/\",\"ask\":\"① 왼쪽 메뉴의 Single Point 를 누르고 ② Data Resolution 은 Standard, User Community 는 Renewable Energy(RE), Temporal Level 은 Climatology 를 고르세요. ③ Latitude·Longitude 에 우리 학교의 위도·경도를 넣고 ④ Parameters 에서 All Sky Surface Shortwave Downward Irradiance 를 골라 Submit 하세요. 결과의 ANN(연평균) 값이 몇 kWh/m²/일인지 찾아 오세요. 기간이 달라 이 화면의 값(약 4.1)과 조금 다를 수 있어요.\"}'></div>"
-        + "<div data-map='{\"id\":\"school-roof\",\"name\":\"창원 진해 일대\",\"lat\":35.13,\"lng\":128.70,\"zoom\":14,\"ask\":\"위성 사진에서 지붕에 태양광 패널이 있는 건물을 찾아보세요. 패널은 대부분 어느 쪽을 향해 있나요?\"}'></div>");
+        + "<div data-map='{\"id\":\"school-roof\",\"name\":\"예시 지점(남해안) 일대\",\"lat\":35.13,\"lng\":128.70,\"zoom\":14,\"ask\":\"위성 사진에서 지붕에 태양광 패널이 있는 건물을 찾아보세요. 패널은 대부분 어느 쪽을 향해 있나요?\"}'></div>");
       draw();
       return {
         judge: function () {

@@ -1,8 +1,8 @@
 /* 기후변화와 환경생태 Ⅱ 기후위기와 환경생태 변화 — 실제 자료
    r1 위성이 잰 해수면, 한 해에 몇 mm 오를까 — 1993~2025 지구 평균 해수면
    r2 해수면 상승은 빨라지고 있을까 — 처음 10년과 최근 10년의 속도 비교
-   r3 우리 동네 여름 — 2026년 창원 폭염일은 평년(1991~2020)의 몇 배였나
-   r4 우리 동네 벚꽃 — 600 °C 법칙으로 진해 개화일 맞히기, 개화 기온과 변인(기상청 창원·서울)
+   r3 예시 지역 여름 — 2026년 창원 폭염일은 평년(1991~2020)의 몇 배였나
+   r4 예시 지역 벚꽃 — 600 °C 법칙으로 진해 개화일 맞히기, 개화 기온과 변인(기상청 창원·서울)
    자료: data/gmsl.js (NOAA 위성 고도계 연구실), data/cw155.js (기상청 창원 155), data/bloom.js */
 (function () {
 "use strict";
@@ -17,7 +17,7 @@ var Y24 = cwYear(2024), Y25 = cwYear(2025), Y26 = CWD.y2026 || { hot: 0, trop: 0
 var JJA = (CWD.season || []).filter(function (r) { return r[1] != null; });
 var JJA_N = (function () { var s = 0, n = 0; JJA.forEach(function (r) { if (r[0] >= 1991 && r[0] <= 2020) { s += r[1]; n++; } }); return n ? s / n : 0; })();
 var JJA_RANK = JJA.filter(function (r) { return r[1] > Y26.jja; }).length + 1, JJA_TOP = JJA.slice().sort(function (a, b) { return b[1] - a[1]; })[0] || [0, 0];
-var SRC3 = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 날마다의 최고·최저 기온으로 센 값(2026년은 10월 8일까지). 사본은 data/cw155.js.</small>";
+var SRC3 = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 날마다의 최고·최저 기온으로 센 값(2026년은 10월 8일까지). 사본은 data/cw155.js.</small>";
 var BL = window.REAL_BLOOM || { cases: [], normalJH: [], coldDays: {} };
 function blDay(i) { var t = new Date(Date.UTC(2001, 1, 1) + i * 864e5); return (t.getUTCMonth() + 1) + "월 " + t.getUTCDate() + "일"; }
 function blIdx(md) { return Math.round((Date.UTC(2001, +md.slice(0, 2) - 1, +md.slice(3)) - Date.UTC(2001, 1, 1)) / 864e5); }
@@ -26,7 +26,7 @@ function blReach(cum) { for (var i = 0; i < cum.length; i++) if (cum[i] >= 600) 
 BL.cases.forEach(function (c) { c.cum = blCum(c.x, 0); c.rule = blReach(c.cum); c.b = blIdx(c.bloom); var s = 0, t = 0; for (var i = c.b - 10; i < c.b; i++) { s += c.x[i][0]; t += c.x[i][1]; } c.preX = s / 10; c.preT = t / 10; });
 var BL_N = blCum(BL.normalJH || []), BL_NR = blReach(BL_N), BL_JH = BL.cases[0] || { rule: 48, b: 51, cum: [], x: [], preX: 16, preT: 10 };
 var BL_PRE = BL.cases.map(function (c) { return c.preT; }), BL_PMIN = Math.min.apply(null, BL_PRE.length ? BL_PRE : [10]), BL_PMAX = Math.max.apply(null, BL_PRE.length ? BL_PRE : [10]);
-var SRC_BL = "<small>출처: 기온 — 기상청 날씨누리 과거 관측 일별 자료, 창원(155)·서울(108). 개화일 — " + BL.cases.map(function (c) { return c.place.replace(/\(.*\)/, "") + " " + c.y + "년 " + blDay(c.b) + "(" + c.src + ")"; }).join(" · ") + ". 600 °C 법칙은 일본 웨더뉴스가 소개한 도쿄 표본목의 경험칙입니다. 사본은 data/bloom.js.</small>";
+var SRC_BL = "<small>예시로 쓴 관측소: 기상청 창원(155)·서울(108). 우리 지역 자료로 바꿔 써 보세요. 출처: 기온 — 기상청 날씨누리 과거 관측 일별 자료, 창원(155)·서울(108). 개화일 — " + BL.cases.map(function (c) { return c.place.replace(/\(.*\)/, "") + " " + c.y + "년 " + blDay(c.b) + "(" + c.src + ")"; }).join(" · ") + ". 600 °C 법칙은 일본 웨더뉴스가 소개한 도쿄 표본목의 경험칙입니다. 사본은 data/bloom.js.</small>";
 
 var K = window.sthKit, LT = K.LT;
 /* 밝은 스튜디오 바탕 + 왼쪽 그래프 판(흰 판) */
@@ -145,10 +145,10 @@ window.sthLab({
       + "※ 10년 기간의 기울기는 엘니뇨·라니냐 같은 자연 변동에도 흔들립니다. 그래서 과학자들은 더 긴 자료와 여러 방법으로 가속을 확인합니다."
   },
   {
-    id: "r3", sec: "02", tag: "실제 자료 · 우리 동네 여름", title: "2026년 창원의 여름은 평년의 몇 배였나", short: "2026 폭염",
+    id: "r3", sec: "02", tag: "실제 자료 · 예시 지역 여름", title: "2026년 창원의 여름은 평년의 몇 배였나", short: "2026 폭염",
     kindPos: "br",
     who: "📍", name: "창원기상대(기상청)",
-    say: "“기상청은 30년 평균을 <b>평년값</b>이라 부르고, 올해가 보통보다 어땠는지 잴 때 잣대로 씁니다. 아래 빨간 선은 진해와 가까운 <b>창원기상대</b>(마산합포구 가포동)의 <b>2026년 여름 날마다 최고 기온</b>, 회색 선은 1991 ~ 2020년 같은 날 최고 기온의 평균이에요. 올여름 <b>폭염일</b>(낮 최고 33 °C 이상)은 평년의 몇 배였는지 구해 주세요.”",
+    say: "“기상청은 30년 평균을 <b>평년값</b>이라 부르고, 올해가 보통보다 어땠는지 잴 때 잣대로 씁니다. 아래 빨간 선은 예시로 고른 <b>창원기상대</b>(기상청 155)의 <b>2026년 여름 날마다 최고 기온</b>, 회색 선은 1991 ~ 2020년 같은 날 최고 기온의 평균이에요. 올여름 <b>폭염일</b>(낮 최고 33 °C 이상)은 평년의 몇 배였는지 구해 주세요.”",
     predict: {
       q: "평년보다 훨씬 더운 여름이 한 번 온 것을 두고 할 수 있는 말로 가장 알맞은 것은?",
       options: ["㉠ 한 해만 보고도 기후가 바뀌었다고 단정할 수 있다", "㉡ 한 해는 날씨의 들쭉날쭉일 수 있으니, 그런 해가 얼마나 자주 오는지 긴 기간을 보아야 한다", "㉢ 평년값은 오래된 숫자라 비교할 필요가 없다"],
@@ -177,7 +177,7 @@ window.sthLab({
       api.slider({ label: "2026년 ÷ 평년", min: 1, max: 5, step: 0.1, value: 1, fmt: function (x) { return x.toFixed(1) + " 배"; }, onInput: function (x) { k = x; api.changed(); draw(); } });
       var tb = "<table style='border-collapse:collapse;margin:6px 0;font-size:13px' cellpadding='4' border='1'><tr><th>1991~2020</th><th>폭염일 합</th><th>열대야 합</th></tr><tr><td>30년</td><td>" + NORM.hotSum + "일</td><td>" + NORM.tropSum + "일</td></tr></table>";
       api.info("평년값 = 30년 동안의 합 ÷ 30. 빨간 점이 33 °C를 넘은 날입니다. " + tb + SRC3
-        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"2026년 8월을 골라 최저 기온이 25 °C 이상인 밤(열대야)이 며칠인지 세어 오세요.\"}'></div>");
+        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"(예시 지점) 창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"2026년 8월을 골라 최저 기온이 25 °C 이상인 밤(열대야)이 며칠인지 세어 오세요.\"}'></div>");
       draw();
       return {
         judge: function () {
@@ -193,7 +193,7 @@ window.sthLab({
       + "열대야는 밤에도 몸이 식지 못하게 해 온열 질환의 위험을 키우고, 폭염은 사람뿐 아니라 가축·농작물·바닷가 생물에게도 스트레스가 됩니다. ※ 평년값도 고정된 것이 아닙니다. 기상청은 10년마다 평년값을 새로 계산하는데, 더운 해가 쌓이면 ‘보통’의 기준 자체가 올라갑니다."
   },
   {
-    id: "r4", sec: "03", tag: "실제 자료 · 우리 동네 벚꽃", title: "진해 벚꽃은 몇 °C에 필까", short: "벚꽃 기온",
+    id: "r4", sec: "03", tag: "실제 자료 · 예시 지역 벚꽃", title: "진해 벚꽃은 몇 °C에 필까", short: "벚꽃 기온",
     kind: "obs calc",
     kindPos: "tr",
     who: "🌸", name: "창원기상대 벚꽃 관측",
@@ -231,7 +231,7 @@ window.sthLab({
       var tb = "<table style='border-collapse:collapse;margin:6px 0;font-size:13px' cellpadding='4' border='1'><tr><th>곳·해</th><th>600 °C 되는 날</th><th>실제 개화</th><th>피기 전 열흘 평균 기온</th><th>그 열흘 낮 최고 평균</th></tr>"
         + BL.cases.map(function (c, i) { return "<tr><td>" + c.place.replace(/\(.*\)/, "") + " " + c.y + "</td><td>" + (i ? blDay(c.rule) : "?") + "</td><td>" + blDay(c.b) + "</td><td>" + c.preT.toFixed(1) + " °C</td><td>" + c.preX.toFixed(1) + " °C</td></tr>"; }).join("") + "</table>";
       api.info("빨간 선은 2월 1일부터 그날까지 낮 최고 기온을 더한 값입니다. 파란 세로선을 옮겨 600 °C 선과 만나는 날을 찾으세요. " + tb + SRC_BL
-        + "<div data-link='{\"id\":\"kma-cw155-mar\",\"title\":\"창원 2026년 3월 일별 기온\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&yy=2026&mm=3&obs=1\",\"ask\":\"3월 14일 ~ 23일(개화 전 열흘)의 평균 기온을 찾아 평균을 내 보세요. 표의 값과 같나요?\"}'></div>");
+        + "<div data-link='{\"id\":\"kma-cw155-mar\",\"title\":\"(예시 지점) 창원 2026년 3월 일별 기온\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&yy=2026&mm=3&obs=1\",\"ask\":\"3월 14일 ~ 23일(개화 전 열흘)의 평균 기온을 찾아 평균을 내 보세요. 표의 값과 같나요?\"}'></div>");
       draw();
       return {
         judge: function () {

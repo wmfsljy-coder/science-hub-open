@@ -6,7 +6,7 @@
 "use strict";
 var M = window.REAL_WMM || { D: -8.43, I: 51.2, F: 49639, H: 31087, Z: 38699, X: 30751, Y: -4559, dD: -2.5, date: "2026-10-03" };
 var IC = Math.atan2(M.Z, M.H) * 180 / Math.PI;
-var SRC = "<small>출처: 세계 자기장 모형 WMM2025(미국 NOAA NCEI · 영국 지질조사국), " + M.date + " 진해 부근(북위 35.13°, 동경 128.70°) 해발 0 m 값. 실제 학교 안에서는 철근·전선·컴퓨터 때문에 값이 달라질 수 있습니다. 사본은 data/wmm-school.js.</small>";
+var SRC = "<small>출처: 세계 자기장 모형 WMM2025(미국 NOAA NCEI · 영국 지질조사국), " + M.date + " 예시 지점(남해안, 북위 35.13°, 동경 128.70° — 우리 지역 위도·경도로 바꿔 받아 보세요) 해발 0 m 값. 실제 학교 안에서는 철근·전선·컴퓨터 때문에 값이 달라질 수 있습니다. 사본은 data/wmm-school.js.</small>";
 function deg(d) { return (d < 0 ? "서쪽 " : "동쪽 ") + Math.abs(d).toFixed(1) + "°"; }
 
 window.sthLab({

@@ -1,8 +1,8 @@
 /* 지구시스템과학2 Ⅱ-2 강수 과정과 대기의 운동 — 실제 자료
-   r1 우리 동네 구름 밑면의 높이 — 기온과 이슬점으로 상승 응결 고도 구하기(2024년 하루 단위)
+   r1 예시 지역 구름 밑면의 높이 — 기온과 이슬점으로 상승 응결 고도 구하기(2024년 하루 단위)
    r2 기압은 높이 올라가면 얼마나 줄까 — 부산과 티베트 고원(라싸)의 실제 지표 기압
-   r3 우리 동네 비 — 비 온 날 하루 평균 강수는 몇 % 늘었나(창원 155)
-   자료: data/power-jinhae-daily.js, data/power-pressure.js (NASA POWER), data/cw155.js */
+   r3 예시 지역 비 — 비 온 날 하루 평균 강수는 몇 % 늘었나(창원 155)
+   자료: data/power-local-daily.js, data/power-pressure.js (NASA POWER), data/cw155.js */
 (function () {
 "use strict";
 var D = (window.REAL_POWER_DAILY || { rows: [] }).rows;          /* [YYYYMMDD, 기온, 이슬점] */
@@ -13,11 +13,11 @@ function lcl(x) { return 125 * (x.t - x.d); }
 var LOW = 1; for (m = 2; m <= 12; m++) if (lcl(M[m]) < lcl(M[LOW])) LOW = m;
 var A = PS[0] || { name: "부산", elev: 70, ps: 100.76 }, B = PS[1] || { name: "라싸", elev: 4317, ps: 60.12 };
 var HSC = (B.elev - A.elev) / Math.log(A.ps / B.ps), HALF = HSC * Math.LN2 / 1000;          /* 척도 높이, 기압 절반 높이(km) */
-var SRC1 = "<small>출처: NASA 랭글리 연구소 POWER 프로젝트 일별 자료(2024년), 창원 진해 부근(북위 35.13°, 동경 128.70°)의 지상 2 m 기온(T2M)과 이슬점(T2MDEW). 사본은 data/power-jinhae-daily.js.</small>";
+var SRC1 = "<small>출처: NASA 랭글리 연구소 POWER 프로젝트 일별 자료(2024년), 예시 지점(남해안, 북위 35.13°, 동경 128.70° — 우리 지역 위도·경도로 바꿔 받아 보세요)의 지상 2 m 기온(T2M)과 이슬점(T2MDEW). 사본은 data/power-local-daily.js.</small>";
 var SRC2 = "<small>출처: NASA POWER 기후값(2001~2020, MERRA-2 재분석)의 지표 기압(PS) — 부산 격자(해발 " + A.elev + " m) " + A.ps + " kPa, 라싸 격자(해발 " + B.elev + " m) " + B.ps + " kPa. 라싸 격자는 고원 평균 높이라 실제 라싸 시내(약 3,650 m, 약 65 kPa)보다 약 670 m 높습니다. 사본은 data/power-pressure.js.</small>";
 var ZI = (window.REAL_CW155 || {}).rainInt || { a: [1986, 1995, 89, 15.4, 13.5], b: [2016, 2025, 91, 17.2, 16.4] };
 var Z_UP = (ZI.b[3] / ZI.a[3] - 1) * 100;
-var SRC_Z = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 일강수량. ‘비 온 날’은 0.1 mm 이상 내린 날, 하루 평균은 비 온 날의 강수량 합 ÷ 비 온 날 수. 사본은 data/cw155.js.</small>";
+var SRC_Z = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 일강수량. ‘비 온 날’은 0.1 mm 이상 내린 날, 하루 평균은 비 온 날의 강수량 합 ÷ 비 온 날 수. 사본은 data/cw155.js.</small>";
 
 /* ---- 스튜디오 말투(밝은 바탕 + 밝은 그래프 + 흰 판정 카드) — window.sthKit ---- */
 var K = window.sthKit, LT = K.LT;
@@ -65,7 +65,7 @@ window.sthLab({
         for (var mm = 1; mm <= 12; mm++) { var first = -1; D.forEach(function (r, i) { if (first < 0 && +r[0].slice(4, 6) === mm) first = i; }); if (first >= 0) K.t(ctx, mm + "월", g.X(first) + 12, g.B + 15, { s: 10, w: mm === k ? "900" : "600", a: "center", c: mm === k ? LT.orange : LT.mute }); }
         K.t(ctx, "빨강 = 기온 · 파랑 = 이슬점", g.L + 8, g.T + 14, { s: 11, w: "800", c: LT.mute });
         K.bigText(ctx, k + "월 · 구름 밑면 약 " + Math.round(lcl(M[k])) + " m", 14, 36, 20, "#ffffff");
-        card(ctx, 674, W, CH, "창원 진해 · 2024년", [["고른 달", k + "월 (" + M[k].n + "일)", LT.orange], ["평균 기온", M[k].t.toFixed(2) + " °C"], ["평균 이슬점", M[k].d.toFixed(2) + " °C"], ["기온 − 이슬점", (M[k].t - M[k].d).toFixed(2) + " °C"], ["내 답", est + " m", LT.blue]], "125 × (기온 − 이슬점)", null);
+        card(ctx, 674, W, CH, "예시 지점 · 2024년", [["고른 달", k + "월 (" + M[k].n + "일)", LT.orange], ["평균 기온", M[k].t.toFixed(2) + " °C"], ["평균 이슬점", M[k].d.toFixed(2) + " °C"], ["기온 − 이슬점", (M[k].t - M[k].d).toFixed(2) + " °C"], ["내 답", est + " m", LT.blue]], "125 × (기온 − 이슬점)", null);
       }
       cv.canvas._redraw = draw;
       api.slider({ label: "달", min: 1, max: 12, step: 1, value: 1, fmt: function (x) { return x + "월"; }, onInput: function (x) { k = x; api.changed(); draw(); } });
@@ -134,9 +134,9 @@ window.sthLab({
       + "공기가 따뜻하면 덜 빽빽해 기압이 천천히 줄고, 차가우면 빨리 줄어듭니다. 그래서 같은 높이라도 기온에 따라 기압이 달라지고, 이 차이가 상층의 바람(지균풍)을 만듭니다."
   },
   {
-    id: "r3", sec: "02", tag: "실제 자료 · 우리 동네 비", title: "비 오는 날은 그대로인데, 한 번에 내리는 비는?", short: "비의 세기",
+    id: "r3", sec: "02", tag: "실제 자료 · 예시 지역 비", title: "비 오는 날은 그대로인데, 한 번에 내리는 비는?", short: "비의 세기",
     who: "📍", name: "창원기상대(기상청)",
-    say: "“진해와 가까운 <b>창원기상대</b>의 처음 10년(" + ZI.a[0] + " ~ " + ZI.a[1] + ")과 최근 10년(" + ZI.b[0] + " ~ " + ZI.b[1] + ")을 견주었습니다. 한 해에 비 온 날 수, <b>비 온 날 하루에 내린 비의 평균</b>, 하루 30 mm 넘게 쏟아진 날 수예요. 비 온 날 하루 평균 강수량이 몇 % 늘었는지 구해 주세요.”",
+    say: "“예시로 고른 <b>창원기상대</b>(기상청 155)의 처음 10년(" + ZI.a[0] + " ~ " + ZI.a[1] + ")과 최근 10년(" + ZI.b[0] + " ~ " + ZI.b[1] + ")을 견주었습니다. 한 해에 비 온 날 수, <b>비 온 날 하루에 내린 비의 평균</b>, 하루 30 mm 넘게 쏟아진 날 수예요. 비 온 날 하루 평균 강수량이 몇 % 늘었는지 구해 주세요.”",
     predict: {
       q: "공기가 따뜻해지면 비는 어떻게 바뀔 수 있을까요?",
       options: ["㉠ 따뜻한 공기는 수증기를 더 많이 품을 수 있어, 한 번 내릴 때 더 세게 내릴 수 있다", "㉡ 따뜻해지면 수증기가 줄어 비가 약해진다", "㉢ 기온은 비와 아무 관계가 없다"],

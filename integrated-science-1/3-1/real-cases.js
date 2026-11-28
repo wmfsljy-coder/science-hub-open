@@ -1,7 +1,7 @@
 /* 통합과학1 Ⅲ-1 지구시스템 — 실제 자료
    r1 2023년 한 해, 규모 5 이상 지진 1,780건은 어디에 몰렸나
    r2 깊은 지진(300 km 아래)은 어디에서 일어나나
-   r3 우리 동네 바다와 공기 — 바닷가 창원과 내륙 대구의 일교차(기상청, 2026)
+   r3 예시 지역 바다와 공기 — 바닷가 창원과 내륙 대구의 일교차(기상청, 2026)
    자료: data/quakes-world-2023.js (미국 지질조사국 USGS 지진 목록, 공공 영역) */
 (function () {
 "use strict";
@@ -12,7 +12,7 @@ function zMon(a, m) { var r = 0, n = 0, t = 0; a.forEach(function (d) { if (+d[0
 function zAll(a) { var r = 0, n = 0; a.forEach(function (d) { if (d[2] != null && d[3] != null) { r += d[2] - d[3]; n++; } }); return n ? r / n : 0; }
 var ZCW = [], ZDG = []; for (var zm = 1; zm <= 9; zm++) { ZCW.push(zMon(ZD.cw, zm)); ZDG.push(zMon(ZD.dg, zm)); }
 var Z_RC = zAll(ZD.cw), Z_RD = zAll(ZD.dg), Z_DIFF = Z_RD - Z_RC;
-var SRC_Z = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료 — 창원(155, 바닷가 마산합포구 가포동)과 대구(143, 내륙 분지), 2026년 1월 1일 ~ 9월 30일 날마다 최고·최저 기온. 일교차 = 최고 − 최저. 사본은 data/cw-dg-2026.js.</small>";
+var SRC_Z = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료 — 창원(155, 바닷가 마산합포구 가포동)과 대구(143, 내륙 분지), 2026년 1월 1일 ~ 9월 30일 날마다 최고·최저 기온. 일교차 = 최고 − 최저. 사본은 data/cw-dg-2026.js.</small>";
 var KB = [33, 39, 124, 131];                               /* 한반도 상자: 북위 33~39°, 동경 124~131° */
 
 /* ---- 밝은 스튜디오 + 블록 모형 (../assets/kit.js 의 K.studio · K.iso · K.card) ---- */
@@ -135,9 +135,9 @@ window.sthLab({
       + "진원의 깊이만 보아도 판이 어디로 내려가는지 알 수 있습니다. 지진은 지구 내부를 들여다보는 창이기도 합니다."
   },
   {
-    id: "r3", sec: "01", tag: "실제 자료 · 우리 동네 바다와 공기", title: "바닷가 창원과 내륙 대구, 하루 기온은 얼마나 오르내리나", short: "바다와 일교차",
+    id: "r3", sec: "01", tag: "실제 자료 · 예시 지역 바다와 공기", title: "바닷가 창원과 내륙 대구, 하루 기온은 얼마나 오르내리나", short: "바다와 일교차",
     who: "📍", name: "창원기상대(기상청)",
-    say: "“지구시스템에서 수권(바다)과 기권(공기)은 열을 주고받습니다. 진해와 가까운 <b>창원기상대</b>는 바닷가에, <b>대구</b>는 바다에서 멀리 떨어진 분지에 있어요. 아래 막대는 2026년 달마다 <b>하루 최고 기온과 최저 기온의 차이(일교차)</b>를 평균한 것입니다. 1 ~ 9월 전체로 보면 대구의 일교차가 창원보다 몇 °C 큰지 구해 주세요.”",
+    say: "“지구시스템에서 수권(바다)과 기권(공기)은 열을 주고받습니다. 예시로 고른 <b>창원기상대</b>(기상청 155)는 바닷가에, <b>대구</b>는 바다에서 멀리 떨어진 분지에 있어요. 아래 막대는 2026년 달마다 <b>하루 최고 기온과 최저 기온의 차이(일교차)</b>를 평균한 것입니다. 1 ~ 9월 전체로 보면 대구의 일교차가 창원보다 몇 °C 큰지 구해 주세요.”",
     predict: {
       q: "바닷가와 내륙 가운데 하루 동안 기온이 더 크게 오르내리는 곳은 어디일까요?",
       options: ["㉠ 바닷가 — 바닷바람이 기온을 크게 흔든다", "㉡ 내륙 — 바다는 천천히 데워지고 천천히 식어 바닷가의 기온 변화를 누그러뜨린다", "㉢ 두 곳이 똑같다"],
@@ -178,7 +178,7 @@ window.sthLab({
       cv.canvas._redraw = draw;
       api.slider({ label: "대구 − 창원", min: 0, max: 4, step: 0.1, value: 0, fmt: function (x) { return "+" + x.toFixed(1) + " °C"; }, onInput: function (x) { k = x; api.changed(); draw(); } });
       api.info("일교차는 그날 최고 기온 − 최저 기온입니다. 1월 최저 기온의 평균은 창원 " + (function () { var s = 0, n = 0; ZD.cw.forEach(function (d) { if (d[0].slice(0, 2) === "01") { s += d[3]; n++; } }); return (s / n).toFixed(1); })() + " °C, 대구 " + (function () { var s = 0, n = 0; ZD.dg.forEach(function (d) { if (d[0].slice(0, 2) === "01") { s += d[3]; n++; } }); return (s / n).toFixed(1); })() + " °C였습니다. " + SRC_Z
-        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"지점을 대구로 바꿔 올해 1월의 가장 낮은 기온을 찾고, 창원과 견주어 오세요.\"}'></div>");
+        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"(예시 지점) 창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"지점을 대구로 바꿔 올해 1월의 가장 낮은 기온을 찾고, 창원과 견주어 오세요.\"}'></div>");
       draw();
       return {
         judge: function () {

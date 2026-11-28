@@ -1,7 +1,7 @@
 /* 지구시스템과학1 Ⅰ-1 지구의 탄생과 물질의 순환 — 실제 자료
    r1 보스토크 빙하 코어: 빙하기는 얼마마다 돌아왔나, 이산화 탄소는 어떻게 따라갔나
    r2 지구가 숨 쉰다: 마우나로아 이산화 탄소의 계절 변화(탄소 순환)
-   r3 우리 동네 물의 순환 — 2025년 창원 강수량은 평년의 몇 %
+   r3 예시 지역 물의 순환 — 2025년 창원 강수량은 평년의 몇 %
    자료: data/vostok.js (NOAA NCEI 고기후 자료, Petit 외 1999 · Barnola 외), data/co2-mlo.js (NOAA GML) — 공공 영역, data/cw155.js */
 (function () {
 "use strict";
@@ -43,7 +43,7 @@ var ZR = ((window.REAL_CW155 || {}).rows || []), ZP = {}; ZR.forEach(function (r
 var Z_NP = (window.REAL_CW155 || { normal: { P: 1534 } }).normal.P, Z_P25 = ZP[2025] || 1182, Z_PCT = Z_P25 / Z_NP * 100;
 var Z_M = ((window.REAL_CW155 || {}).monthP || []), Z_N9 = Z_M.slice(0, 9).reduce(function (s, v) { return s + v; }, 0);
 var Z_26 = (window.REAL_CW155 || {}).p2026 || null;
-var SRC_Z = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 일강수량을 해마다 더한 값. 평년(1991 ~ 2020) " + Z_NP.toLocaleString() + " mm. 사본은 data/cw155.js.</small>";
+var SRC_Z = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 일강수량을 해마다 더한 값. 평년(1991 ~ 2020) " + Z_NP.toLocaleString() + " mm. 사본은 data/cw155.js.</small>";
 
 window.sthLab({
   mount: "real", key: "real", result: "rReal", label: "실제 자료",
@@ -147,9 +147,9 @@ window.sthLab({
       + "톱니가 해마다 조금씩 높아지는 것은 이 자연의 순환 위에 화석 연료에서 나온 탄소가 더해지기 때문입니다."
   },
   {
-    id: "r3", sec: "03", tag: "실제 자료 · 우리 동네 물의 순환", title: "2025년, 우리 동네 땅 1 m²에 내린 비", short: "한 해 강수",
+    id: "r3", sec: "03", tag: "실제 자료 · 예시 지역 물의 순환", title: "2025년, 우리 동네 땅 1 m²에 내린 비", short: "한 해 강수",
     who: "📍", name: "창원기상대(기상청)",
-    say: "“물의 순환에서 비는 바다와 하늘을 거쳐 땅으로 돌아오는 물입니다. 강수량 1 mm는 <b>땅 1 m²에 물 1 L</b>가 고인 것과 같아요. 아래는 진해와 가까운 <b>창원기상대</b>의 해마다 강수량입니다. 가장 최근에 한 해가 다 끝난 <b>2025년</b>의 강수량이 평년(1991 ~ 2020년 평균)의 몇 %였는지 구해 주세요.”",
+    say: "“물의 순환에서 비는 바다와 하늘을 거쳐 땅으로 돌아오는 물입니다. 강수량 1 mm는 <b>땅 1 m²에 물 1 L</b>가 고인 것과 같아요. 아래는 예시로 고른 <b>창원기상대</b>(기상청 155)의 해마다 강수량입니다. 가장 최근에 한 해가 다 끝난 <b>2025년</b>의 강수량이 평년(1991 ~ 2020년 평균)의 몇 %였는지 구해 주세요.”",
     predict: {
       q: "강수량 1,000 mm는 운동장 1 m²에 물이 몇 L 내린 것일까요?",
       options: ["㉠ 1 L", "㉡ 100 L", "㉢ 1,000 L(1 t)"],
@@ -172,7 +172,7 @@ window.sthLab({
       cv.canvas._redraw = draw;
       api.slider({ label: "2025년은 평년의", min: 40, max: 160, step: 1, value: 100, fmt: function (x) { return x + " %"; }, onInput: function (x) { k = x; api.changed(); draw(); } });
       api.info("2026년은 9월까지 " + Math.round(Z_26 || 0).toLocaleString() + " mm로 평년 같은 기간(" + Math.round(Z_N9).toLocaleString() + " mm)의 " + (Z_26 ? Math.round(Z_26 / Z_N9 * 100) : 0) + " %였습니다. " + SRC_Z
-        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"지난달을 골라 비가 온 날 수와 그달 강수량(날마다의 일강수량을 모두 더한 값)을 구해 오세요. 그달 비는 땅 1 m²에 물 몇 L가 고인 것과 같나요?\"}'></div>");
+        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"(예시 지점) 창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"지난달을 골라 비가 온 날 수와 그달 강수량(날마다의 일강수량을 모두 더한 값)을 구해 오세요. 그달 비는 땅 1 m²에 물 몇 L가 고인 것과 같나요?\"}'></div>");
       draw();
       return {
         judge: function () {

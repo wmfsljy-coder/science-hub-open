@@ -1,7 +1,7 @@
 /* 통합과학2 Ⅱ-1 생태계와 환경 변화 — 실제 자료
    r1 킬링 곡선: 최근 10년 속도가 이어지면 2050년의 이산화 탄소 농도는?
    r2 이산화 탄소 농도와 지구 평균 기온 — 100 ppm마다 몇 °C?
-   r3 우리 동네 폭염 — 창원기상대 폭염일은 40년 동안 몇 배가 됐나
+   r3 예시 지역 폭염 — 창원기상대 폭염일은 40년 동안 몇 배가 됐나
    자료: data/co2-mlo.js (NOAA 지구감시연구소, 마우나로아), data/gistemp.js (NASA GISTEMP v4) — 공공 영역, data/cw155.js (기상청 창원 155) */
 (function () {
 "use strict";
@@ -20,7 +20,7 @@ var CW_Y0 = CW.length ? CW[0][0] : 1986, CW_YL = CW.length ? CW[CW.length - 1][0
 var CW_H0 = cwAvg(CW.slice(0, 10), 2), CW_H1 = cwAvg(CW.slice(-10), 2), CW_K = CW_H0 ? CW_H1 / CW_H0 : 0;
 var CW_T0 = cwAvg(CW.slice(0, 10), 1), CW_T1 = cwAvg(CW.slice(-10), 1);
 var CW_MAX = CW.reduce(function (m, r) { return r[2] > m[2] ? r : m; }, [0, 0, -1]);
-var SRC3 = "<small>출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 날마다의 최고 기온으로 해마다 센 값(" + CW_Y0 + " ~ " + CW_YL + "). 사본은 data/cw155.js.</small>";
+var SRC3 = "<small>예시로 쓴 관측소: 기상청 창원(155). 우리 지역 관측소로 바꿔 써 보세요(날씨누리에서 지점만 바꾸면 됩니다). 출처: 기상청 날씨누리 과거 관측 일별 자료, 창원(155) 날마다의 최고 기온으로 해마다 센 값(" + CW_Y0 + " ~ " + CW_YL + "). 사본은 data/cw155.js.</small>";
 
 var K = window.sthKit, LT = K.LT;
 function rcl(x, a, b) { return Math.max(a, Math.min(b, x)); }
@@ -154,9 +154,9 @@ window.sthLab({
       + "점이 직선에서 위아래로 흩어진 것은 엘니뇨·화산 폭발처럼 해마다 달라지는 요인 때문입니다. 한 해의 값보다 긴 기간의 흐름을 보아야 하는 까닭입니다."
   },
   {
-    id: "r3", sec: "03", tag: "실제 자료 · 우리 동네 폭염", title: "창원의 폭염일, 40년 동안 몇 배가 됐나", short: "창원 폭염일",
+    id: "r3", sec: "03", tag: "실제 자료 · 예시 지역 폭염", title: "창원의 폭염일, 40년 동안 몇 배가 됐나", short: "창원 폭염일",
     who: "📍", name: "창원기상대(기상청)",
-    say: "“진해에서 가까운 기상청 관측소 가운데 1985년부터 기록이 쌓인 곳이 마산합포구 가포동의 <b>창원기상대</b>예요. 아래 막대는 " + CW_Y0 + " ~ " + CW_YL + "년 해마다 <b>낮 최고 기온이 33 °C 이상</b>이었던 날(폭염일) 수입니다. <b>처음 10년(" + CW_Y0 + " ~ " + (CW_Y0 + 9) + ")</b>과 <b>마지막 10년(" + (CW_YL - 9) + " ~ " + CW_YL + ")</b>의 한 해 평균을 비교해, 폭염일이 몇 배가 되었는지 구해 주세요.”",
+    say: "“예시로 고른 관측소는 1985년부터 기록이 쌓인 <b>창원기상대</b>(기상청 155)예요. 아래 막대는 " + CW_Y0 + " ~ " + CW_YL + "년 해마다 <b>낮 최고 기온이 33 °C 이상</b>이었던 날(폭염일) 수입니다. <b>처음 10년(" + CW_Y0 + " ~ " + (CW_Y0 + 9) + ")</b>과 <b>마지막 10년(" + (CW_YL - 9) + " ~ " + CW_YL + ")</b>의 한 해 평균을 비교해, 폭염일이 몇 배가 되었는지 구해 주세요.”",
     predict: {
       q: "같은 기간 창원의 연평균 기온은 처음 10년 " + CW_T0.toFixed(1) + " °C, 마지막 10년 " + CW_T1.toFixed(1) + " °C로 " + (CW_T1 - CW_T0).toFixed(1) + " °C 차이입니다. 폭염일은 어떻게 되었을까요?",
       options: ["㉠ 평균이 거의 그대로이니 폭염일도 거의 그대로다", "㉡ 10~20 % 남짓 늘었다", "㉢ 두 배쯤 늘었다"],
@@ -182,7 +182,7 @@ window.sthLab({
       cv.canvas._redraw = draw;
       api.slider({ label: "마지막 10년 ÷ 처음 10년", min: 1, max: 4, step: 0.1, value: 1, fmt: function (x) { return x.toFixed(1) + " 배"; }, onInput: function (x) { k = x; api.changed(); draw(); } });
       api.info("파란 막대 10개의 합 ÷ 10, 빨간 막대 10개의 합 ÷ 10을 구한 뒤 나눕니다. 한 해 값은 들쭉날쭉하니(1993년 0일, 1994년 34일) 10년씩 묶어 평균을 냅니다. " + SRC3
-        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"올해 8월을 골라 최고 기온이 33 °C 이상인 날이 며칠인지 세어 오세요. 가장 더웠던 날은 며칠, 몇 °C였나요?\"}'></div>");
+        + "<div data-link='{\"id\":\"kma-cw155\",\"title\":\"(예시 지점) 창원 과거 관측 일별 자료\",\"src\":\"기상청 날씨누리\",\"url\":\"https://www.weather.go.kr/w/weather/land/past-obs/obs-by-day.do?stn=155&obs=1\",\"ask\":\"올해 8월을 골라 최고 기온이 33 °C 이상인 날이 며칠인지 세어 오세요. 가장 더웠던 날은 며칠, 몇 °C였나요?\"}'></div>");
       draw();
       return {
         judge: function () {
