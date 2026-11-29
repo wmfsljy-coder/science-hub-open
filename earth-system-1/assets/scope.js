@@ -104,13 +104,13 @@
     /* ?sec= 로 들어오면(소단원 QR) 그 범위의 첫 소단원을, ?go= 면 그 소단원을 바로 연다 — 00 들어가기는 메뉴에 남고, 이야기 머리의 안내로도 갈 수 있다 */
     var land = ASKED && SKIPPED.length ? ON[0] : (mGo && SECS[mGo[1]] ? mGo[1] : null);
     if (land) document.querySelector('.tab-btn[data-sec="' + land + '"]').click();
-    /* 교사 기기: 이야기 탭 머리마다 그 소단원 QR */
-    if (window.STH_TEACHER && window.sthSecQR) ON.forEach(function (s) {
+    /* 교사 기기: 이야기 탭 머리마다 그 소단원의 🎒 학생 QR · 🧑‍🏫 교사 QR(theme.js 의 sthQRPair) */
+    if (window.STH_TEACHER && window.sthSecQR && window.sthQRPair) ON.forEach(function (s) {
       var p = document.querySelector('.tab-panel[data-sec="' + s + '"]'), h = p && p.querySelector(".stage-head");
       if (!h || h.querySelector(".qr-btn")) return;
-      var q = document.createElement("button"); q.type = "button"; q.className = "qr-btn"; q.textContent = "📱 이 소단원 QR";
-      q.addEventListener("click", function () { window.sthSecQR(s, s + " " + SECS[s]); });
-      h.appendChild(q);
+      h.appendChild(window.sthQRPair("🎒 이 소단원 학생 QR", "🧑‍🏫 교사 QR",
+        function () { window.sthSecQR(s, s + " " + SECS[s], "student"); },
+        function () { window.sthSecQR(s, s + " " + SECS[s], "teacher"); }));
     });
     var brand = document.querySelector("#rail .brand") || document.querySelector(".rail .brand");
     if (!brand || !ALL.length) return;
@@ -126,12 +126,13 @@
       box.className = "scope-box";
       box.innerHTML = "<summary>교사용 · 수업 범위 고르기</summary>" +
         ALL.map(function (s) { return "<label><input type='checkbox' value='" + s + "'" + (ON.indexOf(s) >= 0 ? " checked" : "") + "> " + s + " " + SECS[s] + "</label>"; }).join("") +
-        "<button type='button' class='btn sm'>학생 주소 복사</button> <button type='button' class='btn sm scope-qr'>📱 QR 띄우기</button><div class='scope-url'></div>";
+        "<button type='button' class='btn sm'>학생 주소 복사</button> <button type='button' class='btn sm scope-qr'>🎒 학생 QR 띄우기</button><div class='scope-url'></div>";
       brand.appendChild(box);
       var url = box.querySelector(".scope-url");
       var make = function () {
         var on = [].map.call(box.querySelectorAll("input:checked"), function (i) { return i.value; });
         var u = location.origin + location.pathname + (on.length && on.length < ALL.length ? "?sec=" + on.join(",") : "");
+        if (window.sthStudentUrl) u = window.sthStudentUrl(u);   /* 교사용 꼬리 없이 + 배포판 반 연결 꼬리 */
         url.textContent = u; return u;
       };
       box.addEventListener("change", make); make();
