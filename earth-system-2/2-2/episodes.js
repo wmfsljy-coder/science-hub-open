@@ -744,7 +744,7 @@ function flow(ctx, a, b, val, col, lab, side, box) {
   }
 
   window.sthWork({
-    mount: "wkA", unitLabel: "[지구시스템과학 Ⅱ-2] 이야기 ① 달 기지 설계도",
+    mount: "wkA", unitLabel: "[지구시스템과학 Ⅲ] 이야기 ① 달 기지 설계도",
     items: [
       { id: "aw1", label: "대기가 ‘선택적 흡수체’라는 말의 뜻", hint: "자외선·가시광선·적외선 각각에 대해 대기가 어떻게 행동하는지, 어느 기체가 무엇을 흡수하는지 넣어 쓰세요." },
       { id: "aw2", label: "달 기지 설계서에 들어갈 한 문단", hint: "지구가 살 만한 까닭을 복사 평형 온도(−18 ℃), 실제 평균 기온(15 ℃), 재복사 88 단위라는 숫자를 써서 설명하세요." }
@@ -1277,7 +1277,7 @@ function flow(ctx, a, b, val, col, lab, side, box) {
   });
 
   window.sthWork({
-    mount: "wkB", unitLabel: "[지구시스템과학 Ⅱ-2] 이야기 ② 산을 넘은 바람",
+    mount: "wkB", unitLabel: "[지구시스템과학 Ⅲ] 이야기 ② 산을 넘은 바람",
     items: [
       { id: "w1", label: "안정한 대기와 불안정한 대기", hint: "기온 감률과 단열 감률을 비교해, 어느 쪽일 때 공기 덩어리가 계속 올라가는지 쓰세요." },
       { id: "bw2", label: "높새바람을 농민에게 설명하는 글", hint: "산을 오를 때와 내려올 때 무엇이 달랐는지, 왜 산 너머가 더 덥고 건조한지를 상승 응결 고도·건조 단열 감률·습윤 단열 감률이라는 말을 넣어 세 문장으로 쓰세요." }
@@ -1704,7 +1704,7 @@ function flow(ctx, a, b, val, col, lab, side, box) {
   });
 
   window.sthWork({
-    mount: "wkC", unitLabel: "[지구시스템과학 Ⅱ-2] 이야기 ③ 하늘에 멈춰 선 기구",
+    mount: "wkC", unitLabel: "[지구시스템과학 Ⅲ] 이야기 ③ 하늘에 멈춰 선 기구",
     items: [
       { id: "cw1", label: "정역학적 균형이란 무엇인가", hint: "어떤 두 힘이 어떻게 균형을 이루는지, 그리고 그 결과 기압이 높이에 따라 어떤 모양으로 변하는지 함께 쓰세요." },
       { id: "cw2", label: "우리 동네에 소나기가 쏟아진 날", hint: "연직 운동의 네 가지 원인 가운데 하나를 골라, 그날 어떤 일이 일어나 공기가 올라갔고 왜 구름이 생겼는지 이어서 설명하세요." }
@@ -2313,7 +2313,7 @@ function flow(ctx, a, b, val, col, lab, side, box) {
   }
 
   window.sthWork({
-    mount: "wkD", unitLabel: "[지구시스템과학 Ⅱ-2] 이야기 ④ 제트 기류를 읽는 사람",
+    mount: "wkD", unitLabel: "[지구시스템과학 Ⅲ] 이야기 ④ 제트 기류를 읽는 사람",
     items: [
       { id: "w2", label: "바람이 등압선과 나란해지는 과정", hint: "기압 경도력과 전향력이 균형을 이루기까지를 순서대로 쓰세요." },
       { id: "dw2", label: "한파 브리핑 원고", hint: "편서풍 파동의 진폭이 커지면 왜 어떤 지역만 한파가 되는지, 그리고 기압골 동쪽에서 지상 저기압이 발달하는 과정을 ‘발산’이라는 말을 넣어 설명하세요." }
@@ -2323,7 +2323,7 @@ function flow(ctx, a, b, val, col, lab, side, box) {
 
 /* ========================================================================= 05 정리하기 */
 window.sthWork({
-  mount: "wk", unitLabel: "[지구시스템과학 Ⅱ-2] 강수 과정과 대기의 운동 — 정리",
+  mount: "wk", unitLabel: "[지구시스템과학 Ⅲ] 강수 과정과 대기의 운동 — 정리",
   recap: [
     { key: "r1", label: "① 달 기지 설계도" },
     { key: "r2", label: "② 산을 넘은 바람" },

@@ -716,7 +716,7 @@ function msAt(mass) {
   vsA();
   ep.onShow(vsA);
   window.sthWork({
-    mount: "wkA", unitLabel: "[행성우주과학 Ⅱ-2] 이야기 ① 하늘 한쪽에 몰린 공들",
+    mount: "wkA", unitLabel: "[행성우주과학 Ⅲ] 이야기 ① 하늘 한쪽에 몰린 공들",
     items: [
       { id: "a1", label: "C-M도가 알려 주는 두 가지", hint: "같은 C-M도 한 장에서 성단의 <b>나이</b>와 <b>거리</b>를 각각 어떻게 읽어 내는지 나누어 쓰세요." },
       { id: "a2", label: "섀플리의 추리 되짚기", hint: "‘구상 성단이 한쪽에 몰려 보인다’는 관측 하나에서 ‘태양은 은하 중심이 아니다’라는 결론까지 가는 과정을 순서대로 쓰세요." }
@@ -1056,7 +1056,7 @@ function msAt(mass) {
   vsB();
   ep.onShow(vsB);
   window.sthWork({
-    mount: "wkB", unitLabel: "[행성우주과학 Ⅱ-2] 이야기 ② 사라진 빛",
+    mount: "wkB", unitLabel: "[행성우주과학 Ⅲ] 이야기 ② 사라진 빛",
     items: [
       { id: "w2", label: "성간 물질이 있다는 증거", hint: "성간 소광과 적색화를 근거로 쓰세요." },
       { id: "b2", label: "보정하지 않으면 무엇이 틀어지는가", hint: "성간 소광을 넣지 않고 밝기로 거리를 재면 결과가 어느 쪽으로 틀어지는지, 섀플리의 예를 들어 설명하세요." }
@@ -1337,7 +1337,7 @@ function msAt(mass) {
   vsC();
   ep.onShow(vsC);
   window.sthWork({
-    mount: "wkC", unitLabel: "[행성우주과학 Ⅱ-2] 이야기 ③ 보이지 않는 것의 무게",
+    mount: "wkC", unitLabel: "[행성우주과학 Ⅲ] 이야기 ③ 보이지 않는 것의 무게",
     items: [
       { id: "w1", label: "회전 속도 곡선이 이상한 이유", hint: "바깥쪽 별의 회전 속도가 예상보다 느려지지 않는다는 관측이, 왜 보이지 않는 질량의 증거가 되는지 쓰세요." },
       { id: "c2", label: "태양계와 은하의 차이", hint: "태양계의 회전 곡선과 은하의 회전 곡선이 왜 다른 모양인지, ‘질량이 어디에 있는가’로 설명하세요." }
@@ -1728,7 +1728,7 @@ function msAt(mass) {
   vsD();
   ep.onShow(vsD);
   window.sthWork({
-    mount: "wkD", unitLabel: "[행성우주과학 Ⅱ-2] 이야기 ④ 막대 인간이 나타났다",
+    mount: "wkD", unitLabel: "[행성우주과학 Ⅲ] 이야기 ④ 막대 인간이 나타났다",
     items: [
       { id: "d1", label: "분광 관측이 왜 필요한가", hint: "은하의 공간 분포를 알아내는 데 사진만으로는 왜 안 되는지, 적색 편이가 무엇을 더해 주는지 쓰세요." },
       { id: "d2", label: "우주의 거대 구조 설명하기", hint: "은하군·은하단·초은하단과 필라멘트·은하 장성·보이드를 규모 순으로 정리하고, 이 그물 구조가 어떻게 만들어졌다고 설명하는지 쓰세요." }
@@ -1738,7 +1738,7 @@ function msAt(mass) {
 
 /* ========================================================================= 05 정리하기 */
 window.sthWork({
-  mount: "wk", unitLabel: "[행성우주과학 Ⅱ-2] 은하와 우주 — 정리",
+  mount: "wk", unitLabel: "[행성우주과학 Ⅲ] 은하와 우주 — 정리",
   recap: [
     { key: "r1", label: "① 하늘 한쪽에 몰린 공들" },
     { key: "r2", label: "② 사라진 빛" },

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>형성평가 · 기압의 연직 분포와 정역학적 균형 (지구시스템과학 Ⅱ-2 03)</title>
+<title>형성평가 · 기압의 연직 분포와 정역학적 균형 (지구시스템과학 Ⅲ 03)</title>
 <link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
 <script src="../../pwa.js" defer></script>
 </head>
 <body>
 <script>
-/* 형성평가 — 지구시스템과학 Ⅱ-2 03 기압의 연직 분포와 정역학적 균형. 값은 단원 화면과 칠판 강의 화면(board-03.html)에 맞춘다. ref = 칠판 장면 번호
+/* 형성평가 — 지구시스템과학 Ⅲ 03 기압의 연직 분포와 정역학적 균형. 값은 단원 화면과 칠판 강의 화면(board-03.html)에 맞춘다. ref = 칠판 장면 번호
    기압: 표준 대기 모형(단원 화면과 같은 식) · 5.5 km 약 505 hPa · 16 km 약 103 hPa · 밀도 1.2 kg/m³ · g = 9.8 m/s² */
 (function () {
   function p(z) { return z <= 11000 ? 1013.25 * Math.pow(1 - 0.0065 * z / 288.15, 5.2559) : 226.32 * Math.exp(-(z - 11000) / 6341.6); }
@@ -23,7 +23,7 @@
   g += "<text x='610' y='246' font-size='12' font-weight='800' fill='#5f6b80' text-anchor='end'>기압 (hPa)</text><text x='76' y='12' font-size='12' font-weight='800' fill='#5f6b80'>높이 (km)</text></svg>";
 
   window.FORMATIVE = {
-    subject: "지구시스템과학", unit: "Ⅱ-2 강수 과정과 대기의 운동", part: "03 기압의 연직 분포와 정역학적 균형",
+    subject: "지구시스템과학", unit: "Ⅲ 강수 과정과 대기의 운동", part: "03 기압의 연직 분포와 정역학적 균형",
     std: ["12지시03-04"], board: "board-03.html", sheet: "sheet-03.html", time: "10분",
     items: [
       { lv: "기본", type: "mc", ref: 4,

@@ -531,7 +531,7 @@ function progTip(ctx, n, total, x, y, w, okText, todo) {
   vsA();
   ep.onShow(vsA);
   window.sthWork({
-    mount: "wkA", unitLabel: "[행성우주과학 Ⅱ-1] 이야기 ① 망원경에 비친 얼룩",
+    mount: "wkA", unitLabel: "[행성우주과학 Ⅱ] 이야기 ① 망원경에 비친 얼룩",
     items: [
       { id: "a1", label: "샤이너 신부에게 보내는 반박", hint: "흑점이 태양 표면에 있다고 할 수 있는 근거를, 오늘 확인한 관측 사실 두 가지를 들어 쓰세요." },
       { id: "a2", label: "같은 태양, 다른 사진", hint: "가시광 사진과 X선 사진에 각각 무엇이 보이는지, 왜 다른지 ‘온도’와 ‘파장’을 넣어 설명하세요." }
@@ -1210,7 +1210,7 @@ function progTip(ctx, n, total, x, y, w, okText, todo) {
   vsB();
   ep.onShow(vsB);
   window.sthWork({
-    mount: "wkB", unitLabel: "[행성우주과학 Ⅱ-1] 이야기 ② 8년 동안 잰 각도",
+    mount: "wkB", unitLabel: "[행성우주과학 Ⅱ] 이야기 ② 8년 동안 잰 각도",
     items: [
       { id: "w1", label: "연주 시차로 거리를 재는 한계", hint: "시차가 작아질수록 왜 오차가 커지는지, 어느 거리까지 쓸 수 있는지 쓰세요." },
       { id: "b2", label: "두 자를 이어 붙인다는 말", hint: "밝기로 재는 방법이 결국 연주 시차에 기대고 있다는 말이 무슨 뜻인지 설명하세요." }
@@ -1702,7 +1702,7 @@ function progTip(ctx, n, total, x, y, w, okText, todo) {
   vsC();
   ep.onShow(vsC);
   window.sthWork({
-    mount: "wkC", unitLabel: "[행성우주과학 Ⅱ-1] 이야기 ③ 흔들리며 가는 별",
+    mount: "wkC", unitLabel: "[행성우주과학 Ⅱ] 이야기 ③ 흔들리며 가는 별",
     items: [
       { id: "c1", label: "베셀의 추리 되짚기", hint: "‘흔들린다’는 관측 하나만으로 보이지 않는 동반성의 존재를 주장할 수 있었던 까닭을 쓰세요." },
       { id: "c2", label: "시리우스 B가 관계에서 벗어난 까닭", hint: "질량-광도 관계에서 크게 벗어난 별은 무엇이 다른지, 시리우스 B를 예로 설명하세요." }
@@ -2002,7 +2002,7 @@ function progTip(ctx, n, total, x, y, w, okText, todo) {
   vsD();
   ep.onShow(vsD);
   window.sthWork({
-    mount: "wkD", unitLabel: "[행성우주과학 Ⅱ-1] 이야기 ④ 심장이 뛰는 별",
+    mount: "wkD", unitLabel: "[행성우주과학 Ⅱ] 이야기 ④ 심장이 뛰는 별",
     items: [
       { id: "w2", label: "광도곡선 읽기", hint: "맥동변광성과 폭발 변광성의 광도곡선이 어떻게 다른지, 모양으로 구분하는 법을 쓰세요." },
       { id: "d2", label: "표준 촛불이 특별한 까닭", hint: "Ia형 초신성이 거리를 재는 자로 쓰일 수 있는 까닭과, 그런 자가 왜 필요한지 쓰세요." }
@@ -2012,7 +2012,7 @@ function progTip(ctx, n, total, x, y, w, okText, todo) {
 
 /* ========================================================================= 05 정리하기 */
 window.sthWork({
-  mount: "wk", unitLabel: "[행성우주과학 Ⅱ-1] 태양과 별의 관측 — 정리",
+  mount: "wk", unitLabel: "[행성우주과학 Ⅱ] 태양과 별의 관측 — 정리",
   recap: [
     { key: "r1", label: "① 망원경에 비친 얼룩" },
     { key: "r2", label: "② 8년 동안 잰 각도" },
