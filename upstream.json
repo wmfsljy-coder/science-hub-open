@@ -1,0 +1,24 @@
+{
+  "_": "배포판에 마지막으로 반영한 원본 저장소 커밋(폴더 이름 → 커밋). sync-upstream.yml 이 업데이트 요청 때 바꿉니다. 고치지 마세요.",
+  "updated": "2026-11-29T03:30:40.820Z",
+  "date": "2026-11-29",
+  "repos": {
+    "integrated-science-1": "ae68dcf3ba65385a63a0b9eaf96ed620a24d27a8",
+    "integrated-science-2": "0db67133bce0da503ca8f72243077e230a7bbcd9",
+    "science-inquiry-1": "b380df8ac085fb5ce1f1ed42713dfdb1911f70e0",
+    "science-inquiry-2": "20c38d3500f9fefae9d7733e2b94f0008b5630ab",
+    "earth-science-2": "3acbb03dc607d7bc4aebd184e324b990b41afd1e",
+    "earth-system-1": "66241f5aaf88c7de4961e982252e1a0f2f5498a3",
+    "earth-system-2": "68531edbce74c2609defed1af585e17e4babc8bb",
+    "planet-space-1": "95acb3d9299a761440ea0353f0f39abff4887546",
+    "planet-space-2": "3e02e099710b76dba887245bb27153ee59820558",
+    "science-history-culture": "4ff2d4936ae4394a0495ccccf38c9ace5be95386",
+    "convergence-science-inquiry": "d48d5278f2e468e481d18330e5fa153e27c149d9",
+    "climate-change-ecology": "0517f168769f174066101584dfd8bd4c40267069",
+    "integrated-science": "20b5f37c73f8b4ef05b885f0468c64c50da7539f",
+    "science-inquiry": "b5abbc8e5058db0e7db33629097f8cb5692d5b01",
+    "earth-system": "115d45844534a2c910e3ee47a660bf52e2ff683f",
+    "planet-space": "1fee239667b9ea94ae2e6bad1bd0278353932eaa",
+    "science-teacher-hub": "3976b455485c73b40b83279b21d394a9730fc174"
+  }
+}
