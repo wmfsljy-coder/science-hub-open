@@ -15,4 +15,4 @@ npm run serve -- --base /<저장소 이름>       # http://localhost:4173/<저�
 
 - 과목·단원 목록은 `scripts/fetch-content.mjs` 가 저장소 뿌리의 과목 폴더에서 읽습니다(`lib/courses.json` 이 과목 목록).
 - 자료실 표는 뿌리 `resources/index.html`, 영상 연결은 `data/videos.json`, 소단원 목록은 `data/sections.js`.
-- `lib/origin.json` 의 `open: true` 가 배포판 모드(반 연결 메뉴 없음)입니다.
+- `lib/origin.json` 의 `open: true` 가 배포판 모드입니다(교사 화면 메뉴는 뿌리 `class-config.js` 에 웹 앱 주소가 있을 때만 브라우저에서 보임).
