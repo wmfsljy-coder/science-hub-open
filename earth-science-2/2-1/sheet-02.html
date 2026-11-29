@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 절대연령과 지층 대비 (지구과학 Ⅱ-1 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-02.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+  p, li { line-height: 1.62; }
+  h2 { margin: 8px 0 4px; }
+  .write { height: 46px; }
+  td, th { padding: 3px 8px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구과학 · Ⅱ-1 지구의 역사 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 절대연령과 지층 대비</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+  <h2>① 줄어드는 시계</h2>
+  <ul>
+    <li>암석이 생긴 때를 햇수로 나타낸 나이: <b class="blank" data-n="1">절대연령</b></li>
+    <li>방사성 동위원소가 붕괴할 때 원래 원소: <b class="blank" data-n="2">모원소</b>, 붕괴해서 새로 생긴 원소: <b class="blank" data-n="3">자원소</b> (예: 우라늄-238 → 납-206)</li>
+    <li>모원소가 처음 양의 절반이 되는 데 걸리는 시간: <b class="blank" data-n="4">반감기</b> → 100 % → 50 % → 25 % → 12.5 % (남은 양의 절반씩)</li>
+    <li>온도·압력을 바꿔도 반감기는 <b class="blank" data-n="5">일정</b>하다. 모원소 : 자원소 = 1 : 7이면 반감기 <b class="blank" data-n="6">3</b>번</li>
+    <li><span class="formula">절대연령 = 반감기 횟수 × 반감기</span> &nbsp;숯의 ¹⁴C가 25 % 남음 → 2 × 5,730년 = <b class="blank" data-n="7">11,460</b>년</li>
+  </ul>
+  <h2>② 시계 고르기</h2>
+  <table>
+    <tr><th>모원소</th><th>자원소</th><th>반감기</th><th>맞는 시료</th></tr>
+    <tr><td>¹⁴C 탄소-14</td><td>¹⁴N 질소-14</td><td>5,730년</td><td>㉠ 숯(약 1만 2천 년)</td></tr>
+    <tr><td>⁴⁰K 칼륨-40</td><td>⁴⁰Ar 아르곤-40</td><td>12.5억 년</td><td>㉡ 응회암 · ㉢ 화강암 · ㉣ 운석</td></tr>
+    <tr><td>²³⁸U 우라늄-238</td><td>²⁰⁶Pb 납-206</td><td>44.7억 년</td><td>㉢ 화강암 · ㉣ 운석</td></tr>
+  </table>
+  <ul>
+    <li>단원 화면의 어림: 재려는 나이가 반감기의 약 1/50 ~ <b class="blank" data-n="8">10</b>배 안이면 잴 수 있다.</li>
+    <li>너무 길면 모원소가 거의 남지 않고, 너무 짧으면 자원소가 거의 생기지 않는다.</li>
+    <li>㉡ 응회암(7,000만 년)에 맞는 시계: <b class="blank" data-n="9">⁴⁰K</b> (¹⁴C로는 반감기가 약 1만 2천 번 지나 모원소가 남지 않음)</li>
+  </ul>
+  <h2>③ 지층 대비</h2>
+  <ul>
+    <li>떨어진 지층 가운데 같은 시기의 것을 찾아 잇기: <b class="blank" data-n="10">지층 대비</b></li>
+    <li>짧은 시간에 넓게 쌓여 기준이 되는 층(응회암·석탄층): <b class="blank" data-n="11">건층</b> (열쇠층)</li>
+    <li>두 응회암(7,400만 년 전, 6,900만 년 전) 사이 500만 년 동안 <span class="formula">퇴적 속도 = 두께 ÷ 시간</span><br>
+      가 지역 250 m → <b class="blank" data-n="12">0.05</b> mm/년, &nbsp;나 지역 60 m → <b class="blank" data-n="13">0.012</b> mm/년 → 두께가 같은 시간을 뜻하지는 않는다.</li>
+    <li>멀리 떨어진 곳은 넓게 퍼졌다가 짧은 기간에 사라진 생물의 화석으로 잇는다: <b class="blank" data-n="14">표준 화석</b> (산호처럼 오래 살아온 생물은 시기를 못 가른다)</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 약 3만 년 전 동굴 벽화 옆 숯의 나이를 재려면? &nbsp;㉠ ¹⁴C &nbsp;㉡ ⁴⁰K &nbsp;㉢ ²³⁸U <span class="ans">→ ㉠</span></p>
+    <p>2. 같은 두 응회암 사이 지층이 A 지역 100 m, B 지역 20 m다. <span class="ans">→ ㉡</span><br>
+      ㉠ A에서 시간이 5배 더 흘렀다 &nbsp; ㉡ A의 퇴적 속도가 5배 빨랐다 &nbsp; ㉢ 두 응회암은 서로 다른 시기의 층이다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>¹⁴C로 7,000만 년 된 응회암의 나이를 잴 수 없는 까닭을 '반감기'와 '모원소'라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「반으로, 또 반으로」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

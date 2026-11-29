@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 이각과 관측 조건 (지구과학 Ⅲ-1 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 240px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .tight p { margin-bottom: 8px; }
+  table.ledger.sm { font-size: 25px; }
+  table.ledger.sm td { padding: 9px 12px; }
+  table.ledger.sm td:first-child, table.ledger.sm th:first-child { white-space: nowrap; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="해가 진 직후 서쪽 노을 위 낮은 곳에서 금성이 밝게 빛난다">
+      <defs>
+        <linearGradient id="cv-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0b1330"/><stop offset=".62" stop-color="#3b3f73"/><stop offset=".86" stop-color="#e8835a"/><stop offset="1" stop-color="#ffcf8a"/></linearGradient>
+        <radialGradient id="cv-ve"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="0" y="0" width="1600" height="470" fill="url(#cv-sky)"/>
+      <circle cx="700" cy="300" r="46" fill="url(#cv-ve)"/><circle cx="700" cy="300" r="8" fill="#fffbe6"/>
+      <g fill="#fff" opacity=".8"><circle cx="210" cy="70" r="2"/><circle cx="420" cy="120" r="1.6"/><circle cx="980" cy="60" r="2"/><circle cx="1260" cy="130" r="1.6"/><circle cx="1450" cy="50" r="2"/><circle cx="560" cy="40" r="1.4"/></g>
+      <path d="M0 470 Q220 420 460 455 T900 440 T1300 458 T1600 430 L1600 520 L0 520 Z" fill="#1a1d2b"/>
+      <text x="700" y="262" fill="#fffbe6" font-size="26" font-weight="900" text-anchor="middle">금성</text>
+      <text x="900" y="505" fill="#ffcf8a" font-size="24" font-weight="900" text-anchor="middle">서</text>
+      <text x="1560" y="26" fill="#7b8598" font-size="17" text-anchor="end">⚠ 언덕과 하늘의 크기는 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅲ-1 태양계 천체 · 02</p>
+    <h1>이각과 관측 조건</h1>
+    <p class="sub" data-step="1">가장 밝은 행성을 한밤중에는 볼 수 없다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 행성이 언제, 어느 하늘에서 보이는지를 이각 하나로 정리합니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">금성은 밤하늘에서 달 다음으로 밝은데, 한밤중에 본 사람은 없습니다. 그 까닭을 찾으러 갑니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="자정의 금성" data-part="도입">
+  <p class="kicker">도입 · 하룻밤 동안 한 행성 따라가기</p>
+  <h2>자정에 금성을 찍을 수 있을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>금성 모둠은 해 진 뒤 서쪽에서 금성을 찍고, 자정에 다시 나갔습니다.</p>
+      <table class="ledger mt sm">
+        <tr><td>해 진 직후 서쪽</td><td class="v">금성 ○</td></tr>
+        <tr><td>자정 남쪽</td><td class="v">금성 ✕ · 화성 ○</td></tr>
+        <tr><td>해 뜨기 전 동쪽(다른 날)</td><td class="v">금성 ○</td></tr>
+        <tr><td>태양에서 가장 멀어 보인 날</td><td class="v">주먹 다섯 개 남짓</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>맑은 날 자정, 남쪽 하늘에서 금성을 볼 수 있을까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 날씨만 맑으면 볼 수 있다</div>
+        <div class="opt">㉡ 금성이 가장 밝은 무렵에는 볼 수 있다</div>
+        <div class="opt">㉢ 어떤 날에도 볼 수 없다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>화성 모둠은 자정에도 잘 찍었는데 금성 모둠만 못 찍었습니다. 금성이 화성보다 훨씬 밝은데도요. 옛사람들은 초저녁 서쪽의 금성을 개밥바라기, 새벽 동쪽의 금성을 샛별이라 부르며 다른 별로 알았습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>이각</b><span>지구에서 볼 때 행성이 태양에서 떨어진 각</span></div>
+    <div class="card"><b>합·구·충</b><span>이각이 0°, 90°, 180°인 자리</span></div>
+    <div class="card"><b>최대 이각</b><span>내행성이 태양에서 가장 멀어 보일 때</span></div>
+    <div class="card"><b>내행성·외행성</b><span>지구 궤도 안쪽과 바깥쪽의 행성</span></div>
+    <div class="card"><b>금성의 위상</b><span>모양과 크기가 함께 바뀌는 금성</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~15번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 이각을 정하고, 내행성과 외행성이 보이는 시각을 견주고, 금성의 모양으로 끝냅니다.</p></aside>
+</section>
+
+<!-- 4 이각 -->
+<section class="slide" id="s-elong" data-title="이각과 합·구·충" data-part="① 이각">
+  <p class="kicker">① 이각 · 지구에서 재는 각</p>
+  <h2>행성이 태양에서 몇 도 떨어져 보이는가</h2>
+  <svg class="graph" viewBox="0 0 1400 340" width="1400" height="340" aria-label="지구에서 태양으로 그은 선과 행성으로 그은 선 사이의 각이 이각이다. 이각 0°는 합, 90°는 구, 180°는 충">
+    <defs>
+      <radialGradient id="el-sun"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+    </defs>
+    <line x1="540" y1="240" x2="1300" y2="240" stroke="#adb5bd" stroke-width="3" stroke-dasharray="10 8"/>
+    <circle cx="940" cy="240" r="40" fill="url(#el-sun)"/><text x="940" y="310" font-size="24" font-weight="900" fill="#a07800" text-anchor="middle">태양</text>
+    <circle cx="540" cy="240" r="16" fill="#1462d8"/><text x="540" y="290" font-size="24" font-weight="900" fill="#1462d8" text-anchor="middle">지구</text>
+    <g data-step="1">
+      <line x1="540" y1="240" x2="760" y2="55" stroke="#e8590c" stroke-width="4"/>
+      <circle cx="760" cy="55" r="13" fill="#e8590c"/><text x="782" y="50" font-size="22" font-weight="800" fill="#e8590c">행성</text>
+      <path d="M640 240 A100 100 0 0 0 617 176" fill="none" stroke="#d9302c" stroke-width="5"/>
+      <text x="660" y="200" font-size="24" font-weight="900" fill="#d9302c">이각</text>
+    </g>
+    <g data-step="2">
+      <circle cx="1220" cy="240" r="13" fill="#868e96"/><text x="1220" y="210" font-size="22" font-weight="900" fill="#495057" text-anchor="middle">합 (0°)</text>
+      <line x1="540" y1="240" x2="540" y2="60" stroke="#868e96" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="540" cy="50" r="13" fill="#868e96"/><text x="520" y="56" font-size="22" font-weight="900" fill="#495057" text-anchor="end">구 (90°)</text>
+    </g>
+    <g data-step="3">
+      <line x1="200" y1="240" x2="540" y2="240" stroke="#868e96" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="190" cy="240" r="13" fill="#868e96"/><text x="190" y="210" font-size="22" font-weight="900" fill="#495057" text-anchor="middle">충 (180°)</text>
+      <text x="190" y="290" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">지구를 사이에 두고 반대쪽</text>
+    </g>
+    <text x="1395" y="334" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 거리와 크기는 비율이 아닌 모식도</text>
+  </svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="1">지구에서 볼 때 행성이 태양에서 떨어져 보이는 각거리: <b class="blank" data-n="1" data-step="1">이각</b></p>
+    <p data-step="2">이각 0°는 <b class="blank" data-n="2" data-step="2">합</b>, 90°는 구</p>
+    <p data-step="3">이각 180°는 <b class="blank" data-n="3" data-step="3">충</b> → 이각이 클수록 오래 관측할 수 있다</p>
+  </div>
+  <aside class="script">
+    <p>행성이 언제 보이는지를 정하는 값은 하나입니다. 지구에서 태양과 행성을 동시에 바라본다고 생각해 보세요.</p>
+    <p data-at="1">태양으로 그은 선과 행성으로 그은 선 사이의 각, 빈칸 1번, 이각입니다. 하늘에서 재는 각거리예요.</p>
+    <p data-at="2">이각이 0°이면 행성이 태양과 같은 방향, 빈칸 2번, 합입니다. 90°는 구라고 합니다.</p>
+    <p data-at="3">180°, 지구를 사이에 두고 태양 반대쪽이면 빈칸 3번, 충입니다. 이각이 클수록 태양이 없는 밤하늘에 오래 머뭅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 최대 이각 -->
+<section class="slide soft" id="s-max" data-title="내행성의 최대 이각" data-part="① 이각">
+  <p class="kicker">① 이각 · 안쪽 궤도에는 한계가 있다</p>
+  <h2>시선이 궤도에 접할 때 이각이 가장 크다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="maxSvg" viewBox="0 0 860 470" width="860" height="470" aria-label="태양 둘레의 금성 궤도와 지구. 지구에서 금성 궤도에 그은 접선과 태양 방향 사이의 각이 최대 이각이다"></svg>
+    <div class="tight">
+      <p data-step="2">지구에서 그은 시선이 내행성 궤도에 접할 때: <b class="blank" data-n="4" data-step="2">최대 이각</b></p>
+      <p class="formula" data-step="2" style="font-size:30px">sin(최대 이각) = 궤도 반지름 <span class="small">(AU)</span></p>
+      <p data-step="3">금성 0.72 AU → 약 <b class="blank" data-n="5" data-step="3">46</b>°</p>
+      <p data-step="3">수성 0.39 AU → 약 23° <span class="small">(실제 18~28°)</span></p>
+      <p data-step="4" class="mt">외행성은 이각이 0°~180° → 최대 이각이 없다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>내행성은 지구 궤도 안쪽을 돕니다. 그래서 지구에서 보면 태양에서 멀리 떨어질 수가 없어요.</p>
+    <p data-at="1">태양, 금성 궤도, 지구를 위에서 내려다본 그림입니다.</p>
+    <p data-at="2">지구에서 금성 궤도에 시선을 그어 보면, 시선이 궤도에 딱 접할 때 태양과의 각이 가장 큽니다. 빈칸 4번, 최대 이각이에요. 접점에서 직각이 생기니 sin(최대 이각)은 궤도 반지름을 AU로 나타낸 값과 같습니다.</p>
+    <p data-at="3">금성은 0.72 AU이니 빈칸 5번, 약 46°. 수성은 0.39 AU로 약 23°인데, 궤도가 많이 찌그러져 있어 실제로는 18°에서 28° 사이를 오갑니다. 교과서에는 금성 약 48°처럼 실제 궤도로 잰 값이 실리기도 합니다.</p>
+    <p data-at="4">반지름을 1 AU보다 크게 하면 접선을 그을 수 없죠. 외행성은 이각이 180°까지 커집니다.</p>
+  </aside>
+</section>
+
+<!-- 6 언제 어디서 -->
+<section class="slide" id="s-when" data-title="동방 이각과 서방 이각" data-part="② 보이는 시각">
+  <p class="kicker">② 보이는 시각 · 태양의 동쪽인가 서쪽인가</p>
+  <h2>내행성은 초저녁 서쪽 또는 새벽 동쪽에만 보인다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="왼쪽: 해 진 직후 서쪽 하늘, 태양보다 동쪽에 있는 금성이 지평선 위에 남아 있다. 오른쪽: 해 뜨기 직전 동쪽 하늘, 태양보다 서쪽에 있는 금성이 먼저 떠 있다">
+    <defs>
+      <linearGradient id="wh-ev" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1b2550"/><stop offset=".75" stop-color="#7a5c8a"/><stop offset="1" stop-color="#f4a261"/></linearGradient>
+      <linearGradient id="wh-mo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1b2550"/><stop offset=".75" stop-color="#5c7bb0"/><stop offset="1" stop-color="#ffd8a8"/></linearGradient>
+      <radialGradient id="wh-sn"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+      <clipPath id="wh-c1"><rect x="20" y="10" width="660" height="250" rx="16"/></clipPath>
+      <clipPath id="wh-c2"><rect x="720" y="10" width="660" height="250" rx="16"/></clipPath>
+    </defs>
+    <g data-step="1">
+      <rect x="20" y="10" width="660" height="250" rx="16" fill="url(#wh-ev)"/>
+      <circle cx="420" cy="275" r="34" fill="url(#wh-sn)" clip-path="url(#wh-c1)"/>
+      <circle cx="300" cy="110" r="11" fill="#fffbe6"/><text x="300" y="86" font-size="23" font-weight="900" fill="#fffbe6" text-anchor="middle">금성</text>
+      <line x1="420" y1="260" x2="300" y2="110" stroke="#fffbe6" stroke-width="2" stroke-dasharray="7 6"/>
+      <text x="40" y="44" font-size="23" font-weight="900" fill="#fff">해 진 직후 · 서쪽 하늘</text>
+      <rect x="20" y="258" width="660" height="10" fill="#1a1d2b"/>
+      <text x="350" y="300" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">태양의 동쪽 → 태양보다 늦게 진다</text>
+    </g>
+    <g data-step="2">
+      <rect x="720" y="10" width="660" height="250" rx="16" fill="url(#wh-mo)"/>
+      <circle cx="980" cy="275" r="34" fill="url(#wh-sn)" clip-path="url(#wh-c2)"/>
+      <circle cx="1100" cy="110" r="11" fill="#fffbe6"/><text x="1100" y="86" font-size="23" font-weight="900" fill="#fffbe6" text-anchor="middle">금성</text>
+      <line x1="980" y1="260" x2="1100" y2="110" stroke="#fffbe6" stroke-width="2" stroke-dasharray="7 6"/>
+      <text x="1360" y="44" font-size="23" font-weight="900" fill="#fff" text-anchor="end">해 뜨기 직전 · 동쪽 하늘</text>
+      <rect x="720" y="258" width="660" height="10" fill="#1a1d2b"/>
+      <text x="1050" y="300" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">태양의 서쪽 → 태양보다 먼저 뜬다</text>
+    </g>
+    <text x="1395" y="326" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 금성의 높이와 크기는 과장</text>
+  </svg>
+  <div class="cols tight" style="margin-top:6px;gap:24px">
+    <p data-step="1"><b class="blank" data-n="6" data-step="1">동방</b> 이각 → 초저녁 서쪽 하늘 (개밥바라기)</p>
+    <p data-step="2"><b class="blank" data-n="7" data-step="2">서방</b> 이각 → 새벽 동쪽 하늘 (샛별)</p>
+  </div>
+  <p class="center" data-step="3">지구는 1시간에 약 15° 자전 → 최대 이각의 금성은 해가 진 뒤 약 <b class="blank" data-n="8" data-step="3">3</b>시간까지</p>
+  <aside class="script">
+    <p>이각에는 방향이 있습니다. 행성이 태양의 동쪽에 있느냐, 서쪽에 있느냐예요.</p>
+    <p data-at="1">태양의 동쪽, 빈칸 6번, 동방 이각이면 행성이 태양보다 늦게 집니다. 해가 진 뒤 서쪽 하늘에 남아 있죠. 개밥바라기가 이것입니다.</p>
+    <p data-at="2">태양의 서쪽, 빈칸 7번, 서방 이각이면 태양보다 먼저 뜹니다. 새벽 동쪽 하늘의 샛별이에요. 둘은 같은 금성이었습니다.</p>
+    <p data-at="3">하늘은 1시간에 약 15°씩 돕니다. 46°라면 해가 진 뒤 약 세 시간, 빈칸 8번, 3시간이면 금성도 집니다. 자정까지 남아 있을 수가 없어요. 수성은 1~2시간이라 더 보기 어렵습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 외행성 -->
+<section class="slide soft" id="s-outer" data-title="외행성은 한밤중에도" data-part="② 보이는 시각">
+  <p class="kicker">② 보이는 시각 · 바깥 궤도의 행성</p>
+  <h2>외행성은 충 부근에서 밤새 보인다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 600 450" width="600" height="450" aria-label="태양, 지구 궤도, 외행성 궤도를 위에서 본 그림. 지구 바깥쪽 같은 방향이 충, 태양 너머가 합, 지구에서 보아 태양과 직각인 두 자리가 동구와 서구">
+      <defs><radialGradient id="ou-sun"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f59f00"/></radialGradient></defs>
+      <rect x="0" y="0" width="600" height="450" rx="20" fill="#fff"/>
+      <circle cx="300" cy="230" r="110" fill="none" stroke="#1462d8" stroke-width="3"/>
+      <circle cx="300" cy="230" r="190" fill="none" stroke="#e8590c" stroke-width="3"/>
+      <circle cx="300" cy="230" r="26" fill="url(#ou-sun)"/>
+      <circle cx="300" cy="120" r="13" fill="#1462d8"/><text x="284" y="158" font-size="21" font-weight="900" fill="#1462d8" text-anchor="end">지구</text>
+      <g data-step="1">
+        <circle cx="300" cy="40" r="13" fill="#e8590c"/><text x="326" y="34" font-size="22" font-weight="900" fill="#d9302c">충</text>
+        <line x1="300" y1="120" x2="300" y2="54" stroke="#868e96" stroke-width="2" stroke-dasharray="6 5"/>
+        <circle cx="300" cy="420" r="13" fill="#e8590c"/><text x="282" y="444" font-size="21" font-weight="900" fill="#495057" text-anchor="end">합 (태양 너머)</text>
+      </g>
+      <g data-step="2">
+        <line x1="145" y1="120" x2="455" y2="120" stroke="#868e96" stroke-width="2" stroke-dasharray="6 5"/>
+        <circle cx="455" cy="120" r="13" fill="#e8590c"/><text x="470" y="102" font-size="22" font-weight="900" fill="#495057">동구</text>
+        <circle cx="145" cy="120" r="13" fill="#e8590c"/><text x="130" y="102" font-size="22" font-weight="900" fill="#495057" text-anchor="end">서구</text>
+      </g>
+      <text x="590" y="442" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 북쪽에서 내려다본 모식도</text>
+    </svg>
+    <div>
+      <p data-step="1">외행성의 이각은 0° ~ <b class="blank" data-n="9" data-step="1">180</b>°</p>
+      <table class="ledger sm" data-step="2">
+        <tr><th>자리</th><th>보이는 때와 곳</th></tr>
+        <tr><td>충</td><td>초저녁 동쪽에서 떠서 <b class="blank" data-n="10" data-step="2">자정</b>에 남중, 새벽 서쪽으로 → 밤새, 가장 크고 밝다</td></tr>
+        <tr><td>동구</td><td>초저녁 남쪽 하늘 → 자정 무렵 진다</td></tr>
+        <tr><td>서구</td><td>자정 무렵 떠서 새벽 남쪽 하늘</td></tr>
+        <tr><td>합</td><td>태양과 함께 뜨고 져서 보기 어렵다</td></tr>
+      </table>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이번에는 화성 모둠의 차례입니다. 외행성은 지구 궤도 바깥을 돕니다.</p>
+    <p data-at="1">바깥 궤도라 지구에서 그은 시선이 궤도에 접할 수 없습니다. 이각이 0°부터 빈칸 9번, 180°까지 모두 나와요. 지구 바깥 같은 방향이 충, 태양 너머가 합입니다.</p>
+    <p data-at="2">충일 때는 해가 질 때 떠서 빈칸 10번, 자정에 남중하고 해가 뜰 때 집니다. 밤새 보이고 지구와 가까워 가장 크고 밝아요. 화성 모둠이 자정에 찍을 수 있었던 까닭입니다. 동구는 초저녁, 서구는 새벽에 남쪽 하늘에서 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 금성의 위상 -->
+<section class="slide" id="s-phase" data-title="금성의 위상" data-part="③ 금성의 모양">
+  <p class="kicker">③ 금성의 모양 · 모양과 크기가 함께 바뀐다</p>
+  <h2>가까울 때 크고 가늘게, 멀 때 작고 둥글게</h2>
+  <svg class="graph" id="phSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="태양 둘레를 도는 금성의 네 자리와 지구에서 본 모양. 외합 부근은 작고 둥글게, 최대 이각은 반달 모양, 내합 부근은 크고 가는 초승달 모양"></svg>
+  <div class="cols tight" style="margin-top:4px;gap:24px">
+    <p data-step="1"><b class="blank" data-n="11" data-step="1">내합</b> 부근: 초승달·그믐달 모양, 크게 보인다</p>
+    <p data-step="2"><b class="blank" data-n="12" data-step="2">외합</b> 부근: 보름달 모양, 작게 보인다</p>
+  </div>
+  <p class="center" data-step="3">모양이 차고 기우는 금성의 <b class="blank" data-n="13" data-step="3">위상</b> 변화 · 크기도 함께 바뀐다</p>
+  <aside class="script">
+    <p>금성은 스스로 빛나지 않고 태양 빛을 반사합니다. 늘 태양 쪽 반이 밝아요. 문제는 지구에서 그 밝은 반이 얼마나 보이느냐입니다.</p>
+    <p data-at="1">금성이 태양과 지구 사이, 빈칸 11번, 내합 부근에 오면 밝은 면이 대부분 반대쪽을 향합니다. 가는 초승달이나 그믐달 모양이고, 지구와 가까워 크게 보여요.</p>
+    <p data-at="2">태양 너머, 빈칸 12번, 외합 부근에서는 밝은 면이 거의 다 보여 보름달 모양입니다. 대신 멀어서 작게 보입니다. 최대 이각 자리는 반달 모양이에요.</p>
+    <p data-at="3">이렇게 모양이 차고 기우는 것이 빈칸 13번, 금성의 위상 변화입니다. 모양과 크기가 함께 바뀐다는 점을 꼭 기억하세요.</p>
+  </aside>
+</section>
+
+<!-- 9 갈릴레이 -->
+<section class="slide soft" id="s-gal" data-title="갈릴레이의 금성" data-part="③ 금성의 모양">
+  <p class="kicker">③ 금성의 모양 · 1610년, 망원경 속의 금성</p>
+  <h2>보름에 가까운 금성은 지구 중심설로 설명할 수 없다</h2>
+  <svg id="galSvg" class="graph" viewBox="0 0 1400 380" width="1400" height="380" aria-label="왼쪽: 지구 중심 모형에서 금성은 늘 지구와 태양 사이에 있어 초승달 모양만 보인다. 오른쪽: 태양 중심 모형에서 금성은 태양 뒤편까지 돌아 보름달 모양부터 초승달 모양까지 보인다"></svg>
+  <div class="cols tight" style="margin-top:6px;gap:24px">
+    <p data-step="1"><b class="blank" data-n="14" data-step="1">갈릴레이</b>: 망원경으로 차고 기우는 금성 관측</p>
+    <p data-step="3">보름에 가까운 금성 → <b class="blank" data-n="15" data-step="3">태양</b>을 중심으로 돈다</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간, 역행만으로는 두 우주관을 가를 수 없었죠. 승부는 여기서 납니다.</p>
+    <p data-at="1">1610년, 빈칸 14번, 갈릴레이가 망원경을 금성에 돌렸습니다. 금성이 달처럼 차고 기울었고, 크기도 함께 바뀌었어요.</p>
+    <p data-at="2">지구 중심 모형에서 금성은 늘 지구와 태양 사이에 있어야 했습니다. 그러면 밝은 면은 언제나 태양 쪽, 곧 우리 반대쪽을 향하죠. 단원 화면에서 밝은 비율이 35 %를 넘지 못했습니다. 영원히 초승달 모양이에요.</p>
+    <p data-at="3">그런데 실제 금성은 보름에 가까운 모양까지 보였고, 그때 가장 작았습니다. 금성이 태양 뒤편까지 돌아간다는 뜻이죠. 빈칸 15번, 금성은 태양을 중심으로 돕니다.</p>
+  </aside>
+</section>
+
+<!-- 10 사건 해결 -->
+<section class="slide" id="s-solve" data-title="관측 계획표" data-part="③ 금성의 모양">
+  <p class="kicker">사건 해결 · 관측 계획표를 세 줄로</p>
+  <h2>금성이 갈 수 있는 곳은 태양에서 46°까지다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">📐</div><b class="nm">한계</b><p>금성의 최대 이각 약 46°<br>해 진 뒤 약 3시간이 끝</p></div>
+    <div class="card" data-step="2"><div class="ic">🌅</div><b class="nm">개밥바라기 = 샛별</b><p>동방 이각은 초저녁 서쪽<br>서방 이각은 새벽 동쪽</p></div>
+    <div class="card" data-step="3"><div class="ic">🔴</div><b class="nm">화성 모둠</b><p>외행성은 이각 180°까지<br>충이면 자정에 남중</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">금성은 <span class="c-blue">밝기가 아니라 이각</span> 때문에 한밤중에 보이지 않는다</p>
+  <aside class="script">
+    <p>금성 모둠의 관측 계획표를 세 줄로 정리합니다.</p>
+    <p data-at="1">금성은 태양에서 약 46°까지만 갈 수 있습니다. 해가 진 뒤 세 시간쯤이면 집니다.</p>
+    <p data-at="2">동방 이각이면 초저녁 서쪽, 서방 이각이면 새벽 동쪽. 개밥바라기와 샛별은 같은 금성이었어요.</p>
+    <p data-at="3">외행성은 충 부근에서 자정에 남중합니다.</p>
+    <p data-at="4">첫 추리의 답은 ㉢이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 서방 최대 이각의 금성" data-part="③ 금성의 모양">
+  <p class="kicker">확인</p>
+  <h2>서방 최대 이각에 있는 금성은 언제, 어디서?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 초저녁 서쪽 하늘, 반달 모양</div>
+    <div class="opt right" data-step="1">② 새벽 동쪽 하늘, 반달 모양</div>
+    <div class="opt wrong" data-step="1">③ 자정 남쪽 하늘, 보름달 모양</div>
+    <div class="opt wrong" data-step="1">④ 밤새 볼 수 있다, 초승달 모양</div>
+  </div>
+  <p class="why mt" data-step="2">서방 이각의 내행성은 태양보다 먼저 떠서 새벽 동쪽 하늘에 보입니다. 최대 이각 자리에서는 밝은 면의 절반이 보여 반달 모양입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①은 동방과 서방을 바꾼 것이고, ③과 ④는 외행성의 충에 해당하는 말입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>이각 하나로 보이는 때가 정해진다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>이각</b>: 지구에서 본 행성과 태양 사이의 각 · 0° 합, 90° 구, 180° 충</li>
+    <li data-k="2" data-step="2">내행성은 <b>최대 이각</b>까지만(금성 약 46°) → 초저녁(동방) 서쪽, 새벽(서방) 동쪽에만 보인다</li>
+    <li data-k="3" data-step="3">외행성은 이각 0°~180° → <b>충</b>이면 자정에 남중해 밤새 보인다</li>
+    <li data-k="4" data-step="4">금성의 <b>위상</b>: 내합 부근 크고 가늘게, 외합 부근 작고 둥글게 → 태양 중심설의 증거</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 궤도 반지름이 수성 0.39 AU, 금성 0.72 AU이다. 최대 이각이 더 큰 행성은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 수성</div>
+        <div class="opt right" data-step="1">㉡ 금성</div>
+        <div class="opt wrong" data-step="1">㉢ 둘이 같다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 목성이 충에 있는 날, 목성이 남중하는 때는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 정오 무렵</div>
+        <div class="opt wrong" data-step="2">㉡ 해 질 무렵</div>
+        <div class="opt right" data-step="2">㉢ 자정 무렵</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 궤도가 클수록 시선이 접하는 각이 커집니다. sin(최대 이각)이 궤도 반지름과 같으니까요.</p>
+    <p data-at="2">2번은 ㉢. 충이면 태양 반대쪽에 있으니 태양이 가장 낮은 자정에 남중합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「해 지고 나서 한 시간」</h2>
+  <div class="cols">
+    <div class="card"><h3>관측 계획표를 채워 보세요</h3><p>궤도 반지름으로 최대 이각 읽기, 동방·서방 최대 이각의 날 찾기, 두 모형의 금성 모양 견주기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 일식과 월식</h3><p>삭은 한 달에 한 번 옵니다. 그런데 일식은 지구 전체로 보아도 한 해에 두세 번뿐입니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var D2R = Math.PI / 180;
+    /* 금성 모양 그리기: lit = 'full' | 'half' | 'cres', side = 1(오른쪽이 밝다) | -1 */
+    function phase(cx, cy, r, lit, side) {
+      var s = "<circle cx='" + cx + "' cy='" + cy + "' r='" + r + "' fill='#343a40' stroke='#868e96' stroke-width='1.5'/>";
+      var sw = side > 0 ? 1 : 0, sw2 = side > 0 ? 0 : 1;
+      if (lit === "full") s += "<circle cx='" + cx + "' cy='" + cy + "' r='" + r + "' fill='#ffe066'/>";
+      else if (lit === "half") s += "<path d='M" + cx + " " + (cy - r) + " A" + r + " " + r + " 0 0 " + sw + " " + cx + " " + (cy + r) + " Z' fill='#ffe066'/>";
+      else s += "<path d='M" + cx + " " + (cy - r) + " A" + r + " " + r + " 0 0 " + sw + " " + cx + " " + (cy + r) + " A" + (r * 0.68).toFixed(1) + " " + r + " 0 0 " + sw2 + " " + cx + " " + (cy - r) + " Z' fill='#ffe066'/>";
+      return s;
+    }
+
+    /* 장면 5: 최대 이각 (금성 0.72 AU, 수성 0.39 AU) */
+    var SX = 300, SY = 235, RE = 280, m = "";
+    var rv = 0.72 * RE, rm = 0.39 * RE, ex = SX + RE, ey = SY;
+    var th = Math.acos(0.72), tx = SX + rv * Math.cos(th), ty = SY - rv * Math.sin(th);
+    m += "<defs><radialGradient id='mx-sun'><stop offset='0' stop-color='#fff3bf'/><stop offset='1' stop-color='#f59f00'/></radialGradient></defs>";
+    m += "<rect x='0' y='0' width='860' height='470' rx='20' fill='#fff'/>";
+    m += "<g data-step='1'><circle cx='" + SX + "' cy='" + SY + "' r='" + rv.toFixed(1) + "' fill='none' stroke='#e0a800' stroke-width='3'/>" +
+      "<circle cx='" + SX + "' cy='" + SY + "' r='" + rm.toFixed(1) + "' fill='none' stroke='#adb5bd' stroke-width='3' stroke-dasharray='8 6'/>" +
+      "<circle cx='" + SX + "' cy='" + SY + "' r='26' fill='url(#mx-sun)'/>" +
+      "<circle cx='" + ex + "' cy='" + ey + "' r='14' fill='#1462d8'/><text x='" + ex + "' y='" + (ey + 44) + "' font-size='22' font-weight='900' fill='#1462d8' text-anchor='middle'>지구</text>" +
+      "<line x1='" + ex + "' y1='" + ey + "' x2='" + SX + "' y2='" + SY + "' stroke='#868e96' stroke-width='2' stroke-dasharray='8 6'/>" +
+      "<text x='30' y='458' font-size='21' font-weight='800' fill='#a07800'>금성 궤도 (0.72 AU)</text>" +
+      "<text x='" + (SX - rm - 8).toFixed(1) + "' y='" + (SY + 7) + "' font-size='19' font-weight='800' fill='#868e96' text-anchor='end'>수성</text></g>";
+    var ux = (tx - ex), uy = (ty - ey), L = Math.sqrt(ux * ux + uy * uy);
+    var fx = ex + ux / L * (L + 120), fy = ey + uy / L * (L + 120);
+    var e2 = Math.atan2(-(ty - ey), tx - ex);
+    var a1x = ex - 90, a1y = ey, a2x = ex + 90 * Math.cos(e2), a2y = ey - 90 * Math.sin(e2);
+    /* 접점의 직각 표시 */
+    var vx = (SX - tx), vy = (SY - ty), vl = Math.sqrt(vx * vx + vy * vy), k = 18;
+    var p1 = [tx + vx / vl * k, ty + vy / vl * k], p2 = [tx + (ex - tx) / L * k, ty + (ey - ty) / L * k], p3 = [p1[0] + p2[0] - tx, p1[1] + p2[1] - ty];
+    m += "<g data-step='2'><line x1='" + ex + "' y1='" + ey + "' x2='" + fx.toFixed(1) + "' y2='" + fy.toFixed(1) + "' stroke='#e8590c' stroke-width='4'/>" +
+      "<line x1='" + SX + "' y1='" + SY + "' x2='" + tx.toFixed(1) + "' y2='" + ty.toFixed(1) + "' stroke='#e0a800' stroke-width='2'/>" +
+      "<path d='M" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " L" + p3[0].toFixed(1) + " " + p3[1].toFixed(1) + " L" + p2[0].toFixed(1) + " " + p2[1].toFixed(1) + "' fill='none' stroke='#161b28' stroke-width='3'/>" +
+      "<circle cx='" + tx.toFixed(1) + "' cy='" + ty.toFixed(1) + "' r='12' fill='#e0a800'/><text x='" + (tx + 20).toFixed(1) + "' y='" + (ty - 12).toFixed(1) + "' font-size='22' font-weight='900' fill='#a07800'>금성</text>" +
+      "<path d='M" + a1x + " " + a1y + " A90 90 0 0 1 " + a2x.toFixed(1) + " " + a2y.toFixed(1) + "' fill='none' stroke='#d9302c' stroke-width='5'/>" +
+      "<text x='" + (ex + 10) + "' y='" + (ey - 84) + "' font-size='24' font-weight='900' fill='#d9302c'>최대 이각</text></g>";
+    m += "<text x='850' y='462' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 궤도를 원으로 어림한 모식도</text>";
+    document.getElementById("maxSvg").innerHTML = m;
+
+    /* 장면 8: 금성의 네 자리(위에서 내려다봄, 지구는 아래) — 화면 위 = 북쪽에서 본 공전 방향(시계 반대) 기준, 태양의 동쪽 = 화면 왼쪽 */
+    var CX = 430, CY = 175, RV = 135, EY = CY + RV / 0.72, p = "";
+    var t = Math.acos(0.72);
+    var pos = {
+      ext: [CX, CY - RV], inf: [CX, CY + RV],
+      east: [CX - RV * Math.sin(t), CY + RV * Math.cos(t)], west: [CX + RV * Math.sin(t), CY + RV * Math.cos(t)]
+    };
+    p += "<defs><radialGradient id='ph-sun'><stop offset='0' stop-color='#fff3bf'/><stop offset='1' stop-color='#f59f00'/></radialGradient></defs>";
+    p += "<rect x='10' y='0' width='840' height='400' rx='20' fill='#f4f6fa'/>";
+    p += "<circle cx='" + CX + "' cy='" + CY + "' r='" + RV + "' fill='none' stroke='#e0a800' stroke-width='3'/>";
+    p += "<circle cx='" + CX + "' cy='" + CY + "' r='26' fill='url(#ph-sun)'/>";
+    p += "<circle cx='" + CX + "' cy='" + EY.toFixed(1) + "' r='14' fill='#1462d8'/><text x='" + (CX + 24) + "' y='" + (EY + 8).toFixed(1) + "' font-size='22' font-weight='900' fill='#1462d8'>지구</text>";
+    /* 위에서 본 금성: 태양 쪽 반이 밝다 */
+    function topV(q, lab, ax, ay, anchor) {
+      var dx = CX - q[0], dy = CY - q[1], a = Math.atan2(dy, dx) / D2R;
+      return "<g transform='translate(" + q[0].toFixed(1) + "," + q[1].toFixed(1) + ") rotate(" + a.toFixed(1) + ")'><circle r='13' fill='#343a40'/><path d='M0 -13 A13 13 0 0 1 0 13 Z' fill='#ffe066'/></g>" +
+        "<text x='" + ax + "' y='" + ay + "' font-size='21' font-weight='900' fill='#161b28' text-anchor='" + anchor + "'>" + lab + "</text>";
+    }
+    p += "<g data-step='1'>" + topV(pos.inf, "내합", CX - 22, pos.inf[1] + 32, "end") + "</g>";
+    p += "<g data-step='2'>" + topV(pos.ext, "외합", CX + 24, pos.ext[1] - 14, "start") + "</g>";
+    p += "<g data-step='1'>" + topV(pos.east, "동방 최대 이각", pos.east[0] - 20, pos.east[1] + 6, "end") + topV(pos.west, "서방 최대 이각", pos.west[0] + 20, pos.west[1] + 6, "start") + "</g>";
+    /* 지구에서 본 모양 */
+    p += "<rect x='880' y='0' width='510' height='400' rx='20' fill='#0b1a3a'/>";
+    p += "<text x='1135' y='40' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>지구에서 본 금성 (초저녁 쪽)</text>";
+    p += "<g data-step='2'>" + phase(960, 200, 22, "full", 1) + "<text x='960' y='300' font-size='20' font-weight='800' fill='#fff' text-anchor='middle'>외합 부근</text><text x='960' y='326' font-size='18' fill='#c9d1df' text-anchor='middle'>작고 둥글다</text></g>";
+    p += "<g data-step='1'>" + phase(1110, 200, 40, "half", 1) + "<text x='1110' y='300' font-size='20' font-weight='800' fill='#fff' text-anchor='middle'>최대 이각</text><text x='1110' y='326' font-size='18' fill='#c9d1df' text-anchor='middle'>반달 모양</text>";
+    p += phase(1290, 200, 70, "cres", 1) + "<text x='1290' y='300' font-size='20' font-weight='800' fill='#fff' text-anchor='middle'>내합 부근</text><text x='1290' y='326' font-size='18' fill='#c9d1df' text-anchor='middle'>크고 가늘다</text></g>";
+    p += "<text x='1380' y='390' font-size='17' fill='#9aa4b5' text-anchor='end'>⚠ 크기 차이는 실제(약 6배)보다 줄여 그림</text>";
+    document.getElementById("phSvg").innerHTML = p;
+
+    /* 장면 9: 두 모형의 금성 */
+    var g = "<defs><radialGradient id='gl-sun'><stop offset='0' stop-color='#fff3bf'/><stop offset='1' stop-color='#f59f00'/></radialGradient></defs>";
+    g += "<g data-step='2'><rect x='10' y='0' width='670' height='370' rx='20' fill='#fff'/>" +
+      "<text x='515' y='38' font-size='24' font-weight='900' fill='#161b28' text-anchor='middle'>지구 중심 모형</text>" +
+      "<circle cx='200' cy='300' r='16' fill='#1462d8'/><text x='200' y='344' font-size='21' font-weight='900' fill='#1462d8' text-anchor='middle'>지구</text>" +
+      "<circle cx='200' cy='80' r='28' fill='url(#gl-sun)'/><text x='240' y='88' font-size='21' font-weight='900' fill='#a07800'>태양</text>" +
+      "<line x1='200' y1='284' x2='200' y2='108' stroke='#868e96' stroke-width='2' stroke-dasharray='7 6'/>" +
+      "<circle cx='200' cy='190' r='55' fill='none' stroke='#e0a800' stroke-width='3'/><text x='262' y='196' font-size='19' font-weight='800' fill='#a07800'>주전원</text>" +
+      phase(470, 140, 26, "cres", 1) + phase(560, 140, 26, "cres", -1) +
+      "<text x='515' y='212' font-size='21' font-weight='900' fill='#d9302c' text-anchor='middle'>늘 지구와 태양 사이</text>" +
+      "<text x='515' y='242' font-size='21' font-weight='900' fill='#d9302c' text-anchor='middle'>→ 초승달 모양뿐</text>" +
+      "<text x='515' y='272' font-size='19' fill='#5f6b80' text-anchor='middle'>(밝은 비율 35 % 이하)</text></g>";
+    var hx = 900, hy = 170, hr = 110;
+    g += "<g data-step='3'><rect x='720' y='0' width='670' height='370' rx='20' fill='#e7f0ff'/>" +
+      "<text x='1225' y='38' font-size='24' font-weight='900' fill='#161b28' text-anchor='middle'>태양 중심 모형</text>" +
+      "<circle cx='" + hx + "' cy='" + hy + "' r='" + hr + "' fill='none' stroke='#e0a800' stroke-width='3'/>" +
+      "<circle cx='" + hx + "' cy='" + hy + "' r='24' fill='url(#gl-sun)'/>" +
+      "<circle cx='" + hx + "' cy='335' r='14' fill='#1462d8'/><text x='" + (hx + 24) + "' y='342' font-size='21' font-weight='900' fill='#1462d8'>지구</text>" +
+      "<circle cx='" + hx + "' cy='" + (hy - hr) + "' r='11' fill='#e0a800'/><text x='" + (hx + 18) + "' y='" + (hy - hr - 8) + "' font-size='19' font-weight='800' fill='#a07800'>태양 뒤편</text>" +
+      phase(1150, 110, 16, "full", 1) + phase(1215, 110, 24, "half", 1) + phase(1300, 110, 36, "cres", 1) +
+      "<text x='1225' y='212' font-size='21' font-weight='900' fill='#1462d8' text-anchor='middle'>태양 뒤편까지 돈다</text>" +
+      "<text x='1225' y='242' font-size='21' font-weight='900' fill='#1462d8' text-anchor='middle'>→ 보름달부터 초승달까지</text>" +
+      "<text x='1225' y='272' font-size='19' fill='#5f6b80' text-anchor='middle'>둥글수록 작다</text></g>";
+    g += "<text x='1395' y='378' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 크기와 거리는 비율이 아닌 모식도</text>";
+    document.getElementById("galSvg").innerHTML = g;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 케플러 법칙 (행성우주과학 Ⅰ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 230px; }
+  .three .ic { font-size: 52px; }
+  .three b.nm { display: block; font-size: 32px; margin: 6px 0; }
+  .three p { font-size: 26px; color: var(--mute); margin-bottom: 6px; }
+  table.ledger.ecc td, table.ledger.ecc th { text-align: center; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="태양이 한 초점에 놓인 화성의 타원 궤도와, 원 궤도로 계산한 자리와 실제 자리 사이의 작은 어긋남">
+      <defs><radialGradient id="cv4-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f08c00"/></radialGradient></defs>
+      <g fill="#dee2e6"><circle cx="220" cy="60" r="2"/><circle cx="1400" cy="80" r="2"/><circle cx="1300" cy="440" r="1.6"/><circle cx="300" cy="430" r="1.6"/><circle cx="760" cy="30" r="1.4"/></g>
+      <circle cx="800" cy="270" r="230" fill="none" stroke="#7b8598" stroke-width="3" stroke-dasharray="12 10"/>
+      <ellipse cx="800" cy="270" rx="300" ry="215" fill="none" stroke="#74c0fc" stroke-width="5"/>
+      <circle cx="1009" cy="270" r="30" fill="url(#cv4-sun)"/>
+      <circle cx="591" cy="270" r="6" fill="#7b8598"/>
+      <circle cx="560" cy="145" r="16" fill="#e8590c"/>
+      <circle cx="603" cy="138" r="9" fill="none" stroke="#ff8787" stroke-width="3"/>
+      <text x="520" y="110" fill="#ffc9a8" font-size="26" font-weight="900" text-anchor="middle">8′</text>
+      <text x="1009" y="330" fill="#ffe066" font-size="24" font-weight="900" text-anchor="middle">태양 · 한 초점</text>
+      <text x="1290" y="160" fill="#a5d8ff" font-size="24" font-weight="900">타원 궤도</text>
+      <text x="1290" y="400" fill="#9aa4b5" font-size="24" font-weight="900">원 궤도(점선)</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="18" text-anchor="end">⚠ 타원은 크게 찌그러뜨림 · 실제 화성 이심률 0.093</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅰ-2 우주 탐사와 행성계 · 01</p>
+    <h1>케플러 법칙</h1>
+    <p class="sub" data-step="1">티코의 노트에 끝내 남은 8분(각)의 어긋남</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 행성이 어떤 모양의 길을, 어떤 빠르기로, 얼마 만에 도는지 세 법칙으로 정리하고, 그 뒤에 숨은 힘을 찾습니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">1601년 케플러가 물려받은 화성 관측 노트에서 출발합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="8분의 오차" data-part="도입">
+  <p class="kicker">도입 · 1601년, 티코 브라헤의 관측 노트</p>
+  <h2>원 궤도로 아무리 맞춰도 8분이 남는다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <table class="ledger">
+        <tr><td>티코의 관측 정밀도</td><td class="v">약 2분(각)</td></tr>
+        <tr><td>원 궤도 모형과 실제 위치의 차이</td><td class="v">최대 8분(각)</td></tr>
+        <tr><td>태양–화성 거리</td><td class="v">약 1.38 ~ 1.67 AU</td></tr>
+      </table>
+      <p class="small mt">1분(각) = 1/60도. 티코는 망원경 없이 거대한 사분의로 20년 넘게 행성의 위치를 기록했습니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>무엇이 문제일까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 티코의 관측이 그만큼 틀렸다</div>
+        <div class="opt">㉡ 화성의 궤도가 원이 아니다</div>
+        <div class="opt">㉢ 화성은 태양이 아니라 지구를 돈다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>케플러가 태양을 중심에 둔 원 궤도로 화성의 자리를 계산하니 거의 맞았습니다. 거의요. 하늘에서 8분이 끝내 남았습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다. 대신 표의 세 숫자를 다시 한번 읽어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>타원 궤도 법칙</b><span>제1법칙, 궤도의 모양</span></div>
+    <div class="card"><b>이심률</b><span>타원이 납작한 정도, 0이면 원</span></div>
+    <div class="card"><b>면적 속도 일정 법칙</b><span>제2법칙, 공전 빠르기</span></div>
+    <div class="card"><b>조화 법칙</b><span>제3법칙, 주기와 궤도 크기</span></div>
+    <div class="card"><b>태양의 중력</b><span>세 법칙이 모든 천체에 성립하는 까닭</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 모양, 빠르기, 주기 순서로 세 법칙을 보고 마지막에 힘으로 묶습니다.</p></aside>
+</section>
+
+<!-- 4 8분을 믿은 까닭 -->
+<section class="slide" id="s-eight" data-title="8분을 버리지 않은 까닭" data-part="① 궤도의 모양">
+  <p class="kicker">① 궤도의 모양 · 증거를 다시 읽으면</p>
+  <h2>8분은 관측의 잘못이 아니라 모형의 잘못이다</h2>
+  <svg class="graph" viewBox="0 0 1400 350" width="1400" height="350" aria-label="왼쪽: 관측 오차 2분보다 어긋남 8분이 네 배 크다. 오른쪽: 태양을 중심에 둔 원으로는 화성까지의 거리가 1.38 AU와 1.67 AU로 달라지는 것을 설명할 수 없다">
+    <defs><radialGradient id="ei-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f08c00"/></radialGradient></defs>
+    <g data-step="1">
+      <text x="40" y="60" font-size="23" font-weight="900" fill="#161b28">관측 오차</text>
+      <rect x="220" y="36" width="80" height="34" rx="8" fill="#868e96"/><text x="312" y="62" font-size="22" font-weight="900" fill="#161b28">2분</text>
+      <text x="40" y="130" font-size="23" font-weight="900" fill="#161b28">어긋남</text>
+      <rect x="220" y="106" width="320" height="34" rx="8" fill="#d9302c"/><text x="552" y="132" font-size="22" font-weight="900" fill="#c92a2a">8분 (4배)</text>
+      <text x="40" y="196" font-size="20" font-weight="800" fill="#5f6b80">→ 관측을 탓할 수 없다</text>
+    </g>
+    <g data-step="2">
+      <circle cx="1040" cy="170" r="140" fill="none" stroke="#868e96" stroke-width="3" stroke-dasharray="10 8"/>
+      <circle cx="1040" cy="170" r="22" fill="url(#ei-sun)"/>
+      <circle cx="884" cy="170" r="12" fill="#e8590c"/><circle cx="1229" cy="170" r="12" fill="#e8590c"/>
+      <line x1="1018" y1="170" x2="896" y2="170" stroke="#1462d8" stroke-width="4"/><line x1="1062" y1="170" x2="1217" y2="170" stroke="#1462d8" stroke-width="4"/>
+      <text x="950" y="156" font-size="21" font-weight="900" fill="#1462d8" text-anchor="middle">1.38 AU</text>
+      <text x="1140" y="156" font-size="21" font-weight="900" fill="#1462d8" text-anchor="middle">1.67 AU</text>
+      <text x="1040" y="344" font-size="21" font-weight="900" fill="#161b28" text-anchor="middle">원이라면 어디서나 거리가 같아야 한다</text>
+    </g>
+    <text x="1395" y="24" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 거리 차이는 과장</text>
+  </svg>
+  <div class="lines mt">
+    <p data-step="1">티코의 관측은 2분까지 믿을 만하다 → 8분은 관측 탓이 아니다</p>
+    <p data-step="2">태양–화성 거리가 1.38 ~ 1.67 AU로 바뀐다 → 궤도는 원이 아니라 <b class="blank" data-n="1" data-step="2">타원</b></p>
+  </div>
+  <aside class="script">
+    <p>케플러가 8분을 못 본 척했다면 원 궤도 모형은 그대로 남았을 겁니다.</p>
+    <p data-at="1">티코의 관측은 2분까지 믿을 수 있었습니다. 8분은 그 네 배예요. 관측을 탓할 수 없습니다.</p>
+    <p data-at="2">게다가 화성까지의 거리를 여러 번 재 보니 때마다 달랐습니다. 태양이 원의 중심이라면 거리가 늘 같아야 하죠. 그래서 케플러는 궤도의 모양 자체를 의심했고, 빈칸 1번, 타원에 이르렀습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 제1법칙 -->
+<section class="slide soft" id="s-law1" data-title="제1법칙 · 타원 궤도 법칙" data-part="① 궤도의 모양">
+  <p class="kicker">① 궤도의 모양 · 케플러 제1법칙</p>
+  <h2>타원 궤도 법칙</h2>
+  <svg class="graph" viewBox="0 0 1400 370" width="1400" height="370" aria-label="태양이 한 초점에 있는 타원 궤도. 태양에 가장 가까운 근일점과 가장 먼 원일점, 긴반지름 a와 중심에서 초점까지 거리 c">
+    <defs>
+      <radialGradient id="l1-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f08c00"/></radialGradient>
+      <marker id="l1-k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+      <marker id="l1-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+    </defs>
+    <ellipse cx="640" cy="185" rx="320" ry="180" fill="#fff" stroke="#1c7ed6" stroke-width="5"/>
+    <line x1="320" y1="185" x2="960" y2="185" stroke="#adb5bd" stroke-width="2" stroke-dasharray="8 6"/>
+    <circle cx="640" cy="185" r="5" fill="#495057"/>
+    <g data-step="1">
+      <circle cx="905" cy="185" r="26" fill="url(#l1-sun)"/>
+      <text x="890" y="150" font-size="22" font-weight="900" fill="#c2410c" text-anchor="end">태양 · 초점</text>
+      <circle cx="375" cy="185" r="7" fill="none" stroke="#495057" stroke-width="3"/>
+      <text x="375" y="222" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">다른 초점(비어 있음)</text>
+    </g>
+    <g data-step="2">
+      <circle cx="960" cy="185" r="12" fill="#e8590c"/><text x="980" y="192" font-size="22" font-weight="900" fill="#161b28">근일점</text>
+      <circle cx="320" cy="185" r="12" fill="#e8590c"/><text x="300" y="192" font-size="22" font-weight="900" fill="#161b28" text-anchor="end">원일점</text>
+    </g>
+    <g data-step="3">
+      <line x1="646" y1="225" x2="954" y2="225" stroke="#161b28" stroke-width="3" marker-start="url(#l1-k)" marker-end="url(#l1-k)"/>
+      <text x="800" y="258" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">긴반지름 a</text>
+      <line x1="646" y1="210" x2="899" y2="210" stroke="#1462d8" stroke-width="3" marker-start="url(#l1-b)" marker-end="url(#l1-b)"/>
+      <text x="770" y="204" font-size="20" font-weight="900" fill="#1462d8" text-anchor="middle">c</text>
+    </g>
+    <text x="1395" y="364" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 실제 행성 궤도는 거의 원에 가깝다</text>
+  </svg>
+  <div class="lines">
+    <p data-step="1">행성은 태양을 한 <b class="blank" data-n="2" data-step="1">초점</b>으로 하는 타원 궤도를 돈다</p>
+    <p data-step="2">태양에 가장 가까운 점 <b class="blank" data-n="3" data-step="2">근일점</b>, 가장 먼 점 <b class="blank" data-n="4" data-step="2">원일점</b></p>
+    <p data-step="3">근일점과 원일점 사이 거리의 절반 = <b class="blank" data-n="5" data-step="3">긴반지름</b> a (화성 1.524 AU)</p>
+  </div>
+  <aside class="script">
+    <p>케플러 제1법칙, 타원 궤도 법칙입니다.</p>
+    <p data-at="1">태양은 궤도의 한가운데가 아니라 빈칸 2번, 초점 중 하나에 있습니다. 다른 초점에는 아무것도 없어요.</p>
+    <p data-at="2">태양에 가장 가까운 점이 빈칸 3번, 근일점, 가장 먼 점이 빈칸 4번, 원일점입니다.</p>
+    <p data-at="3">근일점과 원일점 사이 거리의 절반이 빈칸 5번, 긴반지름입니다. 화성은 1.38과 1.67의 평균, 약 1.524 AU예요. 그림은 보기 쉽게 크게 찌그러뜨렸습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 이심률 -->
+<section class="slide" id="s-ecc" data-title="이심률" data-part="① 궤도의 모양">
+  <p class="kicker">① 궤도의 모양 · 얼마나 납작한가</p>
+  <h2>타원이 납작한 정도를 수 하나로 나타낸다</h2>
+  <svg class="graph" viewBox="0 0 1400 262" width="1400" height="262" aria-label="이심률 0인 원, 0.5인 타원, 0.9인 납작한 타원. 이심률이 클수록 태양이 있는 초점이 중심에서 멀어진다">
+    <defs><radialGradient id="ec-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f08c00"/></radialGradient></defs>
+    <g data-step="1"><circle cx="230" cy="120" r="105" fill="none" stroke="#1c7ed6" stroke-width="4"/><circle cx="230" cy="120" r="12" fill="url(#ec-sun)"/><text x="230" y="256" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">e = 0 · 원</text></g>
+    <g data-step="2"><ellipse cx="700" cy="120" rx="120" ry="104" fill="none" stroke="#1c7ed6" stroke-width="4"/><circle cx="760" cy="120" r="12" fill="url(#ec-sun)"/><text x="700" y="256" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">e = 0.5</text></g>
+    <g data-step="2"><ellipse cx="1170" cy="120" rx="160" ry="70" fill="none" stroke="#1c7ed6" stroke-width="4"/><circle cx="1314" cy="120" r="12" fill="url(#ec-sun)"/><text x="1170" y="256" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">e = 0.9 · 납작</text></g>
+  </svg>
+  <p class="formula center" data-step="1"><b class="blank" data-n="6" data-step="1">이심률</b> e = c ÷ a &nbsp;(0이면 원, 1에 가까울수록 납작)</p>
+  <table class="ledger ecc" data-step="3">
+    <tr><th>수성</th><th>금성</th><th>지구</th><th>화성</th><th>목성</th><th>핼리 혜성</th></tr>
+    <tr><td>0.206</td><td>0.007</td><td>0.017</td><td><b class="blank" data-n="7" data-step="3">0.093</b></td><td>0.048</td><td>0.967</td></tr>
+  </table>
+  <p class="small center" data-step="3">화성: (1.67 − 1.38) ÷ (1.67 + 1.38) ≈ 0.09 · 행성은 대부분 원에 가깝고, 수성과 화성이 상대적으로 크다</p>
+  <aside class="script">
+    <p>타원이 얼마나 납작한지를 수 하나로 나타냅니다.</p>
+    <p data-at="1">빈칸 6번, 이심률. 중심에서 초점까지 거리 c를 긴반지름 a로 나눈 값입니다. 0이면 초점이 중심과 겹쳐 원이 됩니다.</p>
+    <p data-at="2">이심률이 커질수록 태양이 있는 초점이 중심에서 멀어지고 궤도가 납작해집니다. 1에 가까울수록 납작해요.</p>
+    <p data-at="3">화성은 빈칸 7번, 0.093입니다. 근일점·원일점 거리로 어림하면 0.09쯤 나오죠. 행성은 대부분 원에 가깝고, 그나마 큰 화성을 골라 분석했기에 케플러가 타원을 찾을 수 있었습니다. 핼리 혜성은 0.967로 아주 납작합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 제2법칙 -->
+<section class="slide soft" id="s-law2" data-title="제2법칙 · 면적 속도 일정 법칙" data-part="② 공전 빠르기">
+  <p class="kicker">② 공전 빠르기 · 케플러 제2법칙</p>
+  <h2>같은 시간 동안 쓸고 가는 넓이는 같다</h2>
+  <svg id="l2Svg" class="graph" viewBox="0 0 1400 380" width="1400" height="380" aria-label="태양과 행성을 잇는 선분이 같은 시간 동안 쓸고 간 넓이가 근일점 쪽과 원일점 쪽에서 같다. 근일점 쪽은 짧고 넓게, 원일점 쪽은 길고 좁게 쓸고 간다"></svg>
+  <div class="lines">
+    <p data-step="1">태양–행성 선분이 같은 시간에 쓸고 가는 넓이는 같다: <b class="blank" data-n="8" data-step="1">면적 속도 일정</b> 법칙</p>
+    <p data-step="2">그래서 행성은 근일점에서 가장 <b class="blank" data-n="9" data-step="2">빠르다</b>, 원일점에서 가장 느리다 (r₁v₁ = r₂v₂)</p>
+  </div>
+  <aside class="script">
+    <p>모양은 찾았습니다. 이제 빠르기입니다. 단원 화면에서 태양과 화성을 잇는 선분이 60일 동안 쓸고 간 부채꼴 넓이를 두 곳에서 쟀죠.</p>
+    <p data-at="1">출발 자리가 달라도 넓이가 같았습니다. 빈칸 8번, 면적 속도 일정 법칙입니다.</p>
+    <p data-at="2">넓이가 같으려면 태양에 가까운 쪽은 짧고 넓게, 먼 쪽은 길고 좁게 쓸어야 합니다. 그래서 행성은 근일점에서 빈칸 9번, 가장 빠르고 원일점에서 가장 느립니다. 물리학에서는 각운동량 보존으로 설명해요.</p>
+  </aside>
+</section>
+
+<!-- 8 제3법칙 -->
+<section class="slide" id="s-law3" data-title="제3법칙 · 조화 법칙" data-part="③ 주기와 거리">
+  <p class="kicker">③ 주기와 거리 · 케플러 제3법칙 (1619)</p>
+  <h2>공전 주기의 제곱은 긴반지름의 세제곱에 비례한다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="l3Svg" viewBox="0 0 820 460" width="820" height="460" aria-label="가로축 긴반지름, 세로축 공전 주기를 모두 10배씩 커지는 눈금으로 찍으면 행성과 핼리 혜성이 기울기 1.5인 한 직선 위에 놓인다"></svg>
+    <div class="lines">
+      <p data-step="1">양쪽 모두 10배 눈금 → 한 직선</p>
+      <p data-step="2">기울기 n = <b class="blank" data-n="10" data-step="2">1.5</b><br><span class="small">P = a<sup>1.5</sup></span></p>
+      <p class="eq" data-step="3">P² = a³<br><span class="small">(P: 년, a: AU)</span></p>
+      <p data-step="3"><b class="blank" data-n="11" data-step="3">조화</b> 법칙</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1619년, 마지막 법칙입니다. 행성들의 긴반지름과 공전 주기를 양쪽 다 10배씩 커지는 눈금으로 찍어 봅니다.</p>
+    <p data-at="1">점들이 한 직선 위에 놓입니다.</p>
+    <p data-at="2">그 직선의 기울기가 지수 n입니다. 빈칸 10번, 1.5. 주기는 긴반지름의 1.5제곱이에요.</p>
+    <p data-at="3">양변을 제곱하면 P 제곱은 a 세제곱. 주기를 년, 긴반지름을 AU로 쓰면 비례 상수가 1이 됩니다. 케플러는 이것이 우주의 조화라며 빈칸 11번, 조화 법칙이라고 불렀습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 조화 법칙 쓰기 -->
+<section class="slide soft" id="s-use" data-title="조화 법칙으로 계산하기" data-part="③ 주기와 거리">
+  <p class="kicker">③ 주기와 거리 · 주기만 알면 궤도 크기가 나온다</p>
+  <h2>화성과 핼리 혜성에 써 보기</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 440" width="560" height="440" aria-label="핼리 혜성의 길쭉한 궤도. 근일점은 금성 궤도보다 안쪽, 원일점은 해왕성 궤도 바깥">
+      <defs><radialGradient id="us-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f08c00"/></radialGradient></defs>
+      <g fill="none" stroke="#c9d1dd" stroke-width="2"><circle cx="70" cy="220" r="12"/><circle cx="70" cy="220" r="26"/><circle cx="70" cy="220" r="78"/><circle cx="70" cy="220" r="150"/><circle cx="70" cy="220" r="230"/><circle cx="70" cy="220" r="350" stroke="#748ffc"/></g>
+      <circle cx="70" cy="220" r="10" fill="url(#us-sun)"/>
+      <g data-step="2"><ellipse cx="263" cy="220" rx="210" ry="54" fill="none" stroke="#7048e8" stroke-width="4"/>
+        <circle cx="473" cy="220" r="8" fill="#7048e8"/>
+        <text x="473" y="196" font-size="20" font-weight="900" fill="#5f3dc4" text-anchor="middle">원일점 약 35 AU</text>
+        <text x="70" y="300" font-size="20" font-weight="900" fill="#5f3dc4">근일점 약 0.6 AU</text></g>
+      <text x="420" y="410" font-size="19" font-weight="800" fill="#4c6ef5" text-anchor="end">해왕성 궤도 30 AU</text>
+      <text x="552" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 거리 눈금은 고르지 않게 줄임</text>
+    </svg>
+    <div class="lines">
+      <p class="eq" data-step="1">화성: P = 1.524<sup>1.5</sup> ≈ 1.88년 (687일)</p>
+      <p class="eq" data-step="2">핼리 혜성: P = 76년 → a³ = 76² = 5,776</p>
+      <p data-step="2">→ 긴반지름 a ≈ <b class="blank" data-n="12" data-step="2">18</b> AU</p>
+      <p class="small" data-step="3">혜성도 행성과 같은 법칙을 따른다 · 금성보다 안쪽까지 왔다가 해왕성 바깥까지 나간다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>조화 법칙의 힘은 주기만 알면 궤도 크기를 거꾸로 구할 수 있다는 데 있습니다.</p>
+    <p data-at="1">화성은 긴반지름 1.524 AU. 1.5제곱을 하면 약 1.88년, 687일입니다.</p>
+    <p data-at="2">핼리 혜성은 약 76년마다 돌아옵니다. a 세제곱이 76의 제곱인 5,776이니, a는 빈칸 12번, 약 18 AU입니다. 계산기로 하면 17.9쯤 나와요.</p>
+    <p data-at="3">이심률 0.967로 계산하면 근일점은 약 0.6 AU, 원일점은 약 35 AU. 금성보다 안쪽까지 왔다가 해왕성 바깥까지 나갑니다. 혜성도 같은 법칙을 따릅니다.</p>
+  </aside>
+</section>
+
+<!-- 10 태양의 중력 -->
+<section class="slide" id="s-gravity" data-title="태양계를 지배하는 힘" data-part="③ 주기와 거리">
+  <p class="kicker">③ 주기와 거리 · 왜 모두 같은 식을 따를까</p>
+  <h2>모든 천체를 하나의 힘이 붙잡고 있다</h2>
+  <svg class="graph" viewBox="0 0 1400 230" width="1400" height="230" aria-label="태양의 질량은 태양계 전체 질량의 약 99.85 %이며, 행성과 혜성은 모두 태양 쪽으로 끌린다">
+    <defs><marker id="gv-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      <radialGradient id="gv-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f08c00"/></radialGradient></defs>
+    <g data-step="1">
+      <rect x="0" y="40" width="760" height="56" rx="12" fill="#ffd43b"/><rect x="760" y="40" width="10" height="56" fill="#4dabf7"/>
+      <text x="380" y="78" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">태양 약 99.85 %</text>
+      <text x="790" y="78" font-size="21" font-weight="900" fill="#1864ab">← 나머지 모두</text>
+      <text x="0" y="132" font-size="20" font-weight="800" fill="#5f6b80">태양계 전체 질량</text>
+    </g>
+    <g data-step="2">
+      <circle cx="1170" cy="120" r="34" fill="url(#gv-sun)"/>
+      <circle cx="1040" cy="60" r="10" fill="#4dabf7"/><circle cx="1310" cy="180" r="14" fill="#e0b47c"/><circle cx="1290" cy="40" r="8" fill="#7048e8"/>
+      <g stroke="#d9302c" stroke-width="4" marker-end="url(#gv-a)"><line x1="1052" y1="66" x2="1130" y2="104"/><line x1="1298" y1="172" x2="1206" y2="134"/><line x1="1282" y1="48" x2="1200" y2="98"/></g>
+      <text x="1170" y="222" font-size="20" font-weight="900" fill="#c92a2a" text-anchor="middle">모두 태양 쪽으로 끌린다</text>
+    </g>
+  </svg>
+  <div class="lines mt">
+    <p data-step="1">태양의 질량이 압도적 → 태양계를 지배하는 힘은 태양의 <b class="blank" data-n="13" data-step="1">중력</b></p>
+    <p class="eq" data-step="2">a³ ÷ P² = G(M<sub>태양</sub> + m) ÷ 4π² ≈ G·M<sub>태양</sub> ÷ 4π² = 일정</p>
+    <p data-step="3">뉴턴: 그 힘은 거리의 제곱에 반비례하는 만유인력 → 행성·소행성·혜성 모두 같은 법칙</p>
+  </div>
+  <aside class="script">
+    <p>수성부터 핼리 혜성까지 같은 식 하나가 맞는다는 건 무슨 뜻일까요?</p>
+    <p data-at="1">태양의 질량은 태양계 전체의 약 99.85 %입니다. 가장 무거운 목성도 태양의 약 1,000분의 1이에요. 그래서 태양계를 지배하는 힘은 빈칸 13번, 태양의 중력입니다.</p>
+    <p data-at="2">조화 법칙을 물리학으로 쓰면 a 세제곱 나누기 P 제곱이 태양 질량으로 정해지는 값이 됩니다. 행성 질량은 태양에 비해 아주 작아서 무시할 수 있어요. 그래서 모든 천체에서 같은 값이 나옵니다.</p>
+    <p data-at="3">70여 년 뒤 뉴턴이 그 힘이 거리의 제곱에 반비례하는 만유인력임을 보였습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide soft" id="s-solve" data-title="사건 파일 정리" data-part="③ 주기와 거리">
+  <p class="kicker">사건 해결 · 버려도 됐을 8분이 하늘의 모양을 바꿨다</p>
+  <h2>세 법칙, 그리고 하나의 힘</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">⭕</div><b class="nm">제1법칙 · 모양</b><p>태양을 한 초점으로<br>하는 타원 궤도</p></div>
+    <div class="card" data-step="2"><div class="ic">🌀</div><b class="nm">제2법칙 · 빠르기</b><p>같은 시간 같은 넓이<br>근일점에서 빠르다</p></div>
+    <div class="card" data-step="3"><div class="ic">📐</div><b class="nm">제3법칙 · 주기</b><p>P² = a³<br>태양의 중력 때문</p></div>
+  </div>
+  <p class="big center" style="margin-top:56px" data-step="4">첫 추리의 답은 <span class="c-blue">㉡ 화성의 궤도가 원이 아니다</span></p>
+  <aside class="script">
+    <p>사건 파일을 정리합니다.</p>
+    <p data-at="1">모양: 태양을 한 초점으로 하는 타원.</p>
+    <p data-at="2">빠르기: 같은 시간 같은 넓이, 그래서 근일점에서 빠릅니다.</p>
+    <p data-at="3">주기: P 제곱은 a 세제곱. 모두 태양의 중력 때문입니다.</p>
+    <p data-at="4">첫 추리 정답은 ㉡. 8분은 관측의 잘못이 아니라 모형의 잘못이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 원일점의 행성" data-part="③ 주기와 거리">
+  <p class="kicker">확인</p>
+  <h2>행성이 원일점을 지날 때에 대한 설명으로 옳은 것은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 공전 속도가 가장 빠르다</div>
+    <div class="opt right" data-step="1">② 공전 속도가 가장 느리다</div>
+    <div class="opt wrong" data-step="1">③ 같은 시간 동안 쓸고 가는 넓이가 가장 작다</div>
+    <div class="opt wrong" data-step="1">④ 태양에서 멀어 태양의 중력이 작용하지 않는다</div>
+  </div>
+  <p class="why mt" data-step="2">넓이는 어디서나 같고(제2법칙), 태양에서 멀수록 선분이 길어 조금만 돌아도 같은 넓이가 됩니다. 그래서 원일점에서 가장 느립니다. 중력은 약해질 뿐 사라지지 않습니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ③을 고른 학생에게는 ‘넓이는 늘 같다’가 제2법칙이라고 다시 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>모양, 빠르기, 주기, 그리고 힘</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>타원 궤도 법칙</b>: 태양은 한 초점 · 근일점과 원일점 · 이심률 e = c ÷ a (0이면 원)</li>
+    <li data-k="2" data-step="2"><b>면적 속도 일정 법칙</b>: 같은 시간 같은 넓이 → 근일점에서 빠르고 원일점에서 느리다</li>
+    <li data-k="3" data-step="3"><b>조화 법칙</b>: P² = a³ (년, AU) → 주기로 궤도 크기를 구한다</li>
+    <li data-k="4" data-step="4">세 법칙이 모든 천체에 맞는 까닭: 태양계를 지배하는 <b>태양의 중력</b></li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 긴반지름이 9 AU인 소행성의 공전 주기는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 9년</div>
+        <div class="opt right" data-step="1">㉡ 27년</div>
+        <div class="opt wrong" data-step="1">㉢ 81년</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 근일점 거리 1 AU, 원일점 거리 3 AU인 천체의 궤도는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 긴반지름 2 AU, 이심률 0.5</div>
+        <div class="opt wrong" data-step="2">㉡ 긴반지름 3 AU, 이심률 0.33</div>
+        <div class="opt wrong" data-step="2">㉢ 긴반지름 2 AU, 이심률 1</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. P² = 9³ = 729이므로 P = 27년입니다.</p>
+    <p data-at="2">2번은 ㉠. 긴반지름은 (1 + 3) ÷ 2 = 2 AU, 중심에서 초점까지는 2 − 1 = 1 AU이니 이심률은 1 ÷ 2 = 0.5입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「8분의 오차」</h2>
+  <div class="cols">
+    <div class="card"><h3>케플러의 계산을 직접</h3><p>관측점 8개에 맞는 이심률 찾기, 60일 동안 쓸고 간 넓이 비교, 지수 n 찾기, 핼리 혜성의 긴반지름 구하기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 행성과 소천체</h3><p>2006년, 명왕성은 행성 자리에서 내려왔습니다. 작아진 것도, 궤도가 바뀐 것도 아닌데 말입니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 장면 7: 면적 속도 일정 — 이심률 0.5 (크게 과장), 같은 시간(평균 근점 이각 같은 폭) 동안 쓸고 간 부채꼴 */
+    var CX = 560, CY = 190, A = 210, E = 0.5, B = A * Math.sqrt(1 - E * E), SX = CX + A * E;
+    function kep(M) { var x = M, i; for (i = 0; i < 40; i++) x -= (x - E * Math.sin(x) - M) / (1 - E * Math.cos(x)); return x; }
+    function pos(M) { var ea = kep(M); return [CX + A * Math.cos(ea), CY + B * Math.sin(ea)]; }
+    function sector(m0, m1) { var d = "M" + SX.toFixed(1) + " " + CY, m, p; for (m = m0; m <= m1 + 1e-9; m += (m1 - m0) / 40) { p = pos(m); d += " L" + p[0].toFixed(1) + " " + p[1].toFixed(1); } return d + " Z"; }
+    var W = 0.5, s = "";
+    s += "<defs><radialGradient id='l2-sun' cx='.5' cy='.5' r='.5'><stop offset='0' stop-color='#fff3bf'/><stop offset='1' stop-color='#f08c00'/></radialGradient></defs>";
+    s += "<ellipse cx='" + CX + "' cy='" + CY + "' rx='" + A + "' ry='" + B.toFixed(1) + "' fill='#fff' stroke='#1c7ed6' stroke-width='4'/>";
+    s += "<g data-step='1'><path d='" + sector(-W / 2, W / 2) + "' fill='#ffa94d' opacity='.75'/><path d='" + sector(Math.PI - W / 2, Math.PI + W / 2) + "' fill='#74c0fc' opacity='.85'/>";
+    s += "<text x='" + (CX + A + 20) + "' y='" + (CY + 8) + "' font-size='22' font-weight='900' fill='#c2410c'>S₁</text>";
+    s += "<text x='" + (CX - A * 0.62) + "' y='" + (CY + 8) + "' font-size='22' font-weight='900' fill='#1864ab' text-anchor='middle'>S₂</text>";
+    s += "<text x='" + (CX + A + 20) + "' y='" + (CY + 40) + "' font-size='20' font-weight='900' fill='#161b28'>S₁ = S₂ (같은 시간)</text></g>";
+    s += "<circle cx='" + SX.toFixed(1) + "' cy='" + CY + "' r='20' fill='url(#l2-sun)'/>";
+    var p1 = pos(-W / 2), p2 = pos(W / 2), q1 = pos(Math.PI - W / 2), q2 = pos(Math.PI + W / 2);
+    s += "<g data-step='2'><path d='M" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " A" + A + " " + B.toFixed(1) + " 0 0 1 " + p2[0].toFixed(1) + " " + p2[1].toFixed(1) + "' fill='none' stroke='#d9302c' stroke-width='9'/>";
+    s += "<path d='M" + q1[0].toFixed(1) + " " + q1[1].toFixed(1) + " A" + A + " " + B.toFixed(1) + " 0 0 1 " + q2[0].toFixed(1) + " " + q2[1].toFixed(1) + "' fill='none' stroke='#d9302c' stroke-width='9'/>";
+    s += "<text x='" + (CX + A + 20) + "' y='" + (CY - 70) + "' font-size='21' font-weight='900' fill='#c92a2a'>근일점 쪽 · 길게 이동(빠름)</text>";
+    s += "<text x='" + (CX - A - 20) + "' y='" + (CY - 50) + "' font-size='21' font-weight='900' fill='#c92a2a' text-anchor='end'>원일점 쪽 · 짧게(느림)</text></g>";
+    s += "<text x='1395' y='374' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 이심률 0.5로 크게 과장 · 화성은 0.093</text>";
+    document.getElementById("l2Svg").innerHTML = s;
+
+    /* 장면 8: 로그-로그 그림 (a: 0.1~100 AU, P: 0.1~1000년) */
+    var X0 = 100, X1 = 800, Y0 = 20, Y1 = 400;
+    function X(a) { return X0 + (Math.log(a) / Math.LN10 + 1) / 3 * (X1 - X0); }
+    function Y(p) { return Y1 - (Math.log(p) / Math.LN10 + 1) / 4 * (Y1 - Y0); }
+    var pts = [["수성", 0.387], ["금성", 0.723], ["지구", 1], ["화성", 1.524], ["목성", 5.203], ["토성", 9.57], ["천왕성", 19.259], ["해왕성", 30.261], ["핼리 혜성", 17.9]];
+    var g = "";
+    [0.1, 1, 10, 100].forEach(function (a) { g += "<line x1='" + X(a) + "' y1='" + Y0 + "' x2='" + X(a) + "' y2='" + Y1 + "' stroke='#dee2e6' stroke-width='2'/><text x='" + X(a) + "' y='" + (Y1 + 28) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + a + "</text>"; });
+    [0.1, 1, 10, 100, 1000].forEach(function (p) { g += "<line x1='" + X0 + "' y1='" + Y(p) + "' x2='" + X1 + "' y2='" + Y(p) + "' stroke='#dee2e6' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + (Y(p) + 7) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='end'>" + p.toLocaleString() + "</text>"; });
+    g += "<line x1='" + X0 + "' y1='" + Y1 + "' x2='" + X1 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/><line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X0 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    g += "<g data-step='2'><line x1='" + X(0.1) + "' y1='" + Y(Math.pow(0.1, 1.5)) + "' x2='" + X(100) + "' y2='" + Y(1000) + "' stroke='#d9302c' stroke-width='4' stroke-dasharray='12 8'/><text x='" + (X(2.5)) + "' y='" + (Y(Math.pow(2.5, 1.5)) - 30) + "' font-size='21' font-weight='900' fill='#c92a2a' text-anchor='end'>기울기 1.5</text></g>";
+    g += "<g data-step='1'>";
+    pts.forEach(function (q, i) {
+      var x = X(q[1]), y = Y(Math.pow(q[1], 1.5)), comet = i === 8;
+      g += "<circle cx='" + x.toFixed(1) + "' cy='" + y.toFixed(1) + "' r='9' fill='" + (comet ? "#7048e8" : "#1462d8") + "'/>";
+      var right = (i % 2 === 0);
+      if (comet) g += "<text x='" + (x - 14).toFixed(1) + "' y='" + (y - 14).toFixed(1) + "' font-size='19' font-weight='900' fill='#5f3dc4' text-anchor='end'>핼리 혜성</text>";
+      else g += "<text x='" + (right ? x + 14 : x - 14).toFixed(1) + "' y='" + (right ? y + 22 : y - 10).toFixed(1) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='" + (right ? "start" : "end") + "'>" + q[0] + "</text>";
+    });
+    g += "</g>";
+    g += "<text x='" + X0 + "' y='14' font-size='19' font-weight='800' fill='#5f6b80' dx='8'>공전 주기 P(년)</text>";
+    g += "<text x='" + X1 + "' y='" + (Y1 + 56) + "' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>긴반지름 a(AU) · 두 축 모두 10배 눈금</text>";
+    document.getElementById("l3Svg").innerHTML = g;
+  })();
+</script>
+</body>
+</html>

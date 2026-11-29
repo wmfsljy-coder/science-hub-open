@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>형성평가 · 은하의 질량과 암흑 물질 (행성우주과학 Ⅲ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<script>
+/* 형성평가 — 행성우주과학 Ⅲ 03 은하의 질량과 암흑 물질. 값은 단원 화면과 칠판 강의 화면(board-03.html)에 맞춘다. ref = 칠판 장면 번호 */
+(function () {
+  /* 회전 속도 곡선 (가) 관측, (나) 보이는 물질만 — 단원 화면 모형 */
+  var KV = 207.4;
+  function Mv(r) { return 6.0 * (1 - Math.exp(-r / 3) * (1 + r / 3)); }
+  function vv(r) { return KV * Math.sqrt(Mv(r) / r); }
+  function vt(r) { var a = vv(r), b = 190 * r / Math.sqrt(r * r + 16); return Math.sqrt(a * a + b * b); }
+  function X(r) { return 60 + r / 22 * 570; } function Y(v) { return 180 - v / 280 * 160; }
+  var a = "", b = "", r;
+  for (r = 0.3; r <= 21; r += 0.3) { a += (a ? " L" : "M") + X(r).toFixed(1) + " " + Y(vt(r)).toFixed(1); b += (b ? " L" : "M") + X(r).toFixed(1) + " " + Y(vv(r)).toFixed(1); }
+  var FIG_RC = "<svg viewBox='0 0 660 215' width='660' height='215' aria-label='은하 중심에서의 거리에 따른 회전 속도. (가) 관측 곡선은 바깥에서 거의 일정, (나) 보이는 물질로 예상한 곡선은 바깥으로 갈수록 줄어든다'>" +
+    "<line x1='60' y1='180' x2='635' y2='180' stroke='#161b28' stroke-width='2'/><line x1='60' y1='15' x2='60' y2='180' stroke='#161b28' stroke-width='2'/>" +
+    "<path d='" + a + "' fill='none' stroke='#1462d8' stroke-width='3'/><path d='" + b + "' fill='none' stroke='#f08c00' stroke-width='3' stroke-dasharray='7 5'/>" +
+    "<text x='600' y='" + (Y(vt(20)) - 8).toFixed(0) + "' font-size='13' font-weight='900' fill='#1462d8' text-anchor='end'>(가)</text><text x='600' y='" + (Y(vv(20)) + 18).toFixed(0) + "' font-size='13' font-weight='900' fill='#e8590c' text-anchor='end'>(나)</text>" +
+    [0, 10, 20].map(function (k) { return "<text x='" + X(k) + "' y='198' font-size='12' font-weight='800' fill='#161b28' text-anchor='middle'>" + k + "</text>"; }).join("") +
+    "<text x='635' y='212' font-size='12' font-weight='800' fill='#5f6b80' text-anchor='end'>중심에서의 거리 (kpc) →</text><text x='66' y='26' font-size='12' font-weight='800' fill='#5f6b80'>회전 속도 ↑</text></svg>";
+
+  window.FORMATIVE = {
+    subject: "행성우주과학", unit: "Ⅲ 은하와 우주", part: "03 은하의 질량과 암흑 물질",
+    std: ["12행우03-03"], board: "board-03.html", sheet: "sheet-03.html", time: "10분",
+    items: [
+      { lv: "기본", type: "mc", ref: 4,
+        q: "태양계에서 태양으로부터 먼 행성일수록 공전 속도가 느린 까닭으로 가장 알맞은 것은?",
+        opts: ["먼 행성일수록 질량이 작기 때문", "질량이 거의 모두 가운데(태양)에 몰려 있어 멀수록 당기는 힘이 약하기 때문", "먼 행성은 태양풍에 밀리기 때문", "먼 행성은 자전이 느리기 때문"],
+        a: 1, why: "질량이 가운데에 몰린 계에서는 공전 속도가 거리의 제곱근에 반비례해 줄어듭니다(케플러 회전). 행성 자신의 질량과는 관계없습니다." },
+      { lv: "기본", type: "short", ref: 9,
+        q: "빛(전자기파)을 내지 않아 보이지 않지만 중력으로 존재를 알 수 있는 물질을 무엇이라고 할까요?",
+        a: ["암흑 물질", "암흑물질"], why: "회전 속도 곡선, 은하단 은하들의 운동, 중력 렌즈 등이 암흑 물질의 증거입니다." },
+      { lv: "기본", type: "mc", ref: 6,
+        q: "은하 중심 부근에서 회전 속도가 중심으로부터의 거리에 비례해 커지는 회전을 무엇이라고 할까요?",
+        opts: ["케플러 회전", "강체 회전", "차등 자전", "공전 운동"],
+        a: 1, why: "단단한 판처럼 모든 부분이 같은 각속도로 돌면 속도가 거리에 비례합니다. 이것이 강체 회전입니다." },
+      { lv: "발전", type: "mc", ref: 6, fig: FIG_RC,
+        q: "그림은 어느 은하의 관측된 회전 속도 곡선 (가)와 보이는 물질만으로 예상한 곡선 (나)입니다. 옳은 것만을 〈보기〉에서 있는 대로 고른 것은?",
+        box: "ㄱ. 20 kpc 부근에서 관측된 회전 속도는 예상보다 빠르다.<br>ㄴ. 바깥쪽에도 빛을 내지 않는 질량이 있다.<br>ㄷ. 이 은하의 질량은 대부분 중심 1 kpc 안에 몰려 있다.",
+        opts: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+        a: 2, why: "관측 속도가 예상보다 빠르고 바깥까지 거의 일정하므로 바깥에도 질량이 계속 더해집니다. 질량이 중심에 몰려 있다면 (나)처럼 바깥 속도가 줄어야 합니다." },
+      { lv: "발전", type: "mc", ref: 4,
+        q: "질량이 한가운데에 몰린 계에서 1 AU 거리의 공전 속도가 29.8 km/s일 때, 9 AU 거리의 공전 속도는?",
+        opts: ["약 3.3 km/s", "약 9.9 km/s", "약 29.8 km/s", "약 89 km/s"],
+        a: 1, why: "공전 속도는 거리의 제곱근에 반비례하므로 29.8 ÷ √9 = 29.8 ÷ 3 ≈ 9.9 km/s입니다." },
+      { lv: "발전", type: "mc", ref: 7,
+        q: "어느 은하에서 회전 속도가 10 kpc와 20 kpc에서 모두 200 km/s였습니다. 20 kpc 안쪽 질량은 10 kpc 안쪽 질량의 몇 배일까요? (M = v² r ÷ G)",
+        opts: ["1배", "2배", "4배", "8배"],
+        a: 1, why: "속도가 같으므로 질량은 반지름에 비례합니다. 20 ÷ 10 = 2배입니다. 바깥에도 질량이 계속 더해진다는 뜻입니다." },
+      { lv: "심화", type: "mc", ref: 8,
+        q: "단원 화면의 은하 모형에서 20 kpc 안쪽의 암흑 물질은 보이는 물질의 약 2.7배였습니다. 이 범위의 전체 질량 가운데 보이는 물질의 비율로 가장 가까운 것은?",
+        opts: ["약 10 %", "약 27 %", "약 37 %", "약 73 %"],
+        a: 1, why: "보이는 물질을 1이라 하면 전체는 1 + 2.7 = 3.7이므로 1 ÷ 3.7 ≈ 0.27, 약 27 %입니다. 은하 질량의 대부분이 보이지 않는 물질입니다." },
+      { lv: "심화", type: "essay", ref: 10,
+        q: "은하의 회전 속도 곡선에서 암흑 물질의 존재를 추론하는 과정을 ‘케플러 회전’, ‘회전 속도’, ‘질량’이라는 말을 넣어 설명하세요.",
+        model: "은하의 빛은 중심에 몰려 있으므로 질량도 중심에 몰려 있다면 바깥 별들은 케플러 회전처럼 멀수록 느려져야 한다. 그런데 관측한 회전 속도는 바깥에서도 거의 일정하다. M = v²r ÷ G에서 속도가 일정하면 안쪽 질량이 거리에 비례해 늘어나야 하므로, 별빛이 없는 바깥에도 빛을 내지 않는 질량, 곧 암흑 물질이 넓게 퍼져 있다고 추론한다.",
+        rubric: ["질량이 중심에 몰려 있다면 케플러 회전처럼 바깥이 느려져야 한다고 썼다", "관측한 회전 속도가 바깥에서도 거의 일정하다고 썼다", "속도가 일정하면 질량이 바깥까지 늘어나므로 빛을 내지 않는 질량이 있다고 연결했다"] }
+    ]
+  };
+})();
+</script>
+<script src="../assets/formative.js"></script>
+</body>
+</html>

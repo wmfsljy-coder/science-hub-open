@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 변성 작용과 암석의 순환 (지구과학 Ⅱ-2 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  table.cmp { border-collapse: collapse; width: 100%; font-size: 28px; }
+  table.cmp th, table.cmp td { border-bottom: 2px solid var(--line); padding: 10px 14px; text-align: left; }
+  table.cmp th { font-size: 22px; color: var(--mute); }
+  .turn { transform-box: fill-box; transform-origin: center; transform: rotate(var(--r)); transition: transform 1.8s ease, opacity .35s; }
+  .turn.on { transform: rotate(0deg); }
+  @media (prefers-reduced-motion: reduce) { .turn { transition: opacity .2s; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="검고 흰 띠가 물결처럼 휘어 있는 주먹만 한 자갈">
+      <defs><clipPath id="cv-p"><ellipse cx="800" cy="270" rx="380" ry="220"/></clipPath></defs>
+      <ellipse cx="800" cy="270" rx="380" ry="220" fill="#dee2e6"/>
+      <g clip-path="url(#cv-p)" fill="none" stroke-linecap="round">
+        <path d="M380 120 Q520 60 660 130 T940 120 T1220 130" stroke="#343a40" stroke-width="26"/>
+        <path d="M380 190 Q520 130 660 200 T940 190 T1220 200" stroke="#495057" stroke-width="18"/>
+        <path d="M380 260 Q520 200 660 270 T940 260 T1220 270" stroke="#212529" stroke-width="30"/>
+        <path d="M380 330 Q520 270 660 340 T940 330 T1220 340" stroke="#495057" stroke-width="16"/>
+        <path d="M380 400 Q520 340 660 410 T940 400 T1220 410" stroke="#343a40" stroke-width="26"/>
+      </g>
+      <ellipse cx="800" cy="270" rx="380" ry="220" fill="none" stroke="#868e96" stroke-width="4"/>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 자갈의 띠는 단순화해 그림</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅱ-2 한반도의 암석 · 02</p>
+    <h1>변성 작용과 암석의 순환</h1>
+    <p class="sub" data-step="1">화단의 자갈 하나는 어디서 와서 무엇이 될까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 암석이 녹지 않은 채 다른 암석으로 바뀌는 변성 작용과, 암석이 돌고 도는 순환을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문은 마지막에 이 자갈의 이력을 순서대로 맞추며 답합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="화단의 자갈" data-part="도입">
+  <p class="kicker">도입 · 점심시간 화단 가장자리</p>
+  <h2>검고 흰 줄무늬는 어떻게 생겼을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>주먹만 한 자갈에 검은 띠와 흰 띠가 번갈아 있고, 그 띠가 물결처럼 휘어 있습니다.</p>
+      <table class="ledger mt">
+        <tr><td>선생님의 판정</td><td class="v">편마암</td></tr>
+        <tr><td>어디의 돌?</td><td class="v">경기 일대 땅의 바탕</td></tr>
+        <tr><td>나이</td><td class="v">선캄브리아 시대</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>이 줄무늬(엽리)는 어떻게 생겼을까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 진흙과 모래가 번갈아 쌓여 층이 되었다</div>
+        <div class="opt">㉡ 한 번 녹았다 굳으며 무거운 광물이 가라앉았다</div>
+        <div class="opt">㉢ 녹지 않은 채, 누르는 힘에 수직으로 광물이 줄지어 섰다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>학생은 처음에 층층이 쌓인 퇴적암 같다고 했고, 다음에는 녹았다 굳은 게 아니냐고 물었습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다. 다음 장면에서 바로 확인합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>변성 작용</b><span>고체인 채로 광물과 조직이 바뀐다</span></div>
+    <div class="card"><b>엽리</b><span>누르는 힘에 수직으로 생긴 줄무늬</span></div>
+    <div class="card"><b>접촉 변성</b><span>마그마 둘레가 열에 구워진다</span></div>
+    <div class="card"><b>광역 변성</b><span>넓은 지역이 열과 압력을 받는다</span></div>
+    <div class="card"><b>암석의 순환</b><span>암석은 돌고 돈다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 녹지 않고 바뀌기 → 두 가지 방식 → 돌고 도는 암석, 이 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 변성 작용과 엽리 -->
+<section class="slide" id="s-meta" data-title="녹지 않고 줄을 선다" data-part="① 변성 작용">
+  <p class="kicker">① 변성 작용 · 고체인 채로 바뀐다</p>
+  <h2>누르는 힘에 수직으로 납작한 광물이 줄을 선다</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="왼쪽은 납작한 광물이 제멋대로 놓인 암석, 위아래에서 누르면 오른쪽처럼 광물이 누르는 방향에 수직으로 나란히 늘어서 줄무늬가 생긴다">
+    <defs><marker id="mt-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker></defs>
+    <rect x="80" y="80" width="460" height="230" rx="16" fill="#e9ecef"/>
+    <text x="310" y="54" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">처음 (셰일)</text>
+    <g id="mtRand"></g>
+    <g data-step="2">
+      <line x1="840" y1="20" x2="840" y2="66" stroke="#d9302c" stroke-width="10" marker-end="url(#mt-a)"/>
+      <line x1="1060" y1="20" x2="1060" y2="66" stroke="#d9302c" stroke-width="10" marker-end="url(#mt-a)"/>
+      <line x1="840" y1="352" x2="840" y2="306" stroke="#d9302c" stroke-width="10" marker-end="url(#mt-a)"/>
+      <line x1="1060" y1="352" x2="1060" y2="306" stroke="#d9302c" stroke-width="10" marker-end="url(#mt-a)"/>
+      <text x="1170" y="50" font-size="22" font-weight="900" fill="#d9302c">압력</text>
+      <rect x="720" y="100" width="460" height="190" rx="16" fill="#e9ecef"/>
+      <g id="mtAlign"></g>
+    </g>
+    <g data-step="2"><line x1="580" y1="195" x2="672" y2="195" stroke="#5f6b80" stroke-width="6"/><path d="M670 183 L694 195 L670 207 Z" fill="#5f6b80"/></g>
+    <text x="1395" y="354" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 광물 크기는 크게 과장</text>
+  </svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">고온·고압에서 고체인 채로 광물과 조직이 바뀜 → <b class="blank" data-n="1" data-step="1">변성 작용</b></p>
+    <p data-step="2">고체 속에서 광물이 새로 자람 → <b class="blank" data-n="2" data-step="2">재결정</b> 작용 &nbsp;·&nbsp; <span data-step="3">누르는 방향에 수직인 줄무늬 → <b class="blank" data-n="3" data-step="3">엽리</b></span></p>
+  </div>
+  <aside class="script">
+    <p>변성 작용의 핵심은 한 가지, 녹지 않는다는 것입니다.</p>
+    <p data-at="1">기존 암석이 땅속 깊은 곳의 높은 온도와 압력에서 고체인 채로 광물과 조직이 바뀌는 일, 빈칸 1번, 변성 작용입니다.</p>
+    <p data-at="2">고체 안에서 원자가 자리를 옮겨 새 광물이 자랍니다. 빈칸 2번, 재결정 작용이에요. 이때 위아래에서 세게 누르면,</p>
+    <p data-at="3">운모처럼 납작한 광물이 누르는 방향에 수직으로 나란히 섭니다. 이 줄무늬가 빈칸 3번, 엽리입니다. 쌓인 것도 녹은 것도 아니니 첫 추리 ㉢이 맞습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 변성 등급 -->
+<section class="slide soft" id="s-grade" data-title="온도가 오를수록 등급이 오른다" data-part="① 변성 작용">
+  <p class="kicker">① 변성 작용 · 셰일 한 덩이를 따라가면</p>
+  <h2>셰일 → 점판암 → 편암 → 편마암, 그다음은 녹는다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="gradeSvg" viewBox="0 0 860 500" width="860" height="500" aria-label="가로축 온도 0에서 1000도, 세로축 깊이 0에서 40킬로미터. 8킬로미터보다 얕은 곳은 접촉 변성, 깊은 곳은 온도에 따라 점판암, 편암, 편마암, 800도 넘으면 부분 용융"></svg>
+    <div class="lines">
+      <p data-step="1">200~400 °C → <b class="blank" data-n="4" data-step="1">점판암</b></p>
+      <p data-step="2">400~600 °C → 편암</p>
+      <p data-step="2">600~800 °C → <b class="blank" data-n="5" data-step="2">편마암</b></p>
+      <p data-step="3">800 °C 넘음 → <b class="blank" data-n="6" data-step="3">부분 용융</b></p>
+      <p class="small" data-step="2">교과서는 점판암과 편암 사이에 천매암을 둔다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 변성암 만들기 미션입니다. 셰일을 깊이 묻은 채 온도를 올려 봅니다.</p>
+    <p data-at="1">200 °C를 넘으면 알갱이가 아주 고운 빈칸 4번, 점판암이 됩니다.</p>
+    <p data-at="2">400 °C를 넘으면 반짝이는 줄무늬의 편암, 600 °C를 넘으면 밝고 어두운 띠로 갈라진 빈칸 5번, 편마암입니다. 교과서는 점판암과 편암 사이에 천매암을 하나 더 둡니다.</p>
+    <p data-at="3">800 °C를 넘으면 마침내 녹기 시작합니다. 빈칸 6번, 부분 용융. 여기서부터는 변성 작용이 아니라 마그마의 영역이에요. 경계선은 이해를 돕기 위한 곧은 선이고 실제로는 넓은 띠라는 점도 짚어 주세요.</p>
+  </aside>
+</section>
+
+<!-- 6 접촉 변성 -->
+<section class="slide" id="s-contact" data-title="마그마가 구운 둘레" data-part="② 두 가지 변성">
+  <p class="kicker">② 두 가지 변성 · 마그마 옆에서 열을 받으면</p>
+  <h2>관입한 마그마 둘레만 좁게 구워진다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 600 500" width="600" height="500" aria-label="셰일, 석회암, 사암 지층을 마그마가 뚫고 들어와 둘레가 좁게 구워졌다. 셰일은 혼펠스, 석회암은 대리암, 사암은 규암이 된다">
+      <rect x="20" y="30" width="560" height="140" fill="#6c6f7a"/><rect x="20" y="170" width="560" height="140" fill="#e2dccb"/><rect x="20" y="310" width="560" height="160" fill="#e2c48c"/>
+      <g font-size="21" font-weight="900"><text x="36" y="66" fill="#fff">셰일</text><text x="36" y="206" fill="#161b28">석회암</text><text x="36" y="346" fill="#161b28">사암</text></g>
+      <g data-step="1"><path d="M240 470 Q220 300 260 160 Q300 90 340 160 Q380 300 360 470 Z" fill="#c92a2a" opacity=".22"/>
+        <path d="M260 470 Q245 310 278 190 Q300 140 322 190 Q355 310 340 470 Z" fill="#ff922b"/>
+        <text x="300" y="400" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">마그마</text></g>
+      <g data-step="2" font-size="20" font-weight="900">
+        <line x1="270" y1="120" x2="400" y2="90" stroke="#fff" stroke-width="2.5"/><rect x="400" y="70" width="110" height="32" rx="8" fill="#fff"/><text x="455" y="94" fill="#161b28" text-anchor="middle">혼펠스</text>
+        <line x1="355" y1="240" x2="420" y2="240" stroke="#161b28" stroke-width="2.5"/><rect x="420" y="222" width="110" height="32" rx="8" fill="#fff"/><text x="475" y="246" fill="#161b28" text-anchor="middle">대리암</text>
+        <line x1="362" y1="380" x2="420" y2="380" stroke="#161b28" stroke-width="2.5"/><rect x="420" y="362" width="90" height="32" rx="8" fill="#fff"/><text x="465" y="386" fill="#161b28" text-anchor="middle">규암</text>
+      </g>
+      <text x="580" y="494" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 변성대 폭은 과장 · 실제 수십~수백 m</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">마그마의 열로 둘레가 바뀜 → <b class="blank" data-n="7" data-step="1">접촉 변성</b> 작용</p>
+      <p data-step="2">셰일 → <b class="blank" data-n="8" data-step="2">혼펠스</b> &nbsp;·&nbsp; 석회암 → <b class="blank" data-n="9" data-step="2">대리암</b></p>
+      <p class="small" data-step="2">사암 → 규암</p>
+      <p data-step="3">압력보다 열 → 광물이 줄을 서지 않아 <b>엽리가 거의 없다</b></p>
+      <p class="small" data-step="3">마그마 덩어리가 클수록 변성대가 넓어지지만 관입체 둘레로 한정</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>변성에는 두 가지 방식이 있습니다. 먼저 마그마가 지층 사이로 끼어든 경우입니다.</p>
+    <p data-at="1">관입한 마그마의 열이 둘레를 굽습니다. 빈칸 7번, 접촉 변성 작용이에요. 얕은 곳이라 누르는 압력보다 온도가 크게 오릅니다.</p>
+    <p data-at="2">셰일은 아주 단단한 빈칸 8번 혼펠스, 석회암은 빈칸 9번 대리암, 사암은 규암이 됩니다.</p>
+    <p data-at="3">한 방향으로 세게 누르는 힘이 없어 광물이 줄을 서지 않습니다. 그래서 엽리가 거의 없지요. 단원 화면에서 마그마 덩어리를 키우면 변성대가 넓어졌지만, 그래도 둘레 수십에서 수백 m 안이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 광역 변성 -->
+<section class="slide soft" id="s-regional" data-title="넓은 지역이 통째로" data-part="② 두 가지 변성">
+  <p class="kicker">② 두 가지 변성 · 판이 부딪치는 곳에서는</p>
+  <h2>조산대 전체가 열과 압력을 함께 받는다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="두 대륙이 부딪쳐 산맥이 솟고, 그 아래 넓은 지역의 암석이 열과 압력을 받아 엽리가 생긴다">
+    <defs><marker id="rg-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker></defs>
+    <path d="M60 130 L500 130 Q600 40 700 30 Q800 40 900 130 L1340 130 L1340 280 L60 280 Z" fill="#c9b48a"/>
+    <g data-step="1"><line x1="60" y1="200" x2="250" y2="200" stroke="#d9302c" stroke-width="10" marker-end="url(#rg-r)"/><line x1="1340" y1="200" x2="1150" y2="200" stroke="#d9302c" stroke-width="10" marker-end="url(#rg-r)"/></g>
+    <g data-step="2"><path d="M320 270 Q700 110 1080 270 Z" fill="#9c7fae" opacity=".55"/>
+      <g fill="none" stroke="#5f3dc4" stroke-width="3"><path d="M420 255 q60 -14 120 0 t120 0 t120 0 t120 0 t120 0"/><path d="M480 230 q60 -14 120 0 t120 0 t120 0 t120 0"/><path d="M560 205 q60 -14 120 0 t120 0 t120 0"/></g>
+      <text x="700" y="172" font-size="23" font-weight="900" fill="#3b2a6b" text-anchor="middle">수백 km에 걸친 변성대</text></g>
+    <text x="700" y="22" font-size="21" font-weight="900" fill="#5c4a2c" text-anchor="middle">산맥</text>
+    <text x="1395" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 단순화한 단면 · 크기 비율은 실제와 다름</text>
+  </svg>
+  <p data-step="2" style="margin-top:6px">넓은 지역이 열과 압력을 함께 받음 → <b class="blank" data-n="10" data-step="2">광역 변성</b> 작용</p>
+  <table class="cmp" data-step="3">
+    <tr><th></th><th>접촉 변성</th><th>광역 변성</th></tr>
+    <tr><td>범위</td><td>관입체 둘레 수십~수백 m</td><td>조산대 수백 km</td></tr>
+    <tr><td>주된 요인</td><td>마그마의 열</td><td>열과 압력</td></tr>
+    <tr><td>대표 암석</td><td>혼펠스 · 대리암 · 규암 (엽리 거의 없음)</td><td>점판암 · 편암 · 편마암 (엽리 뚜렷)</td></tr>
+  </table>
+  <aside class="script">
+    <p>이번에는 두 판이 부딪치는 조산대입니다.</p>
+    <p data-at="1">양쪽에서 미는 힘에 땅이 두꺼워지고 산맥이 솟습니다.</p>
+    <p data-at="2">그 아래 넓은 지역의 암석이 깊이 끌려 들어가 열과 압력을 함께 받습니다. 빈칸 10번, 광역 변성 작용이에요. 우리 자갈의 편마암이 이렇게 생겼습니다.</p>
+    <p data-at="3">두 변성을 비교해 정리합니다. 범위부터 수백 m와 수백 km로 다르고, 엽리가 있느냐 없느냐로도 구별합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 암석의 순환 -->
+<section class="slide" id="s-cycle" data-title="암석은 돌고 돈다" data-part="③ 암석의 순환">
+  <p class="kicker">③ 암석의 순환 · 앞으로 무엇이 될까</p>
+  <h2>암석은 한 바퀴를 돌고 또 돈다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="cycSvg" viewBox="0 0 860 500" width="860" height="500" aria-label="마그마, 화성암, 퇴적물, 퇴적암, 변성암 다섯 칸이 화살표로 한 바퀴 이어진 순환도"></svg>
+    <div class="lines">
+      <p data-step="1">부서지고 깎여 옮겨짐 → <b class="blank" data-n="11" data-step="1">풍화·침식</b></p>
+      <p data-step="2">다져지고 굳어짐 → <b class="blank" data-n="12" data-step="2">속성 작용</b></p>
+      <p data-step="3">더 큰 열로 녹음 → <b class="blank" data-n="13" data-step="3">용융</b></p>
+      <p data-step="4">새로 생기고 바뀌며 이어짐 → <b class="blank" data-n="14" data-step="4">암석의 순환</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>선생님이 말했지요. 앞으로 무엇이 될지는 무엇이든 될 수 있다고요. 단원 화면에서 돌려 보던 순환도입니다. 마그마가 식어 굳으면 화성암이 됩니다.</p>
+    <p data-at="1">지표에 드러난 암석은 빗물과 바람에 부서지고 깎여 옮겨집니다. 빈칸 11번, 풍화·침식이에요. 그렇게 퇴적물이 됩니다.</p>
+    <p data-at="2">쌓인 퇴적물이 눌려 다져지고 붙어 굳는 과정, 빈칸 12번, 속성 작용으로 퇴적암이 됩니다.</p>
+    <p data-at="3">퇴적암이 깊이 묻혀 열과 압력을 받으면 변성암이 되고, 더 뜨거워지면 빈칸 13번, 용융되어 다시 마그마가 됩니다.</p>
+    <p data-at="4">이렇게 암석이 새로 생기고 바뀌며 이어지는 과정 전체가 빈칸 14번, 암석의 순환입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 지름길과 에너지 -->
+<section class="slide soft" id="s-short" data-title="순환의 지름길" data-part="③ 암석의 순환">
+  <p class="kicker">③ 암석의 순환 · 길은 하나가 아니다</p>
+  <h2>순서를 건너뛰는 지름길도 있다</h2>
+  <svg class="graph" viewBox="0 0 1400 340" width="1400" height="340" aria-label="화성암이 퇴적암을 거치지 않고 곧장 변성암이 되는 길, 변성암이 다시 풍화되어 퇴적물이 되는 길, 그리고 순환을 움직이는 두 에너지">
+    <defs><marker id="sh-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <g data-step="1">
+      <rect x="40" y="30" width="200" height="80" rx="18" fill="#ffdeeb"/><text x="140" y="80" font-size="26" font-weight="900" fill="#a61e4d" text-anchor="middle">화성암</text>
+      <rect x="440" y="30" width="200" height="80" rx="18" fill="#e5dbff"/><text x="540" y="80" font-size="26" font-weight="900" fill="#5f3dc4" text-anchor="middle">변성암</text>
+      <line x1="250" y1="70" x2="425" y2="70" stroke="#161b28" stroke-width="6" marker-end="url(#sh-a)"/>
+      <text x="340" y="140" font-size="21" font-weight="800" fill="#161b28" text-anchor="middle">퇴적암을 거치지 않고 곧장 변성</text>
+      <text x="340" y="168" font-size="19" fill="#5f6b80" text-anchor="middle">예: 화강암 → 화강 편마암</text>
+    </g>
+    <g data-step="2">
+      <rect x="40" y="200" width="200" height="80" rx="18" fill="#e5dbff"/><text x="140" y="250" font-size="26" font-weight="900" fill="#5f3dc4" text-anchor="middle">변성암</text>
+      <rect x="440" y="200" width="200" height="80" rx="18" fill="#fff3bf"/><text x="540" y="250" font-size="26" font-weight="900" fill="#a07800" text-anchor="middle">퇴적물</text>
+      <line x1="250" y1="240" x2="425" y2="240" stroke="#161b28" stroke-width="6" marker-end="url(#sh-a)"/>
+      <text x="340" y="312" font-size="21" font-weight="800" fill="#161b28" text-anchor="middle">솟아 드러나 풍화·침식</text>
+    </g>
+    <g data-step="3">
+      <rect x="760" y="30" width="600" height="120" rx="20" fill="#fff4e6"/>
+      <text x="1060" y="78" font-size="25" font-weight="900" fill="#c2410c" text-anchor="middle">지구 내부 에너지</text>
+      <text x="1060" y="118" font-size="21" font-weight="800" fill="#343a40" text-anchor="middle">판의 운동 · 마그마 · 변성 작용</text>
+      <rect x="760" y="180" width="600" height="120" rx="20" fill="#e7f5ff"/>
+      <text x="1060" y="228" font-size="25" font-weight="900" fill="#1864ab" text-anchor="middle">태양 복사 에너지</text>
+      <text x="1060" y="268" font-size="21" font-weight="800" fill="#343a40" text-anchor="middle">물·바람의 풍화·침식 · 운반</text>
+    </g>
+  </svg>
+  <div class="lines" style="margin-top:8px">
+    <p data-step="3">땅속의 힘과 지표의 물·바람이 함께 암석을 돌린다</p>
+  </div>
+  <aside class="script">
+    <p>순환도는 한 방향으로만 도는 것이 아닙니다. 단원 화면 미션의 지름길 찾기예요.</p>
+    <p data-at="1">화성암이 퇴적암을 거치지 않고 곧장 깊이 묻혀 변성될 수 있습니다. 화강암이 화강 편마암이 되는 경우지요.</p>
+    <p data-at="2">변성암이 솟아올라 드러나면 다시 풍화·침식되어 퇴적물이 되기도 합니다.</p>
+    <p data-at="3">순환을 움직이는 힘은 둘입니다. 판을 움직이고 마그마를 만드는 지구 내부 에너지, 그리고 물과 바람을 움직여 암석을 깎는 태양 복사 에너지예요.</p>
+  </aside>
+</section>
+
+<!-- 10 사건 해결 -->
+<section class="slide" id="s-solve" data-title="자갈의 이력서" data-part="정리">
+  <p class="kicker">사건 해결 · 편마암 자갈의 일생</p>
+  <h2>녹지 않은 채, 누르는 방향에 수직으로</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="lifeSvg" viewBox="0 0 860 460" width="800" height="428" aria-label="진흙이 쌓여 셰일이 되고, 깊이 끌려 들어가 편암과 편마암이 된 뒤, 지표에 드러나 깎여 자갈이 되는 여섯 단계의 길"></svg>
+    <div class="lines">
+      <p data-step="1" style="font-size:27px">① 바다에 진흙이 쌓여 셰일</p>
+      <p data-step="1" style="font-size:27px">② 조산 운동으로 깊이 끌려 들어감</p>
+      <p data-step="2" style="font-size:27px">③ 엽리가 생겨 편암</p>
+      <p data-step="2" style="font-size:27px">④ 더 뜨거워져 편마암</p>
+      <p data-step="3" style="font-size:27px">⑤ 위의 암석이 깎여 지표에 드러남</p>
+      <p data-step="3" style="font-size:27px">⑥ 부서지고 굴러 화단의 자갈</p>
+    </div>
+  </div>
+  <p class="big center" data-step="4" style="font-size:36px">첫 추리 ㉢ · 줄무늬는 쌓이거나 녹아서 생긴 것이 아니다</p>
+  <aside class="script">
+    <p>손바닥 위 자갈의 이력을 순서대로 맞춰 봅니다.</p>
+    <p data-at="1">처음에는 바다 밑에 쌓인 고운 진흙이 굳은 셰일이었습니다. 판이 부딪치는 조산 운동으로 지하 깊이 끌려 들어갔지요.</p>
+    <p data-at="2">녹지 않은 채 광물이 새로 자라며 엽리가 생겨 편암이 되고, 온도가 더 올라가 밝은 띠와 어두운 띠로 갈라진 편마암이 되었습니다. 광역 변성이에요.</p>
+    <p data-at="3">위를 덮던 암석이 오랜 세월 깎여 나가 지표에 드러났고, 부서져 굴러다니다 화단의 자갈이 되었습니다.</p>
+    <p data-at="4">첫 추리 ㉢이 정답이었습니다. 이 자갈은 앞으로 퇴적물이 될 수도, 다시 묻혀 녹을 수도 있습니다. 실제 변성 경계는 곧은 선이 아니라 넓은 띠라는 점도 과학자의 눈으로 덧붙여 주세요.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 어느 변성일까" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>화강암 관입체 둘레 수백 m 안에서 석회암이 바뀐 암석은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 편마암 · 광역 변성</div>
+    <div class="opt right" data-step="1">② 대리암 · 접촉 변성</div>
+    <div class="opt wrong" data-step="1">③ 혼펠스 · 광역 변성</div>
+    <div class="opt wrong" data-step="1">④ 화강암 · 녹았다 다시 굳음</div>
+  </div>
+  <p class="why mt" data-step="2">관입한 마그마의 열이 둘레를 좁게 구운 접촉 변성입니다. 석회암은 대리암, 셰일은 혼펠스, 사암은 규암이 됩니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ④를 고른 학생에게는 변성 작용은 녹지 않는다는 점을 다시 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>녹지 않고 바뀐다 → 두 가지 방식 → 돌고 돈다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>변성 작용</b>은 고체인 채로 재결정이 일어나는 것, 누르는 힘에 수직으로 <b>엽리</b>가 생긴다</li>
+    <li data-k="2" data-step="2">셰일은 온도가 오를수록 점판암 → 편암 → 편마암, 800 °C를 넘으면 부분 용융</li>
+    <li data-k="3" data-step="3"><b>접촉 변성</b>(열, 좁다, 혼펠스·대리암·규암)과 <b>광역 변성</b>(열과 압력, 넓다, 엽리 뚜렷)</li>
+    <li data-k="4" data-step="4"><b>암석의 순환</b>: 풍화·침식, 속성 작용, 변성, 용융, 냉각이 두 에너지로 이어진다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 줄무늬가 뚜렷한 편마암이 생긴 곳으로 가장 알맞은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 얕은 바다 밑의 퇴적층</div>
+        <div class="opt right" data-step="1">㉡ 판이 부딪치는 조산대 깊은 곳</div>
+        <div class="opt wrong" data-step="1">㉢ 지표로 흘러나온 용암</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 퇴적물이 다져지고 굳어 퇴적암이 되는 과정은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 변성 작용</div>
+        <div class="opt right" data-step="2">㉡ 속성 작용</div>
+        <div class="opt wrong" data-step="2">㉢ 냉각 · 고결</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 넓은 지역이 열과 압력을 함께 받는 광역 변성입니다.</p>
+    <p data-at="2">2번은 ㉡. 냉각·고결은 마그마가 화성암이 되는 과정입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「돌 한 덩이의 일생」</h2>
+  <div class="cols">
+    <div class="card"><h3>돌을 직접 바꿔 보세요</h3><p>셰일로 점판암·편암·편마암 만들기, 대리암 만들기, 변성대 폭 바꾸기, 순환의 지름길 찾기와 자갈의 이력 맞추기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 우리나라의 지질공원</h3><p>결정이 전혀 보이지 않는 검고 매끈한 돌입니다. 이 돌은 반드시 지표로 흘러나온 화산암일까요?</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 엽리 그림: 제멋대로 놓인 납작한 광물 → 누르는 방향에 수직으로 정렬 */
+  (function () {
+    var r = "", a = "", seed = 11;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < 26; i++) {
+      var x = 110 + (i % 7) * 60 + rnd() * 20, y = 105 + Math.floor(i / 7) * 52 + rnd() * 12, ang = Math.round(rnd() * 180 - 90);
+      r += "<rect x='" + x.toFixed(0) + "' y='" + y.toFixed(0) + "' width='44' height='10' rx='4' fill='#495057' transform='rotate(" + ang + " " + (x + 22).toFixed(0) + " " + (y + 5).toFixed(0) + ")'/>";
+    }
+    for (var j = 0; j < 30; j++) {
+      var bx = 745 + (j % 7) * 60 + (Math.floor(j / 7) % 2) * 26, by = 120 + Math.floor(j / 7) * 38;
+      a += "<rect class='turn' style='--r:" + Math.round(rnd() * 160 - 80) + "deg' data-step='2' x='" + bx + "' y='" + by + "' width='48' height='9' rx='4' fill='" + (j % 3 ? "#495057" : "#212529") + "'/>";
+    }
+    document.getElementById("mtRand").innerHTML = r;
+    document.getElementById("mtAlign").innerHTML = a;
+  })();
+  /* 변성암 온도-깊이 그림 (단원 화면의 경계: 200·400·600·800 °C, 8 km) */
+  (function () {
+    var X0 = 90, X1 = 830, Y0 = 50, Y1 = 440, s = "";
+    function X(t) { return X0 + t / 1000 * (X1 - X0); }
+    function Y(d) { return Y0 + d / 40 * (Y1 - Y0); }
+    s += "<rect x='" + X0 + "' y='" + Y0 + "' width='" + (X1 - X0) + "' height='" + (Y1 - Y0) + "' fill='#fff' stroke='#c9d1dd' stroke-width='2'/>";
+    s += "<rect x='" + X0 + "' y='" + Y0 + "' width='" + (X(200) - X0) + "' height='" + (Y1 - Y0) + "' fill='#f1f3f5'/>";
+    s += "<text x='" + ((X0 + X(200)) / 2) + "' y='" + Y(26) + "' font-size='20' font-weight='800' fill='#868e96' text-anchor='middle'>변성 전</text>";
+    s += "<rect x='" + X(200) + "' y='" + Y0 + "' width='" + (X(800) - X(200)) + "' height='" + (Y(8) - Y0) + "' fill='#fff4e6'/>";
+    s += "<text x='" + X(500) + "' y='" + (Y(4) + 8) + "' font-size='20' font-weight='900' fill='#c2410c' text-anchor='middle'>얕은 곳 · 접촉 변성 (혼펠스 · 대리암 · 규암)</text>";
+    var Z = [[200, 400, "점판암", "#9c8ad8", 1], [400, 600, "편암", "#7e6bd0", 2], [600, 800, "편마암", "#6741d9", 2]];
+    Z.forEach(function (z) {
+      s += "<g data-step='" + z[4] + "'><rect x='" + X(z[0]) + "' y='" + Y(8) + "' width='" + (X(z[1]) - X(z[0])) + "' height='" + (Y1 - Y(8)) + "' fill='" + z[3] + "'/>" +
+        "<text x='" + ((X(z[0]) + X(z[1])) / 2) + "' y='" + Y(26) + "' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>" + z[2] + "</text></g>";
+    });
+    s += "<g data-step='3'><rect x='" + X(800) + "' y='" + Y0 + "' width='" + (X1 - X(800)) + "' height='" + (Y1 - Y0) + "' fill='#e8590c'/>" +
+      "<text x='" + ((X(800) + X1) / 2) + "' y='" + Y(22) + "' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>부분</text><text x='" + ((X(800) + X1) / 2) + "' y='" + (Y(22) + 30) + "' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>용융</text></g>";
+    [0, 200, 400, 600, 800, 1000].forEach(function (t) { s += "<text x='" + X(t) + "' y='" + (Y0 - 12) + "' font-size='19' fill='#5f6b80' text-anchor='middle'>" + t + "</text>"; });
+    [0, 8, 20, 40].forEach(function (d) { s += "<text x='" + (X0 - 12) + "' y='" + (Y(d) + 7) + "' font-size='19' fill='#5f6b80' text-anchor='end'>" + d + "</text>"; });
+    s += "<line x1='" + X0 + "' y1='" + Y(8) + "' x2='" + X1 + "' y2='" + Y(8) + "' stroke='#495057' stroke-width='2' stroke-dasharray='8 6'/>";
+    s += "<text x='" + X1 + "' y='" + (Y1 + 34) + "' font-size='20' font-weight='800' fill='#161b28' text-anchor='end'>온도 (°C) — 위쪽 눈금</text>";
+    s += "<text x='" + X0 + "' y='" + (Y1 + 34) + "' font-size='20' font-weight='800' fill='#161b28'>깊이 (km) ↓</text>";
+    s += "<text x='" + X1 + "' y='" + (Y1 + 58) + "' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 실제 경계는 곧은 선이 아니라 넓은 띠 · 셰일 기준</text>";
+    document.getElementById("gradeSvg").innerHTML = s;
+  })();
+  /* 암석의 순환도 */
+  (function () {
+    var N = { mg: [140, 250, "마그마", "#ffc9c9", "#c92a2a"], ig: [330, 80, "화성암", "#ffdeeb", "#a61e4d"], sd: [600, 80, "퇴적물", "#fff3bf", "#a07800"], sr: [760, 250, "퇴적암", "#c3fae8", "#087f5b"], mt: [450, 420, "변성암", "#e5dbff", "#5f3dc4"] };
+    var s = "<defs><marker id='cy-a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.6' markerHeight='3.6' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#161b28'/></marker></defs>";
+    function arrow(a, b, lab, st, dx, dy) {
+      var A = N[a], B = N[b], vx = B[0] - A[0], vy = B[1] - A[1], L = Math.sqrt(vx * vx + vy * vy), ux = vx / L, uy = vy / L;
+      var x1 = A[0] + ux * 90, y1 = A[1] + uy * 50, x2 = B[0] - ux * 95, y2 = B[1] - uy * 55;
+      return "<g" + (st ? " data-step='" + st + "'" : "") + "><line x1='" + x1.toFixed(0) + "' y1='" + y1.toFixed(0) + "' x2='" + x2.toFixed(0) + "' y2='" + y2.toFixed(0) + "' stroke='#161b28' stroke-width='5' marker-end='url(#cy-a)'/>" +
+        "<text x='" + ((x1 + x2) / 2 + dx).toFixed(0) + "' y='" + ((y1 + y2) / 2 + dy).toFixed(0) + "' font-size='20' font-weight='900' fill='#343a40' text-anchor='middle'>" + lab + "</text></g>";
+    }
+    s += arrow("mg", "ig", "냉각·고결", 0, -70, 0);
+    s += arrow("ig", "sd", "풍화·침식", 1, 0, -14);
+    s += arrow("sd", "sr", "속성 작용", 2, 80, 0);
+    s += arrow("sr", "mt", "변성 작용", 3, 80, 24);
+    s += arrow("mt", "mg", "용융", 3, -50, 26);
+    Object.keys(N).forEach(function (k) {
+      var n = N[k];
+      s += "<rect x='" + (n[0] - 85) + "' y='" + (n[1] - 40) + "' width='170' height='80' rx='18' fill='" + n[3] + "'/><text x='" + n[0] + "' y='" + (n[1] + 9) + "' font-size='26' font-weight='900' fill='" + n[4] + "' text-anchor='middle'>" + n[2] + "</text>";
+    });
+    document.getElementById("cycSvg").innerHTML = s;
+  })();
+  /* 자갈의 일생: 땅속 깊이를 따라가는 길 */
+  (function () {
+    var P = [[90, 90, "①"], [250, 260, "②"], [420, 380, "③"], [560, 410, "④"], [700, 220, "⑤"], [800, 80, "⑥"]], st = [1, 1, 2, 2, 3, 3], s = "";
+    s += "<rect x='0' y='0' width='860' height='120' fill='#e7f5ff'/><rect x='0' y='120' width='860' height='340' fill='#efe3d0'/>";
+    s += "<rect x='0' y='330' width='860' height='130' fill='#e5dbff'/><text x='850' y='446' font-size='19' font-weight='800' fill='#5f3dc4' text-anchor='end'>깊은 곳 · 높은 온도와 압력</text>";
+    s += "<text x='850' y='30' font-size='19' font-weight='800' fill='#1864ab' text-anchor='end'>지표</text>";
+    for (var k = 1; k < P.length; k++) s += "<line data-step='" + st[k] + "' x1='" + P[k - 1][0] + "' y1='" + P[k - 1][1] + "' x2='" + P[k][0] + "' y2='" + P[k][1] + "' stroke='#495057' stroke-width='5' stroke-dasharray='10 7'/>";
+    for (var i = 0; i < P.length; i++) {
+      s += "<g data-step='" + st[i] + "'><circle cx='" + P[i][0] + "' cy='" + P[i][1] + "' r='26' fill='#161b28'/><text x='" + P[i][0] + "' y='" + (P[i][1] + 9) + "' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>" + P[i][2] + "</text></g>";
+    }
+    s += "<g data-step='1'><text x='125' y='98' font-size='20' font-weight='900' fill='#343a40'>셰일</text></g>";
+    s += "<g data-step='2'><text x='384' y='388' font-size='20' font-weight='900' fill='#343a40' text-anchor='end'>편암</text><text x='595' y='420' font-size='20' font-weight='900' fill='#343a40'>편마암</text></g>";
+    s += "<g data-step='3'><text x='764' y='88' font-size='20' font-weight='900' fill='#343a40' text-anchor='end'>자갈</text></g>";
+    s += "<text x='10' y='452' font-size='18' fill='#5f6b80'>⚠ 수억 년에 걸친 길을 단순화</text>";
+    document.getElementById("lifeSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

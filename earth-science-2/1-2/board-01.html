@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 용승·침강과 엔소(ENSO) (지구과학 Ⅰ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 16px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 230px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="남아메리카 페루 앞바다. 따뜻하고 잔잔한 바다 위 어선의 그물이 비어 있다">
+      <defs><linearGradient id="cv5-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8590c" stop-opacity=".55"/><stop offset=".25" stop-color="#1c4f86"/><stop offset="1" stop-color="#06142a"/></linearGradient></defs>
+      <rect x="0" y="250" width="1600" height="270" fill="url(#cv5-sea)"/>
+      <path d="M1300 250 L1600 250 L1600 520 L1420 520 Q1360 400 1300 250 Z" fill="#b08d57"/>
+      <text x="1480" y="320" fill="#3b2f1d" font-size="26" font-weight="900" text-anchor="middle">페루</text>
+      <path d="M560 250 L760 250 L730 290 L590 290 Z" fill="#dee2e6"/><rect x="650" y="170" width="8" height="80" fill="#dee2e6"/>
+      <path d="M700 290 Q760 420 860 300" fill="none" stroke="#aab3c5" stroke-width="4" stroke-dasharray="10 8"/>
+      <text x="800" y="460" fill="#ffd8a8" font-size="26" font-weight="900" text-anchor="middle">텅 빈 그물</text>
+      <text x="300" y="220" fill="#ffa94d" font-size="28" font-weight="900" text-anchor="middle">1972년 · 미지근한 바다</text>
+      <text x="1590" y="510" fill="#7b8598" font-size="17" text-anchor="end">⚠ 모식 그림</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅰ-2 대기와 해양의 상호작용과 기후 변화 · 01</p>
+    <h1>용승·침강과 엔소(ENSO)</h1>
+    <p class="sub" data-step="1">바다가 따뜻해진 해, 멸치가 사라졌다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 바람이 바닷물을 위아래로 움직이는 용승과 침강, 그리고 열대 태평양 전체가 흔들리는 엔소를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">따뜻해졌는데 왜 물고기가 사라졌는지가 오늘의 수수께끼입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="멸치가 사라진 해" data-part="도입">
+  <p class="kicker">도입 · 페루 어부의 장부</p>
+  <h2>페루 앞바다는 왜 세계적인 어장일까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>페루 어부들은 크리스마스 무렵 잠깐 따뜻해지는 바다를 ‘아기 예수’, <b>엘니뇨</b>라고 불렀습니다. 그런데 몇 해에 한 번은 그 물이 물러가지 않습니다.</p>
+      <table class="ledger mt">
+        <tr><td>페루 앞바다</td><td class="v">세계 최대 어장 가운데 하나</td></tr>
+        <tr><td>1972~1973년</td><td class="v">따뜻한 물이 머물고 멸치 어획 붕괴</td></tr>
+        <tr><td>같은 시기</td><td class="v">인도네시아·호주 가뭄, 남미 서해안 홍수</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>페루 앞바다가 어장이 된 까닭은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 적도에 가까워 늘 따뜻해서</div>
+        <div class="opt">㉡ 바람이 표층수를 밀어내고 깊은 곳의 찬물이 올라와서</div>
+        <div class="opt">㉢ 아마존강이 영양분을 실어 와서</div>
+        <div class="opt">㉣ 남극 빙산이 녹으며 먹이를 풀어서</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>어부는 묻습니다. 물이 따뜻해지면 고기가 더 잘 자라야 하는 것 아니냐고요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>용승·침강</b><span>바람이 만드는 바닷물의 위아래 이동</span></div>
+    <div class="card"><b>적도 용승</b><span>무역풍이 적도에서 찬물을 끌어올린다</span></div>
+    <div class="card"><b>워커 순환</b><span>열대 태평양의 동서 방향 대기 순환</span></div>
+    <div class="card"><b>엘니뇨·라니냐</b><span>동태평양이 평년보다 따뜻한·차가운 시기</span></div>
+    <div class="card"><b>엔소(ENSO)</b><span>엘니뇨와 남방진동을 한데 묶은 이름</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 해안의 용승, 태평양 전체, 그리고 지구 반대편 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 용승과 침강 -->
+<section class="slide" id="s-updown" data-title="용승과 침강" data-part="① 바람과 바다">
+  <p class="kicker">① 바람과 바다 · 빈자리를 채우는 물</p>
+  <h2>표층수가 빠져나가면 아래에서 찬물이 올라온다</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="왼쪽: 표층수가 해안에서 먼바다로 빠져나가면 깊은 곳의 찬물이 해안 쪽으로 올라온다. 오른쪽: 표층수가 해안으로 몰리면 바닷물이 아래로 가라앉는다">
+    <defs>
+      <marker id="ud-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      <marker id="ud-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+      <linearGradient id="ud-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#1c4f86"/></linearGradient>
+    </defs>
+    <rect x="20" y="60" width="620" height="270" fill="url(#ud-sea)"/><path d="M540 60 L640 60 L640 330 L600 330 Z" fill="#c9b48a"/>
+    <rect x="760" y="60" width="620" height="270" fill="url(#ud-sea)"/><path d="M1280 60 L1380 60 L1380 330 L1340 330 Z" fill="#c9b48a"/>
+    <text x="330" y="40" font-size="24" font-weight="900" text-anchor="middle">해안에서 멀어지는 표층수</text>
+    <text x="1070" y="40" font-size="24" font-weight="900" text-anchor="middle">해안으로 몰리는 표층수</text>
+    <text x="600" y="52" font-size="20" font-weight="900" fill="#5c4a2c" text-anchor="middle">해안</text><text x="1340" y="52" font-size="20" font-weight="900" fill="#5c4a2c" text-anchor="middle">해안</text>
+    <g data-step="1"><g stroke="#d9302c" stroke-width="9" marker-end="url(#ud-r)"><line x1="500" y1="90" x2="330" y2="90"/><line x1="280" y1="90" x2="110" y2="90"/></g>
+      <path d="M380 310 C480 300 540 250 540 120" fill="none" stroke="#1462d8" stroke-width="13" marker-end="url(#ud-b)"/>
+      <text x="330" y="250" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">찬물 · 영양염</text></g>
+    <g data-step="2"><g stroke="#d9302c" stroke-width="9" marker-end="url(#ud-r)"><line x1="820" y1="90" x2="990" y2="90"/><line x1="1040" y1="90" x2="1210" y2="90"/></g>
+      <path d="M1270 110 C1270 240 1210 300 1100 310" fill="none" stroke="#d9302c" stroke-width="13" marker-end="url(#ud-r)"/>
+      <text x="1050" y="250" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">따뜻한 물이 가라앉는다</text></g>
+    <text x="1380" y="354" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 깊이와 흐름을 과장한 단면 모식도</text>
+  </svg>
+  <div class="cols c3" style="margin-top:4px">
+    <p data-step="1">깊은 곳의 찬물이 올라온다: <b class="blank" data-n="1" data-step="1">용승</b></p>
+    <p data-step="2">표층의 물이 가라앉는다: <b class="blank" data-n="2" data-step="2">침강</b></p>
+    <p data-step="3">올라온 찬물에 풍부한 <b class="blank" data-n="3" data-step="3">영양염</b> → 플랑크톤 → 멸치 떼</p>
+  </div>
+  <aside class="script">
+    <p>바람 때문에 표층수가 옆으로 옮겨 가면, 빈자리를 채우려고 물이 위아래로 움직입니다.</p>
+    <p data-at="1">표층수가 해안에서 먼바다로 빠져나가면 깊은 곳의 찬물이 올라옵니다. 빈칸 1번, 용승입니다.</p>
+    <p data-at="2">반대로 표층수가 해안으로 몰리면 물이 아래로 가라앉습니다. 빈칸 2번, 침강이에요.</p>
+    <p data-at="3">깊은 곳의 찬물에는 빈칸 3번, 영양염이 잔뜩 녹아 있습니다. 용승이 영양염을 올려 주면 플랑크톤이 늘고, 그것을 먹는 멸치가 모입니다. 첫 추리의 답은 ㉡이에요. 따뜻한 바다가 곧 풍요로운 바다는 아닙니다.</p>
+  </aside>
+</section>
+
+<!-- 5 남반구 바람 -->
+<section class="slide soft" id="s-peru" data-title="페루 앞바다의 연안 용승" data-part="① 바람과 바다">
+  <p class="kicker">① 바람과 바다 · 여기는 남반구</p>
+  <h2>해안을 따라 부는 바람이 표층수를 먼바다로 민다</h2>
+  <div class="cols" style="grid-template-columns:620px 1fr;align-items:center">
+    <svg viewBox="0 0 620 470" width="620" height="470" aria-label="위에서 본 페루 앞바다. 해안은 동쪽에 있고 바람은 해안을 따라 북쪽으로 분다. 남반구 에크만 수송은 바람의 왼쪽 90°인 서쪽 먼바다로 일어나 연안 용승이 생긴다">
+      <defs>
+        <marker id="pe-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e0a800"/></marker>
+        <marker id="pe-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+        <marker id="pe-k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+      </defs>
+      <rect x="20" y="20" width="580" height="430" rx="14" fill="#e7f5ff"/>
+      <path d="M470 20 L600 20 L600 450 L520 450 Q480 300 470 20 Z" fill="#c9b48a"/>
+      <text x="545" y="240" font-size="22" font-weight="900" fill="#5c4a2c" text-anchor="middle">페루</text>
+      <rect x="380" y="40" width="80" height="390" fill="#4dabf7" opacity=".35" data-step="3"/>
+      <g data-step="1"><line x1="400" y1="400" x2="400" y2="110" stroke="#e0a800" stroke-width="12" marker-end="url(#pe-y)"/>
+        <text x="390" y="90" font-size="21" font-weight="900" fill="#a07800" text-anchor="end">바람 (해안을 따라 북쪽으로)</text></g>
+      <g data-step="2"><line x1="390" y1="260" x2="150" y2="260" stroke="#d9302c" stroke-width="12" marker-end="url(#pe-r)"/>
+        <text x="260" y="300" font-size="21" font-weight="900" fill="#d9302c" text-anchor="middle">에크만 수송 (왼쪽 90°)</text></g>
+      <text data-step="3" x="420" y="440" font-size="20" font-weight="900" fill="#1462d8" text-anchor="middle">찬물</text>
+      <g transform="translate(70 70)"><line x1="0" y1="30" x2="0" y2="-14" stroke="#161b28" stroke-width="4" marker-end="url(#pe-k)"/><text x="0" y="-22" font-size="20" font-weight="900" text-anchor="middle">N</text></g>
+      <text x="40" y="440" font-size="17" fill="#5f6b80">⚠ 해안선을 곧게 단순화</text>
+    </svg>
+    <div class="lines">
+      <p data-step="2">남반구의 에크만 수송: 바람 방향의 <b class="blank" data-n="4" data-step="2">왼쪽</b> 90° → 표층수가 서쪽 먼바다로</p>
+      <p data-step="3">빈자리를 찬물이 채운다 → 연안 용승 · 표층 수온 ↓ (화면 미션: 18 ℃ 아래)</p>
+      <p class="small" data-step="4">바람이 반대로 불면 침강 · 바람이 약하면(3 m/s 이하) 방향이 맞아도 용승이 약하다 · 북반구 대륙 서쪽 해안은 북풍일 때 용승</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>페루는 남반구에 있고, 해안은 동쪽, 바다는 서쪽입니다. 위에서 내려다본 모습이에요.</p>
+    <p data-at="1">바람이 해안을 따라 남쪽에서 북쪽으로 붑니다.</p>
+    <p data-at="2">남반구에서는 전향력이 물을 왼쪽으로 휘게 해서, 에크만 수송이 바람의 빈칸 4번, 왼쪽 90°입니다. 북쪽의 왼쪽은 서쪽, 곧 먼바다죠.</p>
+    <p data-at="3">표층수가 먼바다로 빠져나가니 해안 가까이에서 찬물이 올라옵니다. 연안 용승이에요. 단원 화면에서 표층 수온을 18 ℃ 아래로 낮춰 보았습니다.</p>
+    <p data-at="4">바람 방향을 뒤집으면 침강이 일어나고 수온이 올라갑니다. 북반구라면 거꾸로, 대륙 서쪽 해안에서 북풍이 불 때 용승이 일어나요.</p>
+  </aside>
+</section>
+
+<!-- 6 적도 용승 -->
+<section class="slide" id="s-eq" data-title="적도 용승" data-part="① 바람과 바다">
+  <p class="kicker">① 바람과 바다 · 적도를 따라 부는 무역풍</p>
+  <h2>적도에서는 표층수가 남북으로 갈라진다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;align-items:center">
+    <svg viewBox="0 0 640 440" width="640" height="440" aria-label="적도를 따라 서쪽으로 부는 무역풍. 북반구에서는 오른쪽인 북쪽으로, 남반구에서는 왼쪽인 남쪽으로 에크만 수송이 일어나 적도에서 표층수가 갈라지고 찬물이 올라온다">
+      <defs>
+        <marker id="eq-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e0a800"/></marker>
+        <marker id="eq-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      </defs>
+      <rect x="20" y="20" width="600" height="400" rx="14" fill="#e7f5ff"/>
+      <rect x="20" y="190" width="600" height="60" fill="#4dabf7" opacity=".35" data-step="3"/>
+      <line x1="20" y1="220" x2="620" y2="220" stroke="#495057" stroke-width="3" stroke-dasharray="12 8"/>
+      <text x="600" y="212" font-size="20" font-weight="900" fill="#495057" text-anchor="end">적도</text>
+      <g data-step="1" stroke="#e0a800" stroke-width="10" marker-end="url(#eq-y)"><line x1="560" y1="150" x2="380" y2="150"/><line x1="300" y1="150" x2="120" y2="150"/><line x1="560" y1="290" x2="380" y2="290"/><line x1="300" y1="290" x2="120" y2="290"/></g>
+      <text data-step="1" x="350" y="120" font-size="21" font-weight="900" fill="#a07800" text-anchor="middle">무역풍 (동 → 서)</text>
+      <g data-step="2" stroke="#d9302c" stroke-width="10" marker-end="url(#eq-r)"><line x1="250" y1="200" x2="250" y2="60"/><line x1="450" y1="200" x2="450" y2="60"/><line x1="250" y1="240" x2="250" y2="380"/><line x1="450" y1="240" x2="450" y2="380"/></g>
+      <text data-step="2" x="350" y="50" font-size="20" font-weight="900" fill="#d9302c" text-anchor="middle">북반구: 오른쪽(북)</text>
+      <text data-step="2" x="350" y="410" font-size="20" font-weight="900" fill="#d9302c" text-anchor="middle">남반구: 왼쪽(남)</text>
+      <text data-step="3" x="120" y="228" font-size="20" font-weight="900" fill="#1462d8">찬물 ↑</text>
+    </svg>
+    <div class="lines">
+      <p data-step="2">무역풍의 에크만 수송: 북반구는 북쪽, 남반구는 남쪽으로 → 적도에서 표층수가 갈라진다</p>
+      <p data-step="3">그 자리로 찬물이 올라온다: <b class="blank" data-n="5" data-step="3">적도 용승</b></p>
+      <p class="small" data-step="3">그래서 동태평양 적도 부근 바다는 열대인데도 차갑고 플랑크톤이 많다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이번에는 적도를 따라 동쪽에서 서쪽으로 부는 무역풍입니다.</p>
+    <p data-at="1">적도 바로 위아래에서 바람이 서쪽으로 붑니다.</p>
+    <p data-at="2">적도 북쪽은 북반구라 수송이 오른쪽, 곧 북쪽으로, 적도 남쪽은 남반구라 왼쪽, 곧 남쪽으로 일어납니다. 표층수가 적도에서 남북으로 갈라지죠.</p>
+    <p data-at="3">갈라진 자리로 찬물이 올라옵니다. 빈칸 5번, 적도 용승입니다. 무역풍이 셀수록 강해져요. 이 무역풍이 오늘 이야기의 열쇠입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 평상시 -->
+<section class="slide soft" id="s-normal" data-title="평상시 열대 태평양" data-part="② 열대 태평양">
+  <p class="kicker">② 열대 태평양 · 평상시</p>
+  <h2>무역풍이 따뜻한 물을 서쪽에 쌓는다</h2>
+  <svg class="graph" id="pacN" viewBox="0 0 1400 420" width="1400" height="420" aria-label="평상시 열대 태평양 단면. 무역풍이 따뜻한 표층수를 서쪽으로 쌓아 서쪽은 따뜻한 물이 두껍고 동쪽은 찬물이 올라온다. 서쪽에서 공기가 올라가 비가 오고 동쪽에서 내려와 건조하다"></svg>
+  <div class="cols" style="margin-top:2px">
+    <p data-step="1">동에서 서로 부는 <b class="blank" data-n="6" data-step="1">무역풍</b> → 서쪽은 따뜻한 물이 두껍고, 동쪽은 용승으로 차갑다</p>
+    <p data-step="2">서쪽 상승(저기압·비) – 동쪽 하강(고기압·건조)의 동서 순환: <b class="blank" data-n="7" data-step="2">워커 순환</b></p>
+  </div>
+  <aside class="script">
+    <p>이제 페루 앞바다만이 아니라 열대 태평양 전체를 적도를 따라 자른 단면으로 봅니다. 왼쪽이 인도네시아, 오른쪽이 페루예요.</p>
+    <p data-at="1">빈칸 6번, 무역풍이 따뜻한 표층수를 서쪽으로 몰아 쌓습니다. 그래서 서쪽은 따뜻한 물이 두껍고 수온 약층이 깊으며, 동쪽은 수온 약층이 얕아 찬물이 쉽게 올라옵니다.</p>
+    <p data-at="2">대기도 이 수온 차이를 따릅니다. 따뜻한 서쪽에서 공기가 올라가 비가 많고, 차가운 동쪽에서 내려와 건조합니다. 위에서는 동쪽으로, 아래에서는 서쪽으로 도는 이 고리가 빈칸 7번, 워커 순환입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 엘니뇨 -->
+<section class="slide" id="s-nino" data-title="엘니뇨" data-part="② 열대 태평양">
+  <p class="kicker">② 열대 태평양 · 무역풍이 약해지면</p>
+  <h2>따뜻한 물이 동쪽으로 퍼진다</h2>
+  <svg class="graph" id="pacE" viewBox="0 0 1400 420" width="1400" height="420" aria-label="엘니뇨 때 열대 태평양. 무역풍이 약해져 따뜻한 물이 동쪽으로 퍼지고, 동쪽 수온 약층이 깊어져 용승이 약해진다. 상승 기류가 중앙·동태평양으로 옮겨 간다"></svg>
+  <div class="cols" style="margin-top:2px">
+    <p data-step="1">무역풍이 <b class="blank" data-n="8" data-step="1">약해지면</b> → 동태평양 용승 약화, 수온 약층이 깊어진다</p>
+    <p data-step="2">동태평양 표층 수온이 평년보다 높은 상태가 수개월 이상: <b class="blank" data-n="9" data-step="2">엘니뇨</b> <span class="small">(수온 편차 +0.5 ℃ 이상)</span></p>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 무역풍 슬라이더를 1.00배보다 약하게 밀었을 때입니다.</p>
+    <p data-at="1">무역풍이 빈칸 8번, 약해지면 서쪽에 쌓여 있던 따뜻한 물이 동쪽으로 퍼집니다. 동쪽의 수온 약층이 깊어지니 용승이 약해지고, 바람이 불어도 올라오는 것은 따뜻한 물뿐입니다.</p>
+    <p data-at="2">동태평양 표층 수온이 평년보다 0.5 ℃ 이상 높은 상태가 몇 달 넘게 이어지면 빈칸 9번, 엘니뇨입니다. 비구름이 서는 자리도 동쪽으로 옮겨 갑니다. 1972년 페루 어장이 무너진 까닭이죠.</p>
+  </aside>
+</section>
+
+<!-- 9 라니냐 -->
+<section class="slide soft" id="s-nina" data-title="라니냐" data-part="② 열대 태평양">
+  <p class="kicker">② 열대 태평양 · 무역풍이 강해지면</p>
+  <h2>동태평양은 평년보다 더 차가워진다</h2>
+  <svg class="graph" id="pacL" viewBox="0 0 1400 420" width="1400" height="420" aria-label="라니냐 때 열대 태평양. 무역풍이 강해져 따뜻한 물이 서쪽에 더 두껍게 쌓이고 동쪽의 용승이 강해져 수온이 더 낮아진다"></svg>
+  <p class="center" data-step="2">무역풍 강화 → 용승 강화 → 동태평양 수온이 평년보다 낮은 상태가 수개월 이상: <b class="blank" data-n="10" data-step="2">라니냐</b> <span class="small">(−0.5 ℃ 이하)</span></p>
+  <aside class="script">
+    <p>이번에는 무역풍을 평년보다 세게 밀었습니다.</p>
+    <p data-at="1">따뜻한 물이 서쪽에 더 두껍게 쌓이고, 동쪽 수온 약층은 더 얕아져 용승이 강해집니다. 서쪽의 상승 기류도 더 강해져 비가 많아져요.</p>
+    <p data-at="2">동태평양 수온이 평년보다 0.5 ℃ 이상 낮은 상태가 이어지면 빈칸 10번, 라니냐입니다. 페루 어장은 오히려 풍년이 됩니다. 단원 화면에서 어획 지수 120 %를 만들어 보았죠.</p>
+  </aside>
+</section>
+
+<!-- 10 남방진동과 엔소 -->
+<section class="slide" id="s-enso" data-title="남방진동과 엔소" data-part="③ 바다와 대기는 한 몸">
+  <p class="kicker">③ 바다와 대기는 한 몸 · 기압의 시소</p>
+  <h2>바다의 수온과 대기의 기압이 함께 흔들린다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="엘니뇨 때 서태평양의 기압은 평년보다 높아지고 동태평양의 기압은 낮아진다. 라니냐 때는 그 반대다. 시소처럼 움직인다">
+    <g transform="translate(60 0)">
+      <text x="280" y="34" font-size="24" font-weight="900" text-anchor="middle">엘니뇨 시기</text>
+      <polygon points="270,250 290,250 280,226" fill="#495057"/>
+      <line x1="60" y1="190" x2="500" y2="262" stroke="#161b28" stroke-width="10"/>
+      <circle cx="60" cy="168" r="22" fill="#ffa94d"/><circle cx="500" cy="240" r="22" fill="#74c0fc"/>
+      <text x="60" y="120" font-size="21" font-weight="900" text-anchor="middle">서태평양</text><text x="60" y="146" font-size="20" font-weight="900" fill="#c2410c" text-anchor="middle">기압 ↑ · 가뭄</text>
+      <text x="500" y="300" font-size="21" font-weight="900" text-anchor="middle">동태평양</text><text x="500" y="324" font-size="20" font-weight="900" fill="#1462d8" text-anchor="middle">기압 ↓ · 비</text>
+    </g>
+    <g data-step="1"><g transform="translate(780 0)">
+      <text x="280" y="34" font-size="24" font-weight="900" text-anchor="middle">라니냐 시기</text>
+      <polygon points="270,250 290,250 280,226" fill="#495057"/>
+      <line x1="60" y1="262" x2="500" y2="190" stroke="#161b28" stroke-width="10"/>
+      <circle cx="60" cy="240" r="22" fill="#74c0fc"/><circle cx="500" cy="168" r="22" fill="#ffa94d"/>
+      <text x="60" y="300" font-size="21" font-weight="900" text-anchor="middle">서태평양</text><text x="60" y="324" font-size="20" font-weight="900" fill="#1462d8" text-anchor="middle">기압 ↓ · 큰비</text>
+      <text x="500" y="120" font-size="21" font-weight="900" text-anchor="middle">동태평양</text><text x="500" y="146" font-size="20" font-weight="900" fill="#c2410c" text-anchor="middle">기압 ↑ · 건조</text>
+    </g></g>
+    <text x="1395" y="22" font-size="17" fill="#5f6b80" text-anchor="end">평년과 견준 기압 변화</text>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="2">동·서태평양의 기압이 시소처럼 엇갈려 변하는 현상: <b class="blank" data-n="11" data-step="2">남방진동</b> <span class="small">(2~7년, 불규칙)</span></p>
+    <p data-step="3">엘니뇨·라니냐(바다) + 남방진동(대기)을 묶어: <b class="blank" data-n="12" data-step="3">엔소(ENSO)</b></p>
+  </div>
+  <aside class="script">
+    <p>바다의 수온이 바뀌면 대기의 기압도 바뀝니다.</p>
+    <p data-at="1">엘니뇨 때는 평년보다 서태평양 기압이 높아지고 동태평양 기압이 낮아집니다. 라니냐 때는 정반대예요. 시소 같죠.</p>
+    <p data-at="2">워커는 이 기압의 시소를 찾아내 빈칸 11번, 남방진동이라고 불렀습니다. 2년에서 7년 사이로 불규칙하게 되풀이됩니다.</p>
+    <p data-at="3">엘니뇨와 라니냐는 바다의 일, 남방진동은 대기의 일인데 따로 떼어 볼 수 없어서 둘을 묶어 빈칸 12번, 엔소라고 부릅니다. 엘니뇨는 엔소의 더운 시기, 라니냐는 차가운 시기예요.</p>
+  </aside>
+</section>
+
+<!-- 11 원격 상관 -->
+<section class="slide soft" id="s-tele" data-title="지구 반대편의 가뭄" data-part="③ 바다와 대기는 한 몸">
+  <p class="kicker">③ 바다와 대기는 한 몸 · 비구름이 옮겨 가면</p>
+  <h2>엘니뇨가 오면 지구 반대편 날씨도 바뀐다</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="엘니뇨 해에 인도네시아와 오스트레일리아 북부는 가뭄, 페루와 에콰도르 해안은 비가 늘어 홍수, 우리나라는 겨울 초입에 강수가 늘고 따뜻해지는 경향">
+    <rect x="20" y="20" width="1360" height="320" rx="16" fill="#e7f5ff"/>
+    <line x1="20" y1="200" x2="1380" y2="200" stroke="#adb5bd" stroke-width="2" stroke-dasharray="10 7"/><text x="1370" y="194" font-size="18" font-weight="800" fill="#5f6b80" text-anchor="end">적도</text>
+    <g fill="#d8e2c8" stroke="#8a9a6e" stroke-width="2">
+      <path d="M40 30 L330 30 L310 120 L250 160 L200 150 L120 120 L40 110 Z"/>
+      <path d="M190 190 L270 180 L330 200 L300 215 L220 215 Z"/>
+      <path d="M200 250 L340 240 L380 290 L330 330 L230 330 L190 290 Z"/>
+      <path d="M1180 30 L1380 30 L1380 340 L1320 340 L1280 250 L1240 200 L1200 120 Z"/>
+    </g>
+    <circle cx="300" cy="95" r="10" fill="#7048e8"/><text x="320" y="80" font-size="20" font-weight="900" fill="#7048e8">우리나라: 11~12월 강수 ↑·기온 ↑ 경향</text>
+    <g data-step="1"><g fill="#c2410c" opacity=".25"><circle cx="260" cy="210" r="60"/><circle cx="290" cy="280" r="60"/></g>
+      <text x="290" y="300" font-size="24" font-weight="900" fill="#c2410c" text-anchor="middle">가뭄 · 산불</text>
+      <text x="420" y="230" font-size="20" font-weight="800" fill="#5f6b80">인도네시아 · 오스트레일리아 북부</text></g>
+    <g data-step="2"><g fill="#1462d8" opacity=".25"><circle cx="1230" cy="215" r="60"/></g>
+      <g fill="#868e96"><circle cx="1180" cy="150" r="30"/><circle cx="1220" cy="140" r="36"/><circle cx="1260" cy="152" r="28"/></g>
+      <text x="1080" y="260" font-size="24" font-weight="900" fill="#1462d8" text-anchor="middle">비 ↑ · 홍수</text>
+      <text x="1080" y="290" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">페루 · 에콰도르 해안</text></g>
+    <text x="1375" y="334" font-size="17" fill="#5f6b80" text-anchor="end">⚠ ‘반드시’가 아니라 ‘그럴 가능성이 커진다’ · 단순화한 지도</text>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="1">엘니뇨 해: 상승 기류가 동쪽으로 옮겨 가 서태평양은 <b class="blank" data-n="13" data-step="1">가뭄</b>, 동태평양 해안은 홍수</p>
+    <p data-step="3">멀리 떨어진 곳의 날씨가 함께 바뀌는 현상: <b class="blank" data-n="14" data-step="3">원격 상관</b></p>
+  </div>
+  <aside class="script">
+    <p>곡물 조사관의 질문입니다. 페루 그물이 빈 해에 왜 호주 북부와 인도네시아는 가뭄이었을까요?</p>
+    <p data-at="1">엘니뇨 때는 상승 기류가 서는 자리가 통째로 동쪽으로 옮겨 갑니다. 원래 비를 받던 서태평양에는 공기가 내려앉아 빈칸 13번, 가뭄이 들고 산불이 납니다.</p>
+    <p data-at="2">평소 비가 드문 페루·에콰도르 해안에는 오히려 큰비가 쏟아집니다.</p>
+    <p data-at="3">이렇게 멀리 떨어진 곳의 날씨가 함께 바뀌는 것을 빈칸 14번, 원격 상관이라고 합니다. 우리나라도 엘니뇨 해 늦가을에 비가 늘고 따뜻해지는 경향이 있어요. 다만 늘 그렇다는 뜻이 아니라 가능성이 커진다는 뜻입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 사건 해결 -->
+<section class="slide" id="s-solve" data-title="어부에게 보내는 답장" data-part="③ 바다와 대기는 한 몸">
+  <p class="kicker">사건 해결 · 1972년에 일어난 일</p>
+  <h2>멸치를 먹인 것은 따뜻한 물이 아니라 찬물이었다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🌬️</div><b class="nm">바람</b><p>무역풍이 약해졌다</p></div>
+    <div class="card" data-step="2"><div class="ic">🌊</div><b class="nm">바다</b><p>따뜻한 물이 동쪽으로 퍼지고<br>용승이 약해져 영양염이 끊겼다</p></div>
+    <div class="card" data-step="3"><div class="ic">🌧️</div><b class="nm">대기</b><p>비구름 자리가 옮겨 가<br>페루는 홍수, 호주는 가뭄</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">바람 한 줄기가 <span class="c-blue">지구 반대편의 가뭄</span>까지 만든다</p>
+  <aside class="script">
+    <p>어부에게 보낼 답장을 세 줄로 정리합니다.</p>
+    <p data-at="1">1972년, 무역풍이 약해졌습니다.</p>
+    <p data-at="2">서쪽에 쌓였던 따뜻한 물이 동쪽으로 퍼지고 용승이 약해져, 영양염을 실은 찬물이 올라오지 않았습니다. 그물이 빈 까닭이에요. 남획도 함께 작용했다고 봅니다.</p>
+    <p data-at="3">비구름이 서는 자리가 옮겨 가 페루에는 홍수, 인도네시아와 호주에는 가뭄이 들었습니다.</p>
+    <p data-at="4">바다와 대기가 서로 밀고 당기는 상호 작용이 이 모든 것을 한 줄로 잇습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide soft" id="s-check1" data-title="확인 · 라니냐 시기" data-part="③ 바다와 대기는 한 몸">
+  <p class="kicker">확인</p>
+  <h2>라니냐 시기에 평년과 견주어 나타나는 변화로 옳은 것은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 동태평양의 용승이 약해진다</div>
+    <div class="opt right" data-step="1">② 서태평양의 강수량이 늘어난다</div>
+    <div class="opt wrong" data-step="1">③ 동태평양의 수온 약층이 깊어진다</div>
+    <div class="opt wrong" data-step="1">④ 무역풍이 약해진다</div>
+  </div>
+  <p class="why mt" data-step="2">라니냐는 무역풍이 강해진 시기입니다. 동태평양은 용승이 강해져 수온 약층이 얕아지고 차가워지며, 따뜻한 물과 상승 기류가 서쪽에 몰려 서태평양에 비가 늘어납니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다. 먼저 무역풍이 세졌는지 약해졌는지부터 정하게 합니다.</p>
+    <p data-at="1">정답은 ②. 나머지는 모두 엘니뇨 때의 모습입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>바람이 바다를 움직이고, 바다가 대기를 움직인다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">표층수가 빠져나가면 <b>용승</b>(찬물·영양염 → 어장), 몰려들면 <b>침강</b> · 남반구 수송은 바람의 왼쪽 90°</li>
+    <li data-k="2" data-step="2">평상시: 무역풍이 따뜻한 물을 서쪽에 쌓고, 서쪽 상승·동쪽 하강의 <b>워커 순환</b></li>
+    <li data-k="3" data-step="3">무역풍 약화 → <b>엘니뇨</b>(동태평양 고온), 무역풍 강화 → <b>라니냐</b>(동태평양 저온)</li>
+    <li data-k="4" data-step="4">수온 변화와 기압의 시소(남방진동)를 묶어 <b>엔소(ENSO)</b> · 멀리 떨어진 곳의 가뭄·홍수(원격 상관)</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 엘니뇨 시기 동태평양에서 평년보다 커지는 것은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 표층 수온</div>
+        <div class="opt wrong" data-step="1">㉡ 용승의 세기</div>
+        <div class="opt wrong" data-step="1">㉢ 기압</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 남반구 대륙 서쪽 해안에서 연안 용승이 일어나는 바람은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 해안을 따라 남쪽으로 부는 바람</div>
+        <div class="opt right" data-step="2">㉡ 해안을 따라 북쪽으로 부는 바람</div>
+        <div class="opt wrong" data-step="2">㉢ 바다에서 육지로 부는 바람</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 용승은 약해지고 동태평양 기압은 낮아집니다.</p>
+    <p data-at="2">2번은 ㉡. 북쪽으로 부는 바람의 왼쪽 90°는 서쪽, 곧 먼바다입니다. 페루가 바로 이 경우예요.</p>
+  </aside>
+</section>
+
+<!-- 16 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「멸치가 사라진 해」</h2>
+  <div class="cols">
+    <div class="card"><h3>해양 관측사가 되어 보세요</h3><p>연안 용승으로 18 ℃ 아래 만들기, 침강으로 22 ℃ 넘기기, 무역풍으로 엘니뇨·라니냐 만들기, 어획 지수와 강수 바꾸기, 관측 카드 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 기후 변화의 요인</h3><p>엔소는 몇 년 규모의 흔들림입니다. 수만 년 규모로 빙하기를 부르는 지구의 운동과, 화산이 만든 기온 기록의 움푹 팬 자리를 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 장면 7~9: 열대 태평양 단면 (왼쪽 서태평양, 오른쪽 동태평양). k = 상태 꼬리표, 그림 id 가 겹치지 않게 */
+    function pac(id, k, o) {
+      var s = "<defs><marker id='" + k + "-y' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.2' markerHeight='3.2' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#e0a800'/></marker>" +
+        "<marker id='" + k + "-k' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.2' markerHeight='3.2' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#495057'/></marker>" +
+        "<marker id='" + k + "-b' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.2' markerHeight='3.2' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#1462d8'/></marker></defs>";
+      var top = 230, bot = 400, L = 120, R = 1280;
+      s += "<rect x='" + L + "' y='" + top + "' width='" + (R - L) + "' height='" + (bot - top) + "' fill='#1c4f86'/>";
+      s += "<path d='M" + L + " " + top + " L" + R + " " + top + " L" + R + " " + o.te + " L" + L + " " + o.tw + " Z' fill='#ff922b' opacity='.85'/>";
+      s += "<line x1='" + L + "' y1='" + o.tw + "' x2='" + R + "' y2='" + o.te + "' stroke='#fff' stroke-width='3' stroke-dasharray='10 6'/>";
+      s += "<text x='" + (L + 20) + "' y='" + (o.tw + 26) + "' font-size='18' font-weight='800' fill='#fff'>수온 약층</text>";
+      s += "<rect x='20' y='" + (top - 20) + "' width='" + (L - 20) + "' height='" + (bot - top + 20) + "' fill='#b2c99a'/><rect x='" + R + "' y='" + (top - 20) + "' width='" + (1380 - R) + "' height='" + (bot - top + 20) + "' fill='#c9b48a'/>";
+      s += "<text x='70' y='" + (top - 30) + "' font-size='21' font-weight='900' text-anchor='middle'>인도네시아</text><text x='1330' y='" + (top - 30) + "' font-size='21' font-weight='900' text-anchor='middle'>페루</text>";
+      s += "<text x='300' y='" + (bot - 14) + "' font-size='20' font-weight='900' fill='#fff'>" + o.wl + "</text><text x='" + (R - 20) + "' y='" + (bot - 14) + "' font-size='20' font-weight='900' fill='#fff' text-anchor='end'>" + o.el + "</text>";
+      /* 무역풍 */
+      s += "<g data-step='1'>";
+      o.wind.forEach(function (x) { s += "<line x1='" + x + "' y1='" + (top - 14) + "' x2='" + (x - o.wlen) + "' y2='" + (top - 14) + "' stroke='#e0a800' stroke-width='" + o.ww + "' marker-end='url(#" + k + "-y)'/>"; });
+      s += "<text x='700' y='" + (top - 30) + "' font-size='21' font-weight='900' fill='#a07800' text-anchor='middle'>" + o.wt + "</text>";
+      if (o.up) s += "<path d='M" + (R - 40) + " " + (bot - 10) + " C" + (R - 40) + " " + (o.te + 30) + " " + (R - 30) + " " + (top + 40) + " " + (R - 30) + " " + (top + 8) + "' fill='none' stroke='#74c0fc' stroke-width='" + o.up + "' marker-end='url(#" + k + "-b)'/>";
+      s += "</g>";
+      /* 대기 순환 */
+      s += "<g data-step='2'>";
+      s += "<g fill='#868e96'><circle cx='" + (o.rx - 50) + "' cy='70' r='36'/><circle cx='" + o.rx + "' cy='56' r='44'/><circle cx='" + (o.rx + 50) + "' cy='72' r='34'/></g>";
+      s += "<line x1='" + o.rx + "' y1='190' x2='" + o.rx + "' y2='110' stroke='#495057' stroke-width='8' marker-end='url(#" + k + "-k)'/>";
+      var e2w = o.sx < o.rx;
+      s += "<line x1='" + (e2w ? o.rx - 60 : o.rx + 60) + "' y1='40' x2='" + (e2w ? o.sx + 40 : o.sx - 40) + "' y2='40' stroke='#495057' stroke-width='6' marker-end='url(#" + k + "-k)'/>";
+      s += "<line x1='" + o.sx + "' y1='60' x2='" + o.sx + "' y2='180' stroke='#495057' stroke-width='8' marker-end='url(#" + k + "-k)'/>";
+      s += "<text x='" + o.rx + "' y='140' font-size='19' font-weight='900' text-anchor='middle' fill='#161b28' dx='" + (o.rx < 400 ? 90 : -90) + "'>상승 · 비</text>";
+      s += "<text x='" + o.sx + "' y='140' font-size='19' font-weight='900' text-anchor='middle' fill='#161b28' dx='" + (o.sx > 700 ? -90 : 90) + "'>하강 · 건조</text>";
+      s += "</g>";
+      s += "<text x='1378' y='416' font-size='17' fill='#3b2f1d' text-anchor='end'>⚠ 깊이와 기울기를 과장</text>";
+      document.getElementById(id).innerHTML = s;
+    }
+    pac("pacN", "pn", { tw: 360, te: 262, wind: [1180, 900, 620], wlen: 200, ww: 10, wt: "무역풍 (평년)", up: 10, rx: 300, sx: 1150, wl: "따뜻한 물이 두껍다", el: "찬물 용승" });
+    pac("pacE", "pe", { tw: 320, te: 318, wind: [1180, 860], wlen: 110, ww: 6, wt: "무역풍 약화", up: 0, rx: 880, sx: 300, wl: "", el: "따뜻한 물 · 용승 약화" });
+    pac("pacL", "pl", { tw: 375, te: 245, wind: [1200, 940, 680, 420], wlen: 230, ww: 14, wt: "무역풍 강화", up: 16, rx: 260, sx: 1150, wl: "따뜻한 물이 더 두껍다", el: "강한 용승" });
+  })();
+</script>
+</body>
+</html>

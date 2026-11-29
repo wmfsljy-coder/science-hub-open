@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 우주의 팽창과 진화 (지구과학 Ⅲ-2 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-04.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-04.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구과학 · Ⅲ-2 별과 우주의 진화 · 04 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 우주의 팽창과 진화</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~16)</p>
+<h2>① 팽창하는 우주</h2>
+  <ul>
+    <li>파장이 길어진 비율 z = (관측 파장 − 기준 파장) ÷ 기준 파장: <b class="blank" data-n="1">적색 편이</b> (적색 이동)</li>
+    <li>은하가 멀어지는 속도 v ≈ z × 빛의 속도: <b class="blank" data-n="2">후퇴 속도</b> · 예: Hα 656.3 nm → 662.9 nm, z ≈ 0.01, v ≈ 3,000 km/s</li>
+    <li>후퇴 속도가 거리에 비례한다: <b class="blank" data-n="3">허블-르메트르 법칙</b> &nbsp;<span class="formula">v = H₀ × d</span> · 허블 상수 H₀ ≈ <b class="blank" data-n="4">70</b> km/s/Mpc</li>
+    <li>우주의 나이 ≈ 1 ÷ H₀ ≈ <b class="blank" data-n="5">140억</b> 년 (실제 측정 약 138억 년) · H₀가 클수록 나이는 짧아진다.</li>
+    <li>은하가 공간 속을 달리는 것이 아니라 <b class="blank" data-n="6">공간</b> 자체가 늘어난다 → 어느 은하에서 보아도 같으므로 팽창의 <b class="blank" data-n="7">중심</b>은 없다. (은하 자체는 커지지 않는다)</li>
+  </ul>
+  <h2>② 대폭발의 증거</h2>
+  <table>
+    <tr><th>우주론</th><th>주장</th></tr>
+    <tr><td><b class="blank" data-n="8">대폭발 우주론</b> (가모프)</td><td>뜨겁고 빽빽한 한 점에서 시작 · 팽창하며 밀도와 온도가 낮아진다 · 질량은 일정</td></tr>
+    <tr><td><b class="blank" data-n="9">정상 우주론</b> (호일)</td><td>팽창해도 새 물질이 생겨 밀도가 일정 · 우주의 시작을 정할 수 없다</td></tr>
+  </table>
+  <ul>
+    <li>양성자 : 중성자 ≈ 7 : 1 → 약 3분 뒤 헬륨 원자핵 → 수소 : 헬륨 질량비 ≈ <b class="blank" data-n="10">3 : 1</b> (관측과 일치)</li>
+    <li>약 38만 년, 약 3,000 K에서 원자가 생기며 자유로워진 빛: <b class="blank" data-n="11">우주 배경 복사</b> (1964년 펜지어스·윌슨) → 팽창으로 식어 지금은 약 <b class="blank" data-n="12">2.7</b> K, 모든 방향에서 거의 같다.</li>
+  </ul>
+  <h2>③ 현대 우주론</h2>
+  <ul>
+    <li>반대쪽 하늘의 우주 배경 복사 온도가 같은 까닭을 설명하지 못하는 <b class="blank" data-n="13">지평선 문제</b>, 그리고 평탄성 문제</li>
+    <li>탄생 직후 아주 짧은 순간 공간이 급격히 부풀었다: <b class="blank" data-n="14">급팽창 우주론</b> → 그 전에는 한 덩어리라 온도가 같았다.</li>
+    <li>먼 Ia형 초신성이 예상보다 어둡다(더 멀다) → 팽창이 점점 빨라지는 <b class="blank" data-n="15">가속 팽창</b> → 원인으로 정체 모를 <b class="blank" data-n="16">암흑 에너지</b>(약 70 %)</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 대폭발 우주론의 증거가 아닌 것은? &nbsp;㉠ 우주 배경 복사 &nbsp;㉡ 수소 : 헬륨 ≈ 3 : 1 &nbsp;㉢ 은하 사이에 새 물질이 계속 생긴다 <span class="ans">→ ㉢</span></p>
+    <p>2. 은하 A가 은하 B보다 2배 멀리 있다. A의 후퇴 속도는 B의 몇 배? &nbsp;㉠ 2배 &nbsp;㉡ 같다 &nbsp;㉢ 절반 <span class="ans">→ ㉠</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>“모든 은하가 우리에게서 멀어지니 우리가 우주의 중심이다”라는 말이 틀린 까닭을 ‘공간’이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-04.html · 이야기 ④ 「팽창하는 우주」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

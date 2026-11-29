@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 성단과 우리은하 (행성우주과학 Ⅲ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 4px; }
+  .cl2 .card h3 { font-size: 36px; margin: 0 0 8px; }
+  .cl2 .card p { font-size: 27px; margin: 0 0 6px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="옆에서 본 우리은하 원반과 그 둘레에 공처럼 퍼진 구상 성단들. 태양은 중심에서 벗어나 있다">
+      <defs><radialGradient id="cv21-b" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#fff3bf" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="1120" cy="260" rx="420" ry="26" fill="#a5d8ff" opacity=".35"/>
+      <ellipse cx="1120" cy="260" rx="110" ry="60" fill="url(#cv21-b)"/>
+      <g fill="#ffd8a8"><circle cx="980" cy="120" r="7"/><circle cx="1260" cy="110" r="7"/><circle cx="1350" cy="200" r="6"/><circle cx="1200" cy="420" r="7"/><circle cx="1010" cy="380" r="6"/><circle cx="1120" cy="70" r="6"/><circle cx="900" cy="250" r="6"/><circle cx="1330" cy="340" r="6"/><circle cx="1060" cy="190" r="5"/><circle cx="1180" cy="330" r="5"/></g>
+      <circle cx="840" cy="262" r="9" fill="#ffd43b"/><text x="840" y="310" fill="#ffe066" font-size="22" font-weight="900" text-anchor="middle">태양</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 은하와 성단의 크기, 성단의 수는 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅲ 은하와 우주 · 01</p>
+    <h1>성단과 우리은하</h1>
+    <p class="sub" data-step="1">하늘 한쪽에 몰린 공 모양 성단들</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 성단으로 나이와 거리를 재고, 그 거리로 우리은하의 중심과 생김새를 찾습니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">1918년, 섀플리가 이상하게 여긴 하늘의 쏠림에서 시작합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="한쪽에 몰린 구상 성단" data-part="도입">
+  <p class="kicker">도입 · 1918년, 윌슨산 천문대</p>
+  <h2>구상 성단은 왜 궁수자리 쪽에만 몰려 있을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>하늘 전체에 흩어져 있어야 할 구상 성단이 한쪽으로 쏠려 있었습니다. 알려진 성단의 3분의 1이 궁수자리 한 귀퉁이에 있었습니다.</p>
+      <table class="ledger mt">
+        <tr><td>산개 성단</td><td class="v">은하수 띠를 따라 고르게</td></tr>
+        <tr><td>구상 성단</td><td class="v">궁수자리 쪽에 크게 치우침</td></tr>
+        <tr><td>성단까지의 거리</td><td class="v">아직 모른다</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>한쪽에 몰려 보이는 까닭은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 그쪽에서만 성단이 만들어졌기 때문</div>
+        <div class="opt">㉡ 성단들이 둘러싼 중심이 태양이 아니기 때문</div>
+        <div class="opt">㉢ 반대쪽 성단은 티끌에 모두 가려졌기 때문</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>섀플리는 “우리가 하늘 한가운데에 있다면 이럴 수가 없다”고 했습니다. 이 말이 단서예요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>산개 성단</b><span>느슨하고 젊은 별 무리</span></div>
+    <div class="card"><b>구상 성단</b><span>빽빽하고 늙은 공 모양 무리</span></div>
+    <div class="card"><b>C-M도</b><span>성단의 색과 밝기 그림</span></div>
+    <div class="card"><b>주기-광도 관계</b><span>세페이드의 거리 자</span></div>
+    <div class="card"><b>헤일로</b><span>은하를 감싼 공 모양 영역</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 두 성단 -->
+<section class="slide" id="s-two" data-title="산개 성단과 구상 성단" data-part="① 성단과 C-M도">
+  <p class="kicker">① 성단과 C-M도 · 별의 집단</p>
+  <h2>느슨한 무리와 빽빽한 공</h2>
+  <svg class="graph" id="twoSvg" viewBox="0 0 1400 280" width="1400" height="280" aria-label="별이 느슨하게 흩어진 푸른 산개 성단과, 별이 공 모양으로 빽빽한 붉은 구상 성단"></svg>
+  <div class="cols cl2" style="margin-top:8px">
+    <div class="card blue" data-step="1"><h3><b class="blank" data-n="1" data-step="1">산개 성단</b></h3><p>별 수백~수천 개, 느슨하다</p><p>젊고 푸른 별, 은하 원반(은하수 띠)에</p></div>
+    <div class="card red" data-step="2"><h3><b class="blank" data-n="2" data-step="2">구상 성단</b></h3><p>별 수만~수백만 개, 공 모양으로 빽빽</p><p>늙고 붉은 별, 하늘 한쪽에 치우침</p></div>
+  </div>
+  <aside class="script">
+    <p>한 성단의 별들은 같은 때 태어나 거의 같은 거리에 있습니다. 성단은 모양에 따라 둘로 나눕니다.</p>
+    <p data-at="1">왼쪽처럼 별이 느슨하게 흩어진 무리가 빈칸 1번, 산개 성단입니다. 젊고 푸른 별이 많고 은하수 띠를 따라 있어요.</p>
+    <p data-at="2">오른쪽처럼 별이 공 모양으로 빽빽한 무리가 빈칸 2번, 구상 성단입니다. 늙고 붉은 별들이고, 이 성단들이 한쪽에 몰려 있었습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 C-M도 -->
+<section class="slide soft" id="s-cmd" data-title="성단의 C-M도" data-part="① 성단과 C-M도">
+  <p class="kicker">① 성단과 C-M도 · 색과 밝기로 찍기</p>
+  <h2>성단의 별을 색과 밝기로 찍으면 나이표가 된다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg id="cmdSvg" viewBox="0 0 560 470" width="560" height="470" aria-label="가로축 색지수, 세로축 등급인 C-M도. 주계열이 왼쪽 위에서 오른쪽 아래로 이어진다"></svg>
+    <div class="lines">
+      <p data-step="1">가로축: 두 필터 등급의 차 (B − V) → <b class="blank" data-n="3" data-step="1">색지수</b><br><span class="small">파랗고 뜨거울수록 작다(왼쪽)</span></p>
+      <p data-step="2">세로축: 등급 (위로 갈수록 밝다)</p>
+      <p data-step="3">성단의 별은 거리가 같아 겉보기 등급으로 밝기를 견줄 수 있다 → 성단의 <b class="blank" data-n="4" data-step="3">H-R도</b>와 같다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>섀플리는 먼저 성단이 어떤 무리이고 얼마나 먼지 재 달라고 했습니다. 그 도구가 C-M도, 색등급도입니다.</p>
+    <p data-at="1">가로축은 B 필터 등급에서 V 필터 등급을 뺀 빈칸 3번, 색지수입니다. 뜨거운 파란 별일수록 작아서 왼쪽에 옵니다.</p>
+    <p data-at="2">세로축은 등급. 위로 갈수록 밝습니다.</p>
+    <p data-at="3">한 성단의 별들은 거리가 같으니 겉보기 등급만으로 실제 밝기를 견줄 수 있죠. 그래서 C-M도는 그 성단의 빈칸 4번, H-R도와 같습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 주계열 이탈점 -->
+<section class="slide" id="s-turn" data-title="주계열 이탈점과 나이" data-part="① 성단과 C-M도">
+  <p class="kicker">① 성단과 C-M도 · 무거운 별부터 떠난다</p>
+  <h2>주계열이 끝나는 곳이 낮을수록 늙은 성단</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg id="turnSvg" viewBox="0 0 560 470" width="560" height="470" aria-label="젊은 성단은 주계열이 위쪽까지 남아 있고, 늙은 성단은 주계열이 아래에서 끝나고 거성 쪽으로 꺾인다"></svg>
+    <div class="lines">
+      <p data-step="1">무거운 별일수록 수명이 짧아 먼저 주계열을 떠난다</p>
+      <p data-step="2">주계열이 끝나고 꺾이는 곳 → <b class="blank" data-n="5" data-step="2">주계열 이탈점</b><span class="small">(교과서: 전향점)</span></p>
+      <p data-step="3">나이가 많을수록 이탈점이 오른쪽 <b class="blank" data-n="6" data-step="3">아래</b>로 내려온다</p>
+      <p data-step="4" class="small">이탈점 질량: 5배 → 약 1.8억 년 · 2배 → 약 18억 년 · 1배 → 약 <b class="blank" data-n="7" data-step="4">100억</b> 년 (구상 성단)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>한 성단의 별들은 같은 때 태어났지만, 무거운 별이 연료를 훨씬 빨리 씁니다.</p>
+    <p data-at="1">그래서 무거운 별, 곧 위쪽의 밝고 파란 별부터 주계열을 떠나 거성이 됩니다.</p>
+    <p data-at="2">주계열이 끝나고 꺾이는 곳이 빈칸 5번, 주계열 이탈점입니다. 교과서에서는 전향점이라고 해요.</p>
+    <p data-at="3">시간이 갈수록 이 점은 오른쪽 빈칸 6번, 아래로 내려옵니다. 이탈점이 낮을수록 늙은 성단이에요.</p>
+    <p data-at="4">단원 화면의 어림식으로는 태양 질량 5배 별의 수명이 약 1.8억 년, 2배는 약 18억 년, 태양 질량 정도면 빈칸 7번, 약 100억 년입니다. 구상 성단은 100억 년이 넘습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 주계열 맞추기 -->
+<section class="slide soft" id="s-msfit" data-title="주계열 맞추기" data-part="② 성단까지의 거리">
+  <p class="kicker">② 성단까지의 거리 · 표준 주계열을 옮겨 겹치기</p>
+  <h2>얼마나 내려야 겹치는지가 곧 거리 지수</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg id="fitSvg" viewBox="0 0 560 470" width="560" height="470" aria-label="절대 등급으로 그린 표준 주계열을 아래로 옮겨 성단의 겉보기 등급 주계열과 겹친다. 옮긴 만큼이 m − M"></svg>
+    <div>
+      <p data-step="1">표준 주계열(절대 등급 M)을 위아래로 옮겨 성단(겉보기 등급 m)과 겹친다 → <b class="blank" data-n="8" data-step="1">주계열 맞추기</b></p>
+      <table class="ledger mt" data-step="2">
+        <tr><th>성단</th><th style="text-align:right">거리</th></tr>
+        <tr><td>히아데스 (산개)</td><td class="v">약 48 pc</td></tr>
+        <tr><td>플레이아데스 (산개)</td><td class="v">약 132 pc</td></tr>
+        <tr><td>M13 (구상)</td><td class="v">약 <b class="blank" data-n="9" data-step="3">6,900</b> pc</td></tr>
+      </table>
+    </div>
+  </div>
+  <aside class="script">
+    <p>성단의 별은 모두 같은 거리에 있으니, 성단의 주계열은 표준 주계열을 통째로 아래로 내린 모양입니다.</p>
+    <p data-at="1">표준 주계열을 내려서 겹칠 때까지 내린 등급 차가 거리 지수 m − M. 이 방법이 빈칸 8번, 주계열 맞추기입니다.</p>
+    <p data-at="2">단원 화면에서 구한 값입니다. 히아데스 약 48 pc, 플레이아데스 약 132 pc.</p>
+    <p data-at="3">구상 성단 M13은 빈칸 9번, 약 6,900 pc. 산개 성단보다 수십 배 이상 멉니다. 다만 아주 먼 성단은 별 하나하나를 찍기 어려워 다른 자가 필요합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 세페이드 -->
+<section class="slide" id="s-pl" data-title="세페이드로 재는 거리" data-part="② 성단까지의 거리">
+  <p class="kicker">② 성단까지의 거리 · 주기만 재면 밝기를 안다</p>
+  <h2>세페이드는 주기가 길수록 실제로 밝다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg id="plSvg" viewBox="0 0 560 470" width="560" height="470" aria-label="가로축 변광 주기, 세로축 절대 등급. 주기가 길수록 절대 등급이 작다(밝다)"></svg>
+    <div>
+      <p data-step="1">주기가 길수록 밝다 → <b class="blank" data-n="10" data-step="1">주기-광도 관계</b></p>
+      <div class="card yel mt" data-step="2">
+        <h3>세페이드 나: 주기 10일, m = 10.28</h3>
+        <p class="eq">주기 → M ≈ −4.2</p>
+        <p class="eq">m − M ≈ 14.5 → d ≈ <b class="blank" data-n="11" data-step="3">8,000</b> pc</p>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>그래서 쓰는 두 번째 자가 맥동변광성입니다.</p>
+    <p data-at="1">세페이드는 주기가 길수록 실제로 더 밝습니다. 빈칸 10번, 주기-광도 관계예요. 주기만 재면 절대 등급을 압니다.</p>
+    <p data-at="2">궁수자리 쪽 원반 속 세페이드 나. 주기가 10일이니 절대 등급은 약 −4.2.</p>
+    <p data-at="3">겉보기 등급 10.28과 견주면 거리 지수 약 14.5, 거리는 빈칸 11번, 약 8,000 pc입니다. 궁수자리 쪽 성단들은 하나같이 멀었습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 은하 중심 찾기 -->
+<section class="slide" id="s-center" data-title="우리은하의 중심 찾기" data-part="③ 우리은하의 구조">
+  <p class="kicker">③ 우리은하의 구조 · 성단들이 둘러싼 한 점</p>
+  <h2>구상 성단 분포의 중심은 태양이 아니었다</h2>
+  <svg class="graph" id="cenSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="옆에서 본 은하 원반과 구상 성단의 분포. 성단들의 중심은 태양에서 궁수자리 방향으로 약 8 kpc 떨어져 있다"></svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="2">중심은 궁수자리 방향으로 약 <b class="blank" data-n="12" data-step="2">8</b> kpc(약 2만 6천 광년) → 태양계는 변두리</p>
+    <p data-step="3" class="small">섀플리가 1918년에 낸 은하 지름(약 30만 광년)은 오늘날 값(약 10만 광년)보다 두세 배 컸다. 그 까닭은 다음 시간에.</p>
+  </div>
+  <aside class="script">
+    <p>구한 거리로 구상 성단을 지도에 찍었습니다. 옆에서 본 모습이에요.</p>
+    <p data-at="1">성단들은 태양이 아닌 다른 한 점을 둘러싸고 고르게 퍼져 있습니다.</p>
+    <p data-at="2">그 점이 우리은하의 중심, 태양에서 궁수자리 방향으로 빈칸 12번, 약 8 kpc입니다. 코페르니쿠스가 지구를 태양계 중심에서 밀어냈다면, 섀플리는 태양계를 은하 중심에서 밀어낸 셈이에요.</p>
+    <p data-at="3">그런데 섀플리의 은하는 실제보다 두세 배 컸습니다. 왜일까요? 다음 이야기에서 밝혀집니다.</p>
+  </aside>
+</section>
+
+<!-- 10 우리은하의 구조 -->
+<section class="slide soft" id="s-struct" data-title="우리은하의 생김새" data-part="③ 우리은하의 구조">
+  <p class="kicker">③ 우리은하의 구조 · 원반, 팽대부, 헤일로</p>
+  <h2>젊은 별은 원반에, 늙은 별은 중심과 헤일로에</h2>
+  <svg class="graph" id="strSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="옆에서 본 우리은하: 얇은 원반, 가운데 불룩한 팽대부, 전체를 감싼 공 모양 헤일로와 그 속의 구상 성단"></svg>
+  <div class="cols c3" style="margin-top:6px">
+    <p>원반: 젊고 푸른 별·산개 성단·성간 물질·나선팔·태양계</p>
+    <p data-step="1">가운데 불룩한 <b class="blank" data-n="13" data-step="1">팽대부</b>: 늙고 붉은 별, 막대 구조</p>
+    <p data-step="2">공 모양 <b class="blank" data-n="14" data-step="2">헤일로</b>: 구상 성단·늙은 별</p>
+  </div>
+  <aside class="script">
+    <p>같은 조사로 우리은하의 생김새도 드러났습니다. 젊은 별과 산개 성단, 별의 재료인 기체와 티끌은 얇은 원반의 나선팔에 있습니다. 태양계도 원반 속이에요.</p>
+    <p data-at="1">가운데 불룩한 곳이 빈칸 13번, 팽대부. 늙고 붉은 별이 빽빽하고 막대 모양 구조가 있어 우리은하는 막대 나선 은하입니다.</p>
+    <p data-at="2">전체를 공처럼 감싼 영역이 빈칸 14번, 헤일로. 구상 성단과 늙은 별이 퍼져 있습니다. C-M도의 이탈점이 보여 준 나이 차이가 자리 차이와 그대로 맞지요.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 이탈점과 나이" data-part="③ 우리은하의 구조">
+  <p class="kicker">확인</p>
+  <h2>두 성단 가운데 주계열 이탈점이 더 아래에 있는 성단은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 더 젊은 성단이다</div>
+    <div class="opt right" data-step="1">② 더 늙은 성단이다</div>
+    <div class="opt wrong" data-step="1">③ 더 가까운 성단이다</div>
+    <div class="opt wrong" data-step="1">④ 별의 수가 더 많은 성단이다</div>
+  </div>
+  <p class="why mt" data-step="2">무거운 별부터 주계열을 떠나므로, 오래될수록 남은 주계열성 가운데 가장 무거운 별이 가벼워져 이탈점이 아래로 내려옵니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ③을 고른 학생에게는 거리는 주계열 전체의 위아래 위치로 안다는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>우리는 은하의 중심이 아니라 변두리에 있다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>산개 성단</b>은 젊고 원반에, <b>구상 성단</b>은 늙고 헤일로에</li>
+    <li data-k="2" data-step="2">C-M도의 <b>주계열 이탈점</b>이 낮을수록 늙은 성단, 주계열 맞추기의 m − M으로 거리</li>
+    <li data-k="3" data-step="3">세페이드의 <b>주기-광도 관계</b>: 주기 → 절대 등급 → 거리 지수 → 거리</li>
+    <li data-k="4" data-step="4">구상 성단 분포의 중심 = 은하 중심, 태양에서 궁수자리 쪽 약 8 kpc</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 주기가 같은 두 세페이드 가운데 겉보기 등급이 더 큰(어두운) 쪽은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 더 가깝다</div>
+        <div class="opt right" data-step="1">㉡ 더 멀다</div>
+        <div class="opt wrong" data-step="1">㉢ 거리는 같다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 성단의 주계열이 표준 주계열과 그대로 겹친다면 성단까지의 거리는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 1 pc</div>
+        <div class="opt right" data-step="2">㉡ 10 pc</div>
+        <div class="opt wrong" data-step="2">㉢ 100 pc</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 주기가 같으면 절대 등급이 같으니 어두운 쪽이 멉니다.</p>
+    <p data-at="2">2번은 ㉡. m − M = 0이면 10 pc입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「하늘 한쪽에 몰린 공들」</h2>
+  <div class="cols">
+    <div class="card"><h3>은하의 중심을 직접 찾아보세요</h3><p>성단의 나이로 이탈점 찾기, 세 성단의 주계열 맞추기, 세페이드 세 개의 주기 맞히기, 성단들의 치우침이 사라지는 중심 찾기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 성간 티끌</h3><p>먼 성단일수록 몸집이 커진다? 트럼플러가 어긋난 두 자를 맞추다 별과 별 사이에서 찾아낸 것을 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  /* C-M도 공용: 가로 B−V −0.4~1.7 → 70~540, 세로 등급 −6~10 → 30~430 */
+  function CX(c) { return 70 + (c + 0.4) / 2.1 * 470; }
+  function CY(m) { return 30 + (m + 6) / 16 * 400; }
+  var ZAMS = [[-0.3, -4.0], [-0.15, -1.6], [0.0, 0.6], [0.2, 2.0], [0.35, 3.0], [0.6, 4.6], [0.8, 5.6], [1.0, 6.4], [1.3, 7.8], [1.5, 9.0]];
+  function msY(c) { for (var i = 1; i < ZAMS.length; i++) if (c <= ZAMS[i][0]) { var a = ZAMS[i - 1], b = ZAMS[i], t = (c - a[0]) / (b[0] - a[0]); return a[1] + t * (b[1] - a[1]); } return 9; }
+  function axes(xl) {
+    var s = "<line x1='70' y1='430' x2='540' y2='430' stroke='#161b28' stroke-width='3'/><line x1='70' y1='30' x2='70' y2='430' stroke='#161b28' stroke-width='3'/>";
+    [0, 0.5, 1, 1.5].forEach(function (c) { s += "<text x='" + CX(c) + "' y='458' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + c + "</text>"; });
+    s += "<text x='540' y='420' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>" + (xl || "색지수 B − V →") + "</text>";
+    s += "<text x='76' y='20' font-size='19' font-weight='800' fill='#5f6b80'>밝다 ↑ 등급</text>";
+    return s;
+  }
+  function dots(R, c0, c1, n, dy, col, extra) {
+    var s = "", k, c;
+    for (k = 0; k < n; k++) { c = c0 + R() * (c1 - c0); s += "<circle cx='" + CX(c).toFixed(1) + "' cy='" + CY(msY(c) + dy + (R() - 0.5) * 0.6).toFixed(1) + "' r='5' fill='" + col + "'" + (extra || "") + "/>"; }
+    return s;
+  }
+  (function () {   /* 두 성단 */
+    var R = rng(11), s = "<rect x='0' y='0' width='680' height='270' rx='18' fill='#0f1424'/><rect x='720' y='0' width='680' height='270' rx='18' fill='#0f1424'/>", k;
+    for (k = 0; k < 45; k++) s += "<circle cx='" + (120 + R() * 440).toFixed(0) + "' cy='" + (40 + R() * 190).toFixed(0) + "' r='" + (2 + R() * 4).toFixed(1) + "' fill='" + (R() > .3 ? "#a5d8ff" : "#ffffff") + "'/>";
+    for (k = 0; k < 420; k++) { var a = R() * 6.283, r = Math.pow(R(), 1.8) * 120; s += "<circle cx='" + (1060 + r * Math.cos(a)).toFixed(1) + "' cy='" + (135 + r * Math.sin(a)).toFixed(1) + "' r='" + (1.2 + R() * 1.6).toFixed(1) + "' fill='" + (R() > .4 ? "#ffc078" : "#ffe8cc") + "'/>"; }
+    s += "<text x='1390' y='262' font-size='18' fill='#adb5bd' text-anchor='end'>⚠ 별의 수·크기는 그림</text>";
+    document.getElementById("twoSvg").innerHTML = s;
+  })();
+  (function () {   /* C-M도 하나 */
+    var R = rng(5), s = axes();
+    s += "<g data-step='1'>" + dots(R, -0.25, 1.45, 60, 0, "#4dabf7") + "</g>";
+    s += "<g data-step='3'><text x='" + CX(0.15) + "' y='" + CY(-1) + "' font-size='22' font-weight='900' fill='#1462d8'>주계열</text></g>";
+    document.getElementById("cmdSvg").innerHTML = s;
+  })();
+  (function () {   /* 이탈점: 젊은 성단(파랑)과 늙은 성단(빨강) */
+    var R = rng(9), s = axes();
+    s += "<g data-step='1'>" + dots(R, -0.28, 1.45, 46, 0, "#4dabf7") + "<text x='" + CX(-0.05) + "' y='" + CY(-4.2) + "' font-size='21' font-weight='900' fill='#1462d8'>젊은 성단</text></g>";
+    var old = dots(R, 0.5, 1.45, 34, 0.15, "#e03131"), k, c;
+    for (k = 0; k < 18; k++) { c = 0.62 + R() * 0.25; old += "<circle cx='" + CX(c).toFixed(1) + "' cy='" + CY(4.1 - (c - 0.62) * 1.6 + (R() - .5) * .4).toFixed(1) + "' r='5' fill='#e03131'/>"; }
+    for (k = 0; k < 20; k++) { c = 0.9 + R() * 0.6; old += "<circle cx='" + CX(c).toFixed(1) + "' cy='" + CY(3.6 - (c - 0.9) * 9 + (R() - .5) * .5).toFixed(1) + "' r='5' fill='#e03131'/>"; }
+    s += "<g data-step='2'>" + old + "<circle cx='" + CX(0.6) + "' cy='" + CY(4.15) + "' r='16' fill='none' stroke='#161b28' stroke-width='4'/><text x='" + (CX(0.6) - 22) + "' y='" + (CY(4.15) + 6) + "' font-size='21' font-weight='900' fill='#161b28' text-anchor='end'>이탈점</text>";
+    s += "<text x='" + CX(1.05) + "' y='" + CY(-2.6) + "' font-size='21' font-weight='900' fill='#c92a2a'>늙은 성단</text></g>";
+    s += "<text x='550' y='468' font-size='16' fill='#5f6b80' text-anchor='end'>⚠ 모식도</text>";
+    document.getElementById("turnSvg").innerHTML = s;
+  })();
+  (function () {   /* 주계열 맞추기 */
+    var s = axes(), dm = 3.4, k, p1 = "", p2 = "";
+    for (k = 0; k <= 40; k++) { var c = -0.3 + k / 40 * 1.8; p1 += (k ? " L" : "M") + CX(c).toFixed(1) + " " + CY(msY(c)).toFixed(1); p2 += (k ? " L" : "M") + CX(c).toFixed(1) + " " + CY(msY(c) + dm).toFixed(1); }
+    s += "<path d='" + p1 + "' fill='none' stroke='#1462d8' stroke-width='6'/><text x='" + CX(0.3) + "' y='" + CY(0.9) + "' font-size='20' font-weight='900' fill='#1462d8'>표준 주계열 (M)</text>";
+    var R = rng(21);
+    s += "<g data-step='1'>" + dots(R, -0.1, 1.0, 36, dm, "#f08c00") + "<text x='" + CX(1.02) + "' y='" + CY(8.6) + "' font-size='20' font-weight='900' fill='#e8590c'>성단의 별 (m)</text>";
+    s += "<line x1='" + CX(0.2) + "' y1='" + CY(2.0) + "' x2='" + CX(0.2) + "' y2='" + CY(2.0 + dm) + "' stroke='#d9302c' stroke-width='5'/><text x='" + (CX(0.2) - 12) + "' y='" + CY(3.9) + "' font-size='22' font-weight='900' fill='#d9302c' text-anchor='end'>m − M</text></g>";
+    document.getElementById("fitSvg").innerHTML = s;
+  })();
+  (function () {   /* 주기-광도 관계: 가로 log P 0~2 → 90~530, 세로 M −7~0 → 40~420 */
+    function X(lp) { return 90 + lp / 2 * 440; } function Y(M) { return 40 + (M + 7) / 7 * 380; }
+    var s = "<line x1='90' y1='420' x2='530' y2='420' stroke='#161b28' stroke-width='3'/><line x1='90' y1='40' x2='90' y2='420' stroke='#161b28' stroke-width='3'/>";
+    [[0, "1"], [1, "10"], [2, "100"]].forEach(function (q) { s += "<text x='" + X(q[0]) + "' y='448' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + q[1] + "</text>"; });
+    [-6, -4, -2, 0].forEach(function (m) { s += "<text x='80' y='" + (Y(m) + 7) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='end'>" + (m ? "−" + (-m) : "0") + "</text>"; });
+    s += "<text x='530' y='410' font-size='18' font-weight='800' fill='#5f6b80' text-anchor='end'>변광 주기 (일) →</text><text x='100' y='62' font-size='18' font-weight='800' fill='#5f6b80'>밝다 ↑ 절대 등급</text>";
+    s += "<g data-step='1'><line x1='" + X(0) + "' y1='" + Y(-1.43) + "' x2='" + X(2) + "' y2='" + Y(-7.03) + "' stroke='#7048e8' stroke-width='6'/>";
+    [[0.5, "가"], [1, "나"], [1.5, "다"]].forEach(function (q) { var M = -2.8 * q[0] - 1.43; s += "<circle cx='" + X(q[0]) + "' cy='" + Y(M) + "' r='10' fill='#f59f00'/><text x='" + (X(q[0]) + 16) + "' y='" + (Y(M) + 30) + "' font-size='20' font-weight='900' fill='#161b28'>" + q[1] + "</text>"; });
+    s += "</g><g data-step='2'><line x1='" + X(1) + "' y1='420' x2='" + X(1) + "' y2='" + Y(-4.23) + "' stroke='#d9302c' stroke-width='3' stroke-dasharray='8 6'/><line x1='90' y1='" + Y(-4.23) + "' x2='" + X(1) + "' y2='" + Y(-4.23) + "' stroke='#d9302c' stroke-width='3' stroke-dasharray='8 6'/>";
+    s += "<text x='100' y='" + (Y(-4.23) - 10) + "' font-size='20' font-weight='900' fill='#d9302c'>−4.2</text></g>";
+    document.getElementById("plSvg").innerHTML = s;
+  })();
+  (function () {   /* 구상 성단 분포: 가로 kpc −6~22 → 40~1360 (태양 0), 세로 kpc ±8 */
+    function X(k) { return 40 + (k + 6) / 28 * 1320; } function Y(z) { return 190 - z * 20; }
+    var R = rng(31), s = "<rect x='0' y='0' width='1400' height='380' rx='18' fill='#0f1424'/>", k;
+    s += "<ellipse cx='" + X(8) + "' cy='190' rx='" + (15 * 1320 / 28) + "' ry='14' fill='#4dabf7' opacity='.35'/>";
+    s += "<ellipse cx='" + X(8) + "' cy='190' rx='70' ry='34' fill='#ffe8a3' opacity='.55'/>";
+    s += "<g data-step='1'>";
+    for (k = 0; k < 60; k++) { var r = 11 * Math.pow(R(), 0.7), a = R() * 6.283; var x = 8 + r * Math.cos(a), z = r * Math.sin(a) * 0.75; s += "<circle cx='" + X(x).toFixed(1) + "' cy='" + Y(z).toFixed(1) + "' r='6' fill='#ffc078'/>"; }
+    s += "</g>";
+    s += "<circle cx='" + X(0) + "' cy='190' r='11' fill='#ffd43b'/><text x='" + X(0) + "' y='230' font-size='22' font-weight='900' fill='#ffe066' text-anchor='middle'>태양</text>";
+    s += "<g data-step='2'><line x1='" + X(8) + "' y1='30' x2='" + X(8) + "' y2='350' stroke='#ff8787' stroke-width='3' stroke-dasharray='10 8'/>";
+    s += "<text x='" + (X(8) + 14) + "' y='52' font-size='22' font-weight='900' fill='#ff8787'>은하 중심</text>";
+    s += "<line x1='" + X(0) + "' y1='300' x2='" + X(8) + "' y2='300' stroke='#ffffff' stroke-width='4'/><text x='" + X(4) + "' y='290' font-size='22' font-weight='900' fill='#ffffff' text-anchor='middle'>약 8 kpc · 궁수자리 방향 →</text></g>";
+    s += "<text x='1390' y='372' font-size='18' fill='#adb5bd' text-anchor='end'>⚠ 성단 수·자리는 그림. 옆에서 본 모습</text>";
+    document.getElementById("cenSvg").innerHTML = s;
+  })();
+  (function () {   /* 우리은하 옆모습 */
+    var R = rng(41), s = "", k;
+    s += "<circle cx='700' cy='165' r='160' fill='#e5dbff' opacity='.7'/>";
+    s += "<ellipse cx='700' cy='165' rx='560' ry='22' fill='#74c0fc'/>";
+    s += "<ellipse cx='700' cy='165' rx='95' ry='55' fill='#ffd8a8'/>";
+    for (k = 0; k < 22; k++) { var a = R() * 6.283, r = 60 + R() * 95; s += "<circle cx='" + (700 + r * Math.cos(a)).toFixed(0) + "' cy='" + (165 + r * Math.sin(a)).toFixed(0) + "' r='5' fill='#e8590c'/>"; }
+    s += "<circle cx='" + (700 - 8 / 15 * 560) + "' cy='165' r='9' fill='#ffd43b' stroke='#161b28' stroke-width='2'/><text x='" + (700 - 8 / 15 * 560) + "' y='206' font-size='21' font-weight='900' fill='#161b28' text-anchor='middle'>태양계</text>";
+    s += "<text x='1200' y='150' font-size='22' font-weight='900' fill='#1864ab'>원반</text>";
+    s += "<g data-step='1'><text x='700' y='122' font-size='22' font-weight='900' fill='#c2410c' text-anchor='middle'>팽대부</text></g>";
+    s += "<g data-step='2'><text x='870' y='40' font-size='22' font-weight='900' fill='#5f3dc4'>헤일로 · 구상 성단</text></g>";
+    s += "<text x='1395' y='324' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 크기 비율은 그림 (원반 지름 약 10만 광년)</text>";
+    document.getElementById("strSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

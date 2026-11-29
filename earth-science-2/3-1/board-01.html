@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 천구의 방위와 순행·역행 (지구과학 Ⅲ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 240px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .tight p { margin-bottom: 8px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="남쪽 하늘의 별자리 사이에서 화성이 왼쪽으로 가다가 되돌아 고리를 그리고 다시 왼쪽으로 간다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅲ-1 태양계 천체 · 01</p>
+    <h1>천구의 방위와 순행·역행</h1>
+    <p class="sub" data-step="1">화성은 정말 뒤로 갔을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 하늘에서 동서를 정하는 법, 그리고 행성이 별자리 사이에서 가던 길을 되돌아오는 까닭을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 물음은 마지막 사건 해결에서 답합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="동아리 일지의 첫 줄" data-part="도입">
+  <p class="kicker">도입 · 천문 동아리 ‘남중’의 관측 일지</p>
+  <h2>화성은 하늘에서 어느 쪽으로 갔을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>2024년 8월부터 매주 <b>같은 시각, 같은 남쪽 하늘</b>을 찍었습니다. 배경 별자리는 그대로인데 화성만 자리를 옮깁니다.</p>
+      <table class="ledger mt">
+        <tr><td>관측 기간</td><td class="v">2024년 8월 ~ 2025년 여름</td></tr>
+        <tr><td>12월 사진</td><td class="v">화성이 별자리에 대해 오른쪽으로</td></tr>
+        <tr><td>1학년의 일지</td><td class="v">“오른쪽 = 동쪽”</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>12월에 화성은 어느 쪽으로 간 것일까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 동쪽, 지도처럼 오른쪽이 동쪽이다</div>
+        <div class="opt">㉡ 서쪽</div>
+        <div class="opt">㉢ 사진만으로는 정할 수 없다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>동아리 1학년이 일지 첫 줄에 ‘화성이 오른쪽으로 갔으니 동쪽으로 갔다’고 적었습니다. 지도 교사는 이 한 줄이 일지 전체를 뒤집을 수 있다고 했어요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>천구와 일주 운동</b><span>하늘을 둥근 천장으로 보고, 천체가 하루에 도는 모습</span></div>
+    <div class="card"><b>겉보기 운동</b><span>별자리를 배경으로 행성이 옮겨 가는 것</span></div>
+    <div class="card"><b>순행과 역행</b><span>서→동으로 가는 것과 동→서로 가는 것</span></div>
+    <div class="card"><b>유</b><span>방향이 바뀌며 멈춘 듯 보이는 때</span></div>
+    <div class="card"><b>주전원</b><span>옛사람이 역행을 설명한 작은 원</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 하늘의 방향을 정하고, 역행의 까닭을 찾고, 옛사람의 설명까지 갑니다.</p></aside>
+</section>
+
+<!-- 4 천구와 일주 운동 -->
+<section class="slide" id="s-sky" data-title="하늘의 동서 정하기" data-part="① 하늘의 방향">
+  <p class="kicker">① 하늘의 방향 · 별이 뜨고 지는 쪽을 보면</p>
+  <h2>남쪽 하늘에서는 왼쪽이 동쪽이다</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="남쪽을 바라본 하늘. 천구 적도 위의 별이 왼쪽 지평선에서 떠서 남쪽 하늘 높이 올랐다가 오른쪽 지평선으로 진다">
+    <defs>
+      <linearGradient id="sk-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0b1a3a"/><stop offset="1" stop-color="#2a4b7c"/></linearGradient>
+      <marker id="sk-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe066"/></marker>
+    </defs>
+    <rect x="60" y="10" width="1280" height="290" rx="18" fill="url(#sk-sky)"/>
+    <rect x="60" y="290" width="1280" height="20" fill="#2f3b2a"/>
+    <line x1="60" y1="290" x2="1340" y2="290" stroke="#c9d1df" stroke-width="3"/>
+    <text x="700" y="342" font-size="28" font-weight="900" fill="#161b28" text-anchor="middle">남</text>
+    <g data-step="1"><path d="M110 290 A590 270 0 0 1 1290 290" fill="none" stroke="#a5d8ff" stroke-width="3" stroke-dasharray="10 8"/>
+      <text x="1320" y="40" font-size="22" font-weight="800" fill="#a5d8ff" text-anchor="end">관측자를 둘러싼 둥근 하늘</text></g>
+    <g data-step="2">
+      <path d="M200 290 Q700 0 1200 290" fill="none" stroke="#ffe066" stroke-width="6" marker-end="url(#sk-a)"/>
+      <circle cx="200" cy="290" r="11" fill="#ffe066"/><circle cx="700" cy="145" r="11" fill="#ffe066"/><circle cx="1200" cy="290" r="11" fill="#ffe066"/>
+      <text x="235" y="280" font-size="22" font-weight="800" fill="#fff">뜬다 (시간각 −6시간)</text>
+      <text x="700" y="118" font-size="22" font-weight="800" fill="#fff" text-anchor="middle">남중 (시간각 0)</text>
+      <text x="1165" y="280" font-size="22" font-weight="800" fill="#fff" text-anchor="end">진다 (시간각 +6시간)</text>
+    </g>
+    <g data-step="3">
+      <text x="200" y="342" font-size="30" font-weight="900" fill="#d9302c" text-anchor="middle">동</text>
+      <text x="1200" y="342" font-size="30" font-weight="900" fill="#1462d8" text-anchor="middle">서</text>
+    </g>
+    <text x="84" y="40" font-size="18" fill="#c9d1df">⚠ 천구 적도 위의 별을 위도 36.5°에서 본 모식도</text>
+  </svg>
+  <div class="tight" style="margin-top:8px">
+    <p data-step="1">관측자를 중심으로 한 커다란 가상의 구: <b class="blank" data-n="1" data-step="1">천구</b></p>
+    <p data-step="2">지구가 서→동으로 자전 → 천체는 동쪽에서 떠서 서쪽으로 진다: <b class="blank" data-n="2" data-step="2">일주 운동</b></p>
+    <p data-step="3">남쪽 하늘을 볼 때 동쪽은 <b class="blank" data-n="3" data-step="3">왼쪽</b>, 서쪽은 오른쪽</p>
+  </div>
+  <aside class="script">
+    <p>하늘의 동서를 정하는 확실한 방법은 하나뿐입니다. 별이 어느 쪽에서 떠서 어느 쪽으로 지는지 보는 거예요.</p>
+    <p data-at="1">관측자를 가운데 두고 하늘을 커다란 공의 안쪽처럼 보는 것, 빈칸 1번, 천구입니다.</p>
+    <p data-at="2">지구가 서에서 동으로 자전하니 천체는 늘 동쪽에서 떠서 서쪽으로 집니다. 빈칸 2번, 일주 운동이에요. 단원 화면에서 시간각 −6시간, 0, +6시간을 만들었던 그 길입니다.</p>
+    <p data-at="3">별이 떠오른 쪽이 동쪽이니, 남쪽 하늘을 볼 때는 빈칸 3번, 왼쪽이 동쪽입니다. 북쪽이 위인 지도와 반대예요.</p>
+  </aside>
+</section>
+
+<!-- 5 겉보기 운동 -->
+<section class="slide soft" id="s-loop" data-title="순행·역행·유" data-part="① 하늘의 방향">
+  <p class="kicker">① 하늘의 방향 · 별자리를 배경으로 보면</p>
+  <h2>행성은 가다가 되돌아오고, 다시 간다</h2>
+  <svg class="graph" id="loopSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="별자리를 배경으로 화성이 오른쪽에서 왼쪽으로 가다가 멈추고, 오른쪽으로 되돌아온 뒤 다시 멈추고 왼쪽으로 간다"></svg>
+  <div class="cols tight" style="margin-top:8px;gap:20px">
+    <p data-step="1">별자리를 배경으로 행성이 옮겨 가는 것: <b class="blank" data-n="4" data-step="1">겉보기 운동</b></p>
+    <p data-step="2">서 → 동 (화면 왼쪽으로): <b class="blank" data-n="5" data-step="2">순행</b></p>
+    <p data-step="3">동 → 서 (화면 오른쪽으로): <b class="blank" data-n="6" data-step="3">역행</b></p>
+    <p data-step="4">방향이 바뀌며 멈춘 듯 보이는 때: <b class="blank" data-n="7" data-step="4">유</b></p>
+  </div>
+  <aside class="script">
+    <p>동아리가 매주 찍은 화성의 자리를 한 장에 모았습니다. 왼쪽이 동쪽이라는 것을 잊지 마세요.</p>
+    <p data-at="1">멀리 있는 별들은 서로의 배치가 거의 그대로인데, 행성은 그 사이를 옮겨 다닙니다. 빈칸 4번, 겉보기 운동입니다.</p>
+    <p data-at="2">별자리에 대해 서에서 동으로, 화면에서는 왼쪽으로 가는 것, 빈칸 5번, 순행입니다. 행성은 대부분 순행해요.</p>
+    <p data-at="3">12월부터 2월 사이에는 화면 오른쪽, 곧 동에서 서로 거슬러 갑니다. 빈칸 6번, 역행입니다. 일지의 ‘오른쪽’은 동쪽이 아니라 서쪽이었던 거예요.</p>
+    <p data-at="4">방향이 바뀌는 두 순간에는 멈춘 것처럼 보입니다. 빈칸 7번, 유입니다. 역행 한 번에 유가 두 번 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 역행의 원리 -->
+<section class="slide" id="s-why" data-title="지구가 앞지를 때" data-part="② 역행의 까닭">
+  <p class="kicker">② 역행의 까닭 · 공전 궤도면에서 보면</p>
+  <h2>지구가 화성을 앞지르면 시선이 되돌아간다</h2>
+  <svg class="graph" id="whySvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="태양 둘레를 지구와 화성이 같은 방향으로 공전한다. 안쪽의 지구가 더 빨라 화성을 앞지르는 동안 지구에서 화성을 보는 시선의 방향이 되돌아가 하늘에서 역행이 보인다"></svg>
+  <div class="cols tight" style="margin-top:6px;gap:24px">
+    <p data-step="2">역행은 지구와 행성의 <b class="blank" data-n="8" data-step="2">공전 속도</b> 차이로 생기는 겉보기 현상</p>
+    <p data-step="3">하늘에서 유가 두 번 나타나도, 궤도면에서 화성이 방향을 바꾼 횟수는 <b class="blank" data-n="9" data-step="3">0</b>번</p>
+  </div>
+  <aside class="script">
+    <p>단원 화면 아래쪽, 공전 궤도면을 위에서 내려다본 그림입니다. 1번부터 9번까지 같은 날끼리 번호를 붙였어요.</p>
+    <p data-at="1">지구와 화성은 같은 방향으로 돕니다. 태양에서 가까운 지구가 더 빠릅니다. 초속 약 29.8 km와 24.1 km예요.</p>
+    <p data-at="2">지구에서 화성으로 시선을 그어 보면, 지구가 화성을 따라잡아 앞지르는 동안 시선의 방향이 거꾸로 돌아갑니다. 역행은 빈칸 8번, 공전 속도 차이로 생기는 겉보기 현상이에요. 고속도로에서 느린 차를 앞지르면 그 차가 뒤로 가는 것처럼 보이는 것과 같습니다.</p>
+    <p data-at="3">위쪽 띠가 하늘에 찍힌 화성의 자리입니다. 3번에서 7번 사이가 역행이죠. 그동안 궤도면의 화성은 한 번도 방향을 바꾸지 않았습니다. 빈칸 9번, 0번입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 역행하는 자리 -->
+<section class="slide soft" id="s-where" data-title="역행하는 자리" data-part="② 역행의 까닭">
+  <p class="kicker">② 역행의 까닭 · 외행성과 내행성</p>
+  <h2>앞지르는 쪽에 따라 역행하는 자리가 다르다</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="왼쪽: 태양-지구-화성이 한 줄인 충 부근에서 화성이 역행한다. 오른쪽: 태양-금성-지구가 한 줄인 내합 부근에서 금성이 역행한다">
+    <defs>
+      <marker id="wh-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+      <marker id="wh-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      <radialGradient id="wh-sun"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+    </defs>
+    <g data-step="1">
+      <rect x="20" y="10" width="660" height="340" rx="20" fill="#fff"/>
+      <text x="350" y="44" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">외행성 (예: 화성) · 지구가 앞지른다</text>
+      <circle cx="350" cy="300" r="26" fill="url(#wh-sun)"/>
+      <path d="M210 300 A140 140 0 0 1 490 300" fill="none" stroke="#1462d8" stroke-width="3"/>
+      <path d="M140 300 A210 210 0 0 1 560 300" fill="none" stroke="#e8590c" stroke-width="3"/>
+      <line x1="350" y1="274" x2="350" y2="104" stroke="#868e96" stroke-width="2" stroke-dasharray="7 6"/>
+      <circle cx="350" cy="160" r="13" fill="#1462d8"/><circle cx="350" cy="90" r="13" fill="#e8590c"/>
+      <text x="334" y="200" font-size="22" font-weight="800" fill="#1462d8" text-anchor="end">지구</text><text x="350" y="72" font-size="22" font-weight="800" fill="#e8590c" text-anchor="middle">화성</text>
+      <path d="M300 172 Q270 180 250 196" fill="none" stroke="#1462d8" stroke-width="5" marker-end="url(#wh-b)"/>
+      <text x="565" y="96" font-size="24" font-weight="900" fill="#d9302c" text-anchor="middle">충 (이각 180°)</text>
+    </g>
+    <g data-step="2">
+      <rect x="720" y="10" width="660" height="340" rx="20" fill="#fff"/>
+      <text x="1050" y="44" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">내행성 (예: 금성) · 금성이 앞지른다</text>
+      <circle cx="1050" cy="300" r="26" fill="url(#wh-sun)"/>
+      <path d="M950 300 A100 100 0 0 1 1150 300" fill="none" stroke="#e0a800" stroke-width="3"/>
+      <path d="M910 300 A140 140 0 0 1 1190 300" fill="none" stroke="#1462d8" stroke-width="3"/>
+      <circle cx="1050" cy="200" r="13" fill="#e0a800"/><circle cx="1050" cy="160" r="13" fill="#1462d8"/>
+      <text x="1066" y="254" font-size="22" font-weight="800" fill="#a07800">금성</text><text x="1050" y="136" font-size="22" font-weight="800" fill="#1462d8" text-anchor="middle">지구</text>
+      <path d="M1010 214 Q985 226 970 244" fill="none" stroke="#e0a800" stroke-width="5" marker-end="url(#wh-r)"/>
+      <text x="1265" y="96" font-size="24" font-weight="900" fill="#d9302c" text-anchor="middle">내합 (이각 0°)</text>
+    </g>
+    <text x="1395" y="356" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 궤도 크기와 행성 크기는 비율이 아닙니다</text>
+  </svg>
+  <div class="cols tight" style="margin-top:8px;gap:24px">
+    <p data-step="1">외행성: 지구가 앞지르는 <b class="blank" data-n="10" data-step="1">충</b> 부근에서 역행 (화성 역행 중 이각 150° 이상)</p>
+    <p data-step="2">내행성: 행성이 지구를 앞지르는 <b class="blank" data-n="11" data-step="2">내합</b> 부근에서 역행 (금성 역행 중 이각 30° 이하)</p>
+  </div>
+  <aside class="script">
+    <p>같은 역행이라도 누가 누구를 앞지르느냐가 다릅니다.</p>
+    <p data-at="1">외행성은 지구보다 느립니다. 지구가 바깥의 화성을 앞지르는 때는 태양, 지구, 화성이 한 줄로 서는 때, 빈칸 10번, 충입니다. 단원 화면에서 화성이 역행하는 동안 이각이 150° 이상이었죠.</p>
+    <p data-at="2">내행성은 지구보다 빠릅니다. 이번에는 금성이 지구를 앞지르는데, 그때는 금성이 태양과 지구 사이에 오는 빈칸 11번, 내합입니다. 금성이 역행하는 날 이각은 30° 이하였어요. 해 질 무렵에만 보이던 까닭이 여기 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 주전원 -->
+<section class="slide" id="s-epi" data-title="옛사람의 설명 · 주전원" data-part="③ 두 우주관">
+  <p class="kicker">③ 두 우주관 · 지구가 멈춰 있다고 믿었다면</p>
+  <h2>프톨레마이오스는 작은 원 하나로 역행을 그려 냈다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg id="epiSvg" viewBox="0 0 560 470" width="560" height="470" aria-label="지구를 중심으로 큰 원 위를 작은 원의 중심이 돌고, 행성은 그 작은 원 위를 돌아 고리 모양의 길을 그린다"></svg>
+    <div class="tight">
+      <p data-step="1">모든 천체가 지구 둘레를 원을 그리며 돈다: <b class="blank" data-n="12" data-step="1">지구 중심설</b></p>
+      <p data-step="2">행성은 큰 원 위에 중심을 둔 작은 원을 따라 돈다: <b class="blank" data-n="13" data-step="2">주전원</b></p>
+      <p data-step="3">작은 원을 돌며 지구 쪽으로 다가올 때 고리를 그린다 → 역행</p>
+      <p class="small" data-step="3">수성·금성은 주전원의 중심이 지구와 태양을 잇는 선 위에 있다고 보아 최대 이각까지 설명했다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>그럼 지구가 돈다는 것을 몰랐던 옛사람들은 역행을 설명하지 못했을까요? 설명했습니다. 그것도 아주 잘요.</p>
+    <p data-at="1">프톨레마이오스의 우주에서는 해와 달, 행성이 모두 지구 둘레를 원을 그리며 돕니다. 빈칸 12번, 지구 중심설입니다.</p>
+    <p data-at="2">여기에 작은 원 하나를 얹었어요. 큰 원 위를 도는 점을 중심으로 행성이 또 작은 원을 돕니다. 빈칸 13번, 주전원입니다.</p>
+    <p data-at="3">행성이 작은 원의 안쪽, 지구 쪽을 지날 때 길이 고리처럼 꺾여 역행이 나타납니다. 금성과 수성은 주전원의 중심을 지구와 태양을 잇는 선 위에 묶어 두어, 태양에서 멀리 떨어지지 않는 것까지 설명했어요.</p>
+  </aside>
+</section>
+
+<!-- 9 두 모형 견주기 -->
+<section class="slide soft" id="s-two" data-title="두 모형 견주기" data-part="③ 두 우주관">
+  <p class="kicker">③ 두 우주관 · 같은 하늘, 다른 설명</p>
+  <h2>역행만으로는 어느 모형이 옳은지 가를 수 없다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>지구 중심설 (프톨레마이오스)</h3>
+      <p>지구는 멈춰 있다</p><p>행성이 주전원을 돌며 지구 쪽으로 올 때 고리를 그린다</p><p class="small">관측과 잘 맞아 약 1400년 동안 받아들여졌다</p></div>
+    <div class="card blue" data-step="2"><h3><b class="blank" data-n="14" data-step="2">태양 중심설</b> (코페르니쿠스)</h3>
+      <p>지구도 태양 둘레를 돈다</p><p>빠른 쪽이 느린 쪽을 앞지를 때 시선이 되돌아간다</p><p class="small">가정이 적고 단순하다</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">주전원 반지름 = 지구 궤도 반지름 → 두 모형의 차이 <span class="c-blue">0.00°</span></p>
+  <p class="center" data-step="4">승부는 다른 관측에서 난다 → 다음 시간, 금성의 모양</p>
+  <aside class="script">
+    <p>두 설명을 나란히 놓아 봅니다.</p>
+    <p data-at="1">지구 중심설은 지구를 멈춰 두고 주전원으로 고리를 만들었습니다.</p>
+    <p data-at="2">코페르니쿠스는 지구도 태양 둘레를 돈다고 보았습니다. 빈칸 14번, 태양 중심설이에요. 역행은 앞지르기 하나로 설명됩니다.</p>
+    <p data-at="3">그런데 단원 화면에서 주전원 반지름을 지구 궤도 반지름과 같게 두니 두 모형이 가리키는 방향의 차이가 0.00°였죠. 하늘에 찍히는 자리는 똑같습니다.</p>
+    <p data-at="4">그러니 역행만으로는 승부가 나지 않습니다. 결정적인 관측은 다음 시간 금성에서 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 9 사건 해결 -->
+<section class="slide" id="s-solve" data-title="일지 고쳐 쓰기" data-part="③ 두 우주관">
+  <p class="kicker">사건 해결 · 일지를 세 줄로 고친다</p>
+  <h2>화성은 한 번도 뒤로 간 적이 없다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🧭</div><b class="nm">방향</b><p>남쪽 하늘에서 오른쪽은 서쪽<br>→ 12월의 화성은 역행</p></div>
+    <div class="card" data-step="2"><div class="ic">🔄</div><b class="nm">까닭</b><p>안쪽의 지구가 더 빨라<br>화성을 앞지른 것뿐</p></div>
+    <div class="card" data-step="3"><div class="ic">📜</div><b class="nm">반전</b><p>주전원도 같은 하늘을 그린다<br>→ 역행만으로는 못 가른다</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">하늘의 역행은 <span class="c-blue">지구가 움직여서</span> 생긴 겉모습이었다</p>
+  <aside class="script">
+    <p>일지를 세 줄로 고쳐 씁니다.</p>
+    <p data-at="1">남쪽 하늘에서 오른쪽은 서쪽입니다. 12월 화성은 동에서 서로, 곧 역행하고 있었어요.</p>
+    <p data-at="2">궤도면의 화성은 방향을 바꾼 적이 없습니다. 지구가 앞지르는 동안 시선이 되돌아갔을 뿐입니다.</p>
+    <p data-at="3">그런데 주전원 모형도 같은 하늘을 그려 냈습니다. 역행만으로는 두 우주관을 가를 수 없었어요.</p>
+    <p data-at="4">첫 추리의 답은 ㉡, 서쪽이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 역행하는 동안의 화성" data-part="③ 두 우주관">
+  <p class="kicker">확인</p>
+  <h2>하늘에서 화성이 역행하는 동안, 실제 화성은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 잠시 멈췄다가 반대 방향으로 공전한다</div>
+    <div class="opt wrong" data-step="1">② 속도가 빨라져 지구를 앞지른다</div>
+    <div class="opt right" data-step="1">③ 같은 방향으로 계속 공전하고, 지구가 화성을 앞지른다</div>
+    <div class="opt wrong" data-step="1">④ 태양에서 멀어지는 쪽으로 궤도를 벗어난다</div>
+  </div>
+  <p class="why mt" data-step="2">역행은 실제 움직임이 아니라 겉보기 현상입니다. 외행성인 화성은 지구보다 느려서, 충 부근에서 지구가 화성을 앞지를 때 시선의 방향이 되돌아갑니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ③. ①을 고른 학생에게는 단원 화면의 ‘궤도면에서 방향을 바꾼 횟수 0’을 다시 보여 줍니다. ②는 지구와 화성의 역할이 바뀌었어요.</p>
+  </aside>
+</section>
+
+<!-- 11 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>방향을 정하고, 앞지르기로 설명한다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">천체는 <b>일주 운동</b>으로 동쪽에서 떠서 서쪽으로 진다 → 남쪽 하늘에서는 <b>왼쪽이 동쪽</b></li>
+    <li data-k="2" data-step="2">별자리를 배경으로 서→동은 <b>순행</b>, 동→서는 <b>역행</b>, 방향이 바뀌는 때는 <b>유</b></li>
+    <li data-k="3" data-step="3">역행은 공전 속도 차이로 생기는 겉보기 현상: 외행성은 <b>충</b>, 내행성은 <b>내합</b> 부근</li>
+    <li data-k="4" data-step="4">지구 중심설은 <b>주전원</b>으로 역행을 설명했다 → 역행만으로는 두 모형을 가를 수 없다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 12 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 남쪽 하늘을 매주 찍었더니, 목성이 별자리에 대해 왼쪽으로 옮겨 갔다. 이 움직임은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 순행</div>
+        <div class="opt wrong" data-step="1">㉡ 역행</div>
+        <div class="opt wrong" data-step="1">㉢ 유</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 토성이 역행하고 있다. 이 무렵 태양·지구·토성의 배치는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 합 부근</div>
+        <div class="opt right" data-step="2">㉡ 충 부근</div>
+        <div class="opt wrong" data-step="2">㉢ 내합 부근</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 남쪽 하늘의 왼쪽은 동쪽이니 서에서 동으로 간 순행입니다.</p>
+    <p data-at="2">2번은 ㉡. 토성은 외행성이라 지구가 앞지르는 충 부근에서 역행합니다. 내합은 내행성에만 있어요.</p>
+  </aside>
+</section>
+
+<!-- 13 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「거꾸로 가는 별」</h2>
+  <div class="cols">
+    <div class="card"><h3>동아리 일지를 다시 써 보세요</h3><p>별을 지평선까지 데려가 동서 정하기, 화성에서 유 두 번 만들기, 주전원 반지름으로 두 모형 포개기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 이각과 관측 조건</h3><p>금성은 하늘에서 가장 밝은 행성인데, 한밤중에 본 사람은 아무도 없습니다. 그 제약이 두 우주관의 승부를 가릅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var D2R = Math.PI / 180;
+    /* 고정된 난수(그릴 때마다 같은 별 배치) */
+    function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
+
+    /* 화성 고리: x는 왼쪽(동)으로 가다가 가운데에서 오른쪽(서)으로 되돌아온다 */
+    function loopPt(t, cx, w, a, cy, h) {
+      var u = t - 0.5;
+      return { x: cx - w * u + a * Math.sin(2 * Math.PI * u), y: cy + h * Math.cos(2 * Math.PI * u), dx: -w + a * 2 * Math.PI * Math.cos(2 * Math.PI * u) };
+    }
+
+    /* 표지 */
+    var r = rng(11), s = "<rect x='0' y='0' width='1600' height='520' fill='#0b1022'/>";
+    for (var i = 0; i < 140; i++) s += "<circle cx='" + (r() * 1600).toFixed(0) + "' cy='" + (r() * 430).toFixed(0) + "' r='" + (r() * 2 + 0.6).toFixed(1) + "' fill='#dee2e6' opacity='" + (0.4 + r() * 0.6).toFixed(2) + "'/>";
+    s += "<path d='M0 470 Q200 440 400 462 T800 455 T1200 466 T1600 450 L1600 520 L0 520 Z' fill='#141a14'/>";
+    for (i = 0; i <= 40; i++) {
+      var p = loopPt(i / 40, 800, 560, 220, 250, 40);
+      s += "<circle cx='" + p.x.toFixed(1) + "' cy='" + p.y.toFixed(1) + "' r='9' fill='" + (p.dx > 0 ? "#ff6b6b" : "#74c0fc") + "'/>";
+    }
+    s += "<text x='120' y='505' font-size='26' font-weight='900' fill='#ff8a80'>동</text><text x='800' y='505' font-size='26' font-weight='900' fill='#dee2e6' text-anchor='middle'>남</text><text x='1480' y='505' font-size='26' font-weight='900' fill='#a5d8ff' text-anchor='end'>서</text>";
+    s += "<text x='1560' y='26' fill='#7b8598' font-size='17' text-anchor='end'>⚠ 고리 크기와 점 간격은 실제 비율이 아닙니다</text>";
+    document.getElementById("cvSvg").innerHTML = s;
+
+    /* 장면 5: 별자리 배경 위 화성의 자리 */
+    var g = "<rect x='40' y='10' width='1320' height='270' rx='18' fill='#0b1a3a'/>";
+    var stars = [[160, 70], [250, 120], [330, 60], [420, 200], [540, 90], [600, 230], [720, 60], [820, 210], [900, 110], [1010, 70], [1100, 220], [1200, 120], [1290, 60], [470, 140], [1000, 180]];
+    g += "<polyline points='160,70 250,120 330,60' fill='none' stroke='#5c7cfa' stroke-width='2'/><polyline points='900,110 1010,70 1200,120 1290,60' fill='none' stroke='#5c7cfa' stroke-width='2'/>";
+    stars.forEach(function (q) { g += "<circle cx='" + q[0] + "' cy='" + q[1] + "' r='4' fill='#fff'/>"; });
+    var pts = [];
+    for (i = 0; i <= 36; i++) pts.push(loopPt(i / 36, 700, 1000, 330, 150, 45));
+    var dots0 = "", dotsB = "", dotsR = "";
+    pts.forEach(function (q) {
+      var c = "<circle cx='" + q.x.toFixed(1) + "' cy='" + q.y.toFixed(1) + "' r='9' fill='";
+      dots0 += c + "#adb5bd'/>";
+      if (q.dx <= 0) dotsB += c + "#4dabf7'/>"; else dotsR += c + "#ff6b6b'/>";
+    });
+    g += "<g>" + dots0 + "</g><g data-step='2'>" + dotsB + "</g><g data-step='3'>" + dotsR + "</g>";
+    /* 유: dx = 0 인 두 점 */
+    var tStat = Math.acos(1000 / (330 * 2 * Math.PI)) / (2 * Math.PI);
+    [0.5 - tStat, 0.5 + tStat].forEach(function (t) { var q = loopPt(t, 700, 1000, 330, 150, 45); g += "<circle data-step='4' cx='" + q.x.toFixed(1) + "' cy='" + q.y.toFixed(1) + "' r='22' fill='none' stroke='#ffe066' stroke-width='5'/>"; });
+    var q0 = pts[0], q1 = pts[pts.length - 1];
+    g += "<text x='" + (q0.x - 10) + "' y='" + (q0.y - 24) + "' font-size='21' font-weight='800' fill='#fff' text-anchor='middle'>8월</text>";
+    g += "<text x='" + (q1.x + 10) + "' y='" + (q1.y - 24) + "' font-size='21' font-weight='800' fill='#fff' text-anchor='middle'>이듬해 여름</text>";
+    g += "<text x='700' y='262' font-size='22' font-weight='900' fill='#ff8a80' text-anchor='middle' data-step='3'>12월 ~ 2월: 거꾸로</text>";
+    g += "<text x='70' y='310' font-size='26' font-weight='900' fill='#d9302c'>← 동</text><text x='1330' y='310' font-size='26' font-weight='900' fill='#1462d8' text-anchor='end'>서 →</text>";
+    g += "<text x='1395' y='326' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 위아래 폭은 보기 쉽게 늘림</text>";
+    document.getElementById("loopSvg").innerHTML = g;
+
+    /* 장면 6: 궤도면(위에서 내려다봄)과 하늘 띠. 지구 15°씩, 화성은 15° × 365.25/687 씩 */
+    var SX = 700, SY = 405, RE = 160, RM = 240, w = "";
+    w += "<defs><radialGradient id='wy-sun'><stop offset='0' stop-color='#fff3bf'/><stop offset='1' stop-color='#f59f00'/></radialGradient>" +
+      "<marker id='wy-k' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.6' markerHeight='3.6' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#495057'/></marker></defs>";
+    w += "<rect x='240' y='8' width='920' height='92' rx='14' fill='#0b1a3a'/>";
+    w += "<text x='260' y='92' font-size='19' font-weight='800' fill='#ff8a80'>← 동</text><text x='1140' y='92' font-size='19' font-weight='800' fill='#a5d8ff' text-anchor='end'>서 →</text>";
+    w += "<text x='250' y='128' font-size='19' font-weight='800' fill='#5f6b80'>위 띠: 하늘에 보이는 화성의 방향</text>";
+    w += "<circle cx='" + SX + "' cy='" + SY + "' r='40' fill='url(#wy-sun)'/>";
+    var orb = "<path d='M" + (SX - RE) + " " + SY + " A" + RE + " " + RE + " 0 0 1 " + (SX + RE) + " " + SY + "' fill='none' stroke='#1462d8' stroke-width='3'/>" +
+      "<path d='M" + (SX - RM) + " " + SY + " A" + RM + " " + RM + " 0 0 1 " + (SX + RM) + " " + SY + "' fill='none' stroke='#e8590c' stroke-width='3'/>";
+    var E = [], M = [], ang = [];
+    for (var k = -4; k <= 4; k++) {
+      var a = (90 + 15 * k) * D2R, b = (90 + 15 * k * 365.25 / 687) * D2R;
+      var e = [SX + RE * Math.cos(a), SY - RE * Math.sin(a)], m = [SX + RM * Math.cos(b), SY - RM * Math.sin(b)];
+      E.push(e); M.push(m);
+      ang.push(Math.atan2((m[0] - e[0]), (e[1] - m[1])) / D2R);
+    }
+    var pos = "", lines = "", band = "";
+    E.forEach(function (e, j) {
+      var m = M[j];
+      pos += "<circle cx='" + e[0].toFixed(1) + "' cy='" + e[1].toFixed(1) + "' r='8' fill='#1462d8'/><circle cx='" + m[0].toFixed(1) + "' cy='" + m[1].toFixed(1) + "' r='8' fill='#e8590c'/>";
+      if (j % 2 === 0) pos += "<text x='" + e[0].toFixed(1) + "' y='" + (e[1] + 32).toFixed(1) + "' font-size='19' font-weight='900' fill='#1462d8' text-anchor='middle'>" + (j + 1) + "</text>";
+      var L = 1.25, x2 = e[0] + (m[0] - e[0]) * L, y2 = e[1] + (m[1] - e[1]) * L;
+      lines += "<line x1='" + e[0].toFixed(1) + "' y1='" + e[1].toFixed(1) + "' x2='" + x2.toFixed(1) + "' y2='" + y2.toFixed(1) + "' stroke='#495057' stroke-width='2' marker-end='url(#wy-k)'/>";
+      var bx = 700 + 47 * ang[j], by = 48 + 14 * Math.cos((j - 4) * Math.PI / 4);
+      var retro = j > 0 && ang[j] > ang[j - 1];
+      band += "<circle cx='" + bx.toFixed(1) + "' cy='" + by.toFixed(1) + "' r='11' fill='" + (j === 0 ? "#4dabf7" : (retro ? "#ff6b6b" : "#4dabf7")) + "'/><text x='" + bx.toFixed(1) + "' y='" + (by + 6).toFixed(1) + "' font-size='15' font-weight='900' fill='#0b1a3a' text-anchor='middle'>" + (j + 1) + "</text>";
+    });
+    w += "<g data-step='1'>" + orb + pos + "<text x='" + (SX - RE - 12) + "' y='" + (SY - 12) + "' font-size='21' font-weight='900' fill='#1462d8' text-anchor='end'>지구 궤도</text>" +
+      "<text x='" + (SX + RM + 12) + "' y='" + (SY - 12) + "' font-size='21' font-weight='900' fill='#e8590c'>화성 궤도</text>" +
+      "<text x='1120' y='270' font-size='21' font-weight='800' fill='#161b28'>공전 속도 (km/s)</text><text x='1120' y='302' font-size='21' font-weight='800' fill='#1462d8'>지구 29.8</text><text x='1120' y='332' font-size='21' font-weight='800' fill='#e8590c'>화성 24.1</text>" +
+      "<text x='120' y='270' font-size='21' font-weight='800' fill='#161b28'>둘 다 같은 방향</text><text x='120' y='300' font-size='21' font-weight='800' fill='#161b28'>(시계 반대 방향)</text></g>";
+    w += "<g data-step='2'>" + lines + "</g>";
+    w += "<g data-step='3'>" + band + "</g>";
+    w += "<text x='1395' y='128' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 배경별은 아주 멀어 방향만 옮겨 적음 · 각도와 폭은 과장</text>";
+    document.getElementById("whySvg").innerHTML = w;
+
+    /* 장면 8: 지구 중심 모형(모식도) — 큰 원 반지름 150, 주전원 반지름 55, 주전원은 큰 원보다 6배 빨리 돈다 */
+    var CX = 280, CY = 330, z = "";
+    function P(th) { var t = th * D2R; return [CX + 150 * Math.cos(t) + 55 * Math.cos(6 * t + Math.PI / 2), CY - 150 * Math.sin(t) - 55 * Math.sin(6 * t + Math.PI / 2)]; }
+    z += "<rect x='0' y='0' width='560' height='470' rx='20' fill='#f4f6fa'/>";
+    z += "<circle cx='" + CX + "' cy='" + CY + "' r='16' fill='#1462d8'/><text x='" + CX + "' y='" + (CY + 46) + "' font-size='22' font-weight='900' fill='#1462d8' text-anchor='middle'>지구</text>";
+    var path = "";
+    for (var th = 40; th <= 140; th += 1) { var pp = P(th); path += (th === 40 ? "M" : " L") + pp[0].toFixed(1) + " " + pp[1].toFixed(1); }
+    var ec = [CX + 150 * Math.cos(60 * D2R), CY - 150 * Math.sin(60 * D2R)], pl = P(60);
+    z += "<g data-step='1'><path d='M" + (CX - 150) + " " + CY + " A150 150 0 0 1 " + (CX + 150) + " " + CY + "' fill='none' stroke='#868e96' stroke-width='3' stroke-dasharray='9 7'/>" +
+      "<text x='" + (CX - 158) + "' y='" + (CY - 40) + "' font-size='21' font-weight='800' fill='#495057' text-anchor='end'>큰 원</text></g>";
+    z += "<g data-step='2'><circle cx='" + ec[0].toFixed(1) + "' cy='" + ec[1].toFixed(1) + "' r='55' fill='none' stroke='#e8590c' stroke-width='4'/>" +
+      "<circle cx='" + ec[0].toFixed(1) + "' cy='" + ec[1].toFixed(1) + "' r='6' fill='#495057'/>" +
+      "<line x1='" + ec[0].toFixed(1) + "' y1='" + ec[1].toFixed(1) + "' x2='" + pl[0].toFixed(1) + "' y2='" + pl[1].toFixed(1) + "' stroke='#e8590c' stroke-width='2'/>" +
+      "<circle cx='" + pl[0].toFixed(1) + "' cy='" + pl[1].toFixed(1) + "' r='13' fill='#e8590c'/>" +
+      "<text x='" + ec[0].toFixed(1) + "' y='" + (ec[1] + 86).toFixed(1) + "' font-size='22' font-weight='900' fill='#e8590c' text-anchor='middle'>주전원</text></g>";
+    z += "<g data-step='3'><path d='" + path + "' fill='none' stroke='#d9302c' stroke-width='4'/>" +
+      "<text x='" + CX + "' y='98' font-size='21' font-weight='900' fill='#d9302c' text-anchor='middle'>지구 쪽으로 올 때 고리 → 역행</text></g>";
+    z += "<text x='552' y='462' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 크기와 빠르기는 단순화한 모식도</text>";    document.getElementById("epiSvg").innerHTML = z;
+  })();
+</script>
+</body>
+</html>

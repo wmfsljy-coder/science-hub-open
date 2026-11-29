@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 외계 행성계 탐사 (행성우주과학 Ⅰ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">행성우주과학 · Ⅰ-2 우주 탐사와 행성계 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 외계 행성계 탐사</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+  <h2>① 별의 흔들림 — 중심별의 시선 속도 변화를 이용하는 방법</h2>
+  <ul>
+    <li>별과 행성은 서로 끌어당기며 <b class="blank" data-n="1">공통 질량 중심</b> 둘레를 돈다 → 별도 작은 원을 그린다.</li>
+    <li>도플러 효과: 별이 다가오면 흡수선 파장이 짧아지고(<b class="blank" data-n="2">청색 이동</b>), 멀어지면 길어진다(<b class="blank" data-n="3">적색 이동</b>).</li>
+    <li>시선 속도 곡선의 되풀이 간격 = 행성의 <b class="blank" data-n="4">공전 주기</b>, 진폭 = 행성의 <b class="blank" data-n="5">질량</b>(무거울수록 크다, 최소 질량)</li>
+    <li>페가수스자리 51 b: 주기 4.23일, 진폭 56 m/s → 궤도 약 0.05 AU, 목성 절반쯤 → <b class="blank" data-n="6">뜨거운 목성</b></li>
+    <li>궤도면이 시선 방향과 수직이면 쓸 수 없다.</li>
+  </ul>
+  <h2>② 별빛의 깜빡임 — 식 현상, 미세 중력 렌즈</h2>
+  <ul>
+    <li>행성이 별 앞을 지나며 별빛을 가리는 <b class="blank" data-n="7">식 현상</b> → <span class="formula">밝기 감소 깊이 = (행성 반지름 ÷ 별 반지름)²</span> → 행성의 <b class="blank" data-n="8">반지름</b> (반지름 2배 → 깊이 4배)</li>
+    <li>HD 209458 b: 깊이 1.40 % → 반지름 지구의 약 15.5배, 질량 0.69 목성질량과 합치면 <b class="blank" data-n="9">밀도</b> 약 0.3 g/cm³ → 부푼 기체 행성</li>
+    <li>앞을 지나는 별과 행성의 중력이 배경 별빛을 휘게 해 밝기가 변하는 <b class="blank" data-n="10">미세 중력 렌즈</b> 현상 → 궤도면과 상관없이 먼 행성까지 찾지만, 되풀이해 확인하기 어렵다.</li>
+  </ul>
+  <h2>③ 생명 가능 지대와 생명의 조건</h2>
+  <ul>
+    <li>물이 <b class="blank" data-n="11">액체</b> 상태로 있을 수 있는 거리의 띠 = 생명 가능 지대 (태양: 약 0.95~1.37 AU, TRAPPIST-1: 약 0.022~0.032 AU)</li>
+    <li>경계 거리는 별 <b class="blank" data-n="12">광도</b>의 제곱근에 비례 → 표면 온도가 높고 밝은 별일수록 지대가 멀고 넓다.</li>
+    <li>생명 가능 지대 안이라고 생명이 있는 것은 아니다: 고에너지 입자를 막는 <b class="blank" data-n="13">자기장</b>, 적당한 대기, 오래 안정한 중심별, 적당한 행성 크기가 함께 필요</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 반지름이 별의 1/20인 행성이 별 앞을 지나면 밝기는 몇 % 줄까? &nbsp;㉠ 5 % &nbsp;㉡ 2.5 % &nbsp;㉢ 0.25 % <span class="ans">→ ㉢</span></p>
+    <p>2. 궤도면이 시선 방향과 수직인 행성계에서도 쓸 수 있는 방법은? &nbsp;㉠ 시선 속도 변화 &nbsp;㉡ 식 현상 &nbsp;㉢ 미세 중력 렌즈 <span class="ans">→ ㉢</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>‘생명 가능 지대에서 행성이 발견되었다’는 뉴스를 ‘액체 상태의 물’과 ‘다른 조건’이라는 말을 넣어 바르게 해석하는 한 문장을 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「별이 흔들렸다」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

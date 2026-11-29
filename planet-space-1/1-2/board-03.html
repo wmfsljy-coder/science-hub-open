@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 외계 행성계 탐사 (행성우주과학 Ⅰ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 230px; }
+  .three .ic { font-size: 52px; }
+  .three b.nm { display: block; font-size: 32px; margin: 6px 0; }
+  .three p { font-size: 26px; color: var(--mute); margin-bottom: 6px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="보이지 않는 행성과 함께 작은 원을 그리며 흔들리는 별, 그리고 별빛 스펙트럼의 흡수선이 짧은 쪽과 긴 쪽으로 오가는 모습">
+      <defs>
+        <radialGradient id="cv6-st" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff9db"/><stop offset=".7" stop-color="#ffd43b"/><stop offset="1" stop-color="#f08c00"/></radialGradient>
+        <linearGradient id="cv6-sp" x1="0" x2="1"><stop offset="0" stop-color="#5f3dc4"/><stop offset=".2" stop-color="#1c7ed6"/><stop offset=".4" stop-color="#22b8cf"/><stop offset=".55" stop-color="#51cf66"/><stop offset=".7" stop-color="#fcc419"/><stop offset=".85" stop-color="#fd7e14"/><stop offset="1" stop-color="#e03131"/></linearGradient>
+      </defs>
+      <g fill="#dee2e6"><circle cx="220" cy="60" r="2"/><circle cx="1400" cy="80" r="2"/><circle cx="1300" cy="440" r="1.6"/><circle cx="300" cy="430" r="1.6"/></g>
+      <ellipse cx="500" cy="250" rx="300" ry="90" fill="none" stroke="#495057" stroke-width="3" stroke-dasharray="10 8"/>
+      <circle cx="500" cy="250" r="22" fill="none" stroke="#ffe066" stroke-width="3" stroke-dasharray="6 6"/>
+      <circle cx="478" cy="250" r="64" fill="url(#cv6-st)"/>
+      <circle cx="800" cy="250" r="14" fill="#495057"/>
+      <rect x="980" y="200" width="520" height="70" rx="10" fill="url(#cv6-sp)"/>
+      <g fill="#111"><rect x="1080" y="204" width="6" height="62"/><rect x="1190" y="204" width="6" height="62"/><rect x="1300" y="204" width="6" height="62"/><rect x="1400" y="204" width="6" height="62"/></g>
+      <g fill="#fff" opacity=".45"><rect x="1092" y="204" width="3" height="62"/><rect x="1202" y="204" width="3" height="62"/><rect x="1312" y="204" width="3" height="62"/><rect x="1412" y="204" width="3" height="62"/></g>
+      <text x="1240" y="320" fill="#ffe066" font-size="26" font-weight="900" text-anchor="middle">흡수선이 4일마다 오간다</text>
+      <text x="500" y="400" fill="#adb5bd" font-size="24" font-weight="900" text-anchor="middle">페가수스자리 51 · 약 50광년</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="18" text-anchor="end">⚠ 흔들림과 흡수선 이동은 크게 과장</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅰ-2 우주 탐사와 행성계 · 03</p>
+    <h1>외계 행성계 탐사</h1>
+    <p class="sub" data-step="1">보이지 않는 무언가가 별을 흔들고 있다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 보이지 않는 외계 행성을 찾는 세 가지 방법과, 생명이 살 만한 자리를 따지는 법을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">1995년 프랑스 오트프로방스 천문대에서 출발합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="별이 흔들렸다" data-part="도입">
+  <p class="kicker">도입 · 1995년, 마요르와 쿠엘로의 관측</p>
+  <h2>태양과 닮은 별이 4일 남짓마다 흔들린다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <table class="ledger">
+        <tr><td>관측 대상</td><td class="v">페가수스자리 51 · 약 1.11 태양질량</td></tr>
+        <tr><td>별의 시선 속도</td><td class="v">±56 m/s로 오르내림</td></tr>
+        <tr><td>되풀이 주기</td><td class="v">약 4.2일</td></tr>
+      </table>
+      <p class="small mt">두 사람은 이 발견으로 2019년 노벨 물리학상을 받았습니다. 56 m/s는 걷는 속도의 40배쯤입니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>무엇이 별을 흔들고 있을까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 별이 스스로 부풀었다 줄었다 한다</div>
+        <div class="opt">㉡ 보이지 않는 행성과 서로 끌어당기며 함께 돈다</div>
+        <div class="opt">㉢ 별이 빠르게 자전하기 때문이다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 천문학자는 별빛 스펙트럼의 흡수선 위치를 아주 정밀하게 재는 장치를 만들었습니다. 페가수스자리 51을 겨눴더니 흡수선이 4일 남짓 주기로 짧은 쪽과 긴 쪽을 오갔어요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>시선 속도 변화</b><span>별의 흔들림 → 행성의 질량·주기</span></div>
+    <div class="card"><b>식 현상</b><span>별빛이 잠깐 어두워짐 → 행성의 반지름</span></div>
+    <div class="card"><b>미세 중력 렌즈</b><span>휘어진 빛 → 먼 행성까지</span></div>
+    <div class="card"><b>생명 가능 지대</b><span>물이 액체로 있을 수 있는 거리</span></div>
+    <div class="card"><b>뜨거운 목성</b><span>별에 바싹 붙어 도는 거대 기체 행성</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 흔들림, 깜빡임, 휘어진 빛으로 찾고, 마지막에 생명이 살 만한지 따집니다.</p></aside>
+</section>
+
+<!-- 4 공통 질량 중심과 도플러 효과 -->
+<section class="slide" id="s-wobble" data-title="별의 흔들림과 도플러 효과" data-part="① 별의 흔들림">
+  <p class="kicker">① 별의 흔들림 · 중심별의 시선 속도 변화</p>
+  <h2>별과 행성은 서로를 끌어당기며 함께 돈다</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="별과 행성이 공통 질량 중심 둘레를 돈다. 별이 관측자 쪽으로 다가오면 흡수선이 파란 쪽으로, 멀어지면 빨간 쪽으로 옮겨 간다">
+    <defs>
+      <radialGradient id="wb-st" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff9db"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+      <linearGradient id="wb-sp" x1="0" x2="1"><stop offset="0" stop-color="#7048e8"/><stop offset=".25" stop-color="#1c7ed6"/><stop offset=".45" stop-color="#22b8cf"/><stop offset=".6" stop-color="#51cf66"/><stop offset=".75" stop-color="#fcc419"/><stop offset=".9" stop-color="#fd7e14"/><stop offset="1" stop-color="#e03131"/></linearGradient>
+      <marker id="wb-k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+    </defs>
+    <ellipse cx="300" cy="150" rx="250" ry="70" fill="none" stroke="#adb5bd" stroke-width="3" stroke-dasharray="10 8"/>
+    <ellipse cx="300" cy="150" rx="40" ry="12" fill="none" stroke="#f59f00" stroke-width="3"/>
+    <circle cx="270" cy="150" r="44" fill="url(#wb-st)"/><circle cx="550" cy="150" r="12" fill="#495057"/>
+    <g data-step="1"><circle cx="300" cy="150" r="6" fill="#d9302c"/><line x1="300" y1="150" x2="300" y2="40" stroke="#d9302c" stroke-width="2"/><text x="300" y="30" font-size="21" font-weight="900" fill="#c92a2a" text-anchor="middle">공통 질량 중심</text></g>
+    <path d="M300 300 L300 250" stroke="#161b28" stroke-width="4" marker-end="url(#wb-k)"/><text x="300" y="334" font-size="21" font-weight="900" fill="#161b28" text-anchor="middle">관측자(지구) 쪽</text>
+    <g font-size="22" font-weight="900">
+      <text x="720" y="40" fill="#161b28">기준 파장</text>
+      <rect x="720" y="52" width="600" height="56" rx="8" fill="url(#wb-sp)"/><rect x="1016" y="56" width="8" height="48" fill="#111"/>
+      <g data-step="2"><text x="720" y="150" fill="#1462d8">별이 다가올 때</text>
+        <rect x="720" y="162" width="600" height="56" rx="8" fill="url(#wb-sp)"/><rect x="976" y="166" width="8" height="48" fill="#111"/>
+        <path d="M1010 240 L984 240" stroke="#1462d8" stroke-width="4" marker-end="url(#wb-k)"/></g>
+      <g data-step="3"><text x="720" y="270" fill="#c92a2a">별이 멀어질 때</text>
+        <rect x="720" y="282" width="600" height="56" rx="8" fill="url(#wb-sp)"/><rect x="1056" y="286" width="8" height="48" fill="#111"/>
+        <path d="M1030 352 L1056 352" stroke="#c92a2a" stroke-width="4" marker-end="url(#wb-k)"/></g>
+    </g>
+    <text x="1395" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 흔들림·이동은 과장</text>
+  </svg>
+  <div class="lines">
+    <p data-step="1">별과 행성은 <b class="blank" data-n="1" data-step="1">공통 질량 중심</b> 둘레를 돈다 → 별도 작은 원을 그린다</p>
+    <p data-step="2">다가오면 흡수선 파장이 짧아진다(<b class="blank" data-n="2" data-step="2">청색 이동</b>), 멀어지면 길어진다(<b class="blank" data-n="3" data-step="3">적색 이동</b>)</p>
+  </div>
+  <aside class="script">
+    <p>행성은 별에 비해 너무 어두워서 직접 보기 어렵습니다. 대신 별에 남은 자국을 읽습니다.</p>
+    <p data-at="1">별과 행성은 서로를 끌어당기며 빈칸 1번, 공통 질량 중심 둘레를 함께 돕니다. 무거운 별은 아주 작은 원을 그리죠.</p>
+    <p data-at="2">별이 우리 쪽으로 다가올 때는 도플러 효과로 흡수선의 파장이 짧아집니다. 빈칸 2번, 청색 이동입니다.</p>
+    <p data-at="3">멀어질 때는 파장이 길어집니다. 빈칸 3번, 적색 이동. 흡수선이 주기적으로 오가면 행성이 있다는 증거예요. 단, 궤도면이 우리 시선과 수직이면 다가오고 멀어지는 움직임이 없어 이 방법을 쓸 수 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 시선 속도 곡선 -->
+<section class="slide soft" id="s-rv" data-title="시선 속도 곡선 읽기" data-part="① 별의 흔들림">
+  <p class="kicker">① 별의 흔들림 · 곡선 하나에서 두 가지를 읽는다</p>
+  <h2>간격은 공전 주기, 높이는 행성의 질량</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="rvSvg" viewBox="0 0 860 460" width="860" height="460" aria-label="페가수스자리 51의 시선 속도가 4.23일 주기로 +56 m/s와 −56 m/s 사이를 오르내리는 곡선"></svg>
+    <div class="lines">
+      <p data-step="1">되풀이 간격 4.23일 = 행성의 <b class="blank" data-n="4" data-step="1">공전 주기</b></p>
+      <p data-step="2">진폭 56 m/s → 행성의 <b class="blank" data-n="5" data-step="2">질량</b> (무거울수록 크다)</p>
+      <p data-step="3">궤도 약 0.05 AU에 목성 절반쯤 · <b class="blank" data-n="6" data-step="3">뜨거운 목성</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 곡선을 관측점에 맞췄죠.</p>
+    <p data-at="1">곡선이 되풀이되는 간격은 빈칸 4번, 행성의 공전 주기입니다. 4.23일이에요.</p>
+    <p data-at="2">곡선의 높이, 진폭은 빈칸 5번, 행성의 질량이 정합니다. 행성이 무거울수록 별을 세게 흔들어요. 다만 궤도면 기울기를 모르니 이 값은 최소 질량입니다.</p>
+    <p data-at="3">조화 법칙으로 궤도를 구하면 약 0.05 AU, 수성 궤도의 7분의 1쯤입니다. 목성 절반쯤 되는 행성이 별에 바싹 붙어 4일에 한 바퀴씩 도는 거예요. 빈칸 6번, 뜨거운 목성. 당시 이론으로는 이런 행성이 있을 수 없다고 봐서 행성계 형성 이론을 다시 쓰게 했습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 식 현상 -->
+<section class="slide" id="s-transit" data-title="식 현상으로 찾기" data-part="② 별빛의 깜빡임">
+  <p class="kicker">② 별빛의 깜빡임 · 행성이 별 앞을 지나면</p>
+  <h2>가려진 면적만큼 별빛이 어두워진다</h2>
+  <svg id="trSvg" class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="행성이 별 원반 앞을 지나는 세 순간과, 그때 별의 밝기가 줄었다 되돌아오는 밝기 곡선"></svg>
+  <div class="lines">
+    <p data-step="1">행성이 별 앞을 지나며 별빛을 가리는 <b class="blank" data-n="7" data-step="1">식 현상</b> → 밝기가 주기적으로 줄어든다</p>
+    <p data-step="2">밝기 감소 깊이 = (행성 반지름 ÷ 별 반지름)² → 행성의 <b class="blank" data-n="8" data-step="2">반지름</b></p>
+    <p class="small" data-step="3">반지름 2배 → 깊이 4배 · 궤도면이 시선 방향과 거의 나란할 때만 쓸 수 있다</p>
+  </div>
+  <aside class="script">
+    <p>시선 속도법은 질량을 줍니다. 크기는요? 1999년 HD 209458이라는 별에서 행성이 별 앞을 가로지르는 장면이 처음 잡혔습니다.</p>
+    <p data-at="1">어떤 천체가 뒤의 천체를 가리는 것을 식 현상이라고 합니다. 빈칸 7번. 행성이 별 앞을 지날 때마다 별빛이 조금 줄어듭니다.</p>
+    <p data-at="2">줄어든 깊이는 가려진 면적의 비율, 곧 행성 반지름과 별 반지름 비의 제곱입니다. 그래서 행성의 빈칸 8번, 반지름을 알 수 있어요.</p>
+    <p data-at="3">반지름이 2배면 깊이는 2배가 아니라 4배입니다. 그리고 궤도면이 우리 시선과 거의 나란해야 행성이 별 앞을 지나갑니다.</p>
+  </aside>
+</section>
+
+<!-- 7 두 방법을 합치면 -->
+<section class="slide soft" id="s-hd" data-title="질량과 반지름을 합치면" data-part="② 별빛의 깜빡임">
+  <p class="kicker">② 별빛의 깜빡임 · HD 209458 b</p>
+  <h2>두 방법을 합치면 행성의 속이 보인다</h2>
+  <svg class="graph" viewBox="0 0 1400 200" width="1400" height="200" aria-label="시선 속도법은 질량을, 식 현상은 반지름을 주고, 둘을 합치면 평균 밀도가 나온다">
+    <defs><marker id="hd-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <g font-size="24" font-weight="900" text-anchor="middle">
+      <g data-step="1"><rect x="0" y="10" width="380" height="80" rx="16" fill="#d0ebff"/><text x="190" y="48">시선 속도법</text><text x="190" y="78" font-size="20" font-weight="800" fill="#1864ab">질량 0.69 목성질량</text></g>
+      <g data-step="1"><rect x="0" y="110" width="380" height="80" rx="16" fill="#fff3bf"/><text x="190" y="148">식 현상</text><text x="190" y="178" font-size="20" font-weight="800" fill="#a07800">깊이 1.40 % → 반지름</text></g>
+      <g data-step="3"><rect x="560" y="50" width="380" height="100" rx="16" fill="#ffe3e3"/><text x="750" y="94">평균 밀도</text><text x="750" y="128" font-size="22" font-weight="900" fill="#c92a2a">약 0.3 g/cm³</text></g>
+      <g data-step="3"><rect x="1080" y="50" width="320" height="100" rx="16" fill="#e7f5ff"/><text x="1240" y="94">물보다 가볍다</text><text x="1240" y="128" font-size="20" font-weight="800" fill="#1864ab">부풀어 오른 기체 행성</text></g>
+    </g>
+    <g stroke="#161b28" stroke-width="5" marker-end="url(#hd-a)" data-step="3"><line x1="386" y1="60" x2="552" y2="92"/><line x1="386" y1="150" x2="552" y2="112"/><line x1="946" y1="100" x2="1072" y2="100"/></g>
+  </svg>
+  <div class="lines mt">
+    <p class="eq" data-step="2">√0.0140 ≈ 0.118 → 반지름 ≈ 0.118 × 별(태양의 1.20배) ≈ 지구의 15.5배</p>
+    <p data-step="3">질량(시선 속도) + 반지름(식 현상) → <b class="blank" data-n="9" data-step="3">밀도</b> → 기체 행성인지 암석 행성인지</p>
+    <p class="small" data-step="3">식 현상 전후의 별빛 스펙트럼을 비교하면 행성 대기의 성분도 알 수 있다</p>
+  </div>
+  <aside class="script">
+    <p>HD 209458 b입니다. 두 방법을 모두 쓸 수 있는 행성이에요.</p>
+    <p data-at="1">시선 속도법으로 질량 0.69 목성질량, 식 현상으로 밝기 감소 깊이 1.40 %를 얻었습니다.</p>
+    <p data-at="2">깊이의 제곱근이 반지름 비입니다. 0.118, 별이 태양의 1.2배이니 행성 반지름은 지구의 약 15.5배예요.</p>
+    <p data-at="3">질량을 부피로 나누면 빈칸 9번, 밀도. 약 0.3 g/cm³로 물보다 가볍습니다. 별에 바싹 붙어 달궈진 채 부풀어 오른 기체 행성이라는 뜻이죠. 밀도가 5 g/cm³쯤이면 암석 행성입니다. 또 식 현상 때 별빛이 행성 대기를 지나오므로 대기 성분도 알 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 미세 중력 렌즈 -->
+<section class="slide" id="s-lens" data-title="미세 중력 렌즈" data-part="② 별빛의 깜빡임">
+  <p class="kicker">② 별빛의 깜빡임 · 중력이 빛을 휘게 하면</p>
+  <h2>앞을 지나는 별이 뒤쪽 별빛을 잠깐 모아 준다</h2>
+  <svg id="lnSvg" class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="관측자와 먼 배경 별 사이를 행성을 거느린 별이 지나가면 배경 별빛이 휘어 모여 밝아지고, 행성 때문에 짧은 봉우리가 하나 더 생긴다"></svg>
+  <div class="lines">
+    <p data-step="2">별과 행성의 중력이 배경 별빛을 휘게 해 밝기가 변한다: <b class="blank" data-n="10" data-step="2">미세 중력 렌즈</b> 현상</p>
+    <p class="small" data-step="3">궤도면 방향과 상관없이, 별에서 먼 가벼운 행성까지 찾는다 · 같은 일이 다시 일어나지 않아 되풀이해 확인하기 어렵다</p>
+    <p class="small" data-step="3">별빛을 가리고 적외선으로 행성을 직접 찍는 방법도 있다(직접 촬영)</p>
+  </div>
+  <aside class="script">
+    <p>찾는 방법이 하나 더 있습니다.</p>
+    <p data-at="1">관측자와 아주 먼 배경 별이 거의 한 줄로 놓일 때, 그 사이를 다른 별이 지나갑니다.</p>
+    <p data-at="2">앞의 별의 중력이 배경 별빛을 휘게 해 잠깐 모아 주면 배경 별이 밝아졌다가 되돌아옵니다. 앞의 별에 행성이 있으면 짧은 봉우리가 하나 더 생겨요. 빈칸 10번, 미세 중력 렌즈 현상입니다.</p>
+    <p data-at="3">궤도면이 어떻게 기울었든, 별에서 멀리 떨어진 가벼운 행성까지 찾을 수 있습니다. 대신 같은 일이 다시 일어나지 않아 되풀이해 확인할 수 없어요. 별빛을 가리고 적외선으로 직접 찍는 방법도 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 생명 가능 지대 -->
+<section class="slide soft" id="s-hz" data-title="생명 가능 지대" data-part="③ 생명 가능 지대">
+  <p class="kicker">③ 생명 가능 지대 · 너무 뜨겁지도 차갑지도 않은 거리</p>
+  <h2>생명 가능 지대의 자리는 별의 광도가 정한다</h2>
+  <svg id="hzSvg" class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="태양의 생명 가능 지대는 약 0.95~1.37 AU로 지구를 포함하고, 어두운 적색 왜성 TRAPPIST-1의 생명 가능 지대는 약 0.022~0.032 AU로 별에 아주 가깝다"></svg>
+  <div class="lines">
+    <p data-step="1">물이 <b class="blank" data-n="11" data-step="1">액체</b> 상태로 있을 수 있는 거리의 띠 = 생명 가능 지대</p>
+    <p data-step="2">경계 거리는 별 <b class="blank" data-n="12" data-step="2">광도</b>의 제곱근에 비례 → 뜨겁고 밝은 별일수록 멀고 넓다</p>
+  </div>
+  <aside class="script">
+    <p>생명체에 가장 필요한 것은 액체 상태의 물입니다. 여러 물질을 녹여 나르고, 비열이 커서 환경을 안정시켜요.</p>
+    <p data-at="1">별에서 너무 가까우면 물이 끓어 날아가고, 너무 멀면 얼어붙습니다. 물이 빈칸 11번, 액체로 있을 수 있는 거리의 띠가 생명 가능 지대입니다. 태양계에서는 금성과 화성 궤도 사이, 지구를 포함합니다.</p>
+    <p data-at="2">경계는 별의 빈칸 12번, 광도가 정합니다. 광도의 제곱근에 비례해요. 아주 어두운 TRAPPIST-1의 생명 가능 지대는 0.02~0.03 AU, 수성 궤도보다 훨씬 안쪽입니다. 보수적 기준으로는 일곱 행성 가운데 e 하나가 들어옵니다.</p>
+  </aside>
+</section>
+
+<!-- 10 생명이 살려면 -->
+<section class="slide" id="s-life" data-title="생명 가능 지대만으로는 부족하다" data-part="③ 생명 가능 지대">
+  <p class="kicker">③ 생명 가능 지대 · 거리는 조건 하나일 뿐</p>
+  <h2>생명 가능 지대 안이라고 생명이 있는 것은 아니다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="중심별에서 날아오는 고에너지 입자를 행성의 자기장이 비껴 보내고, 적당한 두께의 대기가 자외선을 막고 온도를 유지한다">
+    <defs>
+      <radialGradient id="lf-st" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f08c00"/></radialGradient>
+      <radialGradient id="lf-p" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#8ce99a"/><stop offset="1" stop-color="#1864ab"/></radialGradient>
+      <marker id="lf-v" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7048e8"/></marker>
+    </defs>
+    <path d="M0 0 L120 0 Q200 150 120 300 L0 300 Z" fill="url(#lf-st)"/>
+    <g data-step="1" stroke="#7048e8" stroke-width="5" fill="none" marker-end="url(#lf-v)"><path d="M200 110 Q520 110 640 60"/><path d="M200 190 Q520 190 640 240"/></g>
+    <g data-step="1" fill="none" stroke="#1c7ed6" stroke-width="3"><path d="M820 70 Q680 150 820 230"/><path d="M820 40 Q640 150 820 260"/><path d="M880 80 Q1100 120 1250 130"/><path d="M880 220 Q1100 180 1250 170"/></g>
+    <circle cx="850" cy="150" r="80" fill="#a5d8ff" opacity=".45" data-step="2"/>
+    <circle cx="850" cy="150" r="62" fill="url(#lf-p)"/>
+    <g font-size="21" font-weight="900">
+      <text x="660" y="40" fill="#5f3dc4" data-step="1">고에너지 입자</text>
+      <text x="1060" y="70" fill="#1864ab" data-step="1">자기장이 비껴 보낸다</text>
+      <text x="850" y="268" fill="#1864ab" text-anchor="middle" data-step="2">대기: 자외선 차단 · 온실 효과로 온도 유지</text>
+      <text x="40" y="160" fill="#7a2c12" data-step="3">중심별</text>
+    </g>
+    <text x="1395" y="294" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 크기·거리는 비율이 아님</text>
+  </svg>
+  <div class="lines">
+    <p data-step="1">고에너지 입자를 막는 행성의 <b class="blank" data-n="13" data-step="1">자기장</b> · 이를 위해 내부에 열이 충분할 만큼 큰 행성</p>
+    <p data-step="2">적당한 두께의 대기 → 자외선 차단, 낮밤 온도 차를 줄인다 · 금성은 지대 가장자리인데도 460 ℃ 넘음</p>
+    <p data-step="3">중심별: 수명이 너무 짧지 않고(O형 ✕) 안정해야 · 가까이 도는 행성은 한쪽 면만 별을 향하기도</p>
+  </div>
+  <aside class="script">
+    <p>생명 가능 지대는 거리에 대한 조건 하나일 뿐입니다.</p>
+    <p data-at="1">중심별에서 날아오는 고에너지 입자를 막으려면 빈칸 13번, 자기장이 필요합니다. 자기장이 생기려면 행성 속에 대류가 일어날 만큼 열이 있어야 하니, 행성이 적당히 커야 해요.</p>
+    <p data-at="2">대기도 적당히 두꺼워야 자외선을 막고 온도를 지킵니다. 금성은 생명 가능 지대의 안쪽 가장자리 가까이 있지만 온실 효과가 지나쳐 표면이 460 ℃가 넘습니다.</p>
+    <p data-at="3">중심별도 중요합니다. 뜨거운 O형 별은 수명이 짧아 생명이 진화할 시간이 모자라고, 어두운 별은 지대가 좁고 가까워 행성이 한쪽 면만 별을 향하거나 플레어를 맞을 수 있습니다. 그래서 오늘날의 논의는 ‘있다, 없다’가 아니라 어떤 조건이 갖춰졌는지를 근거로 따지는 일입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide soft" id="s-solve" data-title="사건 파일 정리" data-part="③ 생명 가능 지대">
+  <p class="kicker">사건 해결 · 별의 흔들림, 별빛의 깜빡임, 휘어진 빛</p>
+  <h2>외계 행성은 별에 남긴 자국으로 찾는다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">〰️</div><b class="nm">시선 속도 변화</b><p>흡수선이 오간다<br>→ 질량 · 공전 주기</p></div>
+    <div class="card" data-step="2"><div class="ic">🌗</div><b class="nm">식 현상</b><p>별빛이 잠깐 어두워진다<br>→ 반지름 (+ 밀도)</p></div>
+    <div class="card" data-step="3"><div class="ic">🔍</div><b class="nm">미세 중력 렌즈</b><p>배경 별이 밝아진다<br>→ 먼·가벼운 행성</p></div>
+  </div>
+  <p class="big center" style="margin-top:56px" data-step="4">첫 추리의 답은 <span class="c-blue">㉡ 보이지 않는 행성과 함께 돈다</span></p>
+  <aside class="script">
+    <p>사건 파일을 정리합니다.</p>
+    <p data-at="1">별의 흔들림에서 행성의 질량과 공전 주기를.</p>
+    <p data-at="2">별빛의 깜빡임에서 반지름을, 둘을 합쳐 밀도를.</p>
+    <p data-at="3">휘어진 빛에서 멀리 떨어진 행성을 찾습니다.</p>
+    <p data-at="4">첫 추리 정답은 ㉡. 별과 행성은 서로를 끌어당깁니다. 행성이 별보다 훨씬 가벼워도 별은 조금씩 흔들려요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · TRAPPIST-1의 생명 가능 지대" data-part="③ 생명 가능 지대">
+  <p class="kicker">확인</p>
+  <h2>TRAPPIST-1의 생명 가능 지대가 별에 아주 가까운 까닭은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt right" data-step="1">① 별의 광도가 아주 작기 때문</div>
+    <div class="opt wrong" data-step="1">② 별의 질량이 태양보다 크기 때문</div>
+    <div class="opt wrong" data-step="1">③ 행성이 일곱 개나 있기 때문</div>
+    <div class="opt wrong" data-step="1">④ 생명 가능 지대는 별과 상관없이 늘 1 AU이기 때문</div>
+  </div>
+  <p class="why mt" data-step="2">생명 가능 지대의 경계 거리는 별 광도의 제곱근에 비례합니다. 작고 차가운 적색 왜성은 광도가 작아 지대가 별 가까이(약 0.02~0.03 AU) 좁게 생깁니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ①. ④를 고른 학생에게는 태양의 지대가 1 AU 부근인 것은 태양의 광도 때문이라고 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>흔들림, 깜빡임, 휘어진 빛, 그리고 물</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>시선 속도 변화</b>: 공통 질량 중심을 도는 별의 도플러 효과(청색·적색 이동) → 주기와 질량</li>
+    <li data-k="2" data-step="2"><b>식 현상</b>: 깊이 = (행성 반지름 ÷ 별 반지름)² → 반지름 · 질량과 합치면 밀도</li>
+    <li data-k="3" data-step="3"><b>미세 중력 렌즈</b>: 배경 별 밝기 증가 · 궤도면과 상관없고 먼 행성까지, 단 한 번뿐</li>
+    <li data-k="4" data-step="4"><b>생명 가능 지대</b>는 물이 액체인 거리(별 광도가 정함) · 대기·자기장·중심별 조건도 함께</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 반지름이 별의 1/20인 행성이 별 앞을 지나면 밝기는 몇 % 줄까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 5 %</div>
+        <div class="opt wrong" data-step="1">㉡ 2.5 %</div>
+        <div class="opt right" data-step="1">㉢ 0.25 %</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 궤도면이 시선 방향과 수직인 행성계에서도 쓸 수 있는 방법은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 시선 속도 변화</div>
+        <div class="opt wrong" data-step="2">㉡ 식 현상</div>
+        <div class="opt right" data-step="2">㉢ 미세 중력 렌즈</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. (1/20)² = 1/400 = 0.0025, 0.25 %입니다. 반지름 비를 그대로 쓰면 안 됩니다.</p>
+    <p data-at="2">2번은 ㉢. 궤도면이 수직이면 별이 다가오거나 멀어지지 않고, 행성이 별 앞을 지나지도 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「별이 흔들렸다」</h2>
+  <div class="cols">
+    <div class="card"><h3>관측 천문학자가 되어 보세요</h3><p>시선 속도 곡선 맞추기, 밝기 감소 1.40 %에 맞는 반지름 찾기, 태양과 TRAPPIST-1의 생명 가능 지대에 궤도 넣기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 단원 정리</h3><p>8분의 어긋남, μ = 0.077, 56 m/s의 흔들림. 세 이야기를 ‘관측’과 ‘정의’라는 말로 한 문장에 꿰어 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다. 서술형 ‘생명체가 있을 가능성이 높다고 말하려면 무엇을 더 확인해야 하는가’를 정리하기 탭에 써 오게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 장면 5: 시선 속도 곡선 (P = 4.23일, K = 56 m/s) */
+    var X0 = 90, X1 = 840, Y0 = 30, Y1 = 390, P = 4.23, K = 56;
+    function X(t) { return X0 + t / 10 * (X1 - X0); }
+    function Y(v) { return (Y0 + Y1) / 2 - v / 80 * (Y1 - Y0) / 2; }
+    var g = "", c = "", t;
+    [-80, -40, 0, 40, 80].forEach(function (v) { g += "<line x1='" + X0 + "' y1='" + Y(v) + "' x2='" + X1 + "' y2='" + Y(v) + "' stroke='" + (v === 0 ? "#868e96" : "#dee2e6") + "' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + (Y(v) + 7) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='end'>" + (v > 0 ? "+" + v : v) + "</text>"; });
+    [0, 2, 4, 6, 8, 10].forEach(function (q) { g += "<text x='" + X(q) + "' y='" + (Y1 + 28) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + q + "</text>"; });
+    for (t = 0; t <= 10.001; t += 0.05) c += (t === 0 ? "M" : " L") + X(t).toFixed(1) + " " + Y(K * Math.sin(2 * Math.PI * t / P)).toFixed(1);
+    var nz = [3, -4, 2, -2, 5, -3, 1, 4, -5, 2, -1, 3, -2, 4, -3, 1, -4, 2];
+    var d = "";
+    nz.forEach(function (n, i) { var tt = 0.3 + i * 0.53; d += "<circle cx='" + X(tt).toFixed(1) + "' cy='" + Y(K * Math.sin(2 * Math.PI * tt / P) + n).toFixed(1) + "' r='6' fill='#161b28'/>"; });
+    g += d + "<path d='" + c + "' fill='none' stroke='#d9302c' stroke-width='5'/>";
+    var t1 = P / 4, t2 = P / 4 + P;
+    g += "<g data-step='1'><line x1='" + X(t1) + "' y1='" + (Y(K) - 18) + "' x2='" + X(t2) + "' y2='" + (Y(K) - 18) + "' stroke='#1462d8' stroke-width='4'/><line x1='" + X(t1) + "' y1='" + (Y(K) - 28) + "' x2='" + X(t1) + "' y2='" + (Y(K) - 8) + "' stroke='#1462d8' stroke-width='4'/><line x1='" + X(t2) + "' y1='" + (Y(K) - 28) + "' x2='" + X(t2) + "' y2='" + (Y(K) - 8) + "' stroke='#1462d8' stroke-width='4'/><text x='" + ((X(t1) + X(t2)) / 2) + "' y='" + (Y(K) - 30) + "' font-size='21' font-weight='900' fill='#1462d8' text-anchor='middle'>4.23일</text></g>";
+    var t3 = P * 0.75;
+    g += "<g data-step='2'><line x1='" + X(t3) + "' y1='" + Y(0) + "' x2='" + X(t3) + "' y2='" + Y(-K) + "' stroke='#e8590c' stroke-width='4'/><text x='" + (X(t3) + 14) + "' y='" + (Y(-K / 2) + 7) + "' font-size='21' font-weight='900' fill='#c2410c'>56 m/s</text></g>";
+    g += "<text x='" + X0 + "' y='20' font-size='19' font-weight='800' fill='#5f6b80'>시선 속도(m/s) · + 멀어짐 / − 다가옴</text>";
+    g += "<text x='" + X1 + "' y='" + (Y1 + 56) + "' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>시간(일) · 점은 수업용으로 만든 관측점</text>";
+    document.getElementById("rvSvg").innerHTML = g;
+
+    /* 장면 6: 식 현상 — 별 원반과 밝기 곡선 (깊이는 크게 과장) */
+    var s = "<defs><radialGradient id='tr-st' cx='.5' cy='.5' r='.5'><stop offset='0' stop-color='#fff9db'/><stop offset='.8' stop-color='#ffc078'/><stop offset='1' stop-color='#e8590c'/></radialGradient></defs>";
+    s += "<rect x='0' y='0' width='560' height='320' rx='18' fill='#0b1f3a'/>";
+    s += "<circle cx='280' cy='160' r='110' fill='url(#tr-st)'/>";
+    s += "<line x1='40' y1='160' x2='520' y2='160' stroke='#74c0fc' stroke-width='2' stroke-dasharray='8 6'/>";
+    [[90, "①", 1], [280, "②", 1], [470, "③", 1]].forEach(function (q) { s += "<g data-step='" + q[2] + "'><circle cx='" + q[0] + "' cy='160' r='22' fill='#212529' stroke='#74c0fc' stroke-width='2'/><text x='" + q[0] + "' y='38' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>" + q[1] + "</text></g>"; });
+    s += "<text x='280' y='306' font-size='19' font-weight='800' fill='#a5d8ff' text-anchor='middle'>관측자가 본 별 원반 · 행성 크기 과장</text>";
+    var L0 = 640, LW = 740, BY = 70, DY = 230;
+    s += "<line x1='" + L0 + "' y1='" + DY + "' x2='" + (L0 + LW) + "' y2='" + DY + "' stroke='#161b28' stroke-width='3'/>";
+    s += "<path d='M" + L0 + " " + BY + " L" + (L0 + 220) + " " + BY + " L" + (L0 + 280) + " " + (BY + 90) + " L" + (L0 + 460) + " " + (BY + 90) + " L" + (L0 + 520) + " " + BY + " L" + (L0 + LW) + " " + BY + "' fill='none' stroke='#1462d8' stroke-width='6'/>";
+    s += "<g font-size='22' font-weight='900' fill='#161b28' text-anchor='middle'><text x='" + (L0 + 110) + "' y='" + (BY - 14) + "'>①</text><text x='" + (L0 + 330) + "' y='" + (BY + 76) + "'>②</text><text x='" + (L0 + 630) + "' y='" + (BY - 14) + "'>③</text></g>";
+    s += "<g data-step='2'><line x1='" + (L0 + 370) + "' y1='" + BY + "' x2='" + (L0 + 370) + "' y2='" + (BY + 90) + "' stroke='#e8590c' stroke-width='4' stroke-dasharray='6 5'/><text x='" + (L0 + 384) + "' y='" + (BY + 52) + "' font-size='21' font-weight='900' fill='#c2410c'>깊이</text></g>";
+    s += "<text x='" + L0 + "' y='" + (DY + 30) + "' font-size='19' font-weight='800' fill='#5f6b80'>시간 →</text><text x='" + (L0 - 8) + "' y='" + (BY + 6) + "' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>밝기</text>";
+    s += "<text x='1395' y='300' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 밝기 감소는 크게 과장 · 실제는 1 % 안팎</text>";
+    document.getElementById("trSvg").innerHTML = s;
+
+    /* 장면 8: 미세 중력 렌즈 */
+    var l = "<defs><marker id='ln-y' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#e0a800'/></marker></defs>";
+    l += "<circle cx='40' cy='120' r='14' fill='#4dabf7'/><text x='40' y='170' font-size='20' font-weight='900' fill='#1864ab' text-anchor='middle'>관측자</text>";
+    l += "<circle cx='700' cy='120' r='12' fill='#fd7e14'/><text x='620' y='60' font-size='20' font-weight='900' fill='#161b28' text-anchor='middle'>앞을 지나는 별</text>";
+    l += "<g data-step='1'><circle cx='730' cy='96' r='5' fill='#495057'/><text x='770' y='90' font-size='19' font-weight='800' fill='#495057'>행성</text></g>";
+    l += "<circle cx='1350' cy='120' r='10' fill='#fff3bf' stroke='#e0a800' stroke-width='3'/><text x='1340' y='170' font-size='20' font-weight='900' fill='#161b28' text-anchor='middle'>먼 배경 별</text>";
+    l += "<g data-step='2' fill='none' stroke='#e0a800' stroke-width='4'><path d='M1340 116 Q700 30 60 116' marker-end='url(#ln-y)'/><path d='M1340 124 Q700 210 60 124' marker-end='url(#ln-y)'/></g>";
+    l += "<line x1='54' y1='120' x2='1340' y2='120' stroke='#adb5bd' stroke-width='2' stroke-dasharray='6 8'/>";
+    var B0 = 310, C0 = 800, cw = 560, ch = 70;
+    var pth = "", u;
+    for (u = -1; u <= 1.0001; u += 0.01) { var v = 1 / Math.sqrt(1 + 40 * u * u); var bump = Math.exp(-Math.pow((u - 0.28) / 0.025, 2)) * 0.45; pth += (u === -1 ? "M" : " L") + (C0 + (u + 1) / 2 * cw).toFixed(1) + " " + (B0 - (v + bump) * ch).toFixed(1); }
+    l += "<g data-step='2'><path d='" + pth + "' fill='none' stroke='#1462d8' stroke-width='5'/><line x1='" + C0 + "' y1='" + B0 + "' x2='" + (C0 + cw) + "' y2='" + B0 + "' stroke='#161b28' stroke-width='2'/><text x='" + (C0 - 10) + "' y='" + (B0 - 20) + "' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>배경 별 밝기</text></g>";
+    l += "<g data-step='3'><text x='" + (C0 + 0.64 * cw + 14) + "' y='" + (B0 - 0.86 * ch) + "' font-size='19' font-weight='900' fill='#c92a2a'>← 행성 때문에 한 번 더</text></g>";
+    l += "<text x='20' y='320' font-size='18' fill='#5f6b80'>⚠ 빛의 휘어짐과 밝기 변화는 크게 과장</text>";
+    document.getElementById("lnSvg").innerHTML = l;
+
+    /* 장면 9: 생명 가능 지대 (거리 10배 눈금, 0.01 ~ 3 AU) */
+    var H0 = 200, HW = 1150;
+    function HX(r) { return H0 + (Math.log(r) / Math.LN10 + 2) / (Math.log(3) / Math.LN10 + 2) * HW; }
+    var h = "";
+    [0.01, 0.1, 1].forEach(function (r) { h += "<line x1='" + HX(r) + "' y1='20' x2='" + HX(r) + "' y2='280' stroke='#dee2e6' stroke-width='2'/><text x='" + HX(r) + "' y='306' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + r + " AU</text>"; });
+    h += "<g data-step='1'><text x='" + (H0 - 20) + "' y='96' font-size='23' font-weight='900' fill='#161b28' text-anchor='end'>☀️ 태양</text>";
+    h += "<line x1='" + H0 + "' y1='88' x2='" + (H0 + HW) + "' y2='88' stroke='#868e96' stroke-width='2'/>";
+    h += "<rect x='" + HX(0.95).toFixed(1) + "' y='60' width='" + (HX(1.37) - HX(0.95)).toFixed(1) + "' height='56' rx='8' fill='#51cf66' opacity='.55'/>";
+    [["수성", 0.387], ["금성", 0.723], ["지구", 1], ["화성", 1.524]].forEach(function (q, i) { h += "<circle cx='" + HX(q[1]).toFixed(1) + "' cy='88' r='9' fill='" + (i === 2 ? "#1c7ed6" : "#495057") + "'/><text x='" + HX(q[1]).toFixed(1) + "' y='" + (i === 1 ? 140 : 50) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + q[0] + "</text>"; });
+    h += "<text x='" + ((HX(0.95) + HX(1.37)) / 2).toFixed(1) + "' y='176' font-size='19' font-weight='900' fill='#2b8a3e' text-anchor='middle'>0.95~1.37 AU</text></g>";
+    h += "<g data-step='2'><text x='" + (H0 - 20) + "' y='236' font-size='23' font-weight='900' fill='#161b28' text-anchor='end'>🔴 TRAPPIST-1</text>";
+    h += "<line x1='" + H0 + "' y1='228' x2='" + (H0 + HW) + "' y2='228' stroke='#868e96' stroke-width='2'/>";
+    h += "<rect x='" + HX(0.0223).toFixed(1) + "' y='200' width='" + (HX(0.0322) - HX(0.0223)).toFixed(1) + "' height='56' rx='8' fill='#51cf66' opacity='.55'/>";
+    [["b", 0.01154], ["c", 0.0158], ["d", 0.02227], ["e", 0.02925], ["f", 0.03849], ["g", 0.04683], ["h", 0.06189]].forEach(function (q) { h += "<circle cx='" + HX(q[1]).toFixed(1) + "' cy='228' r='7' fill='" + (q[0] === "e" ? "#1c7ed6" : "#495057") + "'/><text x='" + HX(q[1]).toFixed(1) + "' y='192' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + q[0] + "</text>"; });
+    h += "<text x='" + (HX(0.0322) + 16).toFixed(1) + "' y='276' font-size='19' font-weight='900' fill='#2b8a3e'>0.022~0.032 AU · 수성 궤도보다 훨씬 안쪽</text></g>";
+    h += "<text x='1395' y='326' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 거리는 10배씩 커지는 눈금 · 보수적 기준(0.95√L ~ 1.37√L)</text>";
+    document.getElementById("hzSvg").innerHTML = h;
+  })();
+</script>
+</body>
+</html>

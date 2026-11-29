@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 태양 관측 (행성우주과학 Ⅱ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">행성우주과학 · Ⅱ 태양과 별의 관측 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 태양 관측</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+  <h2>① 흑점과 태양의 자전</h2>
+  <ul>
+    <li>흑점은 원반 가장자리에서 납작해진다 → 구면 위, 태양 표면(광구)에 붙어 있다.</li>
+    <li>광구에서 주위보다 약 2,000 K 낮아 검게 보이는 곳: <b class="blank" data-n="1">흑점</b> — 강한 <b class="blank" data-n="2">자기장</b>이 아래쪽 대류를 막기 때문</li>
+    <li>한 바퀴 도는 데 적도 근처 약 <b class="blank" data-n="3">25</b>일, 위도 35° 부근 약 27.2일 → 위도마다 빠르기가 다른 <b class="blank" data-n="4">차등 자전</b></li>
+    <li>단단한 공이라면 불가능 → 태양 표면은 <b class="blank" data-n="5">기체</b>이다. (지구에서 쫓아 잰 주기는 이틀쯤 더 길다)</li>
+    <li>광구: 온도 약 <b class="blank" data-n="6">5,800</b> K, 주로 가시광. 광구 아래 대류가 만든 무늬: <b class="blank" data-n="7">쌀알 무늬</b></li>
+  </ul>
+  <h2>② 온도와 파장, 태양의 대기</h2>
+  <ul>
+    <li>온도가 높을수록 최대 복사 파장이 <b class="blank" data-n="8">짧아진다</b>. (빈의 변위 법칙, 최대 복사 파장 ≈ 2,900,000 ÷ 온도(K) nm)</li>
+  </ul>
+  <table>
+    <tr><th>층</th><th>온도</th><th>잘 보이는 빛</th><th>특징</th></tr>
+    <tr><td>광구</td><td>약 5,800 K</td><td>가시광</td><td>우리가 보는 표면</td></tr>
+    <tr><td><b class="blank" data-n="9">채층</b></td><td>약 1만 K</td><td>Hα(수소의 붉은 선)·자외선</td><td>광구 바로 위의 얇고 붉은 대기</td></tr>
+    <tr><td><b class="blank" data-n="10">코로나</b></td><td>약 100만 K</td><td><b class="blank" data-n="11">X선</b></td><td>가장 바깥, 수백만 km까지 퍼진 대기</td></tr>
+  </table>
+  <h2>③ 층마다 다른 현상</h2>
+  <ul>
+    <li>광구: 쌀알 무늬, 흑점, 백반</li>
+    <li>채층: 자기장을 따라 솟는 고리·기둥 <b class="blank" data-n="12">홍염</b>, 흑점 부근의 폭발 <b class="blank" data-n="13">플레어</b>, 스피큘</li>
+    <li>코로나: 코로나 홀(X선이 약해 어두운 곳), 코로나 질량 방출(물질 덩어리가 우주로)</li>
+    <li>흑점 수는 약 11년 주기로 늘고 준다. 극대기에 태양 활동이 활발하다.</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 적도 흑점은 약 25일, 위도 35° 흑점은 약 27일 만에 한 바퀴 돈다. 알 수 있는 것은? <span class="ans">→ ㉡</span><br>
+      ㉠ 태양은 단단한 고체이다 &nbsp; ㉡ 태양의 표면은 기체이다 &nbsp; ㉢ 흑점은 태양 앞을 지나는 천체이다</p>
+    <p>2. 광구보다 뜨거운 채층·코로나를 잘 보려면? <span class="ans">→ ㉡</span><br>
+      ㉠ 가시광보다 파장이 긴 적외선 &nbsp; ㉡ 가시광보다 파장이 짧은 자외선·X선 &nbsp; ㉢ 어느 파장이든 같다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>같은 태양을 가시광과 X선으로 찍은 사진이 서로 다른 까닭을 ‘온도’와 ‘파장’을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「망원경에 비친 얼룩」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

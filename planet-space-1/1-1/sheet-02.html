@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 태양 활동 감시 시스템 (행성우주과학 Ⅰ-1 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">행성우주과학 · Ⅰ-1 우주 탐사와 행성계 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 태양 활동 감시 시스템</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+  <h2>① 태양 활동</h2>
+  <ul>
+    <li>광구에 보이는 검은 점: <b class="blank" data-n="1">흑점</b> → 온도 약 4,000 K로 둘레 광구(약 5,800 K)보다 낮아 상대적으로 어둡다.</li>
+    <li>흑점이 차가운 까닭: 강한 <b class="blank" data-n="2">자기장</b>이 아래에서 올라오는 열(대류)을 막는다. (흑점은 구멍이 아니다)</li>
+    <li>흑점 수는 약 <b class="blank" data-n="3">11</b>년 주기로 늘었다 줄었다 한다. 흑점 150개 이상인 <b class="blank" data-n="4">극대기</b>에는 폭발이 잦고, 10개 이하인 때는 극소기.</li>
+    <li>흑점 무리 둘레가 갑자기 밝아지는 폭발: <b class="blank" data-n="5">플레어</b> (X선·전파 방출)</li>
+    <li>코로나의 플라스마 덩어리가 통째로 날아가는 현상: <b class="blank" data-n="6">코로나 질량 방출</b> (CME)</li>
+  </ul>
+  <h2>② 지구에 닿는 시간</h2>
+  <table>
+    <tr><th>무엇이</th><th>도착 시간</th><th>미리 알릴 수 있나</th></tr>
+    <tr><td><b class="blank" data-n="7">X선</b></td><td>약 8분 20초 (빛의 속력)</td><td>관측하는 순간 이미 도착 → 불가</td></tr>
+    <tr><td><b class="blank" data-n="8">고에너지 입자</b></td><td>수십 분 ~ 수 시간</td><td>짧은 여유</td></tr>
+    <tr><td>코로나 질량 방출</td><td>1 ~ 3일</td><td>경보를 낼 시간이 있다</td></tr>
+  </table>
+  <ul>
+    <li><span class="formula">CME 도착 시간 = 1 AU ÷ <b class="blank" data-n="9">속력</b></span> &nbsp;예: 1,200 km/s → 약 35시간, 600 km/s → 약 69시간</li>
+    <li>CME가 지구 자기권을 눌러 크게 흔드는 현상: <b class="blank" data-n="10">지자기 폭풍</b> → 낮은 위도 오로라, 송전선 유도 전류(정전), 위성 고도 저하</li>
+    <li>L1 감시 위성(지구에서 태양 쪽 150만 km)은 도착 15분 ~ 1시간 전에 마지막 확인 경보를 보낸다.</li>
+  </ul>
+  <h2>③ 감시와 대비</h2>
+  <ul>
+    <li>X선 → 낮 쪽 단파 통신이 갑자기 끊기는 <b class="blank" data-n="11">델린저 현상</b></li>
+    <li>고에너지 입자 → 위성 기억 장치 오류, <b class="blank" data-n="12">극지방</b> 항로 승무원 피폭 → 항로 변경</li>
+    <li>지구 상층 대기와 태양 사이 우주 공간의 물리적 상태: <b class="blank" data-n="13">우주 기상</b> → 엑스선 복사(R)·고에너지 입자(S)·지구 자기장 교란(G)으로 예보하고 경보한다.</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 속력 2,000 km/s인 CME가 지구에 닿는 데 걸리는 시간은? &nbsp;㉠ 약 8분 &nbsp;㉡ 약 21시간 &nbsp;㉢ 약 3일 <span class="ans">→ ㉡</span></p>
+    <p>2. 태양 활동 극대기에 대한 설명으로 옳은 것은? &nbsp;㉠ 흑점이 많고 플레어·CME가 잦다 &nbsp;㉡ 태양 전체가 어두워진다 &nbsp;㉢ 흑점이 거의 없다 <span class="ans">→ ㉠</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>태양 폭풍에 ‘미리 경보를 낼 수 있는’ 까닭을 ‘X선’과 ‘코로나 질량 방출’이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「8분 20초 뒤의 첫 신호」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

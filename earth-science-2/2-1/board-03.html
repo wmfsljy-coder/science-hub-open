@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 지질 시대와 화석 (지구과학 Ⅱ-1 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .draw3 { stroke-dasharray: 2600; stroke-dashoffset: 2600; transition: stroke-dashoffset 2.4s ease; }
+  .draw3.on { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { .draw3 { transition: none; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="46억 년을 한 줄로 늘어놓은 띠. 거의 전부가 회색인 선캄브리아 시대이고, 오른쪽 끝의 짧은 부분만 고생대·중생대·신생대 색이다">
+      <rect x="120" y="230" width="1360" height="70" rx="14" fill="#3a4152"/>
+      <rect x="1320.7" y="230" width="94.6" height="70" fill="#20c997"/>
+      <rect x="1415.3" y="230" width="54.0" height="70" fill="#ff8787"/>
+      <rect x="1469.3" y="230" width="10.7" height="70" fill="#9775fa"/>
+      <text x="700" y="275" fill="#c3cad6" font-size="30" font-weight="900" text-anchor="middle">선캄브리아 시대 (약 88 %)</text>
+      <text x="120" y="340" fill="#9aa4b5" font-size="22" font-weight="800">46억 년 전</text>
+      <text x="1480" y="340" fill="#9aa4b5" font-size="22" font-weight="800" text-anchor="end">지금</text>
+      <path d="M1320 210 L1320 160 L1480 160 L1480 210" fill="none" stroke="#ffd43b" stroke-width="4"/>
+      <text x="1400" y="146" fill="#ffd43b" font-size="23" font-weight="900" text-anchor="middle">고생대 · 중생대 · 신생대</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 띠의 길이는 실제 시간 비율 그대로</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅱ-1 지구의 역사 · 03</p>
+    <h1>지질 시대와 화석</h1>
+    <p class="sub" data-step="1">46억 년을 어떻게 나누고, 화석은 무엇을 알려 줄까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 지구의 46억 년을 시대로 나누는 기준과, 그 기준을 지층에서 읽는 화석을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">표지 띠는 실제 비율입니다. 화석이 풍부한 시대는 끝부분의 짧은 색 띠뿐이에요.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="공룡관 전시 목록" data-part="도입">
+  <p class="kicker">도입 · 자연사 박물관 개관 준비 회의</p>
+  <h2>하늘을 날던 익룡은 공룡일까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>새 ‘공룡관’ 전시 목록이 스크린에 떠 있습니다.</p>
+      <table class="ledger mt">
+        <tr><td>땅</td><td class="v">티라노사우루스 · 트리케라톱스</td></tr>
+        <tr><td>하늘</td><td class="v">익룡</td></tr>
+        <tr><td>바다</td><td class="v">어룡 · 수장룡</td></tr>
+        <tr><td>방 한가운데</td><td class="v">46억 년 지구 연표</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>익룡은 공룡일까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 그렇다. 중생대의 큰 파충류는 모두 공룡이다</div>
+        <div class="opt">㉡ 아니다. 공룡은 중생대 땅 위에 산 공룡상목의 파충류다</div>
+        <div class="opt">㉢ 그렇다. 공룡은 나는 것과 못 나는 것으로 나뉜다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>전시 기획자는 중생대 큰 파충류를 다 넣었다고 했고, 학예사는 안내판 문구를 조심해야 한다고 했습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다. 마지막 장면에서 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>지질 시대</b><span>46억 년 전부터 지금까지</span></div>
+    <div class="card"><b>대 · 기</b><span>지질 시대를 나누는 단위</span></div>
+    <div class="card"><b>대멸종</b><span>짧은 시간에 생물이 크게 사라진 사건</span></div>
+    <div class="card"><b>표준 화석</b><span>시대를 알려 주는 화석</span></div>
+    <div class="card"><b>시상 화석</b><span>환경을 알려 주는 화석</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~15번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 46억 년 달력 → 시대를 가르는 대멸종 → 화석 두 종류, 이 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 46억 년 달력 -->
+<section class="slide" id="s-cal" data-title="46억 년 달력" data-part="① 지질 시대">
+  <p class="kicker">① 지질 시대 · 46억 년을 1년으로 줄이면</p>
+  <h2>고생대는 11월 중순에야 시작된다</h2>
+  <svg id="calSvg" class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="1월부터 12월까지 열두 칸의 달력 띠. 고생대는 11월 중순, 중생대는 12월 중순, 신생대는 12월 26일에 시작한다"></svg>
+  <div class="lines" style="margin-top:8px">
+    <p data-step="1">지구가 생긴 약 46억 년 전부터 지금까지 → <b class="blank" data-n="1" data-step="1">지질 시대</b></p>
+    <p data-step="2">화석이 드문 선캄브리아 시대가 전체의 약 <b class="blank" data-n="2" data-step="2">88</b> %</p>
+    <p data-step="3">공룡이 사라지고 신생대가 시작된 날 → 12월 <b class="blank" data-n="3" data-step="3">26</b>일 &nbsp;<span class="small">· 사람은 12월 31일 밤 11시 30분 이후</span></p>
+  </div>
+  <aside class="script">
+    <p>46억 년은 숫자로는 아무도 못 느낍니다. 1월 1일 0시에 지구가 태어나고 12월 31일 밤 24시가 지금인 달력으로 줄여 봅시다.</p>
+    <p data-at="1">지구가 생긴 뒤 지금까지 전체를 빈칸 1번, 지질 시대라고 합니다.</p>
+    <p data-at="2">5억 3,880만 년 전 고생대가 시작되는 날이 11월 중순입니다. 그 앞, 1월부터 11월 중순까지가 선캄브리아 시대로 전체의 빈칸 2번, 약 88 %예요. 단단한 껍데기를 가진 생물이 거의 없어 화석이 드뭅니다.</p>
+    <p data-at="3">중생대는 12월 중순, 공룡이 사라지고 신생대가 시작된 6,600만 년 전은 빈칸 3번, 12월 26일입니다. 사람은 마지막 30분, 밤 11시 30분이 넘어서야 나타나요.</p>
+  </aside>
+</section>
+
+<!-- 5 대와 기 -->
+<section class="slide soft" id="s-era" data-title="대와 기로 나누기" data-part="① 지질 시대">
+  <p class="kicker">① 지질 시대 · 무엇을 기준으로 나누나</p>
+  <h2>생물계가 크게 바뀐 때를 경계로 나눈다</h2>
+  <svg id="eraSvg" class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="고생대 여섯 기, 중생대 세 기, 신생대 세 기를 길이 비율대로 늘어놓은 띠"></svg>
+  <div class="lines" style="margin-top:8px">
+    <p data-step="1">나누는 기준: 화석으로 남은 <b>생물의 출현과 멸종</b> (암석의 색이 아니다)</p>
+    <p data-step="2">대(代)를 다시 잘게 나눈 단위 → <b class="blank" data-n="4" data-step="2">기(紀)</b> &nbsp;<span class="small">고생대 6 · 중생대 3 · 신생대 3</span></p>
+  </div>
+  <aside class="script">
+    <p>화석이 많이 나오는 현생누대를 확대한 띠입니다. 길이는 실제 시간 비율대로예요.</p>
+    <p data-at="1">지질 시대를 가르는 기준은 암석의 색깔이 아니라 생물계의 큰 변화입니다. 어떤 생물이 나타나고 사라졌는지가 화석으로 지층에 남아 있어요.</p>
+    <p data-at="2">고생대·중생대·신생대 같은 대를 다시 잘게 나눈 단위가 빈칸 4번, 기입니다. 고생대는 캄브리아기부터 페름기까지 6개, 중생대는 트라이아스기·쥐라기·백악기 3개, 신생대는 고진기·신진기·제4기 3개입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 다섯 번의 대멸종 -->
+<section class="slide" id="s-ext" data-title="다섯 번의 대멸종" data-part="② 대멸종">
+  <p class="kicker">② 대멸종 · 생물 종류의 수를 따라가면</p>
+  <h2>생물은 다섯 번이나 크게 지워졌다</h2>
+  <svg id="extSvg" class="graph" viewBox="0 0 1400 400" width="1400" height="400" aria-label="5억 4천만 년 전부터 지금까지 바다 생물 속의 수를 본뜬 곡선. 다섯 번 뚝 떨어지고 그때마다 다시 늘어난다. 가장 크게 떨어진 것은 페름기 말이다"></svg>
+  <div class="cols c3" style="margin-top:6px;gap:24px">
+    <p data-step="1">짧은 시간에 생물이 크게 사라짐 → <b class="blank" data-n="5" data-step="1">대멸종</b></p>
+    <p data-step="2">가장 컸던 것(약 82 %) → <b class="blank" data-n="6" data-step="2">페름기 말</b></p>
+    <p data-step="3">공룡이 사라진 것 → <b class="blank" data-n="7" data-step="3">백악기 말</b></p>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 다양성 곡선입니다. 바다 생물 속의 수를 본떠 만든 모형이라 실제 자료는 아니지만 모양은 같습니다.</p>
+    <p data-at="1">곡선이 뚝 떨어지는 곳이 다섯 번 있습니다. 짧은 시간에 많은 생물이 한꺼번에 사라진 사건, 빈칸 5번, 대멸종이에요.</p>
+    <p data-at="2">전시 기획자는 공룡이 사라진 사건이 가장 컸을 거라 했지요. 아닙니다. 가장 큰 것은 빈칸 6번, 페름기 말입니다. 속 기준으로 약 82 %, 교과서는 해양 생물 종의 90 % 이상이 사라졌다고 설명합니다. 시베리아의 거대한 화산 활동이 원인으로 꼽혀요.</p>
+    <p data-at="3">공룡이 사라진 것은 빈칸 7번, 백악기 말입니다. 운석 충돌로 먼지가 햇빛을 가렸고, 약 50 %가 사라졌습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 대멸종 뒤 -->
+<section class="slide soft" id="s-after" data-title="대멸종이 시대의 경계" data-part="② 대멸종">
+  <p class="kicker">② 대멸종 · 빈자리를 채운 생물</p>
+  <h2>큰 대멸종 두 번이 세 시대의 경계가 된다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="고생대, 중생대, 신생대 세 칸. 고생대와 중생대 사이는 페름기 말 대멸종, 중생대와 신생대 사이는 백악기 말 대멸종이고, 각 시대에 번성한 생물이 적혀 있다">
+    <rect x="20" y="40" width="440" height="200" rx="20" fill="#c3fae8"/>
+    <rect x="480" y="40" width="440" height="200" rx="20" fill="#ffe3e3"/>
+    <rect x="940" y="40" width="440" height="200" rx="20" fill="#e5dbff"/>
+    <g font-size="28" font-weight="900" fill="#161b28" text-anchor="middle"><text x="240" y="90">고생대</text><text x="700" y="90">중생대</text><text x="1160" y="90">신생대</text></g>
+    <g font-size="23" font-weight="800" fill="#343a40" text-anchor="middle">
+      <text x="240" y="140">삼엽충 · 갑주어</text><text x="240" y="176">양치식물 숲</text>
+      <text x="700" y="140" data-step="2">공룡 · 암모나이트</text><text x="700" y="176" data-step="2">겉씨식물</text>
+      <text x="1160" y="140" data-step="3">포유류 · 속씨식물</text><text x="1160" y="176" data-step="3">빙하기가 되풀이</text>
+    </g>
+    <g data-step="1"><rect x="455" y="20" width="30" height="240" fill="#d9302c"/>
+      <text x="470" y="296" font-size="22" font-weight="900" fill="#d9302c" text-anchor="middle">페름기 말 대멸종</text></g>
+    <g data-step="1"><rect x="915" y="20" width="30" height="240" fill="#d9302c"/>
+      <text x="930" y="296" font-size="22" font-weight="900" fill="#d9302c" text-anchor="middle">백악기 말 대멸종</text></g>
+    <text x="1395" y="326" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 칸의 너비는 시간 비율과 다름</text>
+  </svg>
+  <div class="lines" style="margin-top:8px">
+    <p data-step="2">페름기 말 뒤: 살아남은 파충류가 빈자리를 채워 공룡이 번성</p>
+    <p data-step="3">백악기 말 뒤: 공룡이 떠난 빈자리를 채운 무리 → <b class="blank" data-n="8" data-step="3">포유류</b></p>
+  </div>
+  <aside class="script">
+    <p>대멸종은 끝이 아니라 새 시작이기도 합니다. 곡선이 다시 올라가는 모습을 기억하세요.</p>
+    <p data-at="1">다섯 번 가운데 페름기 말이 고생대와 중생대의 경계, 백악기 말이 중생대와 신생대의 경계입니다.</p>
+    <p data-at="2">페름기 말에 삼엽충이 끝났고, 살아남은 파충류 무리가 빈자리를 채우며 중생대에 공룡이 크게 번성했습니다.</p>
+    <p data-at="3">백악기 말에 공룡과 암모나이트가 사라진 뒤에는 빈칸 8번, 포유류가 번성했어요. 생물이 0이 된 뒤 처음부터 새로 생기는 게 아니라 살아남은 무리가 다시 퍼진다는 점을 짚어 주세요.</p>
+  </aside>
+</section>
+
+<!-- 8 표준 화석의 조건 -->
+<section class="slide" id="s-index" data-title="좋은 표준 화석의 조건" data-part="③ 화석">
+  <p class="kicker">③ 화석 · 시대를 알려 주는 화석</p>
+  <h2>짧게 살고 넓게 퍼질수록 시대를 콕 집는다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 600 500" width="600" height="500" aria-label="가로축은 살았던 기간, 세로축은 화석이 나오는 대륙 수. 왼쪽 위, 곧 짧은 기간과 넓은 분포 칸이 좋은 표준 화석이다">
+      <defs><marker id="ix-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+      <line x1="90" y1="420" x2="570" y2="420" stroke="#161b28" stroke-width="3" marker-end="url(#ix-a)"/>
+      <line x1="90" y1="420" x2="90" y2="30" stroke="#161b28" stroke-width="3" marker-end="url(#ix-a)"/>
+      <text x="330" y="470" font-size="21" font-weight="800" fill="#161b28" text-anchor="middle">살았던 기간 → 길다</text>
+      <text x="40" y="225" font-size="21" font-weight="800" fill="#161b28" text-anchor="middle" transform="rotate(-90 40 225)">퍼진 넓이 → 넓다</text>
+      <g data-step="1"><rect x="96" y="40" width="200" height="170" rx="14" fill="#d3f9d8" stroke="#2f9e44" stroke-width="3"/>
+        <text x="196" y="118" font-size="23" font-weight="900" fill="#2b8a3e" text-anchor="middle">표준 화석</text>
+        <text x="196" y="150" font-size="19" font-weight="800" fill="#2b8a3e" text-anchor="middle">삼엽충 · 암모나이트</text></g>
+      <g data-step="2"><rect x="340" y="40" width="220" height="170" rx="14" fill="#fff4e6"/>
+        <text x="450" y="118" font-size="20" font-weight="900" fill="#c2410c" text-anchor="middle">오래 살면</text>
+        <text x="450" y="148" font-size="19" font-weight="800" fill="#c2410c" text-anchor="middle">시대를 못 가른다</text>
+        <rect x="96" y="250" width="200" height="160" rx="14" fill="#fff4e6"/>
+        <text x="196" y="322" font-size="20" font-weight="900" fill="#c2410c" text-anchor="middle">좁게 살면</text>
+        <text x="196" y="352" font-size="19" font-weight="800" fill="#c2410c" text-anchor="middle">다른 곳과 못 잇는다</text></g>
+      <text x="590" y="494" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 정해진 숫자 기준은 없음</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">지층의 시대를 알려 주는 화석 → <b class="blank" data-n="9" data-step="1">표준 화석</b></p>
+      <p data-step="1">조건 ① <b class="blank" data-n="10" data-step="1">짧은 기간</b> 동안 살았다</p>
+      <p data-step="1">조건 ② <b class="blank" data-n="11" data-step="1">넓은 지역</b>에 퍼져 살았다</p>
+      <p class="small" data-step="2">단원 화면의 판정선: 살았던 기간 1,000만 년 이하, 대륙 4곳 이상</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>시대를 가르는 데 쓰는 화석입니다. 가로축은 그 생물이 살았던 기간, 세로축은 화석이 퍼진 넓이예요.</p>
+    <p data-at="1">지층의 시대를 알려 주는 화석이 빈칸 9번, 표준 화석입니다. 조건은 두 가지, 빈칸 10번 짧은 기간 동안 살았고, 빈칸 11번 넓은 지역에 퍼졌어야 합니다.</p>
+    <p data-at="2">오래 살면 여러 시대 지층에서 다 나와 시대를 좁히지 못하고, 한 곳에만 살면 다른 지역과 이을 수가 없어요. 단원 화면은 1,000만 년 이하, 대륙 4곳 이상을 판정선으로 썼지만 이해를 돕기 위한 선일 뿐입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 시대별 표준 화석 -->
+<section class="slide soft" id="s-fos" data-title="시대별 표준 화석" data-part="③ 화석">
+  <p class="kicker">③ 화석 · 안내판에 적을 대표 화석</p>
+  <h2>고생대 · 중생대 · 신생대를 알려 주는 화석</h2>
+  <svg class="graph" viewBox="0 0 1400 380" width="1400" height="380" aria-label="고생대는 삼엽충, 중생대는 암모나이트, 신생대는 화폐석을 대표 화석으로 그린 세 칸">
+    <g data-step="1">
+      <rect x="20" y="10" width="440" height="360" rx="22" fill="#fff"/>
+      <text x="240" y="54" font-size="27" font-weight="900" fill="#0ca678" text-anchor="middle">고생대</text>
+      <ellipse cx="240" cy="160" rx="62" ry="80" fill="#c2ad89" stroke="#5c4a2c" stroke-width="4"/>
+      <path d="M218 84 V236 M262 84 V236 M184 118 h112 M180 146 h120 M180 174 h120 M184 202 h112" fill="none" stroke="#5c4a2c" stroke-width="3.5"/>
+      <text x="240" y="300" font-size="22" font-weight="800" fill="#343a40" text-anchor="middle">방추충 · 갑주어도</text>
+      <text x="240" y="336" font-size="20" fill="#5f6b80" text-anchor="middle">페름기 말에 끝남</text>
+    </g>
+    <g data-step="2">
+      <rect x="480" y="10" width="440" height="360" rx="22" fill="#fff"/>
+      <text x="700" y="54" font-size="27" font-weight="900" fill="#e03131" text-anchor="middle">중생대</text>
+      <circle cx="700" cy="160" r="62" fill="#e9dcc0"/>
+      <path d="M700 160 a10 10 0 0 1 20 0 a20 20 0 0 1 -40 0 a30 30 0 0 1 60 0 a40 40 0 0 1 -80 0 a50 50 0 0 1 100 0 a60 60 0 0 1 -120 0" fill="none" stroke="#5c4a2c" stroke-width="4"/>
+      <text x="700" y="300" font-size="22" font-weight="800" fill="#343a40" text-anchor="middle">공룡 · 시조새도</text>
+      <text x="700" y="336" font-size="20" fill="#5f6b80" text-anchor="middle">백악기 말에 끝남</text>
+    </g>
+    <g data-step="3">
+      <rect x="940" y="10" width="440" height="360" rx="22" fill="#fff"/>
+      <text x="1160" y="54" font-size="27" font-weight="900" fill="#7048e8" text-anchor="middle">신생대</text>
+      <ellipse cx="1160" cy="160" rx="80" ry="54" fill="#e9dcc0" stroke="#5c4a2c" stroke-width="4"/>
+      <ellipse cx="1160" cy="160" rx="52" ry="34" fill="none" stroke="#5c4a2c" stroke-width="3"/>
+      <ellipse cx="1160" cy="160" rx="24" ry="16" fill="none" stroke="#5c4a2c" stroke-width="3"/>
+      <text x="1160" y="300" font-size="22" font-weight="800" fill="#343a40" text-anchor="middle">매머드도</text>
+      <text x="1160" y="336" font-size="20" fill="#5f6b80" text-anchor="middle">동전 모양 단세포 생물</text>
+    </g>
+  </svg>
+  <div class="cols c3" style="margin-top:6px;gap:24px">
+    <p data-step="1">고생대 바다 → <b class="blank" data-n="12" data-step="1">삼엽충</b></p>
+    <p data-step="2">중생대 바다 → <b class="blank" data-n="13" data-step="2">암모나이트</b></p>
+    <p data-step="3">신생대 바다 → <b class="blank" data-n="14" data-step="3">화폐석</b></p>
+  </div>
+  <aside class="script">
+    <p>전시 기획자가 안내판에 시대를 적어야 한다고 했지요. 시대마다 대표 화석을 봅니다.</p>
+    <p data-at="1">고생대는 마디 달린 빈칸 12번, 삼엽충입니다. 방추충, 갑주어도 고생대예요. 페름기 말 대멸종과 함께 끝났습니다.</p>
+    <p data-at="2">중생대 바다는 나선 껍데기의 빈칸 13번, 암모나이트입니다. 땅에는 공룡, 쥐라기 후기에는 시조새가 있었지요.</p>
+    <p data-at="3">신생대는 동전처럼 생긴 단세포 생물인 빈칸 14번, 화폐석입니다. 추운 빙하기의 매머드도 신생대 후기 화석이에요.</p>
+  </aside>
+</section>
+
+<!-- 10 시상 화석 -->
+<section class="slide" id="s-facies" data-title="환경을 알려 주는 화석" data-part="③ 화석">
+  <p class="kicker">③ 화석 · 시대가 아니라 환경</p>
+  <h2>오래 살고 좁은 환경에만 산 생물은 환경을 알려 준다</h2>
+  <svg class="graph" viewBox="0 0 1400 320" width="1400" height="320" aria-label="왼쪽은 따뜻하고 얕은 바다의 산호, 오른쪽은 따뜻하고 습한 육지의 고사리">
+    <rect x="20" y="10" width="670" height="300" rx="22" fill="#e7f5ff"/>
+    <rect x="20" y="10" width="670" height="80" rx="22" fill="#a5d8ff"/>
+    <rect x="20" y="230" width="670" height="80" rx="0" fill="#f1e3c6"/>
+    <g fill="none" stroke="#e8590c" stroke-width="7" stroke-linecap="round"><path d="M250 232 V170 M250 196 l-40 -40 M250 186 l36 -44 M210 156 l-14 -26 M286 142 l12 -28"/><path d="M450 232 V180 M450 200 l-30 -30 M450 194 l28 -34"/></g>
+    <text x="355" y="62" font-size="26" font-weight="900" fill="#0b4a8f" text-anchor="middle">산호 · 따뜻하고 얕은 바다</text>
+    <rect x="710" y="10" width="670" height="300" rx="22" fill="#ebfbee"/>
+    <g fill="none" stroke="#2b8a3e" stroke-width="5" stroke-linecap="round">
+      <path d="M950 280 Q960 180 1010 120"/><path d="M958 240 l-36 -10 M966 210 l-34 -16 M980 180 l-30 -20 M996 150 l-26 -22 M958 240 l30 -22 M966 210 l30 -26 M980 180 l28 -28"/>
+      <path d="M1150 280 Q1140 200 1100 150"/><path d="M1146 240 l32 -14 M1140 210 l30 -20 M1128 182 l26 -24 M1146 240 l-30 -20 M1140 210 l-28 -26"/>
+    </g>
+    <text x="1045" y="62" font-size="26" font-weight="900" fill="#2b8a3e" text-anchor="middle">고사리 · 따뜻하고 습한 육지</text>
+  </svg>
+  <div class="lines" style="margin-top:8px">
+    <p data-step="1">생물이 살던 때의 환경을 알려 주는 화석 → <b class="blank" data-n="15" data-step="1">시상 화석</b></p>
+    <p data-step="2">산호 화석이 나온 지층 → 그때 그곳은 따뜻하고 얕은 바다였다</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에 대비에 못 쓴다고 했던 산호입니다.</p>
+    <p data-at="1">오래 살아왔고 특정한 환경에서만 사는 생물의 화석은 그 지층이 쌓일 때의 환경을 알려 줍니다. 빈칸 15번, 시상 화석이에요.</p>
+    <p data-at="2">산호가 나오면 따뜻하고 얕은 바다, 고사리가 나오면 따뜻하고 습한 육지였다고 추정합니다. 안내판에 시대와 환경을 함께 적으려면 두 화석이 모두 필요하지요.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide soft" id="s-solve" data-title="익룡·어룡·수장룡은 공룡이 아니다" data-part="정리">
+  <p class="kicker">사건 해결 · 공룡관 이름표 고치기</p>
+  <h2>같은 시대를 살았다고 모두 공룡은 아니다</h2>
+  <svg class="graph" viewBox="0 0 1400 320" width="1400" height="320" aria-label="중생대 큰 파충류 가운데 땅 위를 걸은 공룡만 공룡이고, 하늘의 익룡과 바다의 어룡·수장룡은 다른 무리의 파충류다">
+    <rect x="20" y="10" width="1360" height="300" rx="22" fill="#fff"/>
+    <text x="700" y="52" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">중생대의 큰 파충류</text>
+    <g data-step="1"><rect x="60" y="80" width="420" height="200" rx="18" fill="#d3f9d8" stroke="#2f9e44" stroke-width="4"/>
+      <text x="270" y="150" font-size="30" font-weight="900" fill="#2b8a3e" text-anchor="middle">땅 · 공룡</text>
+      <text x="270" y="194" font-size="21" font-weight="800" fill="#2b8a3e" text-anchor="middle">다리를 몸 아래로 곧게 뻗고 걸음</text>
+      <text x="270" y="232" font-size="21" font-weight="800" fill="#2b8a3e" text-anchor="middle">티라노사우루스 · 트리케라톱스</text></g>
+    <g data-step="2"><rect x="520" y="80" width="400" height="200" rx="18" fill="#fff4e6" stroke="#e8590c" stroke-width="4"/>
+      <text x="720" y="150" font-size="30" font-weight="900" fill="#c2410c" text-anchor="middle">하늘 · 익룡</text>
+      <text x="720" y="200" font-size="22" font-weight="800" fill="#c2410c" text-anchor="middle">공룡이 아닌 파충류</text></g>
+    <g data-step="2"><rect x="960" y="80" width="380" height="200" rx="18" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="4"/>
+      <text x="1150" y="150" font-size="30" font-weight="900" fill="#1864ab" text-anchor="middle">바다 · 어룡·수장룡</text>
+      <text x="1150" y="200" font-size="22" font-weight="800" fill="#1864ab" text-anchor="middle">공룡이 아닌 파충류</text></g>
+  </svg>
+  <div class="lines" style="margin-top:8px">
+    <p data-step="3">모두 백악기 말에 사라졌지만, ‘공룡과 같은 시대를 산 파충류’ 구역으로 따로 둔다</p>
+  </div>
+  <p class="big center" data-step="4" style="font-size:36px">첫 추리 ㉡ · 공룡은 중생대 땅 위의 공룡상목만 가리킨다</p>
+  <aside class="script">
+    <p>처음 질문으로 돌아갑니다. 익룡은 공룡일까요?</p>
+    <p data-at="1">공룡이라는 이름은 공룡상목이라는 한 갈래에만 씁니다. 다리를 몸 아래로 곧게 뻗고 땅 위를 걸어 다닌 파충류예요.</p>
+    <p data-at="2">하늘의 익룡, 바다의 어룡과 수장룡은 같은 시대에 살았지만 다른 무리의 파충류입니다. 오개념 지도에서 짚는 대목이에요.</p>
+    <p data-at="3">이들도 백악기 말 대멸종 때 암모나이트와 함께 사라졌습니다. 그래서 전시를 빼지는 않고 구역 이름만 고쳤어요.</p>
+    <p data-at="4">첫 추리 ㉡이 정답이었습니다. 지질 시대 경계 연대는 새 측정값이 나올 때마다 조금씩 고쳐진다는 점도 과학자의 눈으로 덧붙여 주세요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 가장 큰 대멸종" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>지질 시대에서 가장 큰 대멸종과 그것이 가른 경계는?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 백악기 말 · 중생대와 신생대 (공룡이 사라졌으니까)</div>
+    <div class="opt right" data-step="1">② 페름기 말 · 고생대와 중생대</div>
+    <div class="opt wrong" data-step="1">③ 오르도비스기 말 · 고생대와 중생대</div>
+    <div class="opt wrong" data-step="1">④ 트라이아스기 말 · 중생대와 신생대</div>
+  </div>
+  <p class="why mt" data-step="2">페름기 말 대멸종이 가장 커서 삼엽충과 방추충이 사라졌고, 고생대와 중생대를 가릅니다. 백악기 말은 공룡으로 유명하지만 규모로는 페름기 말보다 작습니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①을 고른 학생에게는 다양성 곡선의 가장 깊은 골을 다시 보여 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>46억 년 → 대멸종이 가른 시대 → 두 종류의 화석</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>지질 시대</b>의 약 88 %는 선캄브리아 시대, 고생대·중생대·신생대는 46억 년 달력의 11월 중순 이후</li>
+    <li data-k="2" data-step="2">생물계의 큰 변화를 기준으로 대와 <b>기</b>로 나누고, 페름기 말·백악기 말 <b>대멸종</b>이 시대의 경계가 된다</li>
+    <li data-k="3" data-step="3"><b>표준 화석</b>(짧은 기간 · 넓은 지역)은 시대를: 삼엽충 · 암모나이트 · 화폐석</li>
+    <li data-k="4" data-step="4"><b>시상 화석</b>(긴 기간 · 좁은 환경)은 환경을: 산호 · 고사리</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 어느 지층에서 암모나이트 화석이 나왔다. 이 지층이 쌓인 시대는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 고생대</div>
+        <div class="opt right" data-step="1">㉡ 중생대</div>
+        <div class="opt wrong" data-step="1">㉢ 신생대</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 수억 년 동안 얕은 바다에서만 살아온 생물의 화석은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 시대를 콕 집는 표준 화석이다</div>
+        <div class="opt right" data-step="2">㉡ 환경을 알려 주는 시상 화석이다</div>
+        <div class="opt wrong" data-step="2">㉢ 어디에도 쓸 수 없다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 암모나이트는 중생대 바다에 널리 퍼졌다가 백악기 말에 사라졌습니다.</p>
+    <p data-at="2">2번은 ㉡. 오래 살아서 시대는 못 가르지만, 얕은 바다였다는 환경을 알려 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「다섯 번의 대멸종과 화석 달력」</h2>
+  <div class="cols">
+    <div class="card"><h3>달력과 곡선을 직접 움직여 보세요</h3><p>세 시대의 시작일 찾기, 다섯 번의 대멸종에 서 보기, 좋은 표준 화석 조건 만들기, 화석을 시대별로 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 단원 · Ⅱ-2 한반도의 암석</h3><p>섭입대에서 마그마가 생기는 까닭은 판이 비벼지며 생긴 마찰열일까요?</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 46억 년 달력 (단원 화면 값: 고생대 538.8, 중생대 251.9, 신생대 66.0 백만 년 전) */
+  (function () {
+    var X0 = 40, X1 = 1360, s = "", M = ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"];
+    var MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], d0 = 0;
+    function X(day) { return X0 + day / 365 * (X1 - X0); }
+    function dayOf(ma) { return 365 - ma / 4600 * 365; }
+    s += "<rect x='" + X0 + "' y='90' width='" + (X1 - X0) + "' height='80' rx='10' fill='#dee2e6'/>";
+    M.forEach(function (m, i) {
+      s += "<line x1='" + X(d0) + "' y1='90' x2='" + X(d0) + "' y2='170' stroke='#fff' stroke-width='2'/>";
+      s += "<text x='" + X(d0 + MD[i] / 2) + "' y='140' font-size='21' font-weight='800' fill='#495057' text-anchor='middle'>" + m + "</text>";
+      d0 += MD[i];
+    });
+    s += "<g data-step='2'><rect x='" + X0 + "' y='90' width='" + (X(dayOf(538.8)) - X0) + "' height='80' rx='10' fill='#adb5bd' opacity='.55'/>" +
+      "<text x='" + ((X0 + X(dayOf(538.8))) / 2) + "' y='72' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>선캄브리아 시대</text></g>";
+    var P = [[538.8, "#20c997", "고생대", "11월 중순", 2, "5억 3,880만"], [251.9, "#ff8787", "중생대", "12월 중순", 3, "2억 5,190만"], [66.0, "#9775fa", "신생대", "12월 26일", 3, "6,600만"]];
+    P.forEach(function (p, i) {
+      var nx = i < 2 ? X(dayOf(P[i + 1][0])) : X1;
+      s += "<g data-step='" + p[4] + "'><rect x='" + X(dayOf(p[0])).toFixed(1) + "' y='90' width='" + (nx - X(dayOf(p[0]))).toFixed(1) + "' height='80' fill='" + p[1] + "'/>" +
+        "<line x1='" + X(dayOf(p[0])).toFixed(1) + "' y1='175' x2='" + (1000 + i * 120) + "' y2='" + (215 + i * 34) + "' stroke='" + p[1] + "' stroke-width='3'/>" +
+        "<text x='" + (995 + i * 120) + "' y='" + (222 + i * 34) + "' font-size='21' font-weight='900' fill='#161b28' text-anchor='end'>" + p[2] + " " + p[5] + " 년 전 → " + p[3] + "</text></g>";
+    });
+    s += "<g data-step='3'><text x='" + X0 + "' y='318' font-size='21' font-weight='900' fill='#c2410c'>사람: 12월 31일 밤 11시 30분 이후 (마지막 약 26만 년)</text></g>";
+    s += "<text x='" + X1 + "' y='30' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 46억 년을 365일에 고르게 줄임</text>";
+    document.getElementById("calSvg").innerHTML = s;
+  })();
+  /* 현생누대의 기 (단원 화면 값, 백만 년 전) */
+  (function () {
+    var X0 = 40, X1 = 1360, s = "";
+    function X(ma) { return X0 + (541 - ma) / 541 * (X1 - X0); }
+    var PER = [[541, 485, "캄", "#38d9a9"], [485, 444, "오", "#20c997"], [444, 419, "실", "#12b886"], [419, 359, "데", "#0ca678"], [359, 299, "석", "#099268"], [299, 252, "페", "#087f5b"],
+      [252, 201, "트", "#ffa8a8"], [201, 145, "쥐", "#ff8787"], [145, 66, "백", "#fa5252"], [66, 23, "고진", "#b197fc"], [23, 2.6, "신진", "#9775fa"], [2.6, 0, "", "#7048e8"]];
+    PER.forEach(function (p) {
+      s += "<rect x='" + X(p[0]).toFixed(1) + "' y='110' width='" + (X(p[1]) - X(p[0])).toFixed(1) + "' height='90' fill='" + p[3] + "' stroke='#fff' stroke-width='2'/>";
+      if (p[2]) s += "<text x='" + ((X(p[0]) + X(p[1])) / 2).toFixed(1) + "' y='164' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>" + p[2] + "</text>";
+    });
+    s += "<text x='" + (X1 - 2) + "' y='232' font-size='19' font-weight='800' fill='#5f43c9' text-anchor='end'>제4기 ↑</text>";
+    [[541, 252, "고생대 · 6개 기", "#087f5b"], [252, 66, "중생대 · 3개 기", "#e03131"], [66, 0, "신생대 · 3개 기", "#5f3dc4"]].forEach(function (e) {
+      s += "<g data-step='2'><path d='M" + X(e[0]) + " 98 L" + X(e[0]) + " 78 L" + X(e[1]) + " 78 L" + X(e[1]) + " 98' fill='none' stroke='" + e[3] + "' stroke-width='3'/>" +
+        "<text x='" + ((X(e[0]) + X(e[1])) / 2) + "' y='62' font-size='23' font-weight='900' fill='" + e[3] + "' text-anchor='middle'>" + e[2] + "</text></g>";
+    });
+    [541, 252, 66, 0].forEach(function (t) { s += "<text x='" + X(t) + "' y='262' font-size='19' fill='#5f6b80' text-anchor='" + (t === 541 ? "start" : (t ? "middle" : "end")) + "'>" + (t ? t + "백만 년 전" : "지금") + "</text>"; });
+    s += "<g data-step='1'><text x='" + X(252) + "' y='300' font-size='20' font-weight='900' fill='#d9302c' text-anchor='middle'>▲ 큰 멸종</text><text x='" + X(66) + "' y='300' font-size='20' font-weight='900' fill='#d9302c' text-anchor='middle'>▲ 큰 멸종</text></g>";
+    s += "<text x='1395' y='326' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 길이는 실제 비율 · 선캄브리아 시대는 뺐음</text>";
+    document.getElementById("eraSvg").innerHTML = s;
+  })();
+  /* 다양성 곡선 (단원 화면 모형과 같은 식) */
+  (function () {
+    var EV = [[445, "오르도비스기 말", 0.57], [372, "데본기 후기", 0.50], [252, "페름기 말", 0.82], [201, "트라이아스기 말", 0.48], [66, "백악기 말", 0.50]];
+    var D = [], cur = 180;
+    for (var a = 541; a >= 0; a--) {
+      for (var j = 0; j < EV.length; j++) if (EV[j][0] === a) cur = cur * (1 - EV[j][2]);
+      D[a] = cur; cur = cur + 0.012 * cur * (1 - cur / 2800);
+    }
+    var mx = 0; D.forEach(function (v) { if (v > mx) mx = v; });
+    var X0 = 80, X1 = 1370, Y0 = 340, Y1 = 40, s = "";
+    function X(ma) { return X0 + (541 - ma) / 541 * (X1 - X0); }
+    function Y(v) { return Y0 - v / mx * (Y0 - Y1); }
+    s += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X1 + "' y2='" + Y0 + "' stroke='#161b28' stroke-width='2.5'/>";
+    s += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X0 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='2.5'/>";
+    s += "<text x='" + (X0 + 12) + "' y='" + (Y1 + 6) + "' font-size='20' font-weight='800' fill='#161b28'>생물 속의 수 (모형)</text>";
+    [500, 400, 300, 200, 100, 0].forEach(function (t) { s += "<text x='" + X(t) + "' y='" + (Y0 + 30) + "' font-size='19' fill='#5f6b80' text-anchor='middle'>" + (t ? t : "지금") + "</text>"; });
+    s += "<text x='" + X1 + "' y='" + (Y0 + 58) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='end'>백만 년 전</text>";
+    var d = "";
+    for (var b = 541; b >= 0; b--) d += (b === 541 ? "M" : " L") + X(b).toFixed(1) + " " + Y(D[b]).toFixed(1);
+    s += "<path class='draw3' data-step='1' d='" + d + "' fill='none' stroke='#1462d8' stroke-width='5'/>";
+    EV.forEach(function (e) {
+      var st = e[0] === 252 ? 2 : (e[0] === 66 ? 3 : 1), big = e[0] === 252 || e[0] === 66;
+      var x = X(e[0]), y = Y(D[e[0] + 1]);
+      s += "<g data-step='" + st + "'><line x1='" + x + "' y1='" + (Y1 + 30) + "' x2='" + x + "' y2='" + Y0 + "' stroke='" + (big ? "#d9302c" : "#adb5bd") + "' stroke-width='" + (big ? 3 : 2) + "' stroke-dasharray='6 5'/>" +
+        "<text x='" + (x + 6) + "' y='" + (Y1 + 50 + (e[0] === 372 || e[0] === 201 ? 30 : 0)) + "' font-size='19' font-weight='900' fill='" + (big ? "#d9302c" : "#5f6b80") + "'>" + e[1] + " " + Math.round(e[2] * 100) + "%</text></g>";
+    });
+    s += "<text x='1395' y='22' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 수업용 모형 곡선 · 멸종률은 속 기준 어림값</text>";
+    document.getElementById("extSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 별의 운동과 질량 (행성우주과학 Ⅱ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 4px; }
+  #s-pm table.ledger { font-size: 27px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="물결치듯 흔들리며 나아가는 시리우스의 길">
+      <path d="M760 400 C 840 300, 900 420, 980 320 S 1120 330, 1200 230 S 1340 240, 1420 140" fill="none" stroke="#74c0fc" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round"/>
+      <circle cx="1420" cy="140" r="22" fill="#e7f5ff"/>
+      <circle cx="1420" cy="140" r="44" fill="#a5d8ff" opacity=".25"/>
+      <circle cx="1468" cy="118" r="5" fill="#ffffff"/>
+      <text x="1420" y="96" fill="#dee2e6" font-size="24" font-weight="900" text-anchor="middle">시리우스</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 흔들림의 크기는 크게 과장했습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅱ 태양과 별의 관측 · 03</p>
+    <h1>별의 운동과 질량</h1>
+    <p class="sub" data-step="1">곧게 가지 않고 흔들리는 별</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 별이 우주 공간에서 어떻게 움직이는지, 그리고 저울에 올리지 않고 별의 질량을 어떻게 다는지 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">밤하늘에서 가장 밝은 별 시리우스가 주인공입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="흔들리며 가는 시리우스" data-part="도입">
+  <p class="kicker">도입 · 1844년, 베셀의 기록</p>
+  <h2>시리우스는 왜 물결치듯 흔들리며 갈까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>수십 년 치 위치 기록을 펼치자, 시리우스는 한 방향으로 나아가면서도 길이 곧지 않고 굽이쳤습니다.</p>
+      <table class="ledger mt">
+        <tr><td>흔들림의 주기</td><td class="v">약 50년</td></tr>
+        <tr><td>베셀의 판단</td><td class="v">“무언가 같이 돈다”</td></tr>
+        <tr><td>1862년 클라크</td><td class="v">곁에서 아주 어두운 별 발견</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>흔들림의 까닭은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 지구 대기가 별빛을 흔들기 때문</div>
+        <div class="opt">㉡ 보이지 않는 짝별과 함께 돌기 때문</div>
+        <div class="opt">㉢ 시리우스가 부풀었다 줄어들기 때문</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>주기가 약 50년으로 일정하다는 점이 단서입니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>고유 운동</b><span>하늘에서 1년 동안 움직인 각</span></div>
+    <div class="card"><b>시선 속도</b><span>우리 쪽으로 오가는 속도</span></div>
+    <div class="card"><b>접선 속도</b><span>시선에 수직인 속도</span></div>
+    <div class="card"><b>쌍성</b><span>서로 도는 두 별</span></div>
+    <div class="card"><b>질량-광도 관계</b><span>무거운 주계열성일수록 밝다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 공간 운동 -->
+<section class="slide" id="s-space" data-title="공간 운동의 두 조각" data-part="① 별의 운동">
+  <p class="kicker">① 별의 운동 · 공간 속도 나누기</p>
+  <h2>별의 운동은 두 방향으로 나누어 잰다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 600 470" width="600" height="470" aria-label="태양에서 별을 잇는 시선 방향의 시선 속도, 그에 수직인 접선 속도, 두 속도를 합한 공간 속도">
+      <defs>
+        <marker id="sp-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+        <marker id="sp-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2f9e44"/></marker>
+        <marker id="sp-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      </defs>
+      <circle cx="80" cy="420" r="26" fill="#f59f00"/><text x="80" y="465" font-size="21" font-weight="900" fill="#e8590c" text-anchor="middle">태양</text>
+      <line x1="80" y1="420" x2="300" y2="200" stroke="#adb5bd" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="300" cy="200" r="14" fill="#161b28"/><text x="250" y="186" font-size="21" font-weight="900" fill="#161b28" text-anchor="end">별</text>
+      <text x="150" y="300" font-size="19" font-weight="800" fill="#5f6b80" transform="rotate(-45 150 300)">시선 방향</text>
+      <g data-step="1"><line x1="300" y1="200" x2="420" y2="80" stroke="#1462d8" stroke-width="8" marker-end="url(#sp-b)"/>
+        <text x="440" y="70" font-size="22" font-weight="900" fill="#1462d8">시선 속도 vr</text></g>
+      <g data-step="2"><line x1="300" y1="200" x2="440" y2="340" stroke="#2f9e44" stroke-width="8" marker-end="url(#sp-g)"/>
+        <text x="455" y="370" font-size="22" font-weight="900" fill="#2f9e44">접선 속도 vt</text></g>
+      <g data-step="3"><line x1="420" y1="80" x2="560" y2="220" stroke="#2f9e44" stroke-width="3" stroke-dasharray="6 5"/>
+        <line x1="300" y1="200" x2="548" y2="208" stroke="#d9302c" stroke-width="8" marker-end="url(#sp-r)"/>
+        <text x="420" y="248" font-size="22" font-weight="900" fill="#d9302c">공간 속도 v</text></g>
+    </svg>
+    <div class="lines">
+      <p data-step="1">우리 쪽으로 오거나 멀어지는 속도: <b class="blank" data-n="1" data-step="1">시선 속도</b><br><span class="small">스펙트럼선이 치우친 정도, <b class="blank" data-n="2" data-step="1">도플러 효과</b>로 잰다</span></p>
+      <p data-step="2">시선에 수직으로 하늘을 가로지르는 속도: <b class="blank" data-n="3" data-step="2">접선 속도</b></p>
+      <p data-step="3" class="big">v = √(vt² + vr²)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>베셀은 먼저 시리우스가 얼마나 빨리, 어느 쪽으로 가는지 재 달라고 했습니다. 별의 운동은 두 조각으로 나눕니다.</p>
+    <p data-at="1">우리 쪽으로 오거나 멀어지는 성분이 빈칸 1번, 시선 속도입니다. 다가오면 스펙트럼선이 파란 쪽으로, 멀어지면 붉은 쪽으로 치우칩니다. 빈칸 2번, 도플러 효과예요.</p>
+    <p data-at="2">하늘을 가로지르는 성분이 빈칸 3번, 접선 속도입니다.</p>
+    <p data-at="3">두 속도는 서로 수직이니 피타고라스 정리로 합치면 실제 공간 속도가 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 5 고유 운동과 접선 속도 -->
+<section class="slide soft" id="s-pm" data-title="고유 운동과 접선 속도" data-part="① 별의 운동">
+  <p class="kicker">① 별의 운동 · 접선 속도 구하기</p>
+  <h2>각이 같아도 멀리 있는 별이 더 빠르다</h2>
+  <p class="formula" data-step="1">vt(km/s) = <b class="blank" data-n="5" data-step="2">4.74</b> × μ(″/년) × d(pc)</p>
+  <p data-step="1">별이 하늘에서 1년 동안 움직인 각 μ → <b class="blank" data-n="4" data-step="1">고유 운동</b></p>
+  <table class="ledger mt" data-step="2">
+    <tr><th>별</th><th style="text-align:right">고유 운동</th><th style="text-align:right">거리</th><th style="text-align:right">접선 속도</th></tr>
+    <tr><td>바너드별</td><td class="v">10.36″/년</td><td class="v">1.83 pc</td><td class="v">약 90 km/s</td></tr>
+    <tr><td>시리우스</td><td class="v">1.34″/년</td><td class="v">2.64 pc</td><td class="v">약 17 km/s</td></tr>
+    <tr><td>알데바란</td><td class="v">0.199″/년</td><td class="v">20.0 pc</td><td class="v">약 19 km/s</td></tr>
+  </table>
+  <p class="mt" data-step="3">바너드별: 시선 속도 −110 km/s → 공간 속도 √(90² + 110²) ≈ <b class="blank" data-n="6" data-step="3">142</b> km/s</p>
+  <aside class="script">
+    <p>접선 속도는 하늘에서 움직인 각과 거리로 구합니다.</p>
+    <p data-at="1">별이 하늘에서 1년 동안 옮겨 간 각이 빈칸 4번, 고유 운동입니다. 단위는 초각 매년이에요. 연주 시차와 헷갈리지 마세요. 연주 시차는 지구가 움직여서 생기는 겉보기 흔들림입니다.</p>
+    <p data-at="2">식의 상수는 빈칸 5번, 4.74. 단원 화면의 세 별을 넣으면 바너드별 약 90, 시리우스 약 17, 알데바란 약 19 km/s. 알데바란은 각은 작아도 8배쯤 멀어서 오히려 조금 더 빠릅니다.</p>
+    <p data-at="3">바너드별은 우리에게 초속 110 km로 다가옵니다. 두 성분을 합치면 빈칸 6번, 약 142 km/s입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 별자리의 변화 -->
+<section class="slide" id="s-dipper" data-title="별자리는 변한다" data-part="① 별의 운동">
+  <p class="kicker">① 별의 운동 · 북두칠성의 10만 년</p>
+  <h2>별자리의 별들은 제각각 움직인다</h2>
+  <svg class="graph" id="dipSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="지금의 북두칠성과 10만 년 뒤의 북두칠성. 양 끝 두 별은 다른 다섯 별과 반대쪽으로 움직여 모양이 바뀐다"></svg>
+  <div class="lines" style="margin-top:4px">
+    <p data-step="2">별자리의 별들은 거리도 방향도 제각각 → 오랜 시간이 지나면 별자리의 <b class="blank" data-n="7" data-step="2">모양</b>이 바뀐다</p>
+  </div>
+  <aside class="script">
+    <p>북두칠성의 일곱 별입니다. 별자리의 별들은 같은 방향에 보일 뿐, 서로 멀리 떨어져 있고 저마다 움직입니다.</p>
+    <p data-at="1">10만 년 뒤로 돌려 보면, 가운데 다섯 별은 한쪽으로, 양 끝의 두브헤와 알카이드는 반대쪽으로 갑니다.</p>
+    <p data-at="2">그래서 국자 모양이 일그러집니다. 빈칸 7번, 별자리의 모양은 영원하지 않아요.</p>
+  </aside>
+</section>
+
+<!-- 7 쌍성의 질량 합 -->
+<section class="slide" id="s-binary" data-title="쌍성으로 질량 합 구하기" data-part="② 쌍성과 질량">
+  <p class="kicker">② 쌍성과 질량 · 시리우스 A와 B</p>
+  <h2>궤도의 크기와 주기가 두 별의 질량 합을 준다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 460" width="560" height="460" aria-label="공통 질량 중심 둘레를 도는 시리우스 A(작은 원)와 시리우스 B(큰 원)">
+      <defs><marker id="bn-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+      <circle cx="280" cy="230" r="70" fill="none" stroke="#1c7ed6" stroke-width="4"/>
+      <circle cx="280" cy="230" r="140" fill="none" stroke="#868e96" stroke-width="4" stroke-dasharray="10 8"/>
+      <circle cx="280" cy="230" r="7" fill="#d9302c"/><text x="280" y="262" font-size="19" font-weight="900" fill="#d9302c" text-anchor="middle">질량 중심</text>
+      <circle cx="210" cy="230" r="28" fill="#d0ebff" stroke="#1c7ed6" stroke-width="4"/><text x="210" y="238" font-size="22" font-weight="900" fill="#1462d8" text-anchor="middle">A</text>
+      <circle cx="420" cy="230" r="11" fill="#f8f9fa" stroke="#495057" stroke-width="3"/><text x="420" y="205" font-size="22" font-weight="900" fill="#495057" text-anchor="middle">B</text>
+      <line x1="210" y1="300" x2="420" y2="300" stroke="#161b28" stroke-width="3"/>
+      <text x="315" y="330" font-size="21" font-weight="900" fill="#161b28" text-anchor="middle">a = 19.8 AU</text>
+      <path d="M420 120 A140 140 0 0 0 330 98" fill="none" stroke="#161b28" stroke-width="4" marker-end="url(#bn-a)"/>
+      <text x="400" y="80" font-size="21" font-weight="900" fill="#161b28">P = 50.1년</text>
+      <text x="550" y="452" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 별 크기·궤도는 비율이 아님, 원 궤도로 단순화</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1"><b class="blank" data-n="8" data-step="1">케플러 제3법칙</b>을 태양계 밖으로 넓힌다</p>
+      <p class="formula" data-step="1">M₁ + M₂ = a³ ÷ P²</p>
+      <p class="small" data-step="1">M: 태양 질량, a: AU, P: 년 단위일 때</p>
+      <p class="eq" data-step="2">19.8³ ÷ 50.1² = 7,762 ÷ 2,510</p>
+      <p class="eq" data-step="2">≈ <b class="blank" data-n="9" data-step="2">3.1</b> 태양 질량</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>베셀의 짐작대로 시리우스는 짝별 B와 서로 도는 쌍성이었습니다. 둘은 사이의 한 점, 공통 질량 중심을 함께 돕니다.</p>
+    <p data-at="1">행성의 공전에 쓰던 빈칸 8번, 케플러 제3법칙을 쌍성에 넓히면, 질량 합이 a 세제곱 나누기 P 제곱입니다. 질량은 태양 질량, a는 AU, P는 년으로 쓸 때만 이렇게 간단해집니다.</p>
+    <p data-at="2">두 별 사이 거리 19.8 AU, 주기 50.1년을 넣으면 빈칸 9번, 약 3.1 태양 질량입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 질량 중심 -->
+<section class="slide soft" id="s-cm" data-title="질량 중심과 질량의 비" data-part="② 쌍성과 질량">
+  <p class="kicker">② 쌍성과 질량 · 시소처럼</p>
+  <h2>무거운 별이 질량 중심 가까이에서 작게 돈다</h2>
+  <svg class="graph" viewBox="0 0 1400 220" width="1400" height="220" aria-label="질량 중심에서 A까지 6.6 AU, B까지 13.2 AU인 시소 모형">
+    <line x1="300" y1="110" x2="1100" y2="110" stroke="#495057" stroke-width="10" stroke-linecap="round"/>
+    <path d="M567 120 L547 190 L587 190 Z" fill="#d9302c"/>
+    <circle cx="300" cy="110" r="46" fill="#d0ebff" stroke="#1c7ed6" stroke-width="5"/><text x="300" y="120" font-size="28" font-weight="900" fill="#1462d8" text-anchor="middle">A</text>
+    <circle cx="1100" cy="110" r="24" fill="#f8f9fa" stroke="#495057" stroke-width="4"/><text x="1100" y="72" font-size="26" font-weight="900" fill="#495057" text-anchor="middle">B</text>
+    <text x="433" y="88" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">6.6 AU</text>
+    <text x="833" y="88" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">13.2 AU</text>
+    <text x="567" y="214" font-size="20" font-weight="900" fill="#d9302c" text-anchor="middle">질량 중심</text>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <div>
+      <p class="formula" data-step="1">m<sub>A</sub> × a<sub>A</sub> = m<sub>B</sub> × a<sub>B</sub></p>
+      <p data-step="1">질량 중심까지의 거리는 질량에 <b class="blank" data-n="10" data-step="1">반비례</b></p>
+    </div>
+    <div class="card" data-step="2">
+      <p>A까지 6.6, B까지 13.2 → A가 B의 2배</p>
+      <p>A ≈ 2.1, B ≈ <b class="blank" data-n="11" data-step="3">1.0</b> 태양 질량</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>질량 합은 알았습니다. 이제 둘로 나눌 차례예요. 시소를 떠올리세요.</p>
+    <p data-at="1">무거운 사람이 받침점 가까이 앉아야 균형이 맞죠. 질량과 거리를 곱한 값이 같습니다. 질량 중심까지의 거리는 질량에 빈칸 10번, 반비례합니다.</p>
+    <p data-at="2">A는 질량 중심에서 6.6 AU, B는 13.2 AU. A가 B보다 2배 무겁습니다.</p>
+    <p data-at="3">합 3.1을 2 대 1로 나누면 A는 약 2.1, B는 빈칸 11번, 약 1.0 태양 질량. 보이지도 않던 B가 태양만큼 무겁습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 질량-광도 관계 -->
+<section class="slide" id="s-ml" data-title="질량-광도 관계" data-part="③ 질량-광도 관계">
+  <p class="kicker">③ 질량-광도 관계 · 쌍성이 아닌 별의 질량</p>
+  <h2>무거운 주계열성일수록 훨씬 밝다</h2>
+  <svg class="graph" id="mlSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="가로축 질량, 세로축 광도의 로그 그래프. 주계열성은 직선 L ∝ M^3.5 위에 놓이고 시리우스 B는 한참 아래에 있다"></svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="1">쌍성으로 질량을 잰 <b class="blank" data-n="12" data-step="1">주계열성</b>에서 얻은 규칙</p>
+    <p data-step="2">L ∝ M<sup><b class="blank" data-n="13" data-step="2">3.5</b></sup> → 광도 100배인 주계열성은 약 3.7배 무겁다</p>
+  </div>
+  <aside class="script">
+    <p>질량을 직접 잴 수 있는 별은 쌍성뿐입니다. 혼자 있는 별은 어떻게 할까요?</p>
+    <p data-at="1">쌍성으로 질량을 잰 빈칸 12번, 주계열성들을 모아 질량과 광도를 그리면 한 줄로 늘어섭니다.</p>
+    <p data-at="2">광도가 질량의 빈칸 13번, 3.5제곱에 비례합니다. 그래서 광도가 태양의 100배인 주계열성은 100의 3.5제곱근, 약 3.7배 무겁다고 어림합니다. 지수 3.5는 질량 구간마다 조금 다른 어림값이에요.</p>
+    <p data-at="3">앞에서 구한 시리우스 B를 찍어 보면 선에서 한참 아래에 놓입니다. 왜 그럴까요?</p>
+  </aside>
+</section>
+
+<!-- 10 시리우스 B -->
+<section class="slide soft" id="s-wd" data-title="시리우스 B의 정체" data-part="③ 질량-광도 관계">
+  <p class="kicker">사건 해결 · 보이지 않아도 무게는 잴 수 있다</p>
+  <h2>질량은 태양만 한데 광도는 18분의 1</h2>
+  <div class="cols">
+    <div class="card">
+      <table class="ledger">
+        <tr><td>시리우스 B의 질량</td><td class="v">약 1.0 태양 질량</td></tr>
+        <tr><td>같은 질량 주계열성의 광도</td><td class="v">태양만큼 (1)</td></tr>
+        <tr><td>시리우스 B의 실제 광도</td><td class="v">약 0.056 (18분의 1)</td></tr>
+      </table>
+      <p class="mt" data-step="1">질량-광도 관계에서 한참 벗어난다 → 주계열성이 아니다</p>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>정체</h3>
+      <p>지구만 한 크기에 태양만 한 질량이 눌려 담긴 <b class="blank" data-n="14" data-step="2">백색왜성</b></p>
+      <p class="small mt">흔들림만으로 예언(1844) → 18년 뒤 발견(1862)</p>
+    </div>
+  </div>
+  <p class="big center mt2" data-step="3">흔들림은 <span class="c-blue">짝별의 중력</span>이 만든 것이었다</p>
+  <aside class="script">
+    <p>그런데 시리우스 B는 이상했습니다.</p>
+    <p data-at="1">질량은 태양만 한데 광도는 18분의 1. 주계열성이라면 태양만큼 밝아야 하니, 앞의 그래프에서 한참 아래에 찍힙니다. 주계열성이 아니라는 뜻이에요.</p>
+    <p data-at="2">시리우스 B는 빈칸 14번, 백색왜성입니다. 지구만 한 크기에 태양만 한 질량이 들어 있어요.</p>
+    <p data-at="3">첫 추리의 답은 ㉡. 베셀은 보이지 않는 별을 운동만으로 예언했고, 18년 뒤 실제로 발견되었습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 질량 중심" data-part="③ 질량-광도 관계">
+  <p class="kicker">확인</p>
+  <h2>쌍성에서 공통 질량 중심에 더 가까이 있는 별은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 더 가벼운 별</div>
+    <div class="opt right" data-step="1">② 더 무거운 별</div>
+    <div class="opt wrong" data-step="1">③ 질량과 관계없이 늘 두 별의 한가운데</div>
+    <div class="opt wrong" data-step="1">④ 더 빠르게 움직이는 별</div>
+  </div>
+  <p class="why mt" data-step="2">m<sub>A</sub>a<sub>A</sub> = m<sub>B</sub>a<sub>B</sub>이므로 무거운 별이 질량 중심 가까이에서 작은 원을 그리며 천천히 돕니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ④를 고른 학생에게는 같은 주기에 작은 원을 도는 별이 더 느리다는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>운동을 재면 보이지 않는 별의 무게도 단다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">공간 속도 = <b>시선 속도</b>(도플러 효과)와 <b>접선 속도</b>(vt = 4.74 μ d)의 합</li>
+    <li data-k="2" data-step="2">별자리의 별들은 제각각 움직여 오랜 시간이 지나면 모양이 바뀐다</li>
+    <li data-k="3" data-step="3"><b>쌍성</b>: M₁ + M₂ = a³ ÷ P², 질량 중심까지의 거리는 질량에 반비례</li>
+    <li data-k="4" data-step="4">주계열성은 L ∝ M³·⁵ → 혼자 있는 별의 질량 어림. 크게 벗어나면 주계열성이 아니다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 고유 운동이 같은 두 별 가운데 접선 속도가 더 큰 별은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 더 가까운 별</div>
+        <div class="opt right" data-step="1">㉡ 더 먼 별</div>
+        <div class="opt wrong" data-step="1">㉢ 두 별이 같다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 두 별 사이 거리 4 AU, 공전 주기 4년인 쌍성의 질량 합은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 1 태양 질량</div>
+        <div class="opt right" data-step="2">㉡ 4 태양 질량</div>
+        <div class="opt wrong" data-step="2">㉢ 16 태양 질량</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 접선 속도는 고유 운동과 거리에 모두 비례합니다.</p>
+    <p data-at="2">2번은 ㉡. 4³ ÷ 4² = 64 ÷ 16 = 4입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「흔들리며 가는 별」</h2>
+  <div class="cols">
+    <div class="card"><h3>별의 무게를 직접 달아 보세요</h3><p>세 별의 접선 속도 맞히기, 북두칠성의 10만 년, 시리우스 쌍성의 질량 합과 질량 중심, 질량-광도 관계로 질량 찾기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 변광성</h3><p>사라졌다 다시 나타나는 별 미라. 광도 곡선의 모양으로 밝기가 변하는 까닭을 알아내고, 먼 은하의 거리까지 잽니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 북두칠성 모식도: 지금 자리(단원 화면 모형 좌표)와 고유 운동 방향(양 끝 두 별은 반대쪽). 10만 년 뒤 자리는 방향만 맞춘 그림 */
+  (function () {
+    var svg = document.getElementById("dipSvg");
+    var S = [["두브헤", 2, 4, -1], ["메라크", 7, 3.5, 1], ["페크다", 5, -0.5, 1], ["메그레즈", 0, 0, 1], ["알리오트", -5, 0.2, 1], ["미자르", -10, 2, 1], ["알카이드", -15, 5, -1]];
+    var L = [[6, 5], [5, 4], [4, 3], [3, 2], [2, 1], [1, 0], [0, 3]];
+    function P(x, y, cx) { return [cx - x * 17, 220 - y * 22]; }
+    function fig(cx, dt, col, tag) {
+      var pts = S.map(function (q) { var x = q[1] + dt * q[3] * (q[3] < 0 ? 1.6 : 1), y = q[2] + dt * (q[3] < 0 ? 0.6 : -0.25); return P(x, y, cx); });
+      var s = "";
+      L.forEach(function (l) { s += "<line x1='" + pts[l[0]][0] + "' y1='" + pts[l[0]][1] + "' x2='" + pts[l[1]][0] + "' y2='" + pts[l[1]][1] + "' stroke='" + col + "' stroke-width='3'/>"; });
+      pts.forEach(function (p) { s += "<circle cx='" + p[0] + "' cy='" + p[1] + "' r='9' fill='" + col + "'/>"; });
+      return s;
+    }
+    var s = "<rect x='0' y='0' width='1400' height='360' rx='18' fill='#0f1424'/>";
+    s += fig(360, 0, "#ffe066");
+    s += "<text x='360' y='340' font-size='24' font-weight='900' fill='#ffe066' text-anchor='middle'>지금</text>";
+    s += "<g data-step='1'>" + fig(1040, 3, "#74c0fc") + "<text x='1040' y='340' font-size='24' font-weight='900' fill='#74c0fc' text-anchor='middle'>10만 년 뒤</text></g>";
+    var p0 = P(2, 4, 360), p6 = P(-15, 5, 360), p3 = P(0, 0, 360);
+    s += "<g stroke='#ff8787' stroke-width='4'><line x1='" + p0[0] + "' y1='" + p0[1] + "' x2='" + (p0[0] + 44) + "' y2='" + (p0[1] - 22) + "'/><line x1='" + p6[0] + "' y1='" + p6[1] + "' x2='" + (p6[0] + 44) + "' y2='" + (p6[1] - 22) + "'/><line x1='" + p3[0] + "' y1='" + p3[1] + "' x2='" + (p3[0] - 34) + "' y2='" + (p3[1] + 10) + "'/></g>";
+    s += "<text x='1390' y='390' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 별 자리는 모양만 흉내 낸 모식도, 붉은 선은 움직이는 방향</text>";
+    svg.innerHTML = s;
+  })();
+  /* 질량-광도 관계(로그): 가로 log M −1~1.2 → 140~1340, 세로 log L −3~4 → 340~30 */
+  (function () {
+    var svg = document.getElementById("mlSvg"), X0 = 140, X1 = 1340, Y0 = 30, Y1 = 340;
+    function X(lm) { return X0 + (lm + 1) / 2.2 * (X1 - X0); }
+    function Y(ll) { return Y1 - (ll + 3) / 7 * (Y1 - Y0); }
+    var s = "<line x1='" + X0 + "' y1='" + Y1 + "' x2='" + X1 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/><line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X0 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    [[-1, "0.1"], [0, "1"], [1, "10"]].forEach(function (q) { s += "<text x='" + X(q[0]) + "' y='" + (Y1 + 30) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='middle'>" + q[1] + "</text>"; });
+    [[-2, "0.01"], [0, "1"], [2, "100"], [4, "1만"]].forEach(function (q) { s += "<text x='" + (X0 - 12) + "' y='" + (Y(q[0]) + 7) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='end'>" + q[1] + "</text>"; });
+    s += "<text x='" + X1 + "' y='" + (Y1 - 14) + "' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>질량 (태양 = 1) →</text>";
+    s += "<text x='" + (X0 + 12) + "' y='" + (Y0 + 6) + "' font-size='20' font-weight='800' fill='#5f6b80'>광도 (태양 = 1)</text>";
+    s += "<g data-step='1'><line x1='" + X(-0.857) + "' y1='" + Y(-3) + "' x2='" + X(1.143) + "' y2='" + Y(4) + "' stroke='#1c7ed6' stroke-width='6'/>";
+    s += "<circle cx='" + X(0) + "' cy='" + Y(0) + "' r='11' fill='#f59f00'/><text x='" + (X(0) + 18) + "' y='" + (Y(0) + 30) + "' font-size='21' font-weight='900' fill='#e8590c'>태양</text></g>";
+    var lm = Math.log10(3.73);
+    s += "<g data-step='2'><line x1='" + X0 + "' y1='" + Y(2) + "' x2='" + X(lm) + "' y2='" + Y(2) + "' stroke='#2f9e44' stroke-width='3' stroke-dasharray='8 6'/><line x1='" + X(lm) + "' y1='" + Y(2) + "' x2='" + X(lm) + "' y2='" + Y1 + "' stroke='#2f9e44' stroke-width='3' stroke-dasharray='8 6'/>";
+    s += "<text x='" + (X(lm) + 12) + "' y='" + (Y1 - 12) + "' font-size='21' font-weight='900' fill='#2f9e44'>약 3.7</text></g>";
+    s += "<g data-step='3'><circle cx='" + X(Math.log10(1.02)) + "' cy='" + Y(Math.log10(0.056)) + "' r='11' fill='#495057'/><text x='" + (X(0.01) + 20) + "' y='" + (Y(Math.log10(0.056)) + 8) + "' font-size='22' font-weight='900' fill='#495057'>시리우스 B — 선에서 한참 아래</text></g>";
+    s += "<text x='1395' y='374' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 지수 3.5는 어림값</text>";
+    svg.innerHTML = s;
+  })();
+</script>
+</body>
+</html>

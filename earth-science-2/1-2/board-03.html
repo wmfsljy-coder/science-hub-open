@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 지구 온난화와 기후 변화 대응 (지구과학 Ⅰ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 16px; }
+  .eq { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 230px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .ma { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+  .ma .card { min-height: 330px; }
+  .ma li { font-size: 27px; margin-bottom: 8px; }
+  .ma ul { margin: 10px 0 0; padding-left: 30px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="기후 회의장에 걸린 숫자 1.5 ℃와 두 갈래 길. 한쪽은 굴뚝, 한쪽은 풍력 발전기">
+      <rect x="560" y="60" width="480" height="220" rx="24" fill="#1d2433" stroke="#3d8bfd" stroke-width="4"/>
+      <text x="800" y="210" fill="#ffd43b" font-size="140" font-weight="900" text-anchor="middle">1.5 ℃</text>
+      <g fill="#495057"><rect x="220" y="300" width="60" height="180"/><rect x="310" y="340" width="50" height="140"/></g>
+      <g fill="#868e96" opacity=".8"><circle cx="250" cy="270" r="30"/><circle cx="290" cy="235" r="36"/><circle cx="335" cy="310" r="24"/></g>
+      <g stroke="#dee2e6" stroke-width="8" stroke-linecap="round"><line x1="1300" y1="480" x2="1300" y2="320"/><line x1="1300" y1="320" x2="1300" y2="250"/><line x1="1300" y1="320" x2="1240" y2="355"/><line x1="1300" y1="320" x2="1360" y2="355"/></g>
+      <path d="M560 470 Q700 380 800 330 Q900 380 1040 470" fill="none" stroke="#5f6b80" stroke-width="6" stroke-dasharray="14 10"/>
+      <text x="400" y="510" fill="#aab3c5" font-size="24" font-weight="900" text-anchor="middle">계속 태우는 길</text>
+      <text x="1200" y="510" fill="#69db9c" font-size="24" font-weight="900" text-anchor="middle">줄이는 길</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅰ-2 대기와 해양의 상호작용과 기후 변화 · 03</p>
+    <h1>지구 온난화와 기후 변화 대응</h1>
+    <p class="sub" data-step="1">1.5 ℃는 구호인가, 계산인가</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 온실 효과가 지구를 데우는 원리와, 지구 온난화에 어떻게 대응할지를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">협상 대표의 질문, 1.5 ℃가 정치 구호인지 계산한 숫자인지에 마지막에 답합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="탄소를 줄이는 회의" data-part="도입">
+  <p class="kicker">도입 · 파리 협정 10년 기후 회의장</p>
+  <h2>온실 기체는 어떻게 지구를 데울까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>“해마다 몇 퍼센트씩 줄여야 1.5 ℃ 아래에 머뭅니까? 내일 아침까지 답을 주셔야 합니다.”</p>
+      <table class="ledger mt">
+        <tr><td>지금까지의 기온 상승</td><td class="v">약 1.2 ℃ (산업화 이전 대비)</td></tr>
+        <tr><td>한 해 이산화 탄소 배출</td><td class="v">약 400억 t</td></tr>
+        <tr><td>누적 배출 1조 t마다</td><td class="v">기온 약 0.45 ℃ 상승</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>온실 기체가 지구를 데우는 까닭은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 태양 빛(가시광선)을 직접 흡수해서</div>
+        <div class="opt">㉡ 지표가 내보내는 적외선을 흡수했다가 다시 지표로 내보내서</div>
+        <div class="opt">㉢ 공기가 우주로 빠져나가지 못하게 막아서</div>
+        <div class="opt">㉣ 지구 내부의 열을 끌어올려서</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>회의장의 과학 자문관이 되었습니다. 먼저 온실 효과가 무엇인지부터 정확히 짚어야 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>복사 평형</b><span>받은 만큼 내보내는 균형</span></div>
+    <div class="card"><b>온실 효과</b><span>대기가 지구 복사를 붙잡아 되돌리는 일</span></div>
+    <div class="card"><b>지구 온난화</b><span>온실 효과가 강해져 기온이 오르는 것</span></div>
+    <div class="card"><b>탄소 중립</b><span>배출과 흡수를 맞춰 실질 배출 0</span></div>
+    <div class="card"><b>완화 · 적응</b><span>원인을 줄이기와 변화에 대비하기</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~15번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 원리, 숫자, 대응 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 복사 평형과 온실 효과 -->
+<section class="slide" id="s-gh" data-title="복사 평형과 온실 효과" data-part="① 온실 효과">
+  <p class="kicker">① 온실 효과 · 지구의 에너지 출입</p>
+  <h2>대기가 적외선을 붙잡아 다시 지표로 돌려보낸다</h2>
+  <svg class="graph" viewBox="0 0 1400 380" width="1400" height="380" aria-label="태양 복사는 대부분 대기를 통과해 지표에 닿고, 지표는 적외선으로 지구 복사를 내보낸다. 온실 기체가 적외선을 흡수했다가 일부를 지표로 다시 내보낸다">
+    <defs>
+      <marker id="gh-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e0a800"/></marker>
+      <marker id="gh-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+    </defs>
+    <rect x="0" y="320" width="1400" height="50" fill="#b2c99a"/><text x="700" y="356" font-size="22" font-weight="900" fill="#2b5a1f" text-anchor="middle">지표</text>
+    <rect x="0" y="140" width="1400" height="70" fill="#d0ebff" opacity=".8"/><text x="1380" y="182" font-size="22" font-weight="900" fill="#1864ab" text-anchor="end">대기 (온실 기체)</text>
+    <circle cx="120" cy="60" r="44" fill="#ffd43b"/>
+    <g data-step="1"><line x1="170" y1="70" x2="420" y2="310" stroke="#e0a800" stroke-width="12" marker-end="url(#gh-y)"/>
+      <text x="250" y="118" font-size="21" font-weight="900" fill="#a07800">태양 복사 · 대부분 통과</text>
+      <line x1="600" y1="315" x2="600" y2="40" stroke="#d9302c" stroke-width="5" stroke-dasharray="10 6" marker-end="url(#gh-r)"/>
+      <text x="616" y="60" font-size="20" font-weight="900" fill="#d9302c">우주로 나가는 지구 복사</text></g>
+    <g data-step="2"><path d="M820 315 C830 260 850 220 870 180" fill="none" stroke="#d9302c" stroke-width="12" marker-end="url(#gh-r)"/>
+      <path d="M940 315 C950 260 970 220 990 180" fill="none" stroke="#d9302c" stroke-width="12" marker-end="url(#gh-r)"/>
+      <text x="900" y="290" font-size="21" font-weight="900" fill="#d9302c">지구 복사 (적외선)</text>
+      <g fill="#7048e8"><circle cx="880" cy="170" r="10"/><circle cx="1000" cy="168" r="10"/><circle cx="1100" cy="176" r="10"/></g></g>
+    <g data-step="3"><line x1="1120" y1="200" x2="1120" y2="310" stroke="#c2255c" stroke-width="12" marker-end="url(#gh-r)"/><line x1="1220" y1="200" x2="1220" y2="310" stroke="#c2255c" stroke-width="12" marker-end="url(#gh-r)"/>
+      <text x="1170" y="250" font-size="21" font-weight="900" fill="#c2255c" text-anchor="middle">재복사</text></g>
+    <text x="1395" y="24" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 대기를 한 겹으로 단순화한 모식도</text>
+  </svg>
+  <div class="cols c3" style="margin-top:4px">
+    <p data-step="1">받은 태양 복사만큼 지구 복사를 내보내는 균형: <b class="blank" data-n="1" data-step="1">복사 평형</b></p>
+    <p data-step="2">온실 기체가 흡수하는 지구 복사: 파장이 긴 <b class="blank" data-n="2" data-step="2">적외선</b></p>
+    <p data-step="3">흡수했다가 지표로 다시 내보내 지표를 데우는 현상: <b class="blank" data-n="3" data-step="3">온실 효과</b></p>
+  </div>
+  <aside class="script">
+    <p>지구의 에너지 출입을 한 장에 그렸습니다. 대기는 한 겹의 담요로 단순화했어요.</p>
+    <p data-at="1">태양 복사는 파장이 짧아 대기를 대부분 통과해 지표를 데웁니다. 지구는 받은 만큼 우주로 내보내 균형을 잡는데, 이것이 빈칸 1번, 복사 평형입니다.</p>
+    <p data-at="2">그런데 지표가 내보내는 지구 복사는 파장이 긴 빈칸 2번, 적외선입니다. 수증기, 이산화 탄소, 메테인 같은 온실 기체가 이 적외선을 흡수합니다.</p>
+    <p data-at="3">흡수한 에너지의 일부를 다시 지표로 내보내니 지표는 더 따뜻한 상태에서 균형을 이룹니다. 빈칸 3번, 온실 효과. 첫 추리의 답은 ㉡입니다. 온실 기체는 햇빛이 아니라 적외선을 붙잡아요.</p>
+  </aside>
+</section>
+
+<!-- 5 담요의 두께 -->
+<section class="slide soft" id="s-blanket" data-title="담요가 없다면" data-part="① 온실 효과">
+  <p class="kicker">① 온실 효과 · 한 겹 담요 모형</p>
+  <h2>온실 효과가 없다면 지구는 얼음 행성이다</h2>
+  <svg class="graph" id="blSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="대기의 적외선 흡수율이 0이면 지표 온도는 약 −18 ℃, 지금 값 0.78이면 약 15 ℃로 온실 효과의 크기는 약 33 ℃. 알베도를 높이면 지표 온도가 내려간다"></svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="1">대기가 없다면(흡수율 0) 지표 온도 약 <b class="blank" data-n="4" data-step="1">−18</b> ℃</p>
+    <p data-step="2">지금(흡수율 0.78 · 알베도 0.30) 약 15 ℃ → 온실 효과의 크기 약 +<b class="blank" data-n="5" data-step="2">33</b> ℃</p>
+  </div>
+  <p class="small center" data-step="3">알베도(반사율)를 높이면 흡수하는 햇빛 자체가 줄어 지표 온도가 내려간다 · 흡수율이 커지면 올라간다</p>
+  <aside class="script">
+    <p>단원 화면의 한 겹 담요 모형입니다. 담요가 적외선을 붙잡는 비율을 흡수율이라고 했죠. 지금 지구는 약 0.78입니다.</p>
+    <p data-at="1">흡수율을 0으로, 곧 대기가 없다고 두면 지표 온도는 빈칸 4번, 약 −18 ℃입니다. 바다가 얼어붙는 온도예요.</p>
+    <p data-at="2">흡수율 0.78이면 약 15 ℃. 온실 효과가 지구를 약 빈칸 5번, 33 ℃ 데우고 있는 셈입니다. 온실 효과 자체는 생명을 지켜 주는 고마운 현상이에요.</p>
+    <p data-at="3">알베도를 높이면, 빙하가 늘어난 지구처럼 햇빛을 더 많이 반사해 지표 온도가 내려갑니다. 문제는 담요가 점점 두꺼워지고 있다는 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 지구 온난화 -->
+<section class="slide" id="s-warm" data-title="지구 온난화" data-part="① 온실 효과">
+  <p class="kicker">① 온실 효과 · 담요가 두꺼워지면</p>
+  <h2>온실 기체가 늘면서 지구 평균 기온이 오르고 있다</h2>
+  <svg class="graph" id="warmSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="1880년 이후 대기 중 이산화 탄소 농도는 약 290 ppm에서 420 ppm으로, 지구 평균 기온 편차는 함께 올라 산업화 이전보다 약 1.2 ℃ 높아졌다"></svg>
+  <p class="center mt" data-step="2">온실 효과가 강해져 지구 평균 기온이 높아지는 현상: <b class="blank" data-n="6" data-step="2">지구 온난화</b> (산업화 이전보다 약 1.2 ℃ 상승)</p>
+  <aside class="script">
+    <p>담요가 두꺼워지는 모습을 기록으로 봅니다.</p>
+    <p data-at="1">산업화 이후 화석 연료를 태우고 숲을 없애며 대기 중 이산화 탄소 농도가 꾸준히 올라 지금은 400 ppm을 훌쩍 넘었습니다. 기온도 함께 올라갑니다.</p>
+    <p data-at="2">온실 효과가 강해져 지구 평균 기온이 높아지는 것이 빈칸 6번, 지구 온난화입니다. 지금까지 산업화 이전보다 약 1.2 ℃ 올랐어요.</p>
+  </aside>
+</section>
+
+<!-- 7 누적 배출 -->
+<section class="slide soft" id="s-cum" data-title="누적 배출과 기온" data-part="② 1.5 ℃의 계산">
+  <p class="kicker">② 1.5 ℃의 계산 · 해마다가 아니라 모두 합쳐서</p>
+  <h2>기온 상승은 지금까지 쌓인 배출량에 비례한다</h2>
+  <div class="cols" style="grid-template-columns:680px 1fr;align-items:center">
+    <svg id="cumSvg" viewBox="0 0 680 420" width="680" height="420" aria-label="누적 이산화 탄소 배출량이 1조 t 늘 때마다 기온이 약 0.45 ℃ 오르는 직선 관계"></svg>
+    <div class="lines">
+      <p data-step="1">기온 상승은 해마다의 배출량보다 <b class="blank" data-n="7" data-step="1">누적 배출량</b>에 거의 비례</p>
+      <p data-step="1">누적 배출 1조 t마다 약 <b class="blank" data-n="8" data-step="1">0.45</b> ℃ 상승</p>
+      <p class="eq" data-step="2">한 해 400억 t → 25년이면 1조 t<br>→ 25년마다 약 0.45 ℃</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>협상 대표가 숫자를 달라고 합니다. 다행히 계산이 간단합니다.</p>
+    <p data-at="1">기온 상승은 한 해에 얼마나 내보냈느냐보다 지금까지 모두 합쳐 얼마나 내보냈느냐, 빈칸 7번, 누적 배출량에 거의 비례합니다. 누적 1조 t마다 빈칸 8번, 약 0.45 ℃예요.</p>
+    <p data-at="2">지금처럼 한 해 400억 t을 내보내면 25년에 1조 t이 쌓입니다. 25년마다 0.45 ℃씩 오르는 셈이죠. 지금 1.2 ℃이니, 1.5 ℃까지는 0.3 ℃, 곧 약 6,700억 t밖에 남지 않았습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 탄소 예산 -->
+<section class="slide" id="s-budget" data-title="탄소 예산" data-part="② 1.5 ℃의 계산">
+  <p class="kicker">② 1.5 ℃의 계산 · 해마다 몇 %씩 줄이면</p>
+  <h2>1.5 ℃는 앞으로 쓸 수 있는 탄소 예산이다</h2>
+  <svg class="graph" id="budSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="2025년 400억 t에서 출발해 배출을 줄이지 않으면 2100년 약 2.6 ℃, 해마다 2 % 줄이면 약 1.9 ℃, 해마다 6 % 줄이면 약 1.5 ℃"></svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="2">1.5 ℃ 아래에 머물려면 해마다 약 <b class="blank" data-n="9" data-step="2">6</b> %씩 줄여야 한다</p>
+    <p data-step="3">배출량을 줄이고 남은 배출은 흡수·제거해 실질 배출을 0으로: <b class="blank" data-n="10" data-step="3">탄소 중립</b></p>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 배출 경로 계산입니다. 2025년 400억 t에서 출발해 해마다 일정한 비율로 줄여 2100년까지 더합니다.</p>
+    <p data-at="1">줄이지 않으면 2100년 약 2.6 ℃, 해마다 2 %씩 줄여도 약 1.9 ℃입니다. 줄이기 시작해도 기온이 지금보다 내려가지는 않아요. 배출이 0이 될 때까지 누적은 계속 쌓이니까요.</p>
+    <p data-at="2">1.5 ℃ 아래에 머물려면 해마다 빈칸 9번, 약 6 %씩 줄여야 합니다. 1.5 ℃는 구호가 아니라 계산으로 나오는 예산이었습니다.</p>
+    <p data-at="3">그래서 목표는 배출을 최대한 줄이고, 남은 배출은 숲이나 포집으로 흡수해 실질 배출을 0으로 만드는 것, 빈칸 10번, 탄소 중립입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 국제 협약 -->
+<section class="slide soft" id="s-treaty" data-title="국제 사회의 대응" data-part="③ 줄이고 대비하기">
+  <p class="kicker">③ 줄이고 대비하기 · 함께 정한 약속</p>
+  <h2>기후 변화는 여러 나라가 함께 막아야 한다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="1992년 유엔 기후 변화 협약, 1997년 교토 의정서, 2015년 파리 협정, 2021년 글래스고 기후 합의로 이어지는 연표">
+    <line x1="80" y1="150" x2="1320" y2="150" stroke="#161b28" stroke-width="5"/>
+    <g font-weight="900" text-anchor="middle">
+      <g><circle cx="200" cy="150" r="16" fill="#1462d8"/><text x="200" y="110" font-size="30">1992</text><text x="200" y="200" font-size="22">유엔 기후 변화 협약</text><text x="200" y="232" font-size="19" fill="#5f6b80">함께 대응하기로 한 첫 협약</text></g>
+      <g data-step="1"><circle cx="530" cy="150" r="16" fill="#1462d8"/><text x="530" y="110" font-size="30">1997</text><text x="530" y="200" font-size="22">교토</text><text x="530" y="232" font-size="19" fill="#5f6b80">선진국의 감축을 의무로</text></g>
+      <g data-step="2"><circle cx="860" cy="150" r="16" fill="#d9302c"/><text x="860" y="110" font-size="30">2015</text><text x="860" y="200" font-size="22">파리</text><text x="860" y="232" font-size="19" fill="#5f6b80">모든 나라 참여 · 2 ℃ 훨씬 아래, 1.5 ℃</text></g>
+      <g data-step="3"><circle cx="1190" cy="150" r="16" fill="#1462d8"/><text x="1190" y="110" font-size="30">2021</text><text x="1190" y="200" font-size="22">글래스고 기후 합의</text><text x="1190" y="232" font-size="19" fill="#5f6b80">이행 지침 완성 · 석탄 감축</text></g>
+    </g>
+  </svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="1">1997년 선진국의 온실 기체 감축을 의무로 정한 약속: <b class="blank" data-n="11" data-step="1">교토 의정서</b></p>
+    <p data-step="2">2015년 모든 나라가 감축 목표를 내기로 한 약속: <b class="blank" data-n="12" data-step="2">파리 협정</b></p>
+  </div>
+  <p class="small center" data-step="3">우리나라: 2030년까지 2018년 배출량 대비 40 % 감축 목표 · 2050년 탄소 중립</p>
+  <aside class="script">
+    <p>한 나라만 줄여서는 소용이 없어서, 세계는 약속을 쌓아 왔습니다. 1992년 유엔 기후 변화 협약이 출발점입니다.</p>
+    <p data-at="1">1997년에는 선진국의 감축을 의무로 정한 빈칸 11번, 교토 의정서가 채택되었습니다.</p>
+    <p data-at="2">2015년 빈칸 12번, 파리 협정에서는 선진국과 개발 도상국 모두가 감축 목표를 내기로 하고, 상승을 2 ℃ 훨씬 아래, 되도록 1.5 ℃로 묶기로 했습니다. 회의장에 걸린 숫자가 여기서 나왔죠.</p>
+    <p data-at="3">2021년 글래스고에서는 이행 지침을 완성했습니다. 우리나라도 2030년까지 2018년 배출량의 40 %를 줄이겠다는 목표를 세웠습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 해수면 상승 -->
+<section class="slide" id="s-sea" data-title="해수면 상승" data-part="③ 줄이고 대비하기">
+  <p class="kicker">③ 줄이고 대비하기 · 이미 오르기 시작한 바다</p>
+  <h2>바닷물이 데워지고 빙하가 녹아 해수면이 오른다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="해수면 상승의 두 원인. 바닷물이 데워져 부피가 늘고, 육지의 빙하가 녹아 바다로 흘러든다. 방조제는 폭풍 해일까지 견딜 높이로 세운다">
+    <defs><marker id="se-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker></defs>
+    <rect x="40" y="200" width="900" height="110" fill="#74c0fc"/>
+    <rect x="40" y="170" width="900" height="30" fill="#4dabf7" opacity=".6" data-step="2"/>
+    <path d="M940 120 L1360 120 L1360 310 L940 310 Z" fill="#b2c99a"/>
+    <rect x="920" y="130" width="24" height="180" fill="#868e96" data-step="3"/>
+    <text x="1150" y="230" font-size="22" font-weight="900" fill="#2b5a1f" text-anchor="middle">해안 도시 (해발 1 m 남짓)</text>
+    <g data-step="1"><text x="260" y="260" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">바닷물이 데워져 부피 ↑</text>
+      <g stroke="#d9302c" stroke-width="5"><line x1="160" y1="290" x2="160" y2="270"/><line x1="360" y1="290" x2="360" y2="270"/></g></g>
+    <g data-step="2"><path d="M600 40 L760 40 L740 110 L620 110 Z" fill="#e7f5ff" stroke="#74c0fc" stroke-width="3"/><text x="680" y="30" font-size="21" font-weight="900" fill="#1864ab" text-anchor="middle">육지의 빙하</text>
+      <line x1="680" y1="120" x2="680" y2="185" stroke="#1462d8" stroke-width="8" marker-end="url(#se-b)"/>
+      <text x="560" y="160" font-size="21" font-weight="900" fill="#1462d8" text-anchor="end">녹은 물이 흘러든다</text></g>
+    <text data-step="3" x="920" y="110" font-size="21" font-weight="900" fill="#495057" text-anchor="middle">방조제</text>
+    <text x="1395" y="326" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 높이를 크게 과장한 모식도</text>
+  </svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="1">바닷물이 데워져 부피가 늘어나는 <b class="blank" data-n="13" data-step="1">열팽창</b> + 녹은 빙하의 물 → 해수면 상승</p>
+    <p data-step="3">기온 상승을 줄이면 해수면 상승도 줄지만 0은 아니다 → 방조제는 폭풍 해일 여유(화면: 60 cm)까지 꼭 맞게</p>
+  </div>
+  <aside class="script">
+    <p>연안 도시 시장의 질문입니다. 이미 오른 것은 어떻게 하느냐고요.</p>
+    <p data-at="1">바닷물은 데워지면 부피가 늘어납니다. 빈칸 13번, 열팽창이에요.</p>
+    <p data-at="2">여기에 육지의 빙하가 녹은 물이 더해집니다. 바다에 떠 있는 얼음과 달리 육지의 빙하는 녹으면 바닷물을 늘립니다.</p>
+    <p data-at="3">단원 화면에서 기온 상승을 낮추니 해수면 상승도 줄었지만 0이 되지는 않았죠. 그래서 방조제가 필요합니다. 너무 낮으면 잠기고, 너무 높으면 예산 낭비이니 폭풍 해일 여유까지 꼭 맞게 세웠습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 완화와 적응 -->
+<section class="slide soft" id="s-ma" data-title="완화와 적응" data-part="③ 줄이고 대비하기">
+  <p class="kicker">③ 줄이고 대비하기 · 두 가지 대책</p>
+  <h2>원인을 줄이는 일과 변화에 대비하는 일</h2>
+  <div class="ma">
+    <div class="card blue" data-step="1"><h3>🌱 <b class="blank" data-n="14" data-step="1">완화</b></h3><p class="small" style="margin:0">온실 기체 배출 자체를 줄인다</p>
+      <ul><li>재생 에너지로 화석 연료 발전 줄이기</li><li>그린 수소 · 에너지 효율 높이기</li><li>이산화 탄소 포집·저장</li><li>숲 늘리기</li></ul></div>
+    <div class="card yel" data-step="2"><h3>🛡️ <b class="blank" data-n="15" data-step="2">적응</b></h3><p class="small" style="margin:0">이미 일어난 변화에 맞춰 견딘다</p>
+      <ul><li>해안에 방조제 쌓기</li><li>더위에 강한 작물로 바꾸기</li><li>무더위 쉼터 늘리기</li><li>빗물 저장 시설로 가뭄 대비</li></ul></div>
+  </div>
+  <p class="big center mt" data-step="3">둘 중 하나만으로는 <span class="c-blue">부족하다</span></p>
+  <aside class="script">
+    <p>대책은 크게 두 갈래입니다.</p>
+    <p data-at="1">원인인 온실 기체 배출 자체를 줄이는 빈칸 14번, 완화. 재생 에너지, 그린 수소, 탄소 포집, 숲 가꾸기가 여기에 듭니다.</p>
+    <p data-at="2">이미 일어난 변화에 맞춰 피해를 줄이는 빈칸 15번, 적응. 방조제, 작물 바꾸기, 무더위 쉼터가 그 예예요.</p>
+    <p data-at="3">완화만 하면 이미 시작된 변화를 막을 수 없고, 적응만 하면 변화가 계속 커져 감당할 수 없게 됩니다. 둘을 함께 해야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 완화일까 적응일까" data-part="③ 줄이고 대비하기">
+  <p class="kicker">확인</p>
+  <h2>다음 중 ‘완화’에 해당하는 대책은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 폭염 때 문을 여는 무더위 쉼터를 늘린다</div>
+    <div class="opt wrong" data-step="1">② 해안 도시의 방조제를 높인다</div>
+    <div class="opt right" data-step="1">③ 발전소의 이산화 탄소를 포집해 지층에 저장한다</div>
+    <div class="opt wrong" data-step="1">④ 가뭄에 대비해 빗물 저장 시설을 늘린다</div>
+  </div>
+  <p class="why mt" data-step="2">③은 대기로 나갈 이산화 탄소를 붙잡아 원인을 줄이므로 완화입니다. 나머지는 이미 일어나는 폭염·해수면 상승·가뭄의 피해를 줄이는 적응입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다. ‘원인을 줄이나, 피해를 줄이나’로 가르게 합니다.</p>
+    <p data-at="1">정답은 ③.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>1.5 ℃는 구호가 아니라 예산이었다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">온실 기체는 적외선(지구 복사)을 흡수·재복사 → <b>온실 효과</b>. 없으면 약 −18 ℃, 지금 약 15 ℃</li>
+    <li data-k="2" data-step="2">온실 효과가 강해져 기온이 오르는 <b>지구 온난화</b>(약 1.2 ℃) · 기온 상승은 <b>누적 배출량</b>에 비례</li>
+    <li data-k="3" data-step="3">1.5 ℃ 아래에 머물려면 해마다 약 6 % 감축 → <b>탄소 중립</b> · 교토 의정서 → 파리 협정</li>
+    <li data-k="4" data-step="4">열팽창과 빙하로 해수면 상승 · 원인을 줄이는 <b>완화</b>와 변화에 대비하는 <b>적응</b>을 함께</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 흡수율은 그대로 두고 지구의 알베도(반사율)만 높이면 지표 온도는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 올라간다</div>
+        <div class="opt wrong" data-step="1">㉡ 그대로다</div>
+        <div class="opt right" data-step="1">㉢ 내려간다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 한 해 400억 t을 50년 동안 더 배출하면 기온은 약 얼마나 더 오를까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 약 0.45 ℃</div>
+        <div class="opt right" data-step="2">㉡ 약 0.9 ℃</div>
+        <div class="opt wrong" data-step="2">㉢ 약 1.8 ℃</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. 반사가 늘면 흡수하는 햇빛 자체가 줄어듭니다.</p>
+    <p data-at="2">2번은 ㉡. 50년이면 누적 2조 t, 2 곱하기 0.45는 0.9 ℃입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 단원 정리" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「탄소를 줄이는 회의」</h2>
+  <div class="cols">
+    <div class="card"><h3>과학 자문관이 되어 보세요</h3><p>흡수율로 온실 효과 크기 바꾸기, 2100년 상승을 2 ℃·1.5 ℃ 아래로 묶기, 협약을 순서대로 놓기, 방조제 꼭 맞게 세우기, 대책을 완화와 적응으로 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>단원 정리</h3><p>엔소(몇 년), 화산(1~2년), 밀란코비치(수만 년), 그리고 사람(100여 년). 정리하기 탭에서 세 사건을 꿰는 한 문장을 써 보세요.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하고, 정리하기 탭에 단원 한 문장을 쓰게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 장면 5: 한 겹 담요 모형 — Ts = Te·(2/(2−ε))^¼, Te = [S(1−α)/4σ]^¼, S = 1367 W/m² (대기 없을 때 약 −18 ℃가 되도록) */
+    function Ts(eps, alb) { var Te = Math.pow(1367 * (1 - alb) / 4 / 5.67e-8, 0.25); return Te * Math.pow(2 / (2 - eps), 0.25) - 273.15; }
+    var X0 = 520, X1 = 1300;
+    function X(t) { return X0 + (t + 30) / 60 * (X1 - X0); }
+    var h = "";
+    [-30, -15, 0, 15, 30].forEach(function (t) { h += "<line x1='" + X(t) + "' y1='20' x2='" + X(t) + "' y2='250' stroke='#dee2e6' stroke-width='2'/><text x='" + X(t) + "' y='280' font-size='19' font-weight='800' text-anchor='middle' fill='#5f6b80'>" + t + "</text>"; });
+    h += "<line x1='" + X(0) + "' y1='20' x2='" + X(0) + "' y2='250' stroke='#adb5bd' stroke-width='3'/>";
+    h += "<text x='" + X1 + "' y='308' font-size='19' font-weight='800' text-anchor='end' fill='#5f6b80'>지표 온도 (℃)</text>";
+    var rows = [["대기 없음 (흡수율 0)", 0, 0.30, "#74c0fc", 40, 1], ["지금 (흡수율 0.78)", 0.78, 0.30, "#ffa94d", 120, 2], ["알베도 0.45 (흡수율 0.78)", 0.78, 0.45, "#a5d8ff", 200, 3]];
+    rows.forEach(function (r) {
+      var t = Ts(r[1], r[2]), x0 = Math.min(X(0), X(t)), w = Math.abs(X(t) - X(0));
+      h += "<g data-step='" + r[5] + "'><text x='" + (X0 - 20) + "' y='" + (r[4] + 34) + "' font-size='23' font-weight='900' text-anchor='end'>" + r[0] + "</text>";
+      h += "<rect x='" + x0 + "' y='" + r[4] + "' width='" + w + "' height='48' rx='10' fill='" + r[3] + "'/>";
+      h += "<text x='" + (t < 0 ? X(t) - 12 : X(t) + 12) + "' y='" + (r[4] + 34) + "' font-size='23' font-weight='900' text-anchor='" + (t < 0 ? "end" : "start") + "'>약 " + (Math.round(t) < 0 ? "−" : "") + Math.abs(Math.round(t)) + " ℃</text></g>";
+    });
+    document.getElementById("blSvg").innerHTML = h;
+
+    /* 장면 6: CO₂ 농도와 기온 편차 (어림 모식: 1880 약 290 ppm → 2024 약 420 ppm) */
+    var L = 140, R = 1260, T = 30, B = 270;
+    function XX(y) { return L + (y - 1880) / 145 * (R - L); }
+    function co2(y) { return 290 + 130 * Math.pow((y - 1880) / 144, 2.6); }
+    function tmp(y) { return 1.2 * Math.pow((y - 1880) / 144, 2.4) + 0.06 * Math.sin(y / 2.7); }
+    var g = "<rect x='" + L + "' y='" + T + "' width='" + (R - L) + "' height='" + (B - T) + "' fill='#fff' stroke='#161b28' stroke-width='3'/>", dc = "", dt = "", y;
+    for (y = 1880; y <= 2024; y++) { dc += (y === 1880 ? "M" : " L") + XX(y).toFixed(1) + " " + (B - (co2(y) - 280) / 150 * (B - T)).toFixed(1); dt += (y === 1880 ? "M" : " L") + XX(y).toFixed(1) + " " + (B - (tmp(y) + 0.1) / 1.45 * (B - T)).toFixed(1); }
+    [1880, 1920, 1960, 2000, 2024].forEach(function (yy) { g += "<text x='" + XX(yy) + "' y='" + (B + 28) + "' font-size='19' font-weight='800' text-anchor='middle' fill='#5f6b80'>" + yy + "</text>"; });
+    g += "<g data-step='1'><path d='" + dc + "' fill='none' stroke='#7048e8' stroke-width='6'/><text x='" + (L - 12) + "' y='" + (B - 10) + "' font-size='19' font-weight='900' fill='#7048e8' text-anchor='end'>290 ppm</text><text x='" + (L - 12) + "' y='" + (T + 26) + "' font-size='19' font-weight='900' fill='#7048e8' text-anchor='end'>420 ppm</text><text x='" + XX(1960) + "' y='" + (T + 40) + "' font-size='21' font-weight='900' fill='#7048e8' text-anchor='middle'>이산화 탄소 농도</text></g>";
+    g += "<g data-step='2'><path d='" + dt + "' fill='none' stroke='#d9302c' stroke-width='5' stroke-dasharray='10 5'/><text x='" + (R + 12) + "' y='" + (T + 30) + "' font-size='19' font-weight='900' fill='#d9302c'>+1.2 ℃</text><text x='" + XX(1960) + "' y='" + (B - 60) + "' font-size='21' font-weight='900' fill='#d9302c' text-anchor='middle'>기온 편차</text></g>";
+    g += "<text x='1395' y='324' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 관측 경향을 본뜬 어림 곡선</text>";
+    document.getElementById("warmSvg").innerHTML = g;
+
+    /* 장면 7: 누적 배출 – 기온 직선 (1조 t당 0.45 ℃) */
+    var c = "<rect x='90' y='30' width='560' height='320' fill='#fff' stroke='#161b28' stroke-width='3'/>";
+    function CX(tt) { return 90 + tt / 4 * 560; }
+    function CY(d) { return 350 - d / 1.8 * 320; }
+    [0, 1, 2, 3, 4].forEach(function (k) { c += "<text x='" + CX(k) + "' y='378' font-size='19' font-weight='800' text-anchor='middle' fill='#5f6b80'>" + k + "</text>"; });
+    [0, 0.45, 0.9, 1.35, 1.8].forEach(function (d) { c += "<line x1='90' y1='" + CY(d) + "' x2='650' y2='" + CY(d) + "' stroke='#f1f3f5' stroke-width='2'/><text x='80' y='" + (CY(d) + 7) + "' font-size='18' font-weight='800' text-anchor='end' fill='#5f6b80'>" + d + "</text>"; });
+    c += "<line x1='" + CX(0) + "' y1='" + CY(0) + "' x2='" + CX(4) + "' y2='" + CY(1.8) + "' stroke='#d9302c' stroke-width='6'/>";
+    c += "<g data-step='1'><line x1='" + CX(1) + "' y1='" + CY(0) + "' x2='" + CX(1) + "' y2='" + CY(0.45) + "' stroke='#1462d8' stroke-width='3' stroke-dasharray='8 6'/><line x1='90' y1='" + CY(0.45) + "' x2='" + CX(1) + "' y2='" + CY(0.45) + "' stroke='#1462d8' stroke-width='3' stroke-dasharray='8 6'/><circle cx='" + CX(1) + "' cy='" + CY(0.45) + "' r='10' fill='#1462d8'/><text x='" + (CX(1) + 16) + "' y='" + (CY(0.45) + 34) + "' font-size='21' font-weight='900' fill='#1462d8'>1조 t → 0.45 ℃</text></g>";
+    c += "<text x='650' y='408' font-size='19' font-weight='800' text-anchor='end' fill='#5f6b80'>앞으로 더할 누적 배출 (조 t)</text><text x='90' y='20' font-size='19' font-weight='800' fill='#5f6b80'>추가 기온 상승 (℃)</text>";
+    document.getElementById("cumSvg").innerHTML = c;
+
+    /* 장면 8: 배출 경로 세 갈래 (2025년 400억 t, 해마다 r 만큼 감축) */
+    function cum(r) { var s = 0, e = 40, y; for (y = 2025; y <= 2100; y++) { s += e; e *= (1 - r); } return s; }
+    function dT(r) { return 1.2 + 0.45 * cum(r) / 1000; }
+    var PL = 160, PR = 1000, PT = 30, PB = 270;
+    function PX(y) { return PL + (y - 2025) / 75 * (PR - PL); }
+    function PY(e) { return PB - e / 44 * (PB - PT); }
+    var b = "<rect x='" + PL + "' y='" + PT + "' width='" + (PR - PL) + "' height='" + (PB - PT) + "' fill='#fff' stroke='#161b28' stroke-width='3'/>";
+    [2025, 2050, 2075, 2100].forEach(function (yy) { b += "<text x='" + PX(yy) + "' y='" + (PB + 28) + "' font-size='19' font-weight='800' text-anchor='middle' fill='#5f6b80'>" + yy + "</text>"; });
+    [0, 20, 40].forEach(function (e) { b += "<text x='" + (PL - 10) + "' y='" + (PY(e) + 7) + "' font-size='18' font-weight='800' text-anchor='end' fill='#5f6b80'>" + (e * 10) + "억</text>"; });
+    b += "<text x='" + PL + "' y='20' font-size='19' font-weight='800' fill='#5f6b80'>한 해 이산화 탄소 배출량 (t)</text>";
+    [[0, "#495057", 1, "줄이지 않음"], [0.02, "#e8590c", 1, "해마다 2 %"], [0.06, "#2f9e44", 2, "해마다 6 %"]].forEach(function (p, i) {
+      var d = "", e = 40, yy; for (yy = 2025; yy <= 2100; yy++) { d += (yy === 2025 ? "M" : " L") + PX(yy).toFixed(1) + " " + PY(e).toFixed(1); e *= (1 - p[0]); }
+      b += "<g data-step='" + p[2] + "'><path d='" + d + "' fill='none' stroke='" + p[1] + "' stroke-width='6'/>";
+      b += "<text x='" + (PR + 24) + "' y='" + (70 + i * 80) + "' font-size='23' font-weight='900' fill='" + p[1] + "'>" + p[3] + " → 2100년 약 " + dT(p[0]).toFixed(1) + " ℃</text></g>";
+    });
+    b += "<text x='1395' y='324' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 이산화 탄소만 센 어림 · 실제 전망에는 폭이 있다</text>";
+    document.getElementById("budSvg").innerHTML = b;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 마그마의 생성과 화성암 (지구과학 Ⅱ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+  p, li { line-height: 1.62; }
+  h2 { margin: 8px 0 4px; }
+  .write { height: 46px; }
+  td, th { padding: 3px 8px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구과학 · Ⅱ-2 한반도의 암석 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 마그마의 생성과 화성암</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+  <h2>① 마그마의 생성</h2>
+  <ul>
+    <li>땅속은 깊을수록 뜨겁지만 압력 때문에 녹는점도 함께 올라가, 맨틀은 평소에 고체다.</li>
+    <li>녹는점이 낮은 광물부터 일부만 녹아 마그마가 됨: <b class="blank" data-n="1">부분 용융</b></li>
+    <li>균형을 깨는 세 가지 방법: ① 온도가 올라간다 ② <b class="blank" data-n="2">압력</b>이 낮아진다(맨틀이 솟아오름) ③ <b class="blank" data-n="3">물</b>이 들어가 녹는점이 내려간다</li>
+  </ul>
+  <table>
+    <tr><th>생기는 곳</th><th>녹는 까닭</th><th>마그마</th></tr>
+    <tr><td>해령 · 열점</td><td>맨틀이 솟아올라 압력 감소</td><td rowspan="2"><b class="blank" data-n="4">현무암질</b></td></tr>
+    <tr><td>섭입대 (마찰열 아님)</td><td>판에서 빠져나온 물 → 위쪽 맨틀의 녹는점이 내려감</td></tr>
+    <tr><td>섭입대의 대륙 지각 아래</td><td>현무암질 마그마가 지각 아래를 데움</td><td><b class="blank" data-n="5">유문암질</b></td></tr>
+    <tr><td>두 마그마가 섞임</td><td>현무암질 + 유문암질</td><td><b class="blank" data-n="6">안산암질</b></td></tr>
+  </table>
+  <h2>② 화성암: 성분과 식은 곳</h2>
+  <ul>
+    <li>SiO₂ <b class="blank" data-n="7">52</b> % 미만 현무암질(Fe·Mg 많음, 어두움) · 52~63 % 안산암질 · <b class="blank" data-n="8">63</b> % 이상 유문암질(Si·Al 많음, 밝음)</li>
+  </ul>
+  <table>
+    <tr><th></th><th>현무암질</th><th>안산암질</th><th>유문암질</th></tr>
+    <tr><td>지표에서 빨리 식음 → 화산암 · <b class="blank" data-n="9">세립질</b></td><td>현무암</td><td>안산암</td><td>유문암</td></tr>
+    <tr><td>깊은 곳에서 천천히 식음 → 심성암 · <b class="blank" data-n="10">조립질</b></td><td><b class="blank" data-n="11">반려암</b></td><td>섬록암</td><td><b class="blank" data-n="12">화강암</b></td></tr>
+  </table>
+  <ul>
+    <li>SiO₂가 똑같이 72 %라도 깊은 곳에서 굳으면 화강암, 지표에서 굳으면 유문암이다.</li>
+  </ul>
+  <h2>③ 분출 양식</h2>
+  <ul>
+    <li>SiO₂가 많고 온도가 낮을수록 커지는 마그마의 끈끈함: <b class="blank" data-n="13">점성</b></li>
+    <li>현무암질: 가스가 잘 빠져나가 용암이 조용히 흘러내림 · 유문암질: 가스가 갇혔다 한꺼번에 터지는 <b class="blank" data-n="14">폭발적</b> 분출(화산재·화쇄류)</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 해령 아래에서 마그마가 생기는 주된 까닭은? &nbsp;㉠ 판이 비벼지는 마찰열 &nbsp;㉡ 맨틀이 솟아 압력이 낮아짐 &nbsp;㉢ 바닷물이 맨틀까지 스며듦 <span class="ans">→ ㉡</span></p>
+    <p>2. 현무암과 유문암을 비교한 것으로 옳은 것은? <span class="ans">→ ㉡</span><br>
+      ㉠ 현무암이 SiO₂가 더 많다 &nbsp; ㉡ 둘 다 지표에서 빨리 식은 세립질이다 &nbsp; ㉢ 유문암이 더 어두운 색이다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>원고의 첫 문장 “마찰열로 암석이 녹아 마그마가 된다”를 '물'과 '부분 용융'이라는 말을 넣어 바르게 고쳐 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「같은 마그마, 다른 돌」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

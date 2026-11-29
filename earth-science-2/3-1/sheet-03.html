@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 일식과 월식 (지구과학 Ⅲ-1 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-03.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구과학 · Ⅲ-1 태양계 천체 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 일식과 월식</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~16)</p>
+<h2>① 식이 일어나는 배치</h2>
+  <ul>
+    <li>달이 태양 쪽에 올 때(<b class="blank" data-n="1">삭</b>) 달의 그림자가 지구에 떨어지면 일식 · 태양 – 달 – 지구</li>
+    <li>달이 태양 반대쪽에 올 때(<b class="blank" data-n="2">망</b>) 달이 지구 그림자에 들어가면 월식 · 태양 – 지구 – 달</li>
+    <li>태양은 달보다 약 400배 크고 약 400배 멀어 두 천체의 시지름은 약 <b class="blank" data-n="3">0.5</b>°로 비슷하다.</li>
+  </ul>
+  <h2>② 일식의 종류</h2>
+  <ul>
+    <li>빛이 모두 가려진 <b class="blank" data-n="4">본그림자</b> 속 → 개기 일식 / 빛이 일부만 가려진 <b class="blank" data-n="5">반그림자</b> 속 → 부분 일식</li>
+    <li>달의 공전 때문에 본그림자는 지표를 서쪽에서 <b class="blank" data-n="6">동쪽</b>으로 지나간다.</li>
+    <li>달의 <b class="blank" data-n="7">시지름</b>이 태양보다 크면 개기 일식(띠의 폭은 넓어야 200 km 남짓)</li>
+    <li>달이 멀어 시지름이 태양보다 작으면 테두리가 고리로 남는 <b class="blank" data-n="8">금환 일식</b> · 곳에 따라 둘이 함께 나타나면 혼성 일식</li>
+  </ul>
+  <h2>③ 월식의 종류</h2>
+  <table>
+    <tr><th>달이 지나는 곳</th><th>이름</th><th>모습</th></tr>
+    <tr><td>달 전체가 지구의 본그림자 속</td><td><b class="blank" data-n="9">개기 월식</b></td><td>붉은 달 (대기에서 굴절·산란된 붉은빛)</td></tr>
+    <tr><td>달의 일부만 본그림자 속</td><td>부분 월식</td><td>일부가 가려진다</td></tr>
+    <tr><td>반그림자만 지난다</td><td><b class="blank" data-n="10">반영식</b></td><td>조금 어두워질 뿐 · 월식은 밤인 곳 어디서나 보인다</td></tr>
+  </table>
+  <h2>④ 식은 왜 드물까</h2>
+  <ul>
+    <li>달의 궤도면(백도면)은 황도면에 약 <b class="blank" data-n="11">5.1</b>° 기울어 있어 삭이어도 대개 태양의 위나 아래로 비껴간다.</li>
+    <li>두 면이 만나는 선 위의 자리인 <b class="blank" data-n="12">교점</b> 가까이에서 삭이나 망이 되어야 식이 일어난다.</li>
+    <li>식이 일어날 수 있는 교점 둘레의 한계: <b class="blank" data-n="13">식한</b> (일식 약 16°, 월식 약 11° 안쪽) · 기울기가 0°라면 삭마다 일식, 망마다 월식</li>
+    <li><b class="blank" data-n="14">삭망월</b>(29.53일)과 <b class="blank" data-n="15">교점월</b>(27.21일)이 어긋나 식의 계절이 약 <b class="blank" data-n="16">173</b>일마다 돌아온다.</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 교점 가까이에서 삭이 되었는데 달이 지구에서 가장 먼 무렵이다. 일어나는 식은? &nbsp;㉠ 개기 일식 &nbsp;㉡ 금환 일식 &nbsp;㉢ 개기 월식 <span class="ans">→ ㉡</span></p>
+    <p>2. 망에 달 전체가 지구의 반그림자만 지나갔다. 이 현상은? &nbsp;㉠ 개기 월식 &nbsp;㉡ 부분 월식 &nbsp;㉢ 반영식 <span class="ans">→ ㉢</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>삭이 한 달에 한 번 오는데도 일식이 매달 일어나지 않는 까닭을 ‘5.1°’, ‘교점’이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「그림자가 지나간 자리」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

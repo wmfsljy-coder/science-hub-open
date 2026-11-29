@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 태양계 탐사선 (행성우주과학 Ⅰ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">행성우주과학 · Ⅰ-1 우주 탐사와 행성계 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 태양계 탐사선</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+  <h2>① 탐사 방식과 성과</h2>
+  <table>
+    <tr><th>방식</th><th>다가가는 모습</th><th>예</th></tr>
+    <tr><td><b class="blank" data-n="1">근접 통과</b></td><td>천체 곁을 스쳐 지나가며 짧게 관측</td><td>보이저 2호(천왕성·해왕성)</td></tr>
+    <tr><td><b class="blank" data-n="2">궤도선</b></td><td>천체 둘레를 돌며 오래 관측, 표면 지도</td><td>카시니(토성), 다누리(달)</td></tr>
+    <tr><td><b class="blank" data-n="3">착륙선</b></td><td>한 자리에 내려앉아 정밀하게 관측</td><td>하위헌스(타이탄), 인사이트(화성)</td></tr>
+    <tr><td><b class="blank" data-n="4">탐사차</b></td><td>표면을 옮겨 다니며 관측(로버)</td><td>퍼서비어런스(화성)</td></tr>
+    <tr><td><b class="blank" data-n="5">시료 귀환</b></td><td>흙·돌을 담아 지구 실험실로 가져옴</td><td>하야부사2(류구)</td></tr>
+  </table>
+  <ul>
+    <li>마젤란은 금성의 두꺼운 구름을 뚫는 <b class="blank" data-n="6">레이더</b>로 표면의 99 %를 지도로 만들었다.</li>
+    <li>카시니는 토성 위성 엔셀라두스의 물 분출을, 퍼서비어런스는 화성 옛 삼각주의 유기물을 찾았다.</li>
+  </ul>
+  <h2>② 우주 망원경이 필요한 까닭</h2>
+  <ul>
+    <li>지구 대기를 지나 땅까지 잘 내려오는 빛: <b class="blank" data-n="7">가시광선</b>과 <b class="blank" data-n="8">전파</b> → X선·자외선·적외선은 대부분 대기에 막힌다.</li>
+    <li>대기권 밖에서 관측하는 인공위성: <b class="blank" data-n="9">우주 망원경</b> (예: 허블, 제임스 웹)</li>
+    <li>장점: 여러 파장 · 선명한 상 · 낮과 날씨에 상관없음 &nbsp;/&nbsp; 한계: 고치기 어렵고 비싸며 크기가 제한된다.</li>
+  </ul>
+  <h2>③ 전파 지연과 자율 항법</h2>
+  <ul>
+    <li><span class="formula">명령이 닿는 시간 = 거리 ÷ 빛의 속력</span> : 전파는 <b class="blank" data-n="10">빛의 속력</b>으로 달리므로 지연은 <b class="blank" data-n="11">거리</b>에 비례한다.</li>
+    <li>1 AU는 약 8분 20초. 화성까지 편도 3분 ~ <b class="blank" data-n="12">22</b>분(왕복 6~44분), 보이저 1호는 편도 약 23시간.</li>
+    <li>지구에서 사진으로 확인한 안전 구간은 로버 앞 <b class="blank" data-n="13">25</b> m → 하루 25 m × 30솔 = 750 m로는 900 m에 못 닿는다.</li>
+    <li>로버가 스스로 장애물을 피하는 <b class="blank" data-n="14">자율 항법</b>이 있어야 먼 곳을 빠르고 안전하게 탐사할 수 있다.</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 두꺼운 구름에 덮인 금성 표면 전체의 지도를 만들려면? &nbsp;㉠ 한 번 스쳐 지나가며 촬영 &nbsp;㉡ 레이더를 실은 궤도선 &nbsp;㉢ 지상 가시광선 망원경 <span class="ans">→ ㉡</span></p>
+    <p>2. 지구–화성 거리가 0.37 AU에서 2.67 AU가 되면 편도 지연은? &nbsp;㉠ 거의 그대로 &nbsp;㉡ 약 2배 &nbsp;㉢ 약 7배 <span class="ans">→ ㉢</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>화성 로버를 조이스틱으로 실시간 조종할 수 없는 까닭을 ‘빛의 속력’과 ‘자율 항법’이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「22분 늦게 닿는 명령」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

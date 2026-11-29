@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 별의 진화 과정 (지구과학 Ⅲ-2 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 240px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .tight p { margin-bottom: 8px; }
+  table.ledger.sm { font-size: 25px; }
+  table.ledger.sm td { padding: 9px 12px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="왼쪽에는 분홍빛으로 밝게 빛나는 성운, 오른쪽에는 붉은 배경을 가로막아 말 머리 모양으로 검게 보이는 암흑 성운">
+      <defs>
+        <radialGradient id="cv-neb"><stop offset="0" stop-color="#ffc9de"/><stop offset=".45" stop-color="#e64980" stop-opacity=".7"/><stop offset="1" stop-color="#5f3dc4" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cv-red"><stop offset="0" stop-color="#e03131" stop-opacity=".85"/><stop offset="1" stop-color="#5c0b0b" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="0" y="0" width="1600" height="520" fill="#06070d"/>
+      <circle cx="420" cy="270" r="260" fill="url(#cv-neb)"/>
+      <circle cx="1150" cy="240" r="300" fill="url(#cv-red)"/>
+      <path d="M900 520 L900 330 Q960 300 1010 320 Q1040 250 1090 230 Q1150 220 1170 260 Q1190 300 1160 330 Q1130 350 1150 380 Q1190 420 1250 430 L1400 520 Z" fill="#06070d"/>
+      <g fill="#fff"><circle cx="400" cy="250" r="5"/><circle cx="430" cy="290" r="4"/><circle cx="380" cy="300" r="3"/><circle cx="200" cy="80" r="2"/><circle cx="1400" cy="90" r="2"/><circle cx="760" cy="60" r="2"/><circle cx="1500" cy="300" r="1.6"/></g>
+      <text x="420" y="500" fill="#ffc9de" font-size="24" font-weight="900" text-anchor="middle">밝게 빛나는 성운 (약 1만 K)</text>
+      <text x="1180" y="500" fill="#ffa8a8" font-size="24" font-weight="900" text-anchor="middle">검은 성운 (약 10~20 K)</text>
+      <text x="1560" y="26" fill="#7b8598" font-size="17" text-anchor="end">⚠ 크기와 거리는 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅲ-2 별과 우주의 진화 · 02</p>
+    <h1>별의 진화 과정</h1>
+    <p class="sub" data-step="1">태어날 때의 질량이 마지막을 정한다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 별이 태어나 주계열성으로 살다가 마지막을 맞기까지의 길을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">그 길을 가르는 것은 단 하나, 질량입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="어느 성운에서 별이 태어날까" data-part="도입">
+  <p class="kicker">도입 · 겨울 밤하늘의 오리온자리</p>
+  <h2>새 별은 밝은 성운과 검은 성운 중 어디서 태어날까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <table class="ledger sm">
+        <tr><td>밝게 빛나는 성운</td><td class="v">젊은 별의 자외선에 이온화, 약 1만 K</td></tr>
+        <tr><td>검은 성운</td><td class="v">수소 분자, 약 10~20 K</td></tr>
+        <tr><td>검은 성운의 수밀도</td><td class="v">10³~10⁶ 개/cm³</td></tr>
+        <tr><td>검은 성운 안쪽</td><td class="v">적외선으로만 보이는 천체들</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>성운이 뜨거울수록 별이 잘 태어날까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 그렇다, 별은 뜨거우니 뜨거운 성운에서 태어난다</div>
+        <div class="opt">㉡ 아니다, 차가운 성운에서 잘 태어난다</div>
+        <div class="opt">㉢ 성운의 온도와는 관계없다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>동아리 부장은 별이 태어나려면 열이 필요하니 밝고 뜨거운 성운 쪽이라고 말합니다. 전파 관측 담당은 관측 결과가 조금 뜻밖이라고 하죠.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>성운의 수축</b><span>중력이 압력을 이길 때</span></div>
+    <div class="card"><b>원시별</b><span>수축하며 뜨거워지는 아기 별</span></div>
+    <div class="card"><b>주계열성</b><span>수소 핵융합으로 오래 안정된 별</span></div>
+    <div class="card"><b>적색 거성·초거성</b><span>수소가 바닥난 뒤 부푼 별</span></div>
+    <div class="card"><b>별의 마지막</b><span>백색왜성·중성자별·블랙홀</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~16번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 태어나고, 살고, 마지막을 맞는 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 중력과 압력 -->
+<section class="slide" id="s-collapse" data-title="중력과 압력의 겨루기" data-part="① 별의 탄생">
+  <p class="kicker">① 별의 탄생 · 성운 안의 두 힘</p>
+  <h2>중력이 압력을 이겨야 성운이 수축한다</h2>
+  <svg class="graph" viewBox="0 0 1400 320" width="1400" height="320" aria-label="성운 덩어리에 안쪽으로 당기는 중력과 바깥으로 밀어내는 기체의 압력이 작용한다. 차갑고 빽빽할수록 중력이 이긴다">
+    <defs>
+      <radialGradient id="co-cl"><stop offset="0" stop-color="#495057"/><stop offset="1" stop-color="#212529" stop-opacity=".2"/></radialGradient>
+      <marker id="co-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#4dabf7"/></marker>
+      <marker id="co-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ff8787"/></marker>
+    </defs>
+    <rect x="20" y="10" width="1360" height="300" rx="18" fill="#0b1a3a"/>
+    <circle cx="700" cy="160" r="120" fill="url(#co-cl)"/>
+    <text x="700" y="168" font-size="23" font-weight="900" fill="#dee2e6" text-anchor="middle">성운 덩어리</text>
+    <g data-step="1" stroke="#4dabf7" stroke-width="8" marker-end="url(#co-b)">
+      <line x1="700" y1="20" x2="700" y2="70"/><line x1="700" y1="300" x2="700" y2="250"/><line x1="540" y1="160" x2="590" y2="160"/><line x1="860" y1="160" x2="810" y2="160"/>
+    </g>
+    <g data-step="1"><text x="680" y="300" font-size="22" font-weight="900" fill="#74c0fc" text-anchor="end">중력 (안쪽으로)</text></g>
+    <g data-step="2" stroke="#ff8787" stroke-width="8" marker-end="url(#co-r)">
+      <line x1="620" y1="80" x2="585" y2="45"/><line x1="780" y1="80" x2="815" y2="45"/><line x1="620" y1="240" x2="585" y2="275"/><line x1="780" y1="240" x2="815" y2="275"/>
+    </g>
+    <g data-step="2"><text x="830" y="290" font-size="22" font-weight="900" fill="#ffa8a8">기체의 압력 (바깥으로)</text></g>
+    <g data-step="3">
+      <rect x="50" y="60" width="380" height="200" rx="16" fill="#fff" opacity=".95"/>
+      <text x="240" y="104" font-size="23" font-weight="900" fill="#d9302c" text-anchor="middle">뜨겁고 묽다</text>
+      <text x="240" y="150" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">압력 &gt; 중력</text>
+      <text x="240" y="196" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">→ 흩어진다</text>
+      <rect x="970" y="60" width="380" height="200" rx="16" fill="#fff" opacity=".95"/>
+      <text x="1160" y="104" font-size="23" font-weight="900" fill="#1462d8" text-anchor="middle">차갑고 빽빽하다</text>
+      <text x="1160" y="150" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">중력 &gt; 압력</text>
+      <text x="1160" y="196" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">→ 수축한다</text>
+    </g>
+  </svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="1">기체를 안쪽으로 끌어당기는 힘: <b class="blank" data-n="1" data-step="1">중력</b></p>
+    <p data-step="2">압력은 <b class="blank" data-n="2" data-step="2">온도</b>가 높을수록, 중력은 <b class="blank" data-n="3" data-step="2">밀도</b>가 높을수록 세다</p>
+    <p data-step="3">수축이 시작되는 최소 질량: <b class="blank" data-n="4" data-step="3">진스 질량</b> → 차갑고 빽빽할수록 작아진다</p>
+  </div>
+  <aside class="script">
+    <p>성운 안에서는 두 힘이 겨룹니다.</p>
+    <p data-at="1">기체를 안쪽으로 끌어당기는 힘, 빈칸 1번, 중력입니다.</p>
+    <p data-at="2">기체가 퍼지려는 압력은 바깥으로 밀어요. 압력은 빈칸 2번, 온도가 높을수록 세고, 중력은 빈칸 3번, 밀도가 높을수록 셉니다.</p>
+    <p data-at="3">중력이 이기려면 성운이 적어도 얼마만큼 무거워야 하는지, 그 최소 질량이 빈칸 4번, 진스 질량이에요. 온도가 낮고 밀도가 높을수록 진스 질량이 작아져 쉽게 수축합니다. 단원 화면에서 20 K, 10³ 개/cm³을 넣었더니 태양 질량의 60배 아래로 내려갔죠.</p>
+  </aside>
+</section>
+
+<!-- 5 탄생의 순서 -->
+<section class="slide soft" id="s-birth" data-title="원시별과 전주계열성" data-part="① 별의 탄생">
+  <p class="kicker">① 별의 탄생 · 검은 구름 속에서</p>
+  <h2>별은 차갑고 빽빽한 구름에서 태어난다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="암흑 성운의 빽빽한 곳이 수축해 원시별이 되고, 둘레의 가스와 먼지가 걷히면 전주계열성이 되어 가시광선으로 보인다">
+    <defs>
+      <radialGradient id="bi-dk"><stop offset="0" stop-color="#343a40"/><stop offset="1" stop-color="#868e96" stop-opacity=".3"/></radialGradient>
+      <radialGradient id="bi-pr"><stop offset="0" stop-color="#ffa94d"/><stop offset=".4" stop-color="#e8590c"/><stop offset="1" stop-color="#5c2b0b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bi-st"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffd43b"/></radialGradient>
+      <marker id="bi-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker>
+    </defs>
+    <g data-step="1"><ellipse cx="160" cy="130" rx="130" ry="90" fill="url(#bi-dk)"/><text x="160" y="250" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">암흑 성운</text><text x="160" y="278" font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">10~20 K · 수소 분자</text></g>
+    <g data-step="2"><line x1="300" y1="130" x2="370" y2="130" stroke="#495057" stroke-width="4" marker-end="url(#bi-a)"/>
+      <ellipse cx="470" cy="130" rx="80" ry="60" fill="url(#bi-dk)"/><circle cx="470" cy="130" r="22" fill="#495057"/><text x="470" y="250" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">빽빽한 곳이 수축</text>
+      <line x1="560" y1="130" x2="630" y2="130" stroke="#495057" stroke-width="4" marker-end="url(#bi-a)"/>
+      <circle cx="740" cy="130" r="80" fill="url(#bi-pr)"/><ellipse cx="740" cy="130" rx="100" ry="14" fill="#7a3b12" opacity=".6"/><text x="740" y="250" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">원시별</text><text x="740" y="278" font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">적외선으로만 보인다</text></g>
+    <g data-step="3"><line x1="850" y1="130" x2="920" y2="130" stroke="#495057" stroke-width="4" marker-end="url(#bi-a)"/>
+      <circle cx="1020" cy="130" r="34" fill="url(#bi-st)"/><circle cx="1020" cy="130" r="60" fill="none" stroke="#ffd43b" stroke-width="2" stroke-dasharray="6 6"/><text x="1020" y="250" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">전주계열성</text><text x="1020" y="278" font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">가스·먼지가 걷혀 보인다</text>
+      <line x1="1100" y1="130" x2="1170" y2="130" stroke="#495057" stroke-width="4" marker-end="url(#bi-a)"/>
+      <circle cx="1270" cy="130" r="40" fill="url(#bi-st)"/><text x="1270" y="250" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">주계열성</text><text x="1270" y="278" font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">다음 장면</text></g>
+    <text x="1395" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 크기는 비율이 아닌 모식도</text>
+  </svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="1">별이 태어나는 곳: 차갑고 빽빽한 분자운인 <b class="blank" data-n="5" data-step="1">암흑 성운</b></p>
+    <p data-step="2">중력 수축으로 위치 에너지가 열로 바뀌어 중심이 뜨거워지는 단계: <b class="blank" data-n="6" data-step="2">원시별</b></p>
+    <p data-step="3">둘레의 가스와 먼지가 날아가 가시광선으로 보이는 단계: <b class="blank" data-n="7" data-step="3">전주계열성</b> (예: 황소자리 T별)</p>
+  </div>
+  <aside class="script">
+    <p>그럼 새 별은 어디서 태어날까요?</p>
+    <p data-at="1">밝게 빛나는 성운은 이미 태어난 뜨거운 별이 둘레 기체를 달궈 빛나는 것입니다. 정작 새 별은 10~20 K의 차갑고 빽빽한 분자운, 빈칸 5번, 암흑 성운에서 태어나요.</p>
+    <p data-at="2">빽빽한 곳이 중력으로 수축하면 위치 에너지가 열로 바뀌어 중심이 뜨거워집니다. 빈칸 6번, 원시별이에요. 먼지에 싸여 적외선으로만 보입니다. 검은 성운 안의 적외선 천체들이 바로 이것이었죠. 온도가 올라가는 것은 수축의 결과지 원인이 아닙니다.</p>
+    <p data-at="3">둘레의 가스와 먼지가 걷히면 가시광선으로도 보이는데, 빈칸 7번, 전주계열성입니다. 황소자리 T별이 대표적이에요. 계속 수축하며 중심이 더 뜨거워집니다.</p>
+  </aside>
+</section>
+
+<!-- 6 주계열성 -->
+<section class="slide" id="s-ms" data-title="주계열성과 정역학 평형" data-part="① 별의 탄생">
+  <p class="kicker">① 별의 탄생 · 불이 붙는 순간</p>
+  <h2>중심이 1,000만 K를 넘으면 주계열성이 된다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg id="msSvg" viewBox="0 0 560 440" width="560" height="440" aria-label="주계열성의 단면. 중심핵에서 수소가 헬륨으로 바뀌며 에너지를 내고, 안쪽으로 당기는 중력과 바깥으로 미는 압력 차의 힘이 평형을 이룬다"></svg>
+    <div class="tight">
+      <p data-step="1">중심 온도 약 <b class="blank" data-n="8" data-step="1">1,000만</b> K → 주계열 단계 시작</p>
+      <p data-step="2">수소 원자핵 4개 → 헬륨 원자핵 1개: <b class="blank" data-n="9" data-step="2">수소 핵융합</b></p>
+      <p class="small" data-step="2">줄어든 질량이 에너지로 (E = Δmc²)</p>
+      <p data-step="3">중력과 압력 차의 힘이 맞서 안정: <b class="blank" data-n="10" data-step="3">정역학 평형</b> → 일생에서 가장 긴 시기</p>
+      <p class="small" data-step="4">중심 약 1,800만 K 이하(태양 정도): p-p 반응 · 그 이상(무거운 별): CNO 순환 반응</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>전주계열성이 계속 수축해 중심이 뜨거워지다가 어느 온도를 넘으면 불이 붙습니다.</p>
+    <p data-at="1">중심 온도가 빈칸 8번, 약 1,000만 K에 이르면 주계열 단계가 시작됩니다.</p>
+    <p data-at="2">그 온도에서는 양성자끼리 밀어내는 힘을 이기고 수소 원자핵 네 개가 헬륨 원자핵 하나로 합쳐집니다. 빈칸 9번, 수소 핵융합이에요. 이때 줄어든 질량이 아인슈타인의 E = Δmc²에 따라 에너지가 됩니다.</p>
+    <p data-at="3">안쪽으로 당기는 중력과, 기체의 압력 차로 바깥으로 미는 힘이 딱 맞섭니다. 빈칸 10번, 정역학 평형이에요. 그래서 오래 안정적으로 머물고, 관측되는 별의 80~90 %가 주계열성입니다.</p>
+    <p data-at="4">태양처럼 중심이 약 1,800만 K 이하이면 p-p 반응이, 그보다 뜨거운 무거운 별은 탄소·질소·산소가 돕는 CNO 순환 반응이 우세합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 질량과 수명 -->
+<section class="slide soft" id="s-life" data-title="질량과 주계열 수명" data-part="② 질량과 수명">
+  <p class="kicker">② 질량과 수명 · 연료의 양보다 쓰는 속도</p>
+  <h2>무거운 별일수록 짧게 산다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="lfSvg" viewBox="0 0 860 470" width="860" height="470" aria-label="별의 질량에 따른 주계열 수명. 태양 질량 1배는 약 100억 년, 4배는 약 3억 년, 10배는 약 3,000만 년, 0.5배는 우주 나이보다 길다"></svg>
+    <div class="tight">
+      <p data-step="1">태양(1배)의 주계열 수명: 약 <b class="blank" data-n="11" data-step="1">100억</b> 년</p>
+      <p data-step="2">질량이 클수록 주계열 수명이 <b class="blank" data-n="12" data-step="2">짧다</b></p>
+      <p class="small" data-step="3">광도 ∝ 질량<sup>3.5</sup> → 연료는 많아도 훨씬 빨리 태운다 · 수명 ≈ 100억 년 × 질량<sup>−2.5</sup> (어림식)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>주계열에 얼마나 오래 머무는지는 무엇이 정할까요? 무거운 별은 태울 수소가 많으니 오래 살 것 같습니다.</p>
+    <p data-at="1">태양의 주계열 수명은 빈칸 11번, 약 100억 년입니다.</p>
+    <p data-at="2">그런데 그래프는 거꾸로 내려갑니다. 질량이 클수록 수명이 빈칸 12번, 짧아요. 태양 질량 4배면 약 3억 년, 10배면 약 3,000만 년입니다. 반대로 0.5배인 별은 우주의 나이보다 오래 삽니다.</p>
+    <p data-at="3">광도가 질량의 약 3.5제곱에 비례해서, 연료가 많은 것보다 훨씬 빠르게 태우기 때문입니다. 교과서 어림식으로 계산한 값이라 아주 무겁거나 가벼운 별에서는 몇 배까지 차이가 날 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 8 거성 -->
+<section class="slide" id="s-giant" data-title="적색 거성" data-part="③ 별의 마지막">
+  <p class="kicker">③ 별의 마지막 · 중심의 수소가 바닥나면</p>
+  <h2>중심은 오그라들고 바깥은 부푼다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="왼쪽 주계열성에서 중심의 수소가 바닥나면 헬륨 핵이 수축하고 둘레의 수소 껍질에서 핵융합이 일어나며, 바깥층이 크게 부풀어 표면 온도가 낮은 붉은 적색 거성이 된다">
+    <defs>
+      <radialGradient id="gi-ms"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffd43b"/></radialGradient>
+      <radialGradient id="gi-rg"><stop offset="0" stop-color="#ffc078"/><stop offset=".7" stop-color="#f76707"/><stop offset="1" stop-color="#c92a2a"/></radialGradient>
+      <marker id="gi-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker>
+    </defs>
+    <circle cx="190" cy="160" r="70" fill="url(#gi-ms)"/><circle cx="190" cy="160" r="24" fill="#f59f00"/>
+    <text x="190" y="166" font-size="17" font-weight="900" fill="#fff" text-anchor="middle">H→He</text>
+    <text x="190" y="270" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">주계열성</text>
+    <g data-step="1"><line x1="300" y1="160" x2="420" y2="160" stroke="#495057" stroke-width="5" marker-end="url(#gi-a)"/>
+      <text x="360" y="140" font-size="20" font-weight="800" fill="#495057" text-anchor="middle">수소 바닥</text>
+      <circle cx="540" cy="160" r="60" fill="url(#gi-ms)"/><circle cx="540" cy="160" r="16" fill="#868e96"/><circle cx="540" cy="160" r="26" fill="none" stroke="#e8590c" stroke-width="4"/>
+      <text x="540" y="270" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">헬륨 핵이 수축</text>
+      <text x="540" y="298" font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">중력 우세 → 중심이 뜨거워진다</text></g>
+    <g data-step="2"><line x1="640" y1="160" x2="760" y2="160" stroke="#495057" stroke-width="5" marker-end="url(#gi-a)"/>
+      <circle cx="1040" cy="160" r="150" fill="url(#gi-rg)"/><circle cx="1040" cy="160" r="12" fill="#868e96"/><circle cx="1040" cy="160" r="22" fill="none" stroke="#fff3bf" stroke-width="4"/>
+      <text x="1040" y="132" font-size="19" font-weight="900" fill="#fff" text-anchor="middle">수소 껍질 핵융합</text>
+      <text x="700" y="56" font-size="19" font-weight="800" fill="#c92a2a">바깥층이 부푼다</text>
+      <text x="700" y="84" font-size="19" font-weight="800" fill="#c92a2a">표면 온도 ↓ → 붉다</text>
+      <text x="1040" y="230" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">중심 약 1억 K → 헬륨 핵융합</text></g>
+    <text x="1395" y="324" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 크기는 비율이 아님 (실제 적색 거성은 훨씬 크다)</text>
+  </svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="1">중심핵의 수소가 바닥나면 수소 핵융합이 멈추고 중심핵이 수축한다</p>
+    <p data-step="2">바깥층이 크게 부풀고 표면 온도가 낮아져 붉게 보인다: <b class="blank" data-n="13" data-step="2">적색 거성</b> (아주 무거운 별은 초거성)</p>
+  </div>
+  <aside class="script">
+    <p>주계열성의 중심에서 수소가 바닥나면 어떻게 될까요?</p>
+    <p data-at="1">수소 핵융합이 멈추면 바깥으로 밀던 힘이 줄어 중력이 이깁니다. 헬륨으로 된 중심핵이 수축하면서 뜨거워지고, 그 열로 핵을 둘러싼 수소 껍질에서 핵융합이 일어납니다.</p>
+    <p data-at="2">껍질의 핵융합이 바깥층을 밀어내 별이 크게 부풉니다. 표면은 넓어지며 식어 붉게 보여요. 빈칸 13번, 적색 거성입니다. 중심이 약 1억 K에 이르면 헬륨 핵융합도 시작돼요. 태양보다 아주 무거운 별은 초거성이 됩니다. 중심은 뜨거워지는데 겉은 식는다는 점이 재미있죠.</p>
+  </aside>
+</section>
+
+<!-- 9 마지막 -->
+<section class="slide soft" id="s-end" data-title="세 가지 마지막" data-part="③ 별의 마지막">
+  <p class="kicker">③ 별의 마지막 · 태어날 때의 질량이 정한 길</p>
+  <h2>가벼운 별은 조용히, 무거운 별은 폭발로 끝난다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="위: 태양 질량의 약 8배 이하인 별은 적색 거성을 거쳐 행성상 성운과 백색왜성을 남긴다. 아래: 8배가 넘는 별은 초거성을 거쳐 초신성으로 폭발하고 중성자별이나 블랙홀을 남긴다">
+    <defs>
+      <radialGradient id="en-rg"><stop offset="0" stop-color="#ffc078"/><stop offset="1" stop-color="#e8590c"/></radialGradient>
+      <radialGradient id="en-pn"><stop offset=".55" stop-color="#63e6be" stop-opacity="0"/><stop offset=".75" stop-color="#20c997" stop-opacity=".8"/><stop offset="1" stop-color="#3bc9db" stop-opacity="0"/></radialGradient>
+      <radialGradient id="en-sn"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe066"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+      <marker id="en-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker>
+    </defs>
+    <text x="20" y="40" font-size="22" font-weight="900" fill="#161b28">태어날 때 약 8배 이하 (태양 등)</text>
+    <circle cx="300" cy="95" r="44" fill="url(#en-rg)"/><text x="300" y="168" font-size="20" font-weight="900" fill="#161b28" text-anchor="middle">적색 거성</text>
+    <g data-step="1"><line x1="360" y1="95" x2="450" y2="95" stroke="#495057" stroke-width="4" marker-end="url(#en-a)"/>
+      <circle cx="560" cy="95" r="60" fill="url(#en-pn)"/><circle cx="560" cy="95" r="7" fill="#fff"/><text x="560" y="174" font-size="20" font-weight="900" fill="#0ca678" text-anchor="middle">행성상 성운</text>
+      <line x1="640" y1="95" x2="730" y2="95" stroke="#495057" stroke-width="4" marker-end="url(#en-a)"/>
+      <circle cx="790" cy="95" r="12" fill="#e7f5ff" stroke="#74c0fc" stroke-width="3"/><text x="790" y="150" font-size="20" font-weight="900" fill="#1462d8" text-anchor="middle">백색왜성</text><text x="790" y="174" font-size="17" font-weight="800" fill="#5f6b80" text-anchor="middle">식어 간다</text></g>
+    <text x="20" y="214" font-size="22" font-weight="900" fill="#161b28">약 8배 넘음</text>
+    <circle cx="300" cy="262" r="56" fill="url(#en-rg)"/><text x="300" y="268" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">초거성</text>
+    <g data-step="2"><line x1="370" y1="262" x2="460" y2="262" stroke="#495057" stroke-width="4" marker-end="url(#en-a)"/>
+      <circle cx="560" cy="262" r="62" fill="url(#en-sn)"/><text x="560" y="268" font-size="20" font-weight="900" fill="#c92a2a" text-anchor="middle">초신성</text>
+      <text x="560" y="316" font-size="17" font-weight="800" fill="#5f6b80" text-anchor="middle">은하만큼 밝다</text></g>
+    <g data-step="3"><line x1="640" y1="245" x2="830" y2="215" stroke="#495057" stroke-width="4" marker-end="url(#en-a)"/><line x1="640" y1="280" x2="830" y2="295" stroke="#495057" stroke-width="4" marker-end="url(#en-a)"/>
+      <circle cx="860" cy="212" r="10" fill="#d0bfff"/><text x="882" y="219" font-size="20" font-weight="900" fill="#5f3dc4">중성자별</text><text x="1000" y="219" font-size="17" font-weight="800" fill="#5f6b80">(약 25배 이하)</text>
+      <circle cx="860" cy="297" r="14" fill="#000" stroke="#ff922b" stroke-width="3"/><text x="884" y="304" font-size="20" font-weight="900" fill="#161b28">블랙홀</text><text x="970" y="304" font-size="17" font-weight="800" fill="#5f6b80">(약 25배 넘음 · 빛도 못 나온다)</text></g>
+    <text x="1395" y="24" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 경계(8배·25배)는 단원 화면 기준, 연구마다 다르다</text>
+  </svg>
+  <div class="tight" style="margin-top:4px">
+    <p data-step="1">바깥층이 날아가 생긴 고리 모양의 성운: <b class="blank" data-n="14" data-step="1">행성상 성운</b> · 중심은 백색왜성으로</p>
+    <p data-step="2">무거운 별의 중심핵이 무너지며 일어나는 대폭발: <b class="blank" data-n="15" data-step="2">초신성</b></p>
+  <p data-step="3">폭발 뒤 중심: 중성자별, 더 무거우면 빛조차 빠져나오지 못하는 <b class="blank" data-n="16" data-step="3">블랙홀</b></p>
+  </div>
+  <aside class="script">
+    <p>거성 단계 다음 길은 태어날 때의 질량으로 갈립니다.</p>
+    <p data-at="1">태양처럼 가벼운 별은 바깥층을 우주로 천천히 날려 보냅니다. 고리처럼 보이는 빈칸 14번, 행성상 성운이에요. 남은 중심은 작고 빽빽한 백색왜성이 되어 식어 갑니다.</p>
+    <p data-at="2">태양의 약 8배가 넘는 별은 중심에서 핵융합을 거듭해 철까지 만든 뒤, 중심핵이 한꺼번에 무너지며 폭발합니다. 빈칸 15번, 초신성이에요. 잠깐 은하 하나만큼 밝아집니다.</p>
+    <p data-at="3">폭발 뒤 중심에는 중성자로 된 아주 빽빽한 중성자별이 남고, 더 무거우면 빛조차 빠져나오지 못하는 빈칸 16번, 블랙홀이 됩니다. 단원 화면은 약 25배를 경계로 썼지만 연구마다 조금씩 다릅니다.</p>
+  </aside>
+</section>
+
+<!-- 10 H-R도 위의 길 -->
+<section class="slide" id="s-path" data-title="H-R도 위의 진화 경로" data-part="③ 별의 마지막">
+  <p class="kicker">③ 별의 마지막 · H-R도에 그려 보면</p>
+  <h2>주계열을 떠난 별은 모두 오른쪽 위로 간다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="paSvg" viewBox="0 0 860 470" width="860" height="470" aria-label="H-R도 위의 진화 경로. 태양은 주계열에서 오른쪽 위의 적색 거성으로 갔다가 왼쪽으로 건너 왼쪽 아래의 백색왜성으로 내려간다. 무거운 별은 주계열 왼쪽 위에서 오른쪽의 초거성으로 옮겨 간 뒤 초신성으로 폭발한다"></svg>
+    <div class="tight">
+      <p data-step="1"><b>태양</b>: 주계열 → 적색 거성(오른쪽 위) → 행성상 성운 → 백색왜성(왼쪽 아래)</p>
+      <p data-step="2" class="mt"><b>무거운 별</b>: 주계열 왼쪽 위 → 초거성(오른쪽) → 초신성 → H-R도에서 사라진다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지난 시간의 H-R도에 별의 일생을 그려 봅니다.</p>
+    <p data-at="1">태양은 주계열에서 약 100억 년을 보낸 뒤 오른쪽 위, 차갑고 밝은 적색 거성으로 갑니다. 바깥층을 날려 보내며 왼쪽으로 건너가고, 왼쪽 아래 백색왜성 자리로 내려가 식어 갑니다.</p>
+    <p data-at="2">무거운 별은 주계열의 왼쪽 위에서 출발해 거의 수평으로 오른쪽의 초거성이 됩니다. 그리고 초신성으로 폭발해 중성자별이나 블랙홀이 되면 H-R도에서 사라집니다. 어느 별이든 주계열을 떠나면 먼저 오른쪽 위로 간다는 점이 공통이에요.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide" id="s-solve" data-title="질량이 정한 일생" data-part="③ 별의 마지막">
+  <p class="kicker">사건 해결 · 세 줄로 정리</p>
+  <h2>별은 검고 차가운 곳에서 태어난다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🌑</div><b class="nm">탄생</b><p>10~20 K의 암흑 성운<br>온도 상승은 수축의 결과</p></div>
+    <div class="card" data-step="2"><div class="ic">⏳</div><b class="nm">수명</b><p>무거울수록 짧다<br>태양은 약 100억 년</p></div>
+    <div class="card" data-step="3"><div class="ic">💥</div><b class="nm">마지막</b><p>8배 이하는 백색왜성<br>넘으면 초신성 → 중성자별·블랙홀</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">별의 일생은 <span class="c-blue">태어날 때의 질량</span>이 정한다</p>
+  <aside class="script">
+    <p>오리온자리의 두 성운에서 시작한 이야기를 정리합니다.</p>
+    <p data-at="1">새 별은 밝은 성운이 아니라 차갑고 빽빽한 암흑 성운에서 태어납니다. 뜨거워지는 것은 수축한 다음의 일이에요.</p>
+    <p data-at="2">태어나면 그다음은 질량이 다 정합니다. 무거울수록 빨리 삽니다.</p>
+    <p data-at="3">가벼운 별은 행성상 성운과 백색왜성을, 무거운 별은 초신성 폭발 뒤 중성자별이나 블랙홀을 남깁니다.</p>
+    <p data-at="4">첫 추리의 답은 ㉡이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 누가 오래 살까" data-part="③ 별의 마지막">
+  <p class="kicker">확인</p>
+  <h2>태양 질량 20배인 별과 0.5배인 별, 주계열에 오래 머무는 것은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 20배인 별 — 태울 수소가 많으니까</div>
+    <div class="opt right" data-step="1">② 0.5배인 별</div>
+    <div class="opt wrong" data-step="1">③ 둘 다 약 100억 년으로 같다</div>
+    <div class="opt wrong" data-step="1">④ 처음 온도가 높은 쪽</div>
+  </div>
+  <p class="why mt" data-step="2">무거운 별은 연료가 많지만 광도가 질량의 약 3.5제곱에 비례해 훨씬 빨리 태웁니다. 어림식으로 20배는 약 560만 년, 0.5배는 우주의 나이보다 깁니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①은 가장 흔한 오개념입니다. 연료의 양보다 쓰는 속도가 수명을 정해요.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>태어나고, 살고, 질량대로 끝난다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">차갑고 빽빽한 <b>암흑 성운</b>에서 중력이 압력을 이기면 수축 → 원시별 → 전주계열성</li>
+    <li data-k="2" data-step="2">중심 약 1,000만 K에서 <b>수소 핵융합</b> → 주계열성, 정역학 평형으로 가장 오래 머문다</li>
+    <li data-k="3" data-step="3">질량이 클수록 주계열 수명이 짧다 (태양 약 100억 년) · 수소가 바닥나면 <b>적색 거성</b>·초거성</li>
+    <li data-k="4" data-step="4">약 8배 이하: 행성상 성운 + 백색왜성 · 넘으면 <b>초신성</b> → 중성자별·블랙홀</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 태양이 일생의 마지막에 남길 천체는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 블랙홀</div>
+        <div class="opt wrong" data-step="1">㉡ 중성자별</div>
+        <div class="opt right" data-step="1">㉢ 백색왜성</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 가장 쉽게 수축해 별이 될 수 있는 성운은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 뜨겁고 묽은 성운</div>
+        <div class="opt right" data-step="2">㉡ 차갑고 빽빽한 성운</div>
+        <div class="opt wrong" data-step="2">㉢ 뜨겁고 빽빽한 성운</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. 태양은 8배 이하라 행성상 성운과 백색왜성을 남깁니다.</p>
+    <p data-at="2">2번은 ㉡. 차가우면 압력이 약하고 빽빽하면 중력이 셉니다. 진스 질량이 작아져요.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「질량이 정한 일생」</h2>
+  <div class="cols">
+    <div class="card"><h3>별의 일생을 직접 돌려 보세요</h3><p>진스 질량 내리기, 우주 나이보다 오래 사는 별 만들기, 백색왜성·중성자별·블랙홀로 끝나는 별 만들기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 은하의 분류와 특이 은하</h3><p>별이 수천억 개 모인 은하. 그런데 사진에 별처럼 작은 점으로 찍힌 은하가 있습니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    function f(v) { return v.toFixed(1); }
+
+    /* 장면 6: 주계열성 단면 */
+    var CX = 280, CY = 220, m = "";
+    m += "<defs><radialGradient id='ms-st'><stop offset='0' stop-color='#fff3bf'/><stop offset='1' stop-color='#fab005'/></radialGradient>" +
+      "<marker id='ms-b' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.6' markerHeight='3.6' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#1462d8'/></marker>" +
+      "<marker id='ms-r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.6' markerHeight='3.6' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#d9302c'/></marker></defs>";
+    m += "<rect x='0' y='0' width='560' height='440' rx='20' fill='#0b1a3a'/>";
+    m += "<circle cx='" + CX + "' cy='" + CY + "' r='170' fill='url(#ms-st)'/>";
+    m += "<g data-step='1'><circle cx='" + CX + "' cy='" + CY + "' r='56' fill='#e8590c'/><text x='" + CX + "' y='" + (CY + 8) + "' font-size='20' font-weight='900' fill='#fff' text-anchor='middle'>중심핵</text></g>";
+    m += "<g data-step='2'><text x='" + CX + "' y='" + (CY + 34) + "' font-size='17' font-weight='900' fill='#fff3bf' text-anchor='middle'>H → He</text></g>";
+    var g = "", p = "";
+    [45, 135, 225, 315].forEach(function (a) {
+      var r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+      g += "<line x1='" + f(CX + 205 * c) + "' y1='" + f(CY + 205 * s) + "' x2='" + f(CX + 135 * c) + "' y2='" + f(CY + 135 * s) + "' stroke='#1462d8' stroke-width='9' marker-end='url(#ms-b)'/>";
+      var r2 = (a + 45) * Math.PI / 180, c2 = Math.cos(r2), s2 = Math.sin(r2);
+      p += "<line x1='" + f(CX + 80 * c2) + "' y1='" + f(CY + 80 * s2) + "' x2='" + f(CX + 140 * c2) + "' y2='" + f(CY + 140 * s2) + "' stroke='#d9302c' stroke-width='9' marker-end='url(#ms-r)'/>";
+    });
+    m += "<g data-step='3'>" + g + p + "<text x='20' y='34' font-size='20' font-weight='900' fill='#74c0fc'>파랑: 중력</text><text x='540' y='34' font-size='20' font-weight='900' fill='#ff8787' text-anchor='end'>빨강: 압력 차의 힘</text></g>";
+    m += "<text x='550' y='430' font-size='16' fill='#9aa4b5' text-anchor='end'>⚠ 크기 비는 모식</text>";
+    document.getElementById("msSvg").innerHTML = m;
+
+    /* 장면 7: 질량–수명 (수명 = 100억 년 × M^−2.5) 로그 그래프 */
+    var X0 = 120, X1 = 830, Y0 = 30, Y1 = 400, mx0 = Math.log10(0.4), mx1 = Math.log10(30), ty0 = 6, ty1 = 11.3;
+    function X(Mv) { return X0 + (Math.log10(Mv) - mx0) / (mx1 - mx0) * (X1 - X0); }
+    function Y(t) { return Y1 - (Math.log10(t) - ty0) / (ty1 - ty0) * (Y1 - Y0); }
+    function T(Mv) { return 1e10 * Math.pow(Mv, -2.5); }
+    var l = "<rect x='0' y='0' width='860' height='470' rx='20' fill='#fff'/>";
+    l += "<line x1='" + X0 + "' y1='" + Y1 + "' x2='" + X1 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/><line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X0 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    [[1e6, "100만"], [1e7, "1,000만"], [1e8, "1억"], [1e9, "10억"], [1e10, "100억"], [1e11, "1,000억"]].forEach(function (q) {
+      l += "<line x1='" + X0 + "' y1='" + f(Y(q[0])) + "' x2='" + X1 + "' y2='" + f(Y(q[0])) + "' stroke='#e9ecef' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + f(Y(q[0]) + 7) + "' font-size='18' font-weight='800' fill='#161b28' text-anchor='end'>" + q[1] + "</text>";
+    });
+    [0.5, 1, 2, 5, 10, 20].forEach(function (v) { l += "<text x='" + f(X(v)) + "' y='" + (Y1 + 28) + "' font-size='18' font-weight='800' fill='#161b28' text-anchor='middle'>" + v + "</text>"; });
+    l += "<text x='" + X1 + "' y='" + (Y1 + 56) + "' font-size='18' font-weight='800' fill='#5f6b80' text-anchor='end'>태어날 때의 질량 (태양 = 1)</text>";
+    l += "<text x='" + (X0 + 8) + "' y='" + (Y0 - 8) + "' font-size='18' font-weight='800' fill='#5f6b80'>주계열 수명 (년)</text>";
+    l += "<line x1='" + X0 + "' y1='" + f(Y(1.38e10)) + "' x2='" + X1 + "' y2='" + f(Y(1.38e10)) + "' stroke='#7048e8' stroke-width='3' stroke-dasharray='10 7'/><text x='" + (X1 - 6) + "' y='" + f(Y(1.38e10) - 10) + "' font-size='18' font-weight='900' fill='#7048e8' text-anchor='end'>우주의 나이 약 138억 년</text>";
+    var d = "";
+    for (var lg = mx0; lg <= mx1 + 1e-9; lg += 0.02) { var Mv = Math.pow(10, lg); d += (lg === mx0 ? "M" : " L") + f(X(Mv)) + " " + f(Y(T(Mv))); }
+    l += "<g data-step='2'><path d='" + d + "' fill='none' stroke='#e8590c' stroke-width='6'/>" +
+      "<circle cx='" + f(X(4)) + "' cy='" + f(Y(T(4))) + "' r='9' fill='#e8590c'/><text x='" + f(X(4) + 14) + "' y='" + f(Y(T(4)) - 10) + "' font-size='19' font-weight='900' fill='#e8590c'>4배 · 약 3억 년</text>" +
+      "<circle cx='" + f(X(10)) + "' cy='" + f(Y(T(10))) + "' r='9' fill='#e8590c'/><text x='" + f(X(10) + 14) + "' y='" + f(Y(T(10)) - 10) + "' font-size='19' font-weight='900' fill='#e8590c'>10배 · 약 3,000만 년</text>" +
+      "<circle cx='" + f(X(0.5)) + "' cy='" + f(Y(T(0.5))) + "' r='9' fill='#e8590c'/><text x='" + f(X(0.5) + 14) + "' y='" + f(Y(T(0.5)) + 26) + "' font-size='19' font-weight='900' fill='#e8590c'>0.5배 · 우주 나이보다 길다</text></g>";
+    l += "<g data-step='1'><circle cx='" + f(X(1)) + "' cy='" + f(Y(1e10)) + "' r='11' fill='#ffd43b' stroke='#161b28' stroke-width='2'/><text x='" + f(X(1) + 16) + "' y='" + f(Y(1e10) + 30) + "' font-size='20' font-weight='900' fill='#161b28'>태양 · 약 100억 년</text></g>";
+    l += "<text x='850' y='22' font-size='16' fill='#5f6b80' text-anchor='end'>⚠ 교과서 어림식으로 그린 선</text>";
+    document.getElementById("lfSvg").innerHTML = l;
+
+    /* 장면 10: H-R도 위의 진화 경로 */
+    var HX0 = 110, HX1 = 840, HY0 = 20, HY1 = 410, lt0 = Math.log10(30000), lt1 = Math.log10(2500);
+    function HX(Tv) { return HX0 + (lt0 - Math.log10(Tv)) / (lt0 - lt1) * (HX1 - HX0); }
+    function HY(L) { return HY1 - (Math.log10(L) + 4) / 10 * (HY1 - HY0); }
+    function pth(arr) { return "M" + arr.map(function (q) { return f(HX(q[0])) + " " + f(HY(q[1])); }).join(" L"); }
+    var h = "<defs><marker id='pa-y' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.6' markerHeight='3.6' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#ffe066'/></marker>" +
+      "<marker id='pa-r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.6' markerHeight='3.6' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#ff8787'/></marker></defs>";
+    h += "<rect x='0' y='0' width='860' height='470' rx='20' fill='#0b1a3a'/>";
+    h += "<line x1='" + HX0 + "' y1='" + HY1 + "' x2='" + HX1 + "' y2='" + HY1 + "' stroke='#dee2e6' stroke-width='2.5'/><line x1='" + HX0 + "' y1='" + HY0 + "' x2='" + HX0 + "' y2='" + HY1 + "' stroke='#dee2e6' stroke-width='2.5'/>";
+    [30000, 10000, 6000, 3000].forEach(function (Tv) { h += "<text x='" + f(HX(Tv)) + "' y='" + (HY1 + 26) + "' font-size='18' font-weight='800' fill='#dee2e6' text-anchor='middle'>" + Tv.toLocaleString() + "</text>"; });
+    h += "<text x='" + HX1 + "' y='" + (HY1 + 52) + "' font-size='18' font-weight='800' fill='#ced4da' text-anchor='end'>표면 온도 (K)</text>";
+    [[1e-4, "10⁻⁴"], [1e-2, "10⁻²"], [1, "1"], [1e2, "10²"], [1e4, "10⁴"], [1e6, "10⁶"]].forEach(function (q) { h += "<text x='" + (HX0 - 10) + "' y='" + f(HY(q[0]) + 6) + "' font-size='18' font-weight='800' fill='#dee2e6' text-anchor='end'>" + q[1] + "</text>"; });
+    h += "<text x='14' y='" + (HY0 + 40) + "' font-size='17' font-weight='800' fill='#ced4da'>광도</text>";
+    var ms = [[30000, 4e4], [20000, 2e3], [10000, 60], [7500, 6], [5800, 1], [5000, 0.35], [4000, 0.08], [3000, 0.004]];
+    h += "<path d='" + pth(ms) + "' fill='none' stroke='#ffe066' stroke-width='30' stroke-linecap='round' stroke-linejoin='round' opacity='.25'/>";
+    h += "<text x='" + f(HX(9000)) + "' y='" + f(HY(8)) + "' font-size='19' font-weight='900' fill='#ffe066' opacity='.8'>주계열</text>";
+    h += "<g data-step='1'><path d='" + pth([[5800, 1], [5000, 3], [4500, 15], [4000, 150], [3700, 1500]]) + "' fill='none' stroke='#ffe066' stroke-width='5' marker-end='url(#pa-y)'/>" +
+      "<path d='" + pth([[3700, 1500], [8000, 3000], [25000, 1500]]) + "' fill='none' stroke='#ffe066' stroke-width='4' stroke-dasharray='9 7'/>" +
+      "<path d='" + pth([[25000, 1500], [26000, 30], [18000, 0.1], [11000, 0.002]]) + "' fill='none' stroke='#ffe066' stroke-width='5' marker-end='url(#pa-y)'/>" +
+      "<circle cx='" + f(HX(5800)) + "' cy='" + f(HY(1)) + "' r='10' fill='#ffd43b'/><text x='" + f(HX(5800) + 14) + "' y='" + f(HY(1) + 28) + "' font-size='19' font-weight='900' fill='#ffe066'>태양</text>" +
+      "<text x='" + f(HX(3700)) + "' y='" + f(HY(1500) - 16) + "' font-size='19' font-weight='900' fill='#ffc078' text-anchor='middle'>적색 거성</text>" +
+      "<text x='" + f(HX(9000)) + "' y='" + f(HY(3000) - 14) + "' font-size='18' font-weight='800' fill='#63e6be' text-anchor='middle'>행성상 성운</text>" +
+      "<text x='" + f(HX(11000) + 14) + "' y='" + f(HY(0.002) + 8) + "' font-size='19' font-weight='900' fill='#e7f5ff'>백색왜성</text></g>";
+    h += "<g data-step='2'><path d='" + pth([[28000, 3e4], [22000, 4e4], [9000, 6e4], [4000, 7e4]]) + "' fill='none' stroke='#ff8787' stroke-width='5' marker-end='url(#pa-r)'/>" +
+      "<circle cx='" + f(HX(28000)) + "' cy='" + f(HY(3e4)) + "' r='10' fill='#a5d8ff'/><text x='" + f(HX(28000) + 6) + "' y='" + f(HY(3e4) + 32) + "' font-size='18' font-weight='900' fill='#a5d8ff'>무거운 별</text>" +
+      "<text x='" + f(HX(3600)) + "' y='" + f(HY(7e4) - 18) + "' font-size='19' font-weight='900' fill='#ff8787' text-anchor='middle'>초거성 → 초신성 💥</text></g>";
+    h += "<text x='12' y='462' font-size='16' fill='#9aa4b5'>⚠ 경로는 단순화한 선</text>";
+    document.getElementById("paSvg").innerHTML = h;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 지구 온난화와 기후 변화 대응 (지구과학 Ⅰ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-0N.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구과학 · Ⅰ-2 대기와 해양의 상호작용과 기후 변화 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 지구 온난화와 기후 변화 대응</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~15)</p>
+  <h2>① 온실 효과</h2>
+  <ul>
+    <li>지구가 받은 태양 복사만큼 지구 복사를 내보내 균형을 이루는 상태: <b class="blank" data-n="1">복사 평형</b></li>
+    <li>태양 복사(짧은 파장)는 대기를 대부분 통과하고, 온실 기체는 지표가 내보내는 파장이 긴 <b class="blank" data-n="2">적외선</b>(지구 복사)을 흡수한다.</li>
+    <li>온실 기체가 흡수한 지구 복사를 다시 지표로 내보내 지표 온도를 높이는 현상: <b class="blank" data-n="3">온실 효과</b></li>
+    <li>한 겹 담요 모형: 대기가 없다면(흡수율 0) 지표 온도 약 <b class="blank" data-n="4">−18</b> ℃, 지금(흡수율 0.78·알베도 0.30) 약 15 ℃ → 온실 효과의 크기 약 +<b class="blank" data-n="5">33</b> ℃</li>
+    <li>알베도(반사율)가 높아지면 흡수하는 햇빛이 줄어 지표 온도가 내려간다.</li>
+    <li>온실 효과가 강해져 지구 평균 기온이 높아지는 현상: <b class="blank" data-n="6">지구 온난화</b> (산업화 이전보다 약 1.2 ℃ 상승)</li>
+  </ul>
+  <h2>② 1.5 ℃의 계산 (탄소 예산)</h2>
+  <ul>
+    <li>기온 상승은 해마다의 배출량보다 <b class="blank" data-n="7">누적 배출량</b>에 거의 비례한다. 누적 1조 t마다 약 <b class="blank" data-n="8">0.45</b> ℃ 상승</li>
+    <li>한 해 400억 t → 25년이면 1조 t → 25년마다 약 0.45 ℃ 상승</li>
+  </ul>
+  <table>
+    <tr><th>2025년부터 해마다 줄이는 비율</th><th>0 %</th><th>2 %</th><th><b class="blank" data-n="9">6</b> %</th></tr>
+    <tr><td>2100년 기온 상승(산업화 이전 대비, 어림)</td><td>약 2.6 ℃</td><td>약 1.9 ℃</td><td>약 1.5 ℃</td></tr>
+  </table>
+  <ul>
+    <li>배출을 최대한 줄이고 남은 배출은 흡수·제거해 실질 배출량을 0으로 만드는 것: <b class="blank" data-n="10">탄소 중립</b></li>
+  </ul>
+  <h2>③ 줄이고 대비하기</h2>
+  <ul>
+    <li>1992 유엔 기후 변화 협약 → 1997 <b class="blank" data-n="11">교토 의정서</b>(선진국 감축 의무) → 2015 <b class="blank" data-n="12">파리 협정</b>(모든 나라 참여, 1.5 ℃) → 2021 글래스고 기후 합의</li>
+    <li>해수면 상승의 원인: 바닷물이 데워져 부피가 늘어나는 <b class="blank" data-n="13">열팽창</b> + 육지 빙하가 녹은 물</li>
+    <li>온실 기체 배출 자체를 줄이는 <b class="blank" data-n="14">완화</b>(재생 에너지, 그린 수소, 탄소 포집·저장, 숲) / 이미 일어난 변화에 맞춰 피해를 줄이는 <b class="blank" data-n="15">적응</b>(방조제, 작물 바꾸기, 무더위 쉼터)</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 흡수율은 그대로 두고 알베도만 높이면 지표 온도는? &nbsp;㉠ 올라간다 &nbsp;㉡ 그대로다 &nbsp;㉢ 내려간다 <span class="ans">→ ㉢</span></p>
+    <p>2. 한 해 400억 t을 50년 동안 더 배출하면 기온은 약 얼마나 더 오를까? &nbsp;㉠ 0.45 ℃ &nbsp;㉡ 0.9 ℃ &nbsp;㉢ 1.8 ℃ <span class="ans">→ ㉡</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>협상 대표에게 '1.5 ℃는 구호가 아니라 예산'이라는 말의 뜻을 '누적 배출량'이라는 말을 넣어 한 문장으로 설명하세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「탄소를 줄이는 회의」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

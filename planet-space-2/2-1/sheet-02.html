@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 별까지의 거리 (행성우주과학 Ⅱ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-02.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">행성우주과학 · Ⅱ 태양과 별의 관측 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 별까지의 거리</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+  <h2>① 연주 시차</h2>
+  <ul>
+    <li>두 자리에서 본 방향 차이: <b class="blank" data-n="1">시차</b> — 가까운 물체일수록 크다. (두 눈 ↔ 1월·7월의 지구, 손가락 ↔ 가까운 별)</li>
+    <li>반년 사이 별의 방향 차이(최대 시차)의 <b class="blank" data-n="2">절반</b> = 연주 시차 p. 거리에 <b class="blank" data-n="3">반비례</b>한다.</li>
+    <li><span class="formula">거리(pc) = 1 ÷ 연주 시차(″)</span> &nbsp;시차가 1″인 거리 = 1 <b class="blank" data-n="4">파섹</b> ≈ <b class="blank" data-n="5">3.26</b> 광년</li>
+    <li>베셀(1838): 백조자리 61의 시차 0.314″ → 약 3.2 pc (오늘날 0.286″, 약 3.5 pc)</li>
+  </ul>
+  <h2>② 밝기로 재는 거리</h2>
+  <ul>
+    <li>등급이 5 작아지면 밝기 <b class="blank" data-n="6">100</b>배(1등급 ≈ 2.5배). 숫자가 작을수록 밝다.</li>
+    <li>절대 등급 M: 별을 <b class="blank" data-n="7">10</b> pc에 놓았을 때의 등급 / 겉보기 등급 m: 실제로 보이는 등급</li>
+    <li><span class="formula">m − M = 5 log d − 5</span> &nbsp;두 등급의 차이 m − M: <b class="blank" data-n="8">거리 지수</b></li>
+    <li>같은 별을 멀리 놓을수록 겉보기 등급의 숫자가 <b class="blank" data-n="9">커진다</b>. (m − M = 0이면 10 pc)</li>
+    <li>별 A: M = 4.8, m = 8.31 → m − M = 3.51 → 거리 약 <b class="blank" data-n="10">50</b> pc</li>
+  </ul>
+  <h2>③ 두 자 견주기</h2>
+  <table>
+    <tr><th></th><th>연주 시차</th><th>거리 지수</th></tr>
+    <tr><td>장점</td><td>기하학만으로 잰다, 가장 믿을 만하다</td><td>훨씬 먼 별·은하까지 잴 수 있다</td></tr>
+    <tr><td>한계</td><td>시차가 오차에 묻히면 못 잰다 (장비의 <b class="blank" data-n="11">정밀도</b>)</td><td>절대 등급을 알아야 한다</td></tr>
+  </table>
+  <ul>
+    <li>절대 등급은 시차로 거리를 아는 가까운 별에서 얻는다 → 두 자를 <b class="blank" data-n="12">이어 붙여</b> 쓰는 사다리</li>
+    <li>별빛을 가리는 <b class="blank" data-n="13">성간 티끌</b>을 보정하지 않으면 밝기로 잰 거리가 실제보다 멀게 나온다.</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 겉보기 등급 6, 절대 등급 1인 별까지의 거리는? &nbsp;㉠ 10 pc &nbsp;㉡ 50 pc &nbsp;㉢ 100 pc <span class="ans">→ ㉢</span></p>
+    <p>2. 연주 시차로 거리를 재기 어려운 별은? <span class="ans">→ ㉠</span><br>
+      ㉠ 시차가 측정 오차에 묻힐 만큼 먼 별 &nbsp; ㉡ 겉보기 등급이 아주 작은 밝은 별 &nbsp; ㉢ 태양에서 가장 가까운 별</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>‘연주 시차’와 ‘거리 지수’라는 말을 넣어, 두 자를 이어 붙여 먼 별의 거리를 재는 방법을 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「8년 동안 잰 각도」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

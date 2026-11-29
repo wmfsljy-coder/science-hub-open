@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 적색 편이 탐사와 우주의 구조 (행성우주과학 Ⅲ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 250px; }
+  .three .ic { font-size: 60px; }
+  .three b.nm { display: block; font-size: 36px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .stairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: end; }
+  .stairs .card { padding: 20px 22px; }
+  .stairs h3 { font-size: 32px; margin: 0 0 6px; }
+  .stairs p { font-size: 24px; margin: 0 0 4px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="지구에서 펼쳐진 부채꼴 은하 지도. 은하들이 실과 벽처럼 모여 있다">
+      <path d="M1120 500 L780 60 A440 440 0 0 1 1460 60 Z" fill="#111a33" stroke="#364fc7" stroke-width="2"/>
+      <g fill="#a5d8ff" id="cvDots"></g>
+      <circle cx="1120" cy="500" r="8" fill="#ffd43b"/>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 은하의 수와 무늬는 그림으로 꾸몄습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅲ 은하와 우주 · 04</p>
+    <h1>적색 편이 탐사와 우주의 구조</h1>
+    <p class="sub" data-step="1">깊이를 넣자 나타난 ‘막대 인간’</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 은하의 스펙트럼으로 거리를 재어 우주의 3차원 지도를 그리고, 그 지도에 드러난 우주의 거대한 구조를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">1986년, CfA 탐사팀이 얻은 뜻밖의 그림에서 시작합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="사진 속 은하의 깊이" data-part="도입">
+  <p class="kicker">도입 · CfA 적색 편이 탐사(1986)</p>
+  <h2>사진만으로 은하의 분포를 알 수 있을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>하늘 사진 속 은하들은 흩어진 점들입니다. 어떤 점이 가깝고 어떤 점이 먼지는 사진만으로 알 수 없습니다.</p>
+      <table class="ledger mt">
+        <tr><td>CfA 탐사팀이 고른 곳</td><td class="v">좁고 긴 하늘 띠 하나</td></tr>
+        <tr><td>한 일</td><td class="v">은하 1,100여 개의 스펙트럼</td></tr>
+        <tr><td>나타난 것</td><td class="v">사람 모양을 닮은 구조</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>은하의 3차원 분포를 알려면 꼭 필요한 것은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 더 선명한 하늘 사진</div>
+        <div class="opt">㉡ 은하마다 찍은 스펙트럼</div>
+        <div class="opt">㉢ 은하의 겉보기 크기</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>사진은 3차원 우주를 납작하게 눌러 놓은 그림자입니다. 무엇이 빠져 있을까요?</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>적색 편이</b><span>파장이 길게 밀린 정도</span></div>
+    <div class="card"><b>허블 법칙</b><span>후퇴 속도 ∝ 거리</span></div>
+    <div class="card"><b>은하단</b><span>은하 수백~수천 개의 집단</span></div>
+    <div class="card"><b>은하 장성</b><span>벽처럼 펼쳐진 은하들</span></div>
+    <div class="card"><b>보이드</b><span>은하가 거의 없는 빈 곳</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 적색 편이 -->
+<section class="slide" id="s-z" data-title="칼슘 선이 밀려난 만큼" data-part="① 적색 편이와 거리">
+  <p class="kicker">① 적색 편이와 거리 · 은하 스펙트럼 읽기</p>
+  <h2>먼 은하일수록 흡수선이 붉은 쪽으로 더 밀린다</h2>
+  <svg class="graph" id="zSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="실험실과 세 은하의 스펙트럼. 칼슘 흡수선이 393.4 nm에서 은하 가 396.0, 나 400.0, 다 405.0 nm로 밀려 있다"></svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">스펙트럼선이 파장이 <b class="blank" data-n="1" data-step="1">긴</b> 쪽으로 밀려 있다</p>
+    <p data-step="2">밀려난 정도 z = (관측 파장 − 실험실 파장) ÷ 실험실 파장 → <b class="blank" data-n="2" data-step="2">적색 편이</b><span class="small">(교과서: 적색 이동)</span></p>
+  </div>
+  <aside class="script">
+    <p>은하 스펙트럼에는 칼슘이 만든 어두운 선이 있습니다. 실험실에서 이 선의 파장은 393.4 nm예요.</p>
+    <p data-at="1">세 은하의 스펙트럼에서 같은 선을 찾으면 모두 빈칸 1번, 파장이 긴 붉은 쪽으로 밀려 있습니다. 가보다 나, 나보다 다가 더 많이 밀렸죠.</p>
+    <p data-at="2">밀려난 양을 실험실 파장으로 나눈 값 z가 빈칸 2번, 적색 편이입니다. 교과서에서는 적색 이동이라고도 해요. 은하 가는 2.6 ÷ 393.4로 약 0.0066입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 허블 법칙 -->
+<section class="slide soft" id="s-hubble" data-title="적색 편이로 거리 구하기" data-part="① 적색 편이와 거리">
+  <p class="kicker">① 적색 편이와 거리 · 속도에서 거리로</p>
+  <h2>후퇴 속도는 거리에 비례한다</h2>
+  <p class="formula" data-step="1">v = c z &nbsp;→&nbsp; d = v ÷ H₀</p>
+  <div class="cols mt">
+    <div class="card">
+      <p data-step="1">후퇴 속도가 거리에 비례한다 → <b class="blank" data-n="3" data-step="1">허블 법칙</b><span class="small">(허블-르메트르 법칙)</span></p>
+      <p data-step="2">허블 상수 H₀ = <b class="blank" data-n="4" data-step="2">70</b> km/s/Mpc</p>
+      <p class="small" data-step="2">c = 30만 km/s · v = cz는 z가 작을 때(0.1보다 작을 때)만 쓴다</p>
+    </div>
+    <div class="card" data-step="3">
+      <table class="ledger">
+        <tr><th>은하</th><th style="text-align:right">z</th><th style="text-align:right">v (km/s)</th><th style="text-align:right">거리</th></tr>
+        <tr><td>가</td><td class="v">0.0066</td><td class="v">약 1,980</td><td class="v">약 <b class="blank" data-n="5" data-step="3">28</b> Mpc</td></tr>
+        <tr><td>나</td><td class="v">0.0168</td><td class="v">약 5,030</td><td class="v">약 72 Mpc</td></tr>
+        <tr><td>다</td><td class="v">0.0295</td><td class="v">약 8,850</td><td class="v">약 126 Mpc</td></tr>
+      </table>
+    </div>
+  </div>
+  <aside class="script">
+    <p>적색 편이에 빛의 속도를 곱하면 은하가 멀어지는 속도, 후퇴 속도가 나옵니다.</p>
+    <p data-at="1">멀리 있는 은하일수록 빨리 멀어집니다. 빈칸 3번, 허블 법칙. 우주가 팽창하기 때문이에요. 요즘은 허블-르메트르 법칙이라고도 합니다.</p>
+    <p data-at="2">비례 상수 허블 상수는 단원 화면에서 빈칸 4번, 70 km/s/Mpc로 둡니다. z가 작을 때만 이렇게 간단히 씁니다.</p>
+    <p data-at="3">은하 가: 0.0066에 30만을 곱하면 약 1,980 km/s, 70으로 나누면 빈칸 5번, 약 28 Mpc. 나는 72, 다는 126 Mpc. 사진에서는 똑같은 점 셋이었는데 스펙트럼을 찍자 깊이가 생겼습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 쐐기 지도 -->
+<section class="slide" id="s-wedge" data-title="사진과 쐐기 지도" data-part="② 적색 편이 탐사">
+  <p class="kicker">② 적색 편이 탐사 · 깊이를 넣은 지도</p>
+  <h2>같은 하늘 띠, 사진과 쐐기 지도</h2>
+  <svg class="graph" id="wdSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="왼쪽은 은하가 고르게 흩어져 보이는 사진, 오른쪽은 적색 편이로 거리를 넣은 부채꼴 지도로 은하들이 실과 벽, 가운데의 길쭉한 덩어리를 이룬다"></svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="1">은하마다 스펙트럼을 찍는 <b class="blank" data-n="6" data-step="1">분광</b> 관측이 거리(깊이)를 준다</p>
+    <p data-step="2">‘막대 인간’의 몸통 = 길쭉하게 보인 <b class="blank" data-n="7" data-step="2">은하단</b></p>
+  </div>
+  <aside class="script">
+    <p>같은 하늘 띠를 두 가지로 봅니다. 왼쪽은 사진, 은하가 고르게 흩어져 보입니다.</p>
+    <p data-at="1">오른쪽은 은하마다 적색 편이를 재어 거리를 넣은 부채꼴 지도입니다. 반지름 방향이 거리예요. 이 깊이는 빈칸 6번, 분광 관측에서만 나옵니다.</p>
+    <p data-at="2">가운데 길쭉한 덩어리가 막대 인간의 몸통으로 보였던 곳, 빈칸 7번 은하단입니다. 은하단 속 은하들의 운동 때문에 시선 방향으로 늘어나 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 자료의 양 -->
+<section class="slide soft" id="s-limit" data-title="자료가 많아야 보인다" data-part="② 적색 편이 탐사">
+  <p class="kicker">② 적색 편이 탐사 · 얼마나 어두운 은하까지 찍을까</p>
+  <h2>분광 자료가 쌓이자 벽과 빈 곳이 드러났다</h2>
+  <svg class="graph" id="lmSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="한계 등급 13까지만 찍은 쐐기 지도는 은하가 적어 무늬가 보이지 않고, 15.5까지 찍은 지도는 벽과 빈 곳이 뚜렷하다"></svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="1">벽처럼 길게 펼쳐진 은하들 → <b class="blank" data-n="8" data-step="1">은하 장성</b> (1989년, 길이 수억 광년)</p>
+    <p data-step="2">은하가 거의 없는 거대한 빈 곳 → <b class="blank" data-n="9" data-step="2">보이드</b> (거대 공동)</p>
+  </div>
+  <aside class="script">
+    <p>얼마나 어두운 은하까지 스펙트럼을 찍느냐가 중요합니다. 왼쪽은 13등급까지, 오른쪽은 15.5등급까지 찍은 지도예요.</p>
+    <p data-at="1">자료가 적으면 아무 무늬도 보이지 않지만, 수백 개를 넘기면 벽처럼 펼쳐진 구조가 보입니다. 빈칸 8번, 은하 장성. 1989년에 확인된 길이 수억 광년의 벽입니다.</p>
+    <p data-at="2">그 사이에는 은하가 거의 없는 거대한 빈 곳이 있습니다. 빈칸 9번, 보이드. 교과서에서는 거대 공동이라고 해요.</p>
+  </aside>
+</section>
+
+<!-- 8 은하의 집단 -->
+<section class="slide" id="s-scale" data-title="은하의 집단 계단" data-part="③ 우주의 거대 구조">
+  <p class="kicker">③ 우주의 거대 구조 · 상자를 키우며 올라가기</p>
+  <h2>은하는 무리를 짓고, 무리는 더 큰 무리를 짓는다</h2>
+  <div class="stairs">
+    <div class="card green" style="min-height:250px"><h3><b class="blank" data-n="10" data-step="1">은하군</b></h3><p>은하 수 개~수십 개</p><p class="small">국부 은하군: 우리은하·안드로메다은하, 지름 약 3 Mpc</p></div>
+    <div class="card blue" style="min-height:300px" data-step="2"><h3>은하단</h3><p>은하 수백~수천 개, 중력으로 강하게</p><p class="small">뜨거운 기체가 X선을 낸다 · 처녀자리 은하단(약 16.5 Mpc 거리)</p></div>
+    <div class="card violet" style="min-height:350px" data-step="3"><h3><b class="blank" data-n="11" data-step="3">초은하단</b></h3><p>은하군·은하단 수십~수백 개</p><p class="small">라니아케아 초은하단 지름 약 <b class="blank" data-n="12" data-step="4">160</b> Mpc, 단단히 묶이지 않음</p></div>
+    <div class="card yel" style="min-height:400px" data-step="5"><h3>거대 구조</h3><p>필라멘트·은하 장성·보이드가 그물처럼</p><p class="small">수억 광년 규모</p></div>
+  </div>
+  <p class="small mt" data-step="2">은하군·은하단 속 은하들은 중력으로 묶여 있어 우주가 팽창해도 서로 멀어지지 않는다.</p>
+  <aside class="script">
+    <p>들여다보는 상자를 키우면 집단의 계단이 차례로 보입니다.</p>
+    <p data-at="1">은하 수 개에서 수십 개가 중력으로 묶인 빈칸 10번, 은하군. 우리은하는 안드로메다은하와 함께 국부 은하군에 있습니다.</p>
+    <p data-at="2">은하 수백에서 수천 개가 강하게 뭉친 것이 은하단. 은하단 속은 중력으로 묶여 있어서 우주가 팽창해도 서로 멀어지지 않아요.</p>
+    <p data-at="3">은하군과 은하단이 모인 더 큰 무리가 빈칸 11번, 초은하단입니다.</p>
+    <p data-at="4">우리가 속한 라니아케아 초은하단은 지름이 빈칸 12번, 약 160 Mpc. 하지만 단단히 묶여 있지는 않습니다.</p>
+    <p data-at="5">더 크게 보면 실과 벽과 빈 곳이 그물처럼 얽힌 거대 구조가 나타납니다.</p>
+  </aside>
+</section>
+
+<!-- 9 우주 거미줄 -->
+<section class="slide soft" id="s-web" data-title="우주 거미줄의 기원" data-part="③ 우주의 거대 구조">
+  <p class="kicker">③ 우주의 거대 구조 · 그물은 어떻게 생겼을까</p>
+  <h2>작은 밀도 차이가 중력으로 자라 그물이 되었다</h2>
+  <svg class="graph" id="webSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="초기 우주의 거의 고른 물질 분포가 시간이 지나며 밀도가 높은 곳으로 모여 실과 덩어리, 빈 곳을 이룬다"></svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">은하가 실처럼 길게 이어진 구조 → <b class="blank" data-n="13" data-step="1">필라멘트</b> · 벽은 은하 장성, 빈 곳은 보이드</p>
+    <p data-step="2">초기 우주의 아주 작은 <b class="blank" data-n="14" data-step="2">밀도</b> 차이(우주 배경 복사의 10만분의 1 요동)가 중력으로 자랐다</p>
+    <p data-step="3" class="small">은하는 암흑 물질의 분포를 따른다. 수억 광년보다 큰 눈으로 보면 우주는 다시 어디나 비슷하다.</p>
+  </div>
+  <aside class="script">
+    <p>이 그물은 어떻게 생겼을까요? 왼쪽에서 오른쪽으로 시간이 흐릅니다.</p>
+    <p data-at="1">은하들이 실처럼 이어진 것이 빈칸 13번, 필라멘트입니다. 벽은 은하 장성, 빈 곳은 보이드. 전체가 거미줄 같아 우주 거미줄이라고도 해요.</p>
+    <p data-at="2">초기 우주는 거의 고르게 퍼져 있었지만, 우주 배경 복사에 10만분의 1 정도의 온도 요동이 남아 있습니다. 빈칸 14번, 밀도가 조금 높은 곳이 중력으로 물질을 끌어모아 점점 커졌어요.</p>
+    <p data-at="3">은하는 암흑 물질이 모인 곳을 따라 생깁니다. 그리고 수억 광년보다 큰 규모로 보면 우주는 다시 어디나 비슷해집니다.</p>
+  </aside>
+</section>
+
+<!-- 10 사건 해결 -->
+<section class="slide" id="s-solve" data-title="분광 자료가 만든 지도" data-part="③ 우주의 거대 구조">
+  <p class="kicker">사건 해결 · 은하는 벽과 실을 이루고, 그 사이는 비어 있다</p>
+  <h2>분광 관측 자료가 우주의 지도를 만들었다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">📷</div><b class="nm">사진</b><p>방향만 알려 준다<br>깊이가 지워진다</p></div>
+    <div class="card" data-step="2"><div class="ic">🌈</div><b class="nm">스펙트럼</b><p>적색 편이 → 허블 법칙<br>→ 거리</p></div>
+    <div class="card" data-step="3"><div class="ic">🕸️</div><b class="nm">3차원 지도</b><p>은하군 → 은하단 → 초은하단<br>→ 장성·필라멘트·보이드</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">첫 추리의 답은 <span class="c-blue">㉡ 은하마다 찍은 스펙트럼</span>이었다</p>
+  <aside class="script">
+    <p>처음 질문으로 돌아갑니다.</p>
+    <p data-at="1">사진은 방향만 알려 주고 깊이를 지웁니다.</p>
+    <p data-at="2">스펙트럼으로 적색 편이를 재고 허블 법칙으로 거리를 붙여야 깊이가 생깁니다.</p>
+    <p data-at="3">그렇게 그린 지도에서 우주는 고르지 않았습니다. 은하는 무리를 짓고, 더 크게는 벽과 실과 빈 곳의 그물을 이룹니다.</p>
+    <p data-at="4">첫 추리는 ㉡이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide soft" id="s-check1" data-title="확인 · 보이드" data-part="③ 우주의 거대 구조">
+  <p class="kicker">확인</p>
+  <h2>보이드에 대한 설명으로 옳은 것은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt right" data-step="1">① 지름 수억 광년에 이르도록 은하가 거의 없는 곳</div>
+    <div class="opt wrong" data-step="1">② 은하 수천 개가 중력으로 강하게 뭉친 곳</div>
+    <div class="opt wrong" data-step="1">③ 은하 중심의 무거운 블랙홀</div>
+    <div class="opt wrong" data-step="1">④ 티끌에 가려 은하가 보이지 않을 뿐인 곳</div>
+  </div>
+  <p class="why mt" data-step="2">보이드(거대 공동)는 실제로 은하가 거의 없는 빈 곳입니다. 초기 우주에서 밀도가 조금 낮았던 곳이 팽창하며 더 비어 갔습니다. ②는 은하단입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ①. ④를 고른 학생에게는 적색 편이 탐사는 은하가 없는 것을 직접 확인한 것이라고 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>은하는 벽과 실을 이루고, 그 사이는 비어 있다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>적색 편이</b> z = (관측 − 실험실) ÷ 실험실, v = cz, d = v ÷ H₀ (H₀ = 70 km/s/Mpc)</li>
+    <li data-k="2" data-step="2">사진은 방향만, <b>분광 관측</b>이 깊이를 준다 → 쐐기 지도</li>
+    <li data-k="3" data-step="3">은하군 → 은하단 → 초은하단(라니아케아 약 160 Mpc) → 필라멘트·<b>은하 장성</b>·<b>보이드</b></li>
+    <li data-k="4" data-step="4">초기 우주의 작은 밀도 차이가 중력으로 자라 우주 거미줄이 되었다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 적색 편이가 0.01인 은하까지의 거리는? (H₀ = 70 km/s/Mpc)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 약 4 Mpc</div>
+        <div class="opt right" data-step="1">㉡ 약 43 Mpc</div>
+        <div class="opt wrong" data-step="1">㉢ 약 430 Mpc</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 은하단 속 은하들이 우주가 팽창해도 서로 멀어지지 않는 까닭은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 중력으로 묶여 있기 때문</div>
+        <div class="opt wrong" data-step="2">㉡ 은하단에는 빛이 없기 때문</div>
+        <div class="opt wrong" data-step="2">㉢ 은하들이 너무 어둡기 때문</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 0.01 × 30만 = 3,000 km/s, 3,000 ÷ 70 ≈ 43 Mpc입니다.</p>
+    <p data-at="2">2번은 ㉠.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「막대 인간이 나타났다」</h2>
+  <div class="cols">
+    <div class="card"><h3>우주의 지도를 직접 그려 보세요</h3><p>세 은하의 칼슘 선 맞추기, 한계 등급을 바꿔 장성과 빈 곳 드러내기, 상자를 키우며 은하군에서 거대 구조까지 올라가기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 수준별 문제와 응용 실험실</h3><p>네 이야기(성단과 우리은하·성간 티끌·암흑 물질·우주의 구조)를 문제와 처음 보는 상황에 적용해 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  /* 부채꼴 은하 지도용 점: 꼭짓점 (ox, oy), 반지름 R, 각 a0~a1(라디안, 위쪽 기준). 구조(벽·실·덩어리)에 모인 점 + 고른 점 */
+  function wedgeDots(ox, oy, R, a0, a1, n, seed, col, rr) {
+    var r = rng(seed), s = "", k, t, d, a, walls = [[0.45, 0.2, 0.8], [0.7, 0.05, 0.6], [0.3, 0.55, 0.95]];
+    function P(dd, aa) { return [ox + dd * R * Math.sin(aa), oy - dd * R * Math.cos(aa)]; }
+    for (k = 0; k < n; k++) {
+      t = r();
+      if (t < 0.45) { var w = walls[k % 3]; d = w[0] + (r() - 0.5) * 0.05; a = a0 + (w[1] + r() * (w[2] - w[1])) * (a1 - a0); }
+      else if (t < 0.65) { d = 0.55 + (r() - 0.5) * 0.25; a = a0 + (0.5 + (r() - 0.5) * 0.06) * (a1 - a0); }
+      else if (t < 0.8) { var f = r(); d = 0.2 + f * 0.6; a = a0 + (0.15 + f * 0.6 + (r() - 0.5) * 0.04) * (a1 - a0); }
+      else { d = 0.1 + r() * 0.88; a = a0 + r() * (a1 - a0); if (d > 0.5 && d < 0.68 && a > a0 + 0.62 * (a1 - a0) && a < a0 + 0.9 * (a1 - a0)) continue; }
+      if (d > 0.98 || d < 0.06) continue;
+      var p = P(d, a); s += "<circle cx='" + p[0].toFixed(1) + "' cy='" + p[1].toFixed(1) + "' r='" + (rr || 3) + "' fill='" + col + "'/>";
+    }
+    return s;
+  }
+  function fan(ox, oy, R, a0, a1, fill) {
+    var p0 = [ox + R * Math.sin(a0), oy - R * Math.cos(a0)], p1 = [ox + R * Math.sin(a1), oy - R * Math.cos(a1)];
+    return "<path d='M" + ox + " " + oy + " L" + p0[0].toFixed(1) + " " + p0[1].toFixed(1) + " A" + R + " " + R + " 0 0 1 " + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " Z' fill='" + fill + "' stroke='#364fc7' stroke-width='2'/>";
+  }
+  (function () { document.getElementById("cvDots").innerHTML = wedgeDots(1120, 500, 440, -0.66, 0.66, 420, 7, "#a5d8ff", 2.6); })();
+  (function () {   /* 스펙트럼: 가로 385~410 nm → 200~1340 */
+    function X(l) { return 200 + (l - 385) / 25 * 1140; }
+    var rows = [["실험실", 393.4], ["은하 가", 396.0], ["은하 나", 400.0], ["은하 다", 405.0]], s = "<defs><linearGradient id='zz-sp' x1='0' x2='1'><stop offset='0' stop-color='#7048e8'/><stop offset='.35' stop-color='#1c7ed6'/><stop offset='.7' stop-color='#20c997'/><stop offset='1' stop-color='#82c91e'/></linearGradient></defs>";
+    rows.forEach(function (q, i) {
+      var y = 20 + i * 66, g = i === 0 ? "" : " data-step='1'";
+      s += "<g" + g + "><text x='186' y='" + (y + 34) + "' font-size='23' font-weight='900' fill='#161b28' text-anchor='end'>" + q[0] + "</text>";
+      s += "<rect x='200' y='" + y + "' width='1140' height='48' rx='6' fill='url(#zz-sp)'/>";
+      s += "<rect x='" + (X(q[1]) - 4) + "' y='" + y + "' width='8' height='48' fill='#111'/>";
+      s += "<text x='" + (X(q[1]) + 12) + "' y='" + (y + 32) + "' font-size='21' font-weight='900' fill='#fff'>" + q[1].toFixed(1) + "</text></g>";
+    });
+    s += "<line x1='" + X(393.4) + "' y1='14' x2='" + X(393.4) + "' y2='290' stroke='#d9302c' stroke-width='3' stroke-dasharray='8 6' data-step='1'/>";
+    [390, 395, 400, 405, 410].forEach(function (l) { s += "<text x='" + X(l) + "' y='312' font-size='20' font-weight='800' fill='#161b28' text-anchor='middle'>" + l + "</text>"; });
+    s += "<text x='190' y='312' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>파장 (nm)</text>";
+    document.getElementById("zSvg").innerHTML = s;
+  })();
+  (function () {   /* 사진 vs 쐐기 */
+    var r = rng(3), s = "<rect x='20' y='20' width='420' height='340' rx='14' fill='#0f1424'/>", k;
+    for (k = 0; k < 160; k++) s += "<circle cx='" + (40 + r() * 380).toFixed(1) + "' cy='" + (40 + r() * 300).toFixed(1) + "' r='3' fill='#a5d8ff'/>";
+    s += "<text x='40' y='54' font-size='22' font-weight='900' fill='#ffe066'>사진: 방향만</text>";
+    s += "<g data-step='1'>" + fan(940, 370, 350, -0.95, 0.95, "#0f1424") + wedgeDots(940, 370, 350, -0.95, 0.95, 520, 13, "#a5d8ff", 3);
+    s += "<circle cx='940' cy='370' r='8' fill='#ffd43b'/><text x='960' y='366' font-size='20' font-weight='900' fill='#ffd43b'>우리</text>";
+    s += "<text x='1300' y='80' font-size='21' font-weight='900' fill='#161b28'>멀다 ↑</text></g>";
+    s += "<g data-step='2'><ellipse cx='" + (940 + 0.55 * 350 * Math.sin(0)) + "' cy='" + (370 - 0.55 * 350) + "' rx='22' ry='54' fill='none' stroke='#ff8787' stroke-width='4'/><text x='" + (970) + "' y='" + (370 - 0.55 * 350 - 40) + "' font-size='21' font-weight='900' fill='#ff8787'>은하단</text></g>";
+    s += "<text x='1395' y='376' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 은하의 수와 무늬는 그림</text>";
+    document.getElementById("wdSvg").innerHTML = s;
+  })();
+  (function () {   /* 한계 등급 13 vs 15.5 */
+    var s = fan(350, 340, 300, -0.95, 0.95, "#0f1424") + wedgeDots(350, 340, 300, -0.95, 0.95, 40, 17, "#a5d8ff", 3.5);
+    s += fan(1050, 340, 300, -0.95, 0.95, "#0f1424") + wedgeDots(1050, 340, 300, -0.95, 0.95, 560, 17, "#a5d8ff", 3);
+    s += "<text x='350' y='30' font-size='23' font-weight='900' fill='#161b28' text-anchor='middle'>13등급까지 (자료가 적다)</text>";
+    s += "<text x='1050' y='30' font-size='23' font-weight='900' fill='#161b28' text-anchor='middle'>15.5등급까지 (수백 개)</text>";
+    var R = 300, w = function (d, f) { var a = -0.95 + f * 1.9; return [1050 + d * R * Math.sin(a), 340 - d * R * Math.cos(a)]; };
+    var p1 = w(0.45, 0.2), p2 = w(0.45, 0.8);
+    s += "<g data-step='1'><path d='M" + p1[0].toFixed(0) + " " + p1[1].toFixed(0) + " A" + (0.45 * R) + " " + (0.45 * R) + " 0 0 1 " + p2[0].toFixed(0) + " " + p2[1].toFixed(0) + "' fill='none' stroke='#ffd43b' stroke-width='5' stroke-dasharray='10 6'/><text x='" + (p2[0] + 14).toFixed(0) + "' y='" + p2[1].toFixed(0) + "' font-size='21' font-weight='900' fill='#e8590c'>장성</text></g>";
+    var v = w(0.59, 0.76);
+    s += "<g data-step='2'><circle cx='" + v[0].toFixed(0) + "' cy='" + v[1].toFixed(0) + "' r='34' fill='none' stroke='#ff8787' stroke-width='4'/><text x='" + (v[0] + 44).toFixed(0) + "' y='" + (v[1] + 8).toFixed(0) + "' font-size='21' font-weight='900' fill='#c92a2a'>보이드</text></g>";
+    s += "<text x='1395' y='356' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 그림으로 꾸민 지도</text>";
+    document.getElementById("lmSvg").innerHTML = s;
+  })();
+  (function () {   /* 구조 형성: 세 칸 */
+    var s = "", labels = ["초기 우주: 거의 고르다", "밀도 높은 곳으로 모인다", "오늘: 실·덩어리·빈 곳"];
+    [0, 1, 2].forEach(function (i) {
+      var x0 = 20 + i * 460, r = rng(51), k, n = 260;
+      s += "<g" + (i ? " data-step='" + (i + 1) + "'" : "") + "><rect x='" + x0 + "' y='10' width='440' height='260' rx='14' fill='#0f1424'/>";
+      var nodes = [[0.25, 0.3], [0.7, 0.25], [0.5, 0.7], [0.15, 0.8], [0.85, 0.75]];
+      for (k = 0; k < n; k++) {
+        var px = r(), py = r(), q = i / 2;
+        var nd = nodes[k % 5], nd2 = nodes[(k + 1) % 5], f = r();
+        var tx = k % 3 === 0 ? nd[0] + (nd2[0] - nd[0]) * f : nd[0], ty = k % 3 === 0 ? nd[1] + (nd2[1] - nd[1]) * f : nd[1];
+        var x = px + (tx - px) * q * 0.88 + (r() - 0.5) * 0.06 * q, y = py + (ty - py) * q * 0.88 + (r() - 0.5) * 0.06 * q;
+        s += "<circle cx='" + (x0 + 10 + x * 420).toFixed(1) + "' cy='" + (20 + y * 240).toFixed(1) + "' r='2.6' fill='#b197fc'/>";
+      }
+      s += "<text x='" + (x0 + 220) + "' y='300' font-size='22' font-weight='900' fill='#161b28' text-anchor='middle'>" + labels[i] + "</text></g>";
+    });
+    document.getElementById("webSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

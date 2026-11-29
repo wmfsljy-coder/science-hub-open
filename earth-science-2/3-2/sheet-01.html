@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 별의 분광형과 물리량 (지구과학 Ⅲ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구과학 · Ⅲ-2 별과 우주의 진화 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 별의 분광형과 물리량</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~15)</p>
+<h2>① 별빛의 줄</h2>
+  <ul>
+    <li>별의 대기가 특정 파장을 흡수한 검은 선: <b class="blank" data-n="1">흡수선</b> → 별빛은 <b class="blank" data-n="2">흡수 스펙트럼</b>이다. (검은 선 자리에도 빛은 조금 남는다.)</li>
+    <li>흡수선의 모습으로 별을 나눈 것: <b class="blank" data-n="3">분광형</b> (O·B·A·F·G·K·M, 다시 0~9로 나눈다) → 이 순서는 별의 <b class="blank" data-n="4">표면 온도</b> 순서다.</li>
+  </ul>
+  <table>
+    <tr><th>분광형 (색)</th><th>O (파랑)</th><th>B</th><th>A (흰색)</th><th>F</th><th>G (노랑)</th><th>K</th><th>M (빨강)</th></tr>
+    <tr><td>표면 온도(K)</td><td>30,000 이상</td><td>10,000~30,000</td><td>7,500~10,000</td><td>6,000~7,500</td><td>5,000~6,000</td><td>3,500~5,000</td><td>3,500 미만</td></tr>
+  </table>
+  <ul>
+    <li>약 5,800 K인 태양의 분광형: <b class="blank" data-n="5">G2</b> · 흡수선의 세기는 원소의 양보다 온도가 정한다: 수소 선은 <b class="blank" data-n="6">A</b>형(약 9,500 K)에서 가장 세고, M형에서는 <b class="blank" data-n="7">산화 타이타늄</b>(TiO) 분자의 흡수띠가 두드러진다.</li>
+  </ul>
+  <h2>② 흑체 복사로 재는 별</h2>
+  <ul>
+    <li>최대 에너지 파장은 표면 온도에 반비례: <b class="blank" data-n="8">빈의 변위 법칙</b> &nbsp;<span class="formula">λ<sub>max</sub> = a ÷ T</span> (a ≈ 2,898 μm·K)</li>
+    <li>1 m²가 1초에 내는 에너지 <span class="formula">E = σT⁴</span>: <b class="blank" data-n="9">슈테판·볼츠만 법칙</b> → 온도 2배이면 <b class="blank" data-n="10">16</b>배</li>
+    <li>별 전체가 1초에 내놓는 에너지: <b class="blank" data-n="11">광도</b> &nbsp;<span class="formula">L = 4πR² · σT⁴</span> → 온도와 광도를 알면 반지름을 구할 수 있다.</li>
+  </ul>
+  <h2>③ H-R도 (가로축 표면 온도, 왼쪽이 뜨겁다 · 세로축 광도)</h2>
+  <table>
+    <tr><th>자리</th><th>무리</th><th>특징</th></tr>
+    <tr><td>왼쪽 위 → 오른쪽 아래의 띠</td><td><b class="blank" data-n="12">주계열성</b></td><td>별의 80~90 %, 태양도 여기</td></tr>
+    <tr><td>오른쪽 위</td><td><b class="blank" data-n="13">거성</b></td><td>온도는 낮은데 밝다 → 반지름이 크다</td></tr>
+    <tr><td>맨 위</td><td><b class="blank" data-n="14">초거성</b></td><td>가장 밝고 크다</td></tr>
+    <tr><td>왼쪽 아래</td><td><b class="blank" data-n="15">백색왜성</b></td><td>뜨거운데 어둡다 → 아주 작다</td></tr>
+  </table>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 최대 에너지 파장이 별 A는 1,000 nm, 별 B는 500 nm이다. 표면 온도가 높은 별은? &nbsp;㉠ A &nbsp;㉡ B &nbsp;㉢ 같다 <span class="ans">→ ㉡</span></p>
+    <p>2. 표면 온도는 3,500 K로 낮은데 광도가 태양의 수천 배인 별은? &nbsp;㉠ 백색왜성 &nbsp;㉡ 주계열성 &nbsp;㉢ 적색 거성·초거성 <span class="ans">→ ㉢</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>A형 별의 수소 흡수선이 가장 진한 까닭을 ‘표면 온도’라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「여자들의 별 목록」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

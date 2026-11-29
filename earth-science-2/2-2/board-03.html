@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 우리나라의 지질공원 (지구과학 Ⅱ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  table.gp { border-collapse: collapse; width: 100%; font-size: 27px; }
+  table.gp th, table.gp td { border-bottom: 2px solid var(--line); padding: 9px 12px; text-align: left; }
+  table.gp th { font-size: 22px; color: var(--mute); }
+  .crack { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.8s ease; }
+  .crack.on { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { .crack { transition: none; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="coverCols" viewBox="0 0 1600 520" aria-label="바닷가 절벽을 이룬 검은 육각 돌기둥들과 그 앞의 파도"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅱ-2 한반도의 암석 · 03</p>
+    <h1>우리나라의 지질공원</h1>
+    <p class="sub" data-step="1">돌이 어떻게 만들어졌는지 해설사처럼 말할 수 있을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 지금까지 배운 눈으로 우리나라 지질공원의 돌을 읽고, 지질공원이 지역에 어떤 의미인지 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">마지막에 해설사 실기 시험의 1번 시료를 판정합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="해설사 실기 시험" data-part="도입">
+  <p class="kicker">도입 · 국가지질공원 해설사 실기 시험장</p>
+  <h2>결정이 안 보이면 반드시 화산암일까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>1번 시료는 알갱이 하나 보이지 않는 새까맣고 매끈한 돌입니다.</p>
+      <table class="ledger mt">
+        <tr><td>지원자의 첫 답</td><td class="v">세립질이니 화산암, 현무암</td></tr>
+        <tr><td>심사 위원의 사진</td><td class="v">이 돌이 퇴적층을 비스듬히 자른다</td></tr>
+        <tr><td>돌의 양옆</td><td class="v">붉게 구워져 있다</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>이 돌은 반드시 지표로 분출한 화산암일까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 그렇다. 세립질이면 언제나 화산암이다</div>
+        <div class="opt">㉡ 아니다. 얕고 얇게 관입한 암맥도 빨리 식어 세립질이 된다</div>
+        <div class="opt">㉢ 아니다. 세립질은 오히려 깊은 곳에서 굳었다는 뜻이다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지원자는 조직만 보고 현무암이라고 단정했습니다. 심사 위원은 노두 사진을 한 장 더 보여 주었지요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다. 다음 장면들에서 확인합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>관입암</b><span>암맥 · 암상 · 큰 관입암체</span></div>
+    <div class="card"><b>주상 절리</b><span>식으며 갈라진 돌기둥</span></div>
+    <div class="card"><b>용암대지</b><span>묽은 용암이 덮은 넓은 땅</span></div>
+    <div class="card"><b>국가지질공원</b><span>지질 유산을 보전하고 활용하는 곳</span></div>
+    <div class="card"><b>지오투어리즘</b><span>지질 명소를 배우며 하는 여행</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 결정 크기 → 절리 → 한반도의 돌 → 지질공원, 이 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 식는 속도와 결정 크기 -->
+<section class="slide" id="s-cool" data-title="결정 크기를 정하는 것" data-part="① 관입암">
+  <p class="kicker">① 관입암 · 지표냐 지하냐가 아니다</p>
+  <h2>두께가 얇을수록 빨리 식어 결정이 작다</h2>
+  <svg class="graph" viewBox="0 0 1400 340" width="1400" height="340" aria-label="같은 깊이에 관입한 두꺼운 마그마 덩어리는 천천히 식어 결정이 크고, 얇은 판 모양 마그마는 빨리 식어 결정이 작다">
+    <rect x="20" y="10" width="1360" height="300" rx="20" fill="#efe3d0"/>
+    <rect x="20" y="10" width="1360" height="40" rx="20" fill="#cfe8fb"/>
+    <text x="40" y="38" font-size="20" font-weight="800" fill="#1864ab">지표</text>
+    <g data-step="1">
+      <ellipse cx="380" cy="190" rx="250" ry="100" fill="#f1d7d7" stroke="#8b3a3a" stroke-width="3"/>
+      <g id="cl-coarse"></g>
+      <text x="380" y="80" font-size="22" font-weight="900" fill="#8b3a3a" text-anchor="middle">두꺼운 덩어리 · 천천히 식음</text>
+    </g>
+    <g data-step="2">
+      <rect x="820" y="180" width="480" height="22" fill="#343a40" transform="rotate(-8 1060 191)"/>
+      <text x="1060" y="130" font-size="22" font-weight="900" fill="#343a40" text-anchor="middle">얇은 판 · 빨리 식음</text>
+      <text x="1060" y="260" font-size="21" font-weight="800" fill="#5f6b80" text-anchor="middle">둘레의 차가운 암석이 열을 금방 빼앗음</text>
+    </g>
+    <text x="1395" y="334" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 크기와 결정은 과장해 그림</text>
+  </svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">결정 크기를 정하는 단 하나 → 마그마의 <b class="blank" data-n="1" data-step="1">냉각 속도</b></p>
+    <p data-step="3">식는 시간은 두께의 제곱에 비례: 두께가 절반이면 식는 시간은 <b class="blank" data-n="2" data-step="3">4</b>분의 1</p>
+  </div>
+  <aside class="script">
+    <p>심사 위원의 말입니다. 결정 크기를 정하는 건 지표냐 지하냐가 아니라 얼마나 빨리 식었느냐 하나뿐이라고요.</p>
+    <p data-at="1">결정은 천천히 식을수록 크게 자랍니다. 빈칸 1번, 냉각 속도가 결정 크기를 정해요. 두꺼운 마그마 덩어리는 속까지 식는 데 오래 걸려 결정이 큽니다.</p>
+    <p data-at="2">같은 깊이라도 얇은 판 모양으로 들어간 마그마는 둘레의 차가운 암석에 열을 금방 빼앗겨 빨리 식습니다.</p>
+    <p data-at="3">단원 화면은 식는 시간을 두께의 제곱에 비례하게 계산했습니다. 두께가 절반이면 식는 시간은 빈칸 2번, 4분의 1이에요. 그래서 얇은 관입암은 땅속에서 굳었는데도 세립질이 될 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 암맥과 암상 -->
+<section class="slide soft" id="s-dike" data-title="자르면 암맥, 나란하면 암상" data-part="① 관입암">
+  <p class="kicker">① 관입암 · 주변 암석과의 관계를 보라</p>
+  <h2>층을 가로지르면 암맥, 층과 나란하면 암상</h2>
+  <svg class="graph" viewBox="0 0 1400 340" width="1400" height="340" aria-label="수평 지층을 비스듬히 가로지르는 검은 암맥과, 지층 사이에 나란히 끼어든 검은 암상. 둘레가 붉게 구워져 있다">
+    <rect x="20" y="20" width="1360" height="70" fill="#e2c48c"/><rect x="20" y="90" width="1360" height="70" fill="#6c6f7a"/><rect x="20" y="160" width="1360" height="70" fill="#e2dccb"/><rect x="20" y="230" width="1360" height="80" fill="#c9a46c"/>
+    <g data-step="1">
+      <path d="M300 310 L470 20 L520 20 L350 310 Z" fill="#c92a2a" opacity=".3"/>
+      <path d="M312 310 L482 20 L508 20 L338 310 Z" fill="#212529"/>
+      <text x="560" y="60" font-size="24" font-weight="900" fill="#161b28">암맥</text>
+    </g>
+    <g data-step="2">
+      <rect x="760" y="150" width="600" height="30" fill="#c92a2a" opacity=".3"/>
+      <rect x="760" y="156" width="600" height="18" fill="#212529"/>
+      <text x="1060" y="140" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">암상</text>
+    </g>
+    <g data-step="3"><text x="700" y="334" font-size="21" font-weight="900" fill="#c92a2a" text-anchor="middle">붉은 둘레 = 마그마의 열에 구워진 흔적 → 관입했다는 증거</text></g>
+  </svg>
+  <div class="cols" style="margin-top:8px">
+    <p data-step="1">지층을 가로질러 관입 → <b class="blank" data-n="3" data-step="1">암맥</b></p>
+    <p data-step="2">지층과 나란하게 관입 → <b class="blank" data-n="4" data-step="2">암상</b></p>
+  </div>
+  <aside class="script">
+    <p>1번 시료를 떼어 온 노두입니다.</p>
+    <p data-at="1">마그마가 지층을 비스듬히 가로질러 뚫고 들어가 굳은 판 모양의 관입암, 빈칸 3번, 암맥입니다. 1번 시료가 바로 이것이었어요.</p>
+    <p data-at="2">지층 사이로 나란하게 끼어 들어가 굳은 것은 빈칸 4번, 암상입니다. 둘 다 얇아서 빨리 식으면 세립질이 됩니다.</p>
+    <p data-at="3">양옆이 붉게 구워져 있다는 것은 뜨거운 마그마가 이미 있던 지층 속으로 들어왔다는 증거입니다. 지난 단원의 관입의 법칙이지요.</p>
+  </aside>
+</section>
+
+<!-- 6 주상 절리 -->
+<section class="slide" id="s-col" data-title="식으며 갈라진 돌기둥" data-part="② 절리">
+  <p class="kicker">② 절리 · 관광객이 가장 많이 묻는 질문</p>
+  <h2>용암이 식으며 줄어들어 육각 기둥으로 갈라진다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg id="colSvg" viewBox="0 0 560 480" width="560" height="480" aria-label="위에서 본 용암층 표면이 육각형 무늬로 갈라지고, 옆에서 보면 위아래로 길게 이어진 기둥이 된다"></svg>
+    <div class="lines">
+      <p data-step="1">식으며 부피가 줄어 → <b class="blank" data-n="5" data-step="1">수축</b></p>
+      <p data-step="2">기둥 모양으로 갈라진 틈 → <b class="blank" data-n="6" data-step="2">주상 절리</b></p>
+      <p data-step="3">두꺼운 용암층일수록 천천히 식어 기둥이 굵다</p>
+      <p class="small" data-step="3">단원 화면 모형: 한 번에 쌓인 층 20 m → 기둥 지름 약 0.8 m</p>
+      <p data-step="4">화강암이 드러나 팽창하며 생긴 얇은 판 → <b class="blank" data-n="7" data-step="4">판상 절리</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>해설사 시험에서 가장 많이 나오는 질문, 왜 기둥 모양으로 갈라질까요?</p>
+    <p data-at="1">두껍게 흘러온 용암은 식으면서 부피가 줄어듭니다. 빈칸 5번, 수축이에요. 줄어든 만큼 잡아당겨져 갈라집니다.</p>
+    <p data-at="2">표면에서는 거의 육각형으로 갈라지고, 그 틈이 위아래로 길게 이어져 기둥이 됩니다. 빈칸 6번, 주상 절리입니다.</p>
+    <p data-at="3">천천히 식을수록 기둥이 굵어집니다. 단원 화면에서는 20 m 두께 층의 기둥 지름이 약 0.8 m였지요. 실제 기둥 굵기는 같은 절벽 안에서도 위아래가 다르다는 점을 덧붙여 주세요.</p>
+    <p data-at="4">지하 깊은 곳의 화강암이 지표로 드러나면 누르던 힘이 줄어 팽창하며 얇은 판 모양으로 갈라집니다. 빈칸 7번, 판상 절리예요. 북한산 화강암에서 볼 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 세 곳의 주상 절리 -->
+<section class="slide soft" id="s-three" data-title="세 곳의 돌기둥" data-part="② 절리">
+  <p class="kicker">② 절리 · 실제 지질공원 세 곳</p>
+  <h2>같은 기둥이라도 만들어진 돌과 시대가 다르다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="바닷가 절벽의 제주 중문·대포, 강가 절벽의 한탄강, 산꼭대기의 무등산 서석대 세 곳의 주상 절리">
+    <g data-step="1"><rect x="20" y="10" width="440" height="280" rx="20" fill="#e7f5ff"/>
+      <g fill="#343a40" stroke="#868e96" stroke-width="2"><rect x="80" y="90" width="44" height="130"/><rect x="124" y="70" width="44" height="150"/><rect x="168" y="100" width="44" height="120"/><rect x="212" y="80" width="44" height="140"/><rect x="256" y="110" width="44" height="110"/></g>
+      <path d="M20 220 Q120 200 220 225 T460 222 L460 290 L20 290 Z" fill="#4dabf7"/>
+      <text x="240" y="50" font-size="24" font-weight="900" fill="#1864ab" text-anchor="middle">제주 중문 · 대포</text>
+      <text x="240" y="268" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">신생대 · 현무암 · 바닷가</text></g>
+    <g data-step="2"><rect x="480" y="10" width="440" height="280" rx="20" fill="#ebfbee"/>
+      <rect x="500" y="80" width="400" height="40" fill="#495057"/>
+      <g fill="#343a40" stroke="#868e96" stroke-width="2"><rect x="520" y="120" width="40" height="100"/><rect x="560" y="120" width="40" height="100"/><rect x="600" y="120" width="40" height="100"/><rect x="760" y="120" width="40" height="100"/><rect x="800" y="120" width="40" height="100"/><rect x="840" y="120" width="40" height="100"/></g>
+      <path d="M640 120 Q700 210 760 120 L760 230 L640 230 Z" fill="#74c0fc"/>
+      <text x="700" y="50" font-size="24" font-weight="900" fill="#2b8a3e" text-anchor="middle">한탄강</text>
+      <text x="700" y="268" font-size="20" font-weight="900" fill="#2b8a3e" text-anchor="middle">신생대 제4기 · 현무암 · 강가</text></g>
+    <g data-step="3"><rect x="940" y="10" width="440" height="280" rx="20" fill="#fff4e6"/>
+      <path d="M960 240 L1100 120 L1220 120 L1360 240 Z" fill="#a9e34b" opacity=".6"/>
+      <g fill="#868e96" stroke="#495057" stroke-width="2"><rect x="1110" y="70" width="28" height="60"/><rect x="1138" y="60" width="28" height="70"/><rect x="1166" y="75" width="28" height="55"/><rect x="1194" y="65" width="28" height="65"/></g>
+      <text x="1160" y="50" font-size="24" font-weight="900" fill="#c2410c" text-anchor="middle">무등산 서석대</text>
+      <text x="1160" y="268" font-size="20" font-weight="900" fill="#c2410c" text-anchor="middle">중생대 백악기 · 응회암 · 산꼭대기</text></g>
+  </svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="2">묽은 현무암질 용암이 옛 강줄기를 메워 만든 넓고 평평한 땅 → <b class="blank" data-n="8" data-step="2">용암대지</b></p>
+    <p data-step="3" class="small">무등산의 기둥은 뜨거운 화산재가 두껍게 쌓여 굳은 응회암(화산암의 한 종류)이 식으며 갈라진 것</p>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 설명을 읽어 본 세 곳입니다.</p>
+    <p data-at="1">제주 중문·대포 해안은 신생대 현무암질 용암이 식으며 갈라진 기둥이 파도에 깎여 절벽으로 드러난 곳입니다.</p>
+    <p data-at="2">한탄강은 신생대 제4기에 분출한 묽은 용암이 옛 강줄기를 따라 멀리 흘러 넓은 빈칸 8번, 용암대지를 만들었고, 그 뒤 강이 다시 깎아 강가 절벽에 기둥이 드러났습니다. 용암이 강을 메우고, 강이 다시 용암을 깎은 순서예요.</p>
+    <p data-at="3">무등산 서석대는 중생대 백악기의 화산재가 두껍게 쌓여 굳은 응회암이 식으며 갈라지고, 오랜 침식 끝에 산꼭대기에 남은 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 지질공원 지도 -->
+<section class="slide" id="s-map" data-title="지도 위의 지질공원" data-part="③ 한반도와 지질공원">
+  <p class="kicker">③ 한반도와 지질공원 · 여섯 곳을 눌러 보면</p>
+  <h2>지질공원마다 돌의 시대와 종류가 다르다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg id="mapSvg" viewBox="250 40 420 540" width="390" height="502" aria-label="한반도 남쪽 모식 지도에 한탄강, 강원고생대, 청송, 무등산권, 제주도, 울릉도·독도 지질공원이 표시되어 있다"></svg>
+    <table class="gp">
+      <tr><th>지질공원</th><th>시대</th><th>대표 암석</th></tr>
+      <tr data-step="1"><td>한탄강</td><td>신생대 제4기</td><td>현무암 · 용암대지</td></tr>
+      <tr data-step="1"><td>제주도</td><td>신생대</td><td>현무암 · 용암동굴</td></tr>
+      <tr data-step="1"><td>울릉도 · 독도</td><td>신생대</td><td>화산암(조면암)</td></tr>
+      <tr data-step="2"><td>청송</td><td>중생대 백악기</td><td>호수 퇴적암 · 화산암</td></tr>
+      <tr data-step="2"><td>무등산권</td><td>중생대 백악기</td><td>화산암 · 주상 절리</td></tr>
+      <tr data-step="3"><td>강원고생대</td><td>고생대</td><td><b class="blank" data-n="9" data-step="3">석회암</b> · 동굴</td></tr>
+    </table>
+  </div>
+  <aside class="script">
+    <p>단원 화면 지도에서 여섯 곳을 눌러 보던 미션입니다.</p>
+    <p data-at="1">한탄강, 제주도, 울릉도·독도는 모두 신생대 화산 활동의 산물입니다. 묽은 현무암질 용암이 조용히 흘러 용암대지와 방패 모양의 섬, 용암동굴을 만들었어요. 울릉도에는 SiO₂가 더 많은 조면암도 있습니다.</p>
+    <p data-at="2">청송과 무등산권은 공룡이 살던 중생대 백악기의 기록입니다. 청송에는 큰 호수에 쌓인 퇴적암과 화산암이, 무등산권에는 화산암의 주상 절리가 있지요.</p>
+    <p data-at="3">강원고생대 지질공원의 태백·영월·정선·평창 일대에는 고생대의 따뜻하고 얕은 바다에 쌓인 두꺼운 빈칸 9번, 석회암이 있습니다. 빗물에 녹아 동굴과 카르스트 지형이 생겼고 삼엽충 화석도 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 9 한반도 암석의 큰 흐름 -->
+<section class="slide soft" id="s-hist" data-title="한반도 돌의 큰 흐름" data-part="③ 한반도와 지질공원">
+  <p class="kicker">③ 한반도와 지질공원 · 언제 무엇으로 만들어졌나</p>
+  <h2>가장 오래된 바탕부터 가장 젊은 용암까지</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="왼쪽부터 선캄브리아 시대 편마암, 고생대 석회암, 중생대 화강암과 백악기 퇴적암·화산암, 신생대 현무암이 시대 순서대로 놓인 띠">
+    <defs><marker id="hs-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <line x1="40" y1="290" x2="1370" y2="290" stroke="#161b28" stroke-width="4" marker-end="url(#hs-a)"/>
+    <text x="1360" y="322" font-size="20" font-weight="800" fill="#161b28" text-anchor="end">젊다 →</text>
+    <text x="40" y="322" font-size="20" font-weight="800" fill="#161b28">← 오래되다</text>
+    <g data-step="1"><rect x="40" y="40" width="300" height="220" rx="18" fill="#e5dbff"/>
+      <text x="190" y="84" font-size="24" font-weight="900" fill="#5f3dc4" text-anchor="middle">선캄브리아 시대</text>
+      <path d="M70 150 q40 -20 80 0 t80 0 t80 0 M70 180 q40 -20 80 0 t80 0 t80 0 M70 210 q40 -20 80 0 t80 0 t80 0" fill="none" stroke="#343a40" stroke-width="7"/>
+      <text x="190" y="246" font-size="20" font-weight="800" fill="#343a40" text-anchor="middle">경기 일대의 바탕</text></g>
+    <g data-step="2"><rect x="370" y="40" width="300" height="220" rx="18" fill="#c3fae8"/>
+      <text x="520" y="84" font-size="24" font-weight="900" fill="#087f5b" text-anchor="middle">고생대</text>
+      <rect x="410" y="120" width="220" height="30" fill="#e2dccb"/><rect x="410" y="150" width="220" height="30" fill="#d6cfb8"/><rect x="410" y="180" width="220" height="30" fill="#e2dccb"/>
+      <text x="520" y="246" font-size="20" font-weight="800" fill="#343a40" text-anchor="middle">얕은 바다의 석회암 · 강원</text></g>
+    <g data-step="3"><rect x="700" y="40" width="330" height="220" rx="18" fill="#ffe3e3"/>
+      <text x="865" y="84" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="middle">중생대</text>
+      <g fill="#f1d7d7" stroke="#8b3a3a" stroke-width="2"><circle cx="790" cy="160" r="40"/></g>
+      <g fill="#c98f8f"><circle cx="775" cy="150" r="5"/><circle cx="800" cy="170" r="5"/><circle cx="795" cy="140" r="4"/></g>
+      <rect x="860" y="130" width="140" height="22" fill="#c9a46c"/><rect x="860" y="152" width="140" height="22" fill="#9a949c"/><rect x="860" y="174" width="140" height="22" fill="#c9a46c"/>
+      <text x="865" y="226" font-size="20" font-weight="800" fill="#343a40" text-anchor="middle">화강암 · 북한산·설악산</text>
+      <text x="865" y="254" font-size="17" font-weight="700" fill="#5f6b80" text-anchor="middle">백악기 호수 퇴적암·화산암 · 청송·무등산</text></g>
+    <g data-step="4"><rect x="1060" y="40" width="300" height="220" rx="18" fill="#e9ecef"/>
+      <text x="1210" y="84" font-size="24" font-weight="900" fill="#343a40" text-anchor="middle">신생대</text>
+      <g fill="#343a40" stroke="#868e96" stroke-width="2"><rect x="1130" y="120" width="34" height="90"/><rect x="1164" y="110" width="34" height="100"/><rect x="1198" y="120" width="34" height="90"/><rect x="1232" y="115" width="34" height="95"/></g>
+      <text x="1210" y="246" font-size="20" font-weight="800" fill="#343a40" text-anchor="middle">현무암 · 제주 · 한탄강</text></g>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="1">가장 오래된 바탕 → <b class="blank" data-n="10" data-step="1">편마암</b></p>
+    <p data-step="3">중생대 마그마가 땅속에서 굳음 → <b class="blank" data-n="11" data-step="3">화강암</b></p>
+  </div>
+  <aside class="script">
+    <p>지도에서 본 돌들을 시대 순서로 늘어놓습니다.</p>
+    <p data-at="1">가장 오래된 바탕은 선캄브리아 시대에 깊은 곳에서 눌리고 구워진 빈칸 10번, 편마암입니다. 지난 시간 화단의 자갈이 이것이었지요.</p>
+    <p data-at="2">고생대에는 따뜻하고 얕은 바다에서 석회암이 두껍게 쌓였습니다.</p>
+    <p data-at="3">중생대에는 땅속에서 마그마가 굳어 빈칸 11번, 화강암이 되었고, 위를 덮던 암석이 깎여 북한산과 설악산 울산바위로 드러났습니다. 백악기에는 큰 호수와 화산 활동이 있었어요.</p>
+    <p data-at="4">신생대에는 묽은 현무암질 용암이 제주와 한탄강을 만들었습니다. 이 흐름을 알면 어느 지질공원에서든 돌의 이야기를 읽을 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 지질공원 제도 -->
+<section class="slide" id="s-park" data-title="지질공원은 무엇이 다른가" data-part="③ 한반도와 지질공원">
+  <p class="kicker">③ 한반도와 지질공원 · 마을 주민의 질문</p>
+  <h2>울타리로 막는 곳이 아니라, 보전하며 쓰는 곳</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="보전, 교육, 관광이 지역 주민 참여로 이어지는 세 고리">
+    <g data-step="1"><circle cx="300" cy="150" r="120" fill="#d3f9d8"/><text x="300" y="140" font-size="30" font-weight="900" fill="#2b8a3e" text-anchor="middle">보전</text>
+      <text x="300" y="180" font-size="20" font-weight="800" fill="#2b8a3e" text-anchor="middle">지질 유산 지키기</text></g>
+    <g data-step="2"><circle cx="700" cy="150" r="120" fill="#e7f5ff"/><text x="700" y="140" font-size="30" font-weight="900" fill="#1864ab" text-anchor="middle">교육 · 관광</text>
+      <text x="700" y="180" font-size="20" font-weight="800" fill="#1864ab" text-anchor="middle">해설 프로그램 · 탐방로</text></g>
+    <g data-step="3"><circle cx="1100" cy="150" r="120" fill="#fff4e6"/><text x="1100" y="140" font-size="30" font-weight="900" fill="#c2410c" text-anchor="middle">지역 발전</text>
+      <text x="1100" y="180" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">주민 해설사 · 지역 상품</text></g>
+    <g data-step="2" fill="#495057"><path d="M430 140 L560 140 L560 126 L590 150 L560 174 L560 160 L430 160 Z"/></g>
+    <g data-step="3" fill="#495057"><path d="M830 140 L960 140 L960 126 L990 150 L960 174 L960 160 L830 160 Z"/></g>
+  </svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">지질 유산을 보전하고 교육·관광에 쓰도록 인증한 공원 → <b class="blank" data-n="12" data-step="1">국가지질공원</b></p>
+    <p data-step="2">지질 명소를 배우며 즐기는 여행 → <b class="blank" data-n="13" data-step="2">지오투어리즘</b></p>
+    <p class="small" data-step="3">2012년 12월 울릉도·독도와 제주도가 처음 인증 · 2024년까지 16곳 · 정해진 기간마다 다시 심사</p>
+  </div>
+  <aside class="script">
+    <p>시험장에 마을 주민이 와서 물었습니다. 지질공원이 되면 출입 금지 구역이 되느냐고요.</p>
+    <p data-at="1">아닙니다. 지구과학적으로 중요하고 경관이 뛰어난 곳을 보전하면서 교육과 관광에 쓰도록 인증한 곳이 빈칸 12번, 국가지질공원입니다.</p>
+    <p data-at="2">지질 명소를 보고 배우며 즐기는 여행을 빈칸 13번, 지오투어리즘이라고 합니다.</p>
+    <p data-at="3">주민이 해설사로 일하고 지역 상품과 숙박으로 참여해 그 몫이 마을로 돌아갑니다. 명소가 훼손되면 자격을 잃을 수 있어 정해진 기간마다 다시 심사를 받아요. 인증 현황은 바뀌므로 국가지질공원 누리집에서 최신 정보를 확인하도록 안내해 주세요.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide soft" id="s-solve" data-title="1번 시료의 판정" data-part="정리">
+  <p class="kicker">사건 해결 · 해설사 실기 시험</p>
+  <h2>조직만 보지 말고, 주변과의 관계를 보라</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>조직</h3><p>결정이 보이지 않는 세립질 → <b>빨리 식었다</b></p><p class="small">지표에서 굳었다는 뜻은 아니다</p></div>
+    <div class="card" data-step="2"><h3>주변과의 관계</h3><p>퇴적층을 비스듬히 자르고 둘레가 구워짐 → <b>얇게 관입한 암맥</b></p></div>
+  </div>
+  <p class="big center" data-step="3" style="font-size:36px;margin-top:26px">첫 추리 ㉡ · 얇게 관입한 암맥도 빨리 식어 세립질이 된다</p>
+  <aside class="script">
+    <p>1번 시료로 돌아갑니다.</p>
+    <p data-at="1">결정이 안 보인다는 것은 빨리 식었다는 뜻일 뿐, 지표에서 굳었다는 뜻이 아닙니다.</p>
+    <p data-at="2">퇴적층을 비스듬히 자르고 양옆을 구웠으니 뚫고 들어간 암맥입니다. 얇은 판 모양이라 둘레에 열을 금방 빼앗겨 빨리 식었어요.</p>
+    <p data-at="3">첫 추리 ㉡이 정답이었습니다. 두꺼운 암상은 결정이 굵기도 하다는 점과, 냉각 시간 식은 가장 단순한 열전도 모형이라는 점도 과학자의 눈으로 덧붙여 주세요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 기둥이 굵은 곳" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>주상 절리의 기둥이 가장 굵게 생기는 경우는?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 얇게 흘러 빨리 식은 용암층</div>
+    <div class="opt right" data-step="1">② 두껍게 쌓여 천천히 식은 용암층</div>
+    <div class="opt wrong" data-step="1">③ 두꺼울수록 더 많이 갈라져 가늘어진다</div>
+    <div class="opt wrong" data-step="1">④ 기둥 굵기는 어디서나 같다</div>
+  </div>
+  <p class="why mt" data-step="2">두꺼운 용암층일수록 천천히 식고, 천천히 식을수록 기둥이 굵어집니다. 결정 크기와 같은 원리입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ③을 고른 학생에게는 식는 속도를 기준으로 다시 생각해 보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>식는 속도 → 절리 → 한반도의 돌 → 지질공원</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">결정 크기는 <b>냉각 속도</b>가 정한다. 얇게 관입한 <b>암맥</b>·<b>암상</b>은 땅속에서도 세립질이 될 수 있다</li>
+    <li data-k="2" data-step="2">용암이 식으며 수축해 <b>주상 절리</b>, 화강암이 드러나 팽창해 판상 절리가 생긴다</li>
+    <li data-k="3" data-step="3">선캄브리아 편마암 → 고생대 석회암 → 중생대 화강암·백악기 퇴적암 → 신생대 현무암(용암대지)</li>
+    <li data-k="4" data-step="4"><b>국가지질공원</b>은 지질 유산을 보전하며 교육·지오투어리즘으로 지역과 함께 발전한다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 한탄강의 용암대지와 주상 절리를 만든 암석은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 중생대 화강암</div>
+        <div class="opt right" data-step="1">㉡ 신생대 현무암</div>
+        <div class="opt wrong" data-step="1">㉢ 고생대 석회암</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 지질공원 지정에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 주민도 들어갈 수 없게 막는다</div>
+        <div class="opt right" data-step="2">㉡ 보전하며 교육·관광에 쓰고 주민이 참여한다</div>
+        <div class="opt wrong" data-step="2">㉢ 개발 제한이 모두 풀린다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 신생대 제4기의 묽은 현무암질 용암입니다.</p>
+    <p data-at="2">2번은 ㉡. 보전과 활용을 함께 하는 제도입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 단원 정리" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「지질공원 해설사」</h2>
+  <div class="cols">
+    <div class="card"><h3>해설사 시험을 직접 치러 보세요</h3><p>결정 크기 0.1 mm 이하와 2 mm 이상 만들기, 세립질 관입암 찾기, 기둥 굵기 바꾸기, 지도의 여섯 곳 확인과 시료 나누기, 주민의 질문에 답하기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>단원 마무리 · Ⅱ-2 한반도의 암석</h3><p>마그마, 변성, 지질공원 세 이야기를 정리하기 탭에서 한 문장으로 꿰어 보고, 수준별 문제로 확인하세요.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 하고, 정리하기 탭으로 단원을 마무리합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 표지: 바닷가 육각 돌기둥 */
+  (function () {
+    var s = "<rect x='0' y='0' width='1600' height='520' fill='#0f1626'/>";
+    for (var i = 0; i < 18; i++) {
+      var x = 320 + i * 54, h = 220 + ((i * 37) % 90), top = 420 - h;
+      s += "<rect x='" + x + "' y='" + top + "' width='50' height='" + h + "' fill='" + (i % 2 ? "#3a3f4a" : "#2b2f38") + "' stroke='#596173' stroke-width='2'/>";
+      s += "<path d='M" + x + " " + top + " L" + (x + 12) + " " + (top - 10) + " L" + (x + 38) + " " + (top - 10) + " L" + (x + 50) + " " + top + " Z' fill='#4b5262'/>";
+    }
+    s += "<path d='M0 420 Q200 400 400 425 T800 420 T1200 425 T1600 418 L1600 520 L0 520 Z' fill='#1c4f86'/>";
+    s += "<path d='M0 440 Q200 425 400 445 T800 440 T1200 445 T1600 438' fill='none' stroke='#a5d8ff' stroke-width='4'/>";
+    s += "<text x='1560' y='24' fill='#7b8598' font-size='17' text-anchor='end'>⚠ 돌기둥과 파도의 크기는 실제 비율이 아님</text>";
+    document.getElementById("coverCols").innerHTML = s;
+  })();
+  /* 두꺼운 관입체 속 큰 결정 */
+  (function () {
+    var s = "", seed = 5;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var cols = ["#f8f9fa", "#ffe8cc", "#adb5bd", "#495057"];
+    for (var j = 0; j < 30; j++) {
+      var a = rnd() * 6.283, r = Math.sqrt(rnd()), x = 380 + Math.cos(a) * r * 200, y = 195 + Math.sin(a) * r * 70, w = 26 + rnd() * 20;
+      s += "<rect x='" + (x - w / 2).toFixed(0) + "' y='" + (y - 9).toFixed(0) + "' width='" + w.toFixed(0) + "' height='18' fill='" + cols[j % 4] + "' stroke='#5f6b80' stroke-width='1.2' transform='rotate(" + Math.round(rnd() * 60 - 30) + " " + x.toFixed(0) + " " + y.toFixed(0) + ")'/>";
+    }
+    document.getElementById("cl-coarse").innerHTML = s;
+  })();
+  /* 주상 절리: 위에서 본 육각 무늬 + 옆에서 본 기둥 */
+  (function () {
+    var s = "", R = 30, h = R * Math.sqrt(3);
+    s += "<defs><clipPath id='cl-top'><rect x='40' y='20' width='480' height='170' rx='12'/></clipPath></defs>";
+    s += "<rect x='40' y='20' width='480' height='170' rx='12' fill='#495057'/>";
+    s += "<g clip-path='url(#cl-top)'>";
+    for (var r = 0; r < 5; r++) for (var c = 0; c < 10; c++) {
+      var cx = 40 + c * 1.5 * R, cy = 20 + r * h + (c % 2 ? h / 2 : 0), d = "";
+      for (var k = 0; k < 6; k++) { var a = Math.PI / 3 * k; d += (k ? " L" : "M") + (cx + R * Math.cos(a)).toFixed(1) + " " + (cy + R * Math.sin(a)).toFixed(1); }
+      s += "<path class='crack' data-step='2' d='" + d + " Z' fill='none' stroke='#ced4da' stroke-width='3'/>";
+    }
+    s += "</g><text x='280" + "' y='212' font-size='20' font-weight='900' fill='#161b28' text-anchor='middle'>위에서 본 표면</text>";
+    s += "<rect x='40' y='240' width='480' height='190' fill='#343a40'/>";
+    for (var i = 0; i < 9; i++) s += "<line class='crack' data-step='2' x1='" + (70 + i * 52) + "' y1='240' x2='" + (70 + i * 52) + "' y2='430' stroke='#ced4da' stroke-width='3'/>";
+    s += "<g data-step='1' fill='#ff922b'><path d='M60 236 l14 -16 l14 16 Z'/><path d='M480 236 l14 -16 l14 16 Z'/></g>";
+    s += "<g data-step='1'><text x='280" + "' y='233' font-size='18' font-weight='900' fill='#c2410c' text-anchor='middle'>위아래 면부터 식으며 줄어든다</text></g>";
+    s += "<text x='280' y='458' font-size='20' font-weight='900' fill='#161b28' text-anchor='middle'>옆에서 본 절벽</text>";
+    s += "<text x='550' y='476' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 고른 육각형은 단순화</text>";
+    document.getElementById("colSvg").innerHTML = s;
+  })();
+  /* 지질공원 지도 (단원 화면 모식 지도의 좌표) */
+  (function () {
+    var LAND = [[430, 70], [470, 90], [455, 160], [500, 230], [470, 300], [510, 360], [470, 420], [430, 470], [390, 500], [370, 460], [400, 400], [360, 340], [390, 270], [350, 210], [380, 140], [400, 90]];
+    var s = "<rect x='250' y='40' width='420' height='540' rx='20' fill='#d0ebff'/>";
+    s += "<path d='" + LAND.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ") + " Z' fill='#c9b48a' stroke='#8a7458' stroke-width='2'/>";
+    s += "<ellipse cx='370' cy='545' rx='34' ry='16' fill='#c9b48a' stroke='#8a7458' stroke-width='2'/>";
+    s += "<circle cx='610' cy='250' r='9' fill='#c9b48a' stroke='#8a7458' stroke-width='2'/>";
+    var S = [[430, 140, "한탄강", 1, 1], [470, 240, "강원고생대", 3, 1], [490, 320, "청송", 2, 1], [408, 440, "무등산권", 2, -1], [370, 545, "제주도", 1, 1], [610, 250, "울릉도·독도", 1, -1]];
+    var C = { 1: "#343a40", 2: "#e03131", 3: "#0ca678" };
+    S.forEach(function (p) {
+      s += "<g data-step='" + p[3] + "'><circle cx='" + p[0] + "' cy='" + p[1] + "' r='12' fill='" + C[p[3]] + "' stroke='#fff' stroke-width='3'/>" +
+        (p[2] === "울릉도·독도" ? "<text x='" + p[0] + "' y='" + (p[1] + 34) + "' font-size='19' font-weight='900' fill='#161b28' text-anchor='middle'>" : "<text x='" + (p[0] + p[4] * 18) + "' y='" + (p[1] + 7) + "' font-size='19' font-weight='900' fill='#161b28' text-anchor='" + (p[4] > 0 ? "start" : "end") + "'>") + p[2] + "</text></g>";
+    });
+    s += "<text x='660' y='572' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 모양과 거리는 단순화</text>";
+    document.getElementById("mapSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

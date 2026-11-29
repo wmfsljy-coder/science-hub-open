@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 기압과 날씨 변화 (지구과학 Ⅰ-1 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 16px; }
+  .eq { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 230px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="나란히 놓인 일기도 세 장. 저기압 L이 서쪽에서 동쪽으로 옮겨 오며 관측 지점에 다가온다">
+      <defs><marker id="cv3-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffd43b"/></marker></defs>
+      <g font-weight="900">
+        <g transform="translate(130 70)"><rect width="400" height="300" rx="18" fill="#f1f3f5"/><circle cx="90" cy="150" r="46" fill="none" stroke="#adb5bd" stroke-width="4"/><circle cx="90" cy="150" r="90" fill="none" stroke="#adb5bd" stroke-width="4"/><text x="90" y="166" font-size="46" fill="#d9302c" text-anchor="middle">L</text><circle cx="330" cy="150" r="10" fill="#1462d8"/><text x="200" y="280" font-size="28" fill="#495057" text-anchor="middle">어제</text></g>
+        <g transform="translate(600 70)"><rect width="400" height="300" rx="18" fill="#f1f3f5"/><circle cx="170" cy="150" r="46" fill="none" stroke="#adb5bd" stroke-width="4"/><circle cx="170" cy="150" r="90" fill="none" stroke="#adb5bd" stroke-width="4"/><text x="170" y="166" font-size="46" fill="#d9302c" text-anchor="middle">L</text><circle cx="330" cy="150" r="10" fill="#1462d8"/><text x="200" y="280" font-size="28" fill="#495057" text-anchor="middle">오늘</text></g>
+        <g transform="translate(1070 70)"><rect width="400" height="300" rx="18" fill="#f1f3f5"/><circle cx="250" cy="150" r="46" fill="none" stroke="#adb5bd" stroke-width="4"/><circle cx="250" cy="150" r="90" fill="none" stroke="#adb5bd" stroke-width="4"/><text x="250" y="166" font-size="46" fill="#d9302c" text-anchor="middle">L</text><circle cx="330" cy="150" r="10" fill="#1462d8"/><text x="200" y="280" font-size="28" fill="#495057" text-anchor="middle">내일</text></g>
+      </g>
+      <line x1="300" y1="440" x2="1300" y2="440" stroke="#ffd43b" stroke-width="8" marker-end="url(#cv3-a)"/>
+      <text x="800" y="490" fill="#ffd43b" font-size="28" font-weight="900" text-anchor="middle">모레는?</text>
+      <text x="1470" y="410" fill="#7b8598" font-size="17" text-anchor="end">● 관측 지점(학교)</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅰ-1 해수의 순환과 대기의 변화 · 03</p>
+    <h1>기압과 날씨 변화</h1>
+    <p class="sub" data-step="1">일기도 세 장으로 모레 체육대회 날씨를 말한다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 고기압과 저기압, 그리고 저기압에 달린 두 전선이 지나갈 때 날씨가 어떻게 바뀌는지 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">마지막에 교장 선생님께 드릴 예보문을 함께 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="체육대회 예보" data-part="도입">
+  <p class="kicker">도입 · 기상청 실습 이틀째</p>
+  <h2>저기압은 어느 쪽으로 움직일까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>“일기도는 사진이 아니라 필름의 한 장면이에요.” 예보관의 책상 위에 어제·오늘·내일의 일기도가 놓여 있습니다.</p>
+      <table class="ledger mt">
+        <tr><td>기압계</td><td class="v">저기압(L) 하나</td></tr>
+        <tr><td>어제 → 오늘 → 내일</td><td class="v">학교 서쪽 2,400 → 1,440 → 480 km</td></tr>
+        <tr><td>체육대회</td><td class="v">모레</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>우리나라 부근의 고기압·저기압은 대체로?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 동쪽에서 서쪽으로</div>
+        <div class="opt">㉡ 서쪽에서 동쪽으로</div>
+        <div class="opt">㉢ 남쪽에서 북쪽으로</div>
+        <div class="opt">㉣ 거의 제자리에 머문다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>학교에서 전화가 왔습니다. 오늘 안에 운동장에서 해도 될지 알려 달라고요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>등압선</b><span>기압이 같은 곳을 이은 선</span></div>
+    <div class="card"><b>고기압·저기압</b><span>하강 기류와 상승 기류</span></div>
+    <div class="card"><b>중위도 저기압</b><span>전선을 거느린 온대 저기압</span></div>
+    <div class="card"><b>온난·한랭 전선</b><span>성질이 다른 두 공기의 경계</span></div>
+    <div class="card"><b>편서풍</b><span>기압계를 서에서 동으로 실어 나른다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~15번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 기압, 전선, 그리고 이동 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 고기압과 저기압 -->
+<section class="slide" id="s-hl" data-title="고기압과 저기압" data-part="① 기압과 바람">
+  <p class="kicker">① 기압과 바람 · 공기는 고기압에서 저기압으로</p>
+  <h2>저기압은 흐리고 고기압은 맑다</h2>
+  <svg class="graph" viewBox="0 0 1400 380" width="1400" height="380" aria-label="저기압에서는 지상의 공기가 모여 올라가며 구름이 생기고, 고기압에서는 공기가 내려와 퍼지며 맑다">
+    <defs>
+      <marker id="hl-k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+      <marker id="hl-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      <marker id="hl-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+    </defs>
+    <rect x="0" y="330" width="1400" height="20" fill="#c9b48a"/>
+    <text x="350" y="378" font-size="34" font-weight="900" fill="#d9302c" text-anchor="middle">L</text>
+    <text x="1050" y="378" font-size="34" font-weight="900" fill="#1462d8" text-anchor="middle">H</text>
+    <g stroke="#161b28" stroke-width="6" marker-end="url(#hl-k)"><line x1="100" y1="315" x2="290" y2="315"/><line x1="600" y1="315" x2="410" y2="315"/></g>
+    <text x="440" y="300" font-size="20" font-weight="800" text-anchor="middle">수렴</text>
+    <g data-step="1"><line x1="350" y1="300" x2="350" y2="140" stroke="#d9302c" stroke-width="14" marker-end="url(#hl-r)"/>
+      <g fill="#868e96"><circle cx="300" cy="90" r="40"/><circle cx="360" cy="70" r="50"/><circle cx="420" cy="95" r="38"/><rect x="270" y="90" width="180" height="40" rx="18"/></g>
+      <text x="560" y="140" font-size="22" font-weight="900" fill="#d9302c" text-anchor="middle">올라가며 팽창 → 냉각</text>
+      <text x="560" y="172" font-size="22" font-weight="900" fill="#d9302c" text-anchor="middle">→ 구름 · 비</text></g>
+    <g data-step="2"><line x1="1050" y1="60" x2="1050" y2="270" stroke="#1462d8" stroke-width="14" marker-end="url(#hl-b)"/>
+      <circle cx="1240" cy="90" r="40" fill="#ffd43b"/>
+      <g stroke="#161b28" stroke-width="6" marker-end="url(#hl-k)"><line x1="990" y1="315" x2="800" y2="315"/><line x1="1110" y1="315" x2="1300" y2="315"/></g>
+      <text x="1140" y="300" font-size="20" font-weight="800" text-anchor="middle">발산</text>
+      <text x="850" y="140" font-size="22" font-weight="900" fill="#1462d8" text-anchor="middle">내려오며 압축 → 승온</text>
+      <text x="850" y="172" font-size="22" font-weight="900" fill="#1462d8" text-anchor="middle">→ 구름이 사라져 맑다</text></g>
+    <text x="1395" y="24" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 높이를 크게 과장한 단면 모식도</text>
+  </svg>
+  <div class="cols c3" style="margin-top:4px">
+    <p data-step="1">저기압 중심: <b class="blank" data-n="1" data-step="1">상승 기류</b></p>
+    <p data-step="2">고기압 중심: <b class="blank" data-n="2" data-step="2">하강 기류</b></p>
+    <p data-step="3">북반구 저기압 둘레의 지상풍: <b class="blank" data-n="3" data-step="3">시계 반대</b> 방향으로 불어든다 <span class="small">(고기압은 시계 방향으로 불어 나간다)</span></p>
+  </div>
+  <aside class="script">
+    <p>공기는 기압이 높은 곳에서 낮은 곳으로 움직입니다. 지상에서 저기압 쪽으로 공기가 모여들어요.</p>
+    <p data-at="1">모여든 공기는 갈 데가 위밖에 없습니다. 빈칸 1번, 상승 기류. 올라간 공기는 부피가 커지며 식어 구름이 생깁니다. 그래서 저기압은 흐리거나 비가 옵니다.</p>
+    <p data-at="2">고기압은 반대로 위에서 공기가 내려오는 빈칸 2번, 하강 기류. 내려오며 압축되어 데워지니 구름이 사라져 맑습니다.</p>
+    <p data-at="3">위에서 보면 북반구 저기압으로 불어드는 바람은 전향력 때문에 빈칸 3번, 시계 반대 방향으로 감겨 들어갑니다. 고기압은 시계 방향으로 불어 나가요. 바다의 에크만 수송과 같은 힘입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 등압선 간격 -->
+<section class="slide soft" id="s-iso" data-title="등압선 간격과 바람" data-part="① 기압과 바람">
+  <p class="kicker">① 기압과 바람 · 4 hPa마다 그린 등압선</p>
+  <h2>등압선이 촘촘할수록 바람이 세다</h2>
+  <svg class="graph" id="isoSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="같은 4 hPa 차이가 500 km에 걸쳐 있으면 바람이 약 8 m/s, 250 km에 몰려 있으면 약 16 m/s"></svg>
+  <div class="cols" style="margin-top:8px">
+    <p data-step="1">등압선 간격이 <b class="blank" data-n="4" data-step="1">좁을</b>수록 기압 경도력이 커져 바람이 세다</p>
+    <p data-step="2">상공에서 기압 경도력과 전향력이 균형을 이루어 등압선과 나란히 부는 바람: <b class="blank" data-n="5" data-step="2">지균풍</b></p>
+  </div>
+  <p class="small center" data-step="3">위도 35°·공기 밀도 1.2 kg/m³로 계산 · 지상에서는 마찰 때문에 더 약하고 등압선을 비스듬히 가로질러 저기압 쪽으로 분다</p>
+  <aside class="script">
+    <p>일기도에서 가장 먼저 보는 것은 등압선 간격입니다. 4 hPa마다 선을 그었습니다.</p>
+    <p data-at="1">같은 4 hPa 차이가 500 km에 퍼져 있으면 약 8 m/s, 250 km에 몰려 있으면 약 16 m/s입니다. 빈칸 4번, 간격이 좁을수록 기압 경도력이 커져 바람이 셉니다. 간격이 절반이면 풍속은 두 배예요.</p>
+    <p data-at="2">마찰이 없는 상공에서는 기압 경도력과 전향력이 맞서 균형을 이루고, 바람이 등압선과 나란히 붑니다. 빈칸 5번, 지균풍입니다. 바다의 지형류와 똑같은 원리죠.</p>
+    <p data-at="3">지상에서는 마찰 때문에 바람이 이보다 약하고, 등압선을 비스듬히 가로질러 저기압 안쪽으로 불어 들어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 6 중위도 저기압 -->
+<section class="slide" id="s-cyc" data-title="중위도 저기압과 두 전선" data-part="② 전선이 지나가면">
+  <p class="kicker">② 전선이 지나가면 · 위에서 본 중위도 저기압</p>
+  <h2>저기압 중심에 전선 두 개가 달려 있다</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg viewBox="0 0 760 480" width="760" height="480" aria-label="북반구 중위도 저기압. 중심의 남동쪽으로 온난 전선, 남서쪽으로 한랭 전선이 뻗고, 두 전선 사이는 따뜻한 공기가 차지한 온난 구역이다">
+      <defs><marker id="cy-k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+      <rect x="10" y="10" width="740" height="460" rx="16" fill="#f8fafc"/>
+      <path d="M330 170 Q470 230 560 350 L330 460 L170 460 Q250 330 330 170 Z" fill="#ffe3e3" data-step="3"/>
+      <g fill="none" stroke="#adb5bd" stroke-width="3"><ellipse cx="330" cy="170" rx="90" ry="70"/><ellipse cx="330" cy="190" rx="200" ry="150"/></g>
+      <text x="330" y="186" font-size="44" font-weight="900" fill="#d9302c" text-anchor="middle">L</text>
+      <g data-step="1"><path id="cy-wf" d="M330 170 Q470 230 560 350" fill="none" stroke="#d9302c" stroke-width="7"/>
+        <g fill="#d9302c"><path d="M400 199 A16 16 0 0 1 428 212 Z"/><path d="M462 236 A16 16 0 0 1 484 258 Z"/><path d="M510 282 A16 16 0 0 1 528 308 Z"/></g>
+        <text x="600" y="330" font-size="23" font-weight="900" fill="#d9302c">온난 전선</text></g>
+      <g data-step="2"><path d="M330 170 Q250 330 170 460" fill="none" stroke="#1462d8" stroke-width="7"/>
+        <g fill="#1462d8"><path d="M288 250 L276 276 L302 273 Z"/><path d="M248 324 L236 350 L262 347 Z"/><path d="M208 394 L196 420 L222 417 Z"/></g>
+        <text x="70" y="440" font-size="23" font-weight="900" fill="#1462d8">한랭 전선</text></g>
+      <text data-step="3" x="380" y="390" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">온난 구역</text>
+      <g data-step="4"><line x1="90" y1="300" x2="700" y2="300" stroke="#161b28" stroke-width="3" stroke-dasharray="10 7"/>
+        <text x="80" y="306" font-size="22" font-weight="900" text-anchor="end">X</text><text x="710" y="306" font-size="22" font-weight="900">Y</text></g>
+      <g transform="translate(700 70)"><line x1="0" y1="30" x2="0" y2="-14" stroke="#161b28" stroke-width="4" marker-end="url(#cy-k)"/><text x="0" y="-22" font-size="20" font-weight="900" text-anchor="middle">N</text></g>
+      <text x="740" y="462" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 모식도</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">따뜻한 공기가 찬 공기 위로 오르며 생긴 전선(남동쪽): <b class="blank" data-n="6" data-step="1">온난 전선</b></p>
+      <p data-step="2">찬 공기가 따뜻한 공기를 파고들며 생긴 전선(남서쪽): <b class="blank" data-n="7" data-step="2">한랭 전선</b></p>
+      <p data-step="3">두 전선 사이: 따뜻한 공기의 온난 구역</p>
+      <p class="small" data-step="4">한랭 전선이 더 빨라 온난 전선을 따라잡으면 폐색 전선이 된다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>중위도에서 찬 공기와 따뜻한 공기가 만나 생긴 저기압입니다. 교과서는 중위도 저기압, 단원 화면은 온대 저기압이라고 부릅니다.</p>
+    <p data-at="1">중심의 남동쪽으로는 따뜻한 공기가 찬 공기를 타고 오르는 빈칸 6번, 온난 전선이 뻗습니다. 반원 기호예요.</p>
+    <p data-at="2">남서쪽으로는 찬 공기가 따뜻한 공기 밑을 파고드는 빈칸 7번, 한랭 전선. 삼각형 기호입니다.</p>
+    <p data-at="3">두 전선 사이는 따뜻한 공기가 차지한 온난 구역입니다.</p>
+    <p data-at="4">이 저기압이 동쪽으로 지나갈 때 X에서 Y 방향의 선을 따라 잘라 보겠습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 전선 단면 -->
+<section class="slide soft" id="s-sec" data-title="두 전선의 단면" data-part="② 전선이 지나가면">
+  <p class="kicker">② 전선이 지나가면 · X–Y를 따라 자른 단면</p>
+  <h2>전선면의 기울기가 구름과 비를 정한다</h2>
+  <svg class="graph" viewBox="0 0 1400 380" width="1400" height="380" aria-label="서쪽 한랭 전선은 전선면이 급해 적운형 구름과 좁은 지역의 소나기, 동쪽 온난 전선은 전선면이 완만해 층운형 구름과 넓은 지역의 약한 비">
+    <rect x="0" y="330" width="1400" height="18" fill="#c9b48a"/>
+    <path d="M60 330 L60 120 Q200 160 330 330 Z" fill="#d0ebff"/>
+    <path d="M1340 330 L1340 110 Q1000 140 760 330 Z" fill="#d0ebff"/>
+    <text x="150" y="300" font-size="22" font-weight="900" fill="#1864ab" text-anchor="middle">찬 공기</text>
+    <text x="560" y="300" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">따뜻한 공기</text>
+    <text x="1200" y="300" font-size="22" font-weight="900" fill="#1864ab" text-anchor="middle">찬 공기</text>
+    <path d="M60 120 Q200 160 330 330" fill="none" stroke="#1462d8" stroke-width="6"/>
+    <path d="M1340 110 Q1000 140 760 330" fill="none" stroke="#d9302c" stroke-width="6"/>
+    <g data-step="2"><g fill="#495057"><rect x="290" y="70" width="90" height="200" rx="30"/><ellipse cx="335" cy="70" rx="110" ry="30"/></g>
+      <g stroke="#1462d8" stroke-width="4"><line x1="300" y1="285" x2="292" y2="320"/><line x1="330" y1="285" x2="322" y2="320"/><line x1="360" y1="285" x2="352" y2="320"/></g>
+      <text x="335" y="40" font-size="22" font-weight="900" text-anchor="middle">적란운 · 좁은 곳에 소나기</text></g>
+    <g data-step="1"><g fill="#adb5bd"><rect x="800" y="250" width="200" height="28" rx="14"/><rect x="900" y="200" width="250" height="26" rx="13"/><rect x="1020" y="155" width="260" height="22" rx="11"/></g>
+      <g stroke="#1462d8" stroke-width="3"><line x1="830" y1="290" x2="826" y2="318"/><line x1="880" y1="290" x2="876" y2="318"/><line x1="930" y1="290" x2="926" y2="318"/><line x1="980" y1="290" x2="976" y2="318"/><line x1="1030" y1="290" x2="1026" y2="318"/><line x1="1080" y1="290" x2="1076" y2="318"/></g>
+      <text x="1050" y="110" font-size="22" font-weight="900" text-anchor="middle">층운형 구름 · 넓은 곳에 약한 비</text></g>
+    <text x="330" y="372" font-size="21" font-weight="900" fill="#1462d8" text-anchor="middle">한랭 전선 (서쪽)</text>
+    <text x="760" y="372" font-size="21" font-weight="900" fill="#d9302c" text-anchor="middle">온난 전선 (동쪽)</text>
+    <text x="1395" y="24" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 높이를 크게 과장함 · 저기압은 오른쪽(동쪽)으로 이동</text>
+  </svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="1">온난 전선: 전선면이 완만 → <b class="blank" data-n="8" data-step="1">층운형</b> 구름, 넓은 지역에 약한 비가 오래</p>
+    <p data-step="2">한랭 전선: 전선면이 급함 → <b class="blank" data-n="9" data-step="2">적운형</b> 구름, 좁은 지역에 소나기</p>
+  </div>
+  <aside class="script">
+    <p>X에서 Y로 자른 단면입니다. 왼쪽이 서쪽이고, 저기압은 오른쪽으로 움직입니다.</p>
+    <p data-at="1">앞쪽 온난 전선에서는 따뜻한 공기가 완만한 경사를 따라 천천히 올라가 넓게 깔린 빈칸 8번, 층운형 구름이 생깁니다. 넓은 지역에 약한 비가 오래 와요.</p>
+    <p data-at="2">뒤쪽 한랭 전선에서는 찬 공기가 파고들어 따뜻한 공기를 급하게 밀어 올립니다. 빈칸 9번, 적운형 구름, 적란운이 솟아 좁은 지역에 소나기가 쏟아집니다.</p>
+  </aside>
+</section>
+
+<!-- 8 통과 순서 -->
+<section class="slide" id="s-pass" data-title="저기압이 지나가는 순서" data-part="② 전선이 지나가면">
+  <p class="kicker">② 전선이 지나가면 · 한 지점에 서서 36시간</p>
+  <h2>날씨는 정해진 순서대로 바뀐다</h2>
+  <svg class="graph" id="passSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="저기압 중심의 남쪽 지점에서 시간에 따른 기온. 온난 전선이 지나가면 기온이 오르고, 한랭 전선이 지나가면 기온이 급히 떨어진다. 바람은 남동풍, 남서풍, 북서풍 순서로 바뀐다"></svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="2">온난 전선 통과 뒤(온난 구역): 기온 ↑, 맑음, <b class="blank" data-n="10" data-step="2">남서풍</b></p>
+    <p data-step="3">한랭 전선 통과 뒤: 소나기, 기온 급히 ↓, <b class="blank" data-n="11" data-step="3">북서풍</b></p>
+  </div>
+  <aside class="script">
+    <p>저기압 중심의 남쪽을 지나는 지점에 서서 36시간을 지켜봅니다. 단원 화면의 시간 슬라이더예요.</p>
+    <p data-at="1">처음에는 온난 전선이 다가옵니다. 남동풍이 불고 층운형 구름에서 약한 비가 오래 내립니다.</p>
+    <p data-at="2">온난 전선이 지나가면 기온이 크게 오르고 비가 그칩니다. 바람은 빈칸 10번, 남서풍. 온난 구역에 들어간 거예요.</p>
+    <p data-at="3">이어서 한랭 전선이 지나가는 순간, 소나기가 짧게 쏟아지고 기온이 뚝 떨어지며 바람이 빈칸 11번, 북서풍으로 바뀝니다. 그 뒤 기압이 오르고 하늘이 갭니다.</p>
+  </aside>
+</section>
+
+<!-- 9 일기도 세 장 -->
+<section class="slide soft" id="s-three" data-title="일기도 세 장의 속도" data-part="③ 모레를 말하기">
+  <p class="kicker">③ 모레를 말하기 · 하루에 얼마나 갔나</p>
+  <h2>세 장을 이어 보면 속도가 나온다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="저기압 중심이 학교 서쪽 2,400 km에서 1,440 km, 480 km로 하루에 960 km씩 동쪽으로 다가온다. 모레에는 학교 동쪽 480 km">
+    <defs><marker id="th3-k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker></defs>
+    <line x1="60" y1="150" x2="1340" y2="150" stroke="#adb5bd" stroke-width="4"/>
+    <g font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">
+      <text x="100" y="196">2,400</text><text x="484" y="196">1,440</text><text x="868" y="196">480</text><text x="1060" y="196">0</text><text x="1252" y="196">480</text>
+    </g>
+    <text x="700" y="232" font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">학교에서 떨어진 거리 (km) · 왼쪽이 서쪽</text>
+    <rect x="1048" y="120" width="24" height="60" rx="6" fill="#1462d8"/><text x="1060" y="108" font-size="21" font-weight="900" fill="#1462d8" text-anchor="middle">학교</text>
+    <g font-size="34" font-weight="900" fill="#d9302c" text-anchor="middle">
+      <text x="100" y="140">L</text><text x="484" y="140">L</text><text x="868" y="140">L</text>
+    </g>
+    <g font-size="21" font-weight="900" text-anchor="middle"><text x="100" y="80">어제</text><text x="484" y="80">오늘</text><text x="868" y="80">내일</text></g>
+    <g data-step="1" stroke="#e8590c" stroke-width="6" marker-end="url(#th3-k)"><line x1="130" y1="60" x2="450" y2="60"/><line x1="514" y1="60" x2="834" y2="60"/></g>
+    <g data-step="1" font-size="21" font-weight="900" fill="#e8590c" text-anchor="middle"><text x="290" y="44">960 km/일</text><text x="676" y="44">960 km/일</text></g>
+    <g data-step="3"><text x="1252" y="140" font-size="34" font-weight="900" fill="#d9302c" text-anchor="middle" opacity=".55">L</text><text x="1252" y="80" font-size="21" font-weight="900" text-anchor="middle">모레</text>
+      <line x1="898" y1="60" x2="1218" y2="60" stroke="#e8590c" stroke-width="6" stroke-dasharray="12 8" marker-end="url(#th3-k)"/></g>
+    <text x="1395" y="292" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 실제 저기압은 빠르기와 방향이 바뀌기도 한다</text>
+  </svg>
+  <p class="eq center" data-step="1">960 km ÷ 24 h = <b class="blank" data-n="12" data-step="1">40</b> km/h</p>
+  <p class="center" data-step="2">서에서 동으로 기압계를 실어 나르는 바람: <b class="blank" data-n="13" data-step="2">편서풍</b></p>
+  <aside class="script">
+    <p>단원 화면의 마지막 미션입니다. 저기압 중심이 학교 서쪽 2,400 km, 1,440 km, 480 km에 있었죠.</p>
+    <p data-at="1">하루에 960 km씩 왔습니다. 24시간으로 나누면 빈칸 12번, 시속 40 km입니다.</p>
+    <p data-at="2">늘 서쪽에서 동쪽으로 오는 까닭은 우리나라가 빈칸 13번, 편서풍대에 있기 때문입니다. 첫 추리의 답은 ㉡이에요.</p>
+    <p data-at="3">같은 속도로 하루를 더 가면 모레 저기압 중심은 학교 동쪽 480 km에 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 위성·레이더 -->
+<section class="slide" id="s-sat" data-title="위성 영상과 레이더 영상" data-part="③ 모레를 말하기">
+  <p class="kicker">③ 모레를 말하기 · 일기도와 함께 보는 영상</p>
+  <h2>구름과 비는 영상으로 확인한다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="가시 영상은 두꺼운 구름일수록 밝고, 적외 영상은 구름 꼭대기가 높을수록 밝으며, 레이더 영상은 비가 내리는 곳을 색으로 보여 준다">
+    <g><rect x="20" y="20" width="420" height="230" rx="16" fill="#343a40"/>
+      <g fill="#f8f9fa"><ellipse cx="150" cy="120" rx="80" ry="40"/><ellipse cx="300" cy="150" rx="60" ry="26" opacity=".55"/></g>
+      <text x="230" y="285" font-size="24" font-weight="900" text-anchor="middle">가시 영상</text></g>
+    <g data-step="1"><rect x="490" y="20" width="420" height="230" rx="16" fill="#343a40"/>
+      <g><ellipse cx="620" cy="120" rx="70" ry="45" fill="#ffffff"/><ellipse cx="780" cy="150" rx="80" ry="30" fill="#868e96"/></g>
+      <text x="620" y="200" font-size="18" font-weight="800" fill="#ced4da" text-anchor="middle">높은 구름 → 밝게</text>
+      <text x="700" y="285" font-size="24" font-weight="900" text-anchor="middle">적외 영상</text></g>
+    <g data-step="2"><rect x="960" y="20" width="420" height="230" rx="16" fill="#e9ecef"/>
+      <g><ellipse cx="1100" cy="130" rx="70" ry="40" fill="#74c0fc"/><ellipse cx="1100" cy="130" rx="38" ry="22" fill="#ffd43b"/><ellipse cx="1100" cy="130" rx="14" ry="9" fill="#e03131"/>
+        <ellipse cx="1270" cy="110" rx="70" ry="30" fill="#a5d8ff"/></g>
+      <text x="1170" y="285" font-size="24" font-weight="900" text-anchor="middle">레이더 영상</text></g>
+  </svg>
+  <div class="cols c3" style="margin-top:6px">
+    <p class="small">햇빛 반사 · 두꺼운 구름일수록 밝다 (낮에만)</p>
+    <p class="small" data-step="1">구름 꼭대기 온도 · 높을수록 밝다, 밤에도 관측 → <b class="blank" data-n="14" data-step="1">적외 영상</b></p>
+    <p class="small" data-step="2">전파의 반사 · 강수 입자와 비의 세기 → <b class="blank" data-n="15" data-step="2">레이더 영상</b></p>
+  </div>
+  <aside class="script">
+    <p>일기도만으로는 구름과 비를 다 볼 수 없어서, 예보관은 위성 영상과 레이더 영상을 함께 봅니다.</p>
+    <p data-at="1">가시 영상은 햇빛을 반사한 정도라 낮에만 보이고, 두꺼운 구름일수록 밝습니다. 빈칸 14번, 적외 영상은 구름 꼭대기 온도를 보여서, 꼭대기가 높고 차가울수록 밝고 밤에도 볼 수 있어요. 한랭 전선의 적란운이 아주 밝게 나옵니다.</p>
+    <p data-at="2">빈칸 15번, 레이더 영상은 전파를 쏘아 비나 눈 입자에서 되돌아온 것을 읽습니다. 지금 비가 어디에 얼마나 세게 오는지, 어디로 움직이는지 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide soft" id="s-solve" data-title="교장 선생님께 드리는 예보문" data-part="③ 모레를 말하기">
+  <p class="kicker">사건 해결 · 예보문 세 줄</p>
+  <h2>모레, 천막은 필요 없다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🧭</div><b class="nm">어디에</b><p>저기압 중심은 시속 40 km로 동진<br>모레 학교 동쪽 480 km</p></div>
+    <div class="card" data-step="2"><div class="ic">🌬️</div><b class="nm">무엇이 지났나</b><p>온난 전선과 한랭 전선이<br>모두 지나간 뒤</p></div>
+    <div class="card" data-step="3"><div class="ic">☀️</div><b class="nm">날씨</b><p>북서풍 · 기온 하강<br>기압 상승 · 맑음</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">일기도 세 장이면 <span class="c-blue">모레를 말할 수 있다</span></p>
+  <aside class="script">
+    <p>교장 선생님께 드릴 예보문을 세 줄로 정리합니다.</p>
+    <p data-at="1">저기압 중심은 시속 40 km로 동쪽으로 가고 있어, 모레면 학교 동쪽 480 km에 있습니다.</p>
+    <p data-at="2">그러니 온난 전선과 한랭 전선이 모두 학교를 지나간 뒤입니다.</p>
+    <p data-at="3">찬 공기가 들어와 북서풍이 불고 기온이 떨어지지만, 기압이 오르며 하늘은 갭니다.</p>
+    <p data-at="4">체육대회는 운동장에서 해도 됩니다. 다만 아침은 쌀쌀하니 겉옷을 챙기라고 덧붙이면 좋겠죠.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 온난 전선 앞" data-part="③ 모레를 말하기">
+  <p class="kicker">확인</p>
+  <h2>저기압 중심이 아직 서쪽에 있고, 온난 전선이 다가오는 지점의 날씨는?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt right" data-step="1">① 남동풍, 넓게 깔린 구름에서 약한 비가 오래 내린다</div>
+    <div class="opt wrong" data-step="1">② 남서풍, 기온이 높고 하늘이 대체로 맑다</div>
+    <div class="opt wrong" data-step="1">③ 북서풍, 소나기가 그친 뒤 기온이 떨어진다</div>
+    <div class="opt wrong" data-step="1">④ 바람이 없고 하늘이 맑다</div>
+  </div>
+  <p class="why mt" data-step="2">온난 전선 앞쪽에는 완만한 전선면을 따라 층운형 구름이 넓게 깔립니다. ②는 온난 구역, ③은 한랭 전선이 지난 뒤의 날씨입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다. 순서표를 떠올리게 합니다.</p>
+    <p data-at="1">정답은 ①. 저기압이 지나가는 순서에서 맨 처음 장면입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>기압을 읽고, 전선을 읽고, 이동을 읽는다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">저기압은 <b>상승 기류</b>로 흐리고, 고기압은 <b>하강 기류</b>로 맑다. 등압선이 촘촘할수록 바람이 세다</li>
+    <li data-k="2" data-step="2">중위도 저기압의 남동쪽 <b>온난 전선</b>(층운형·약한 비), 남서쪽 <b>한랭 전선</b>(적운형·소나기)</li>
+    <li data-k="3" data-step="3">통과 순서: 남동풍·약한 비 → 기온 ↑·남서풍·맑음 → 소나기 → 기온 ↓·<b>북서풍</b> → 갬</li>
+    <li data-k="4" data-step="4"><b>편서풍</b>이 기압계를 서에서 동으로 · 일기도 여러 장과 위성·레이더 영상으로 예보한다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 한랭 전선이 막 지나간 지점에서 일어나는 변화는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 기온이 오르고 남서풍으로 바뀐다</div>
+        <div class="opt right" data-step="1">㉡ 기온이 떨어지고 북서풍으로 바뀐다</div>
+        <div class="opt wrong" data-step="1">㉢ 약한 비가 하루 넘게 내린다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 저기압 중심이 하루에 720 km씩 동쪽으로 간다. 이동 속력은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 20 km/h</div>
+        <div class="opt right" data-step="2">㉡ 30 km/h</div>
+        <div class="opt wrong" data-step="2">㉢ 72 km/h</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 찬 공기가 들어오니 기온이 떨어지고 북서풍이 붑니다.</p>
+    <p data-at="2">2번은 ㉡. 720 km를 24시간으로 나누면 시속 30 km입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「일기도 세 장」</h2>
+  <div class="cols">
+    <div class="card"><h3>예보관이 되어 보세요</h3><p>등압선 간격으로 바람 20 m/s 만들기, 전선이 지나가는 순간 찾기, 저기압 통과 순서 맞추기, 이동 속도 읽고 모레 날씨 예보하기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 태풍과 악기상</h3><p>전선도 없이 중심 기압이 950 hPa 아래로 떨어지는 저기압이 있습니다. 2003년 9월, 태풍 매미가 남해안에 올라왔습니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 장면 5: 등압선 간격과 지균풍 V = Δp / (ρ f Δn), Δp = 400 Pa, ρ = 1.2, 위도 35° */
+    var f = 2 * 7.292e-5 * Math.sin(35 * Math.PI / 180);
+    function V(km) { return 400 / (1.2 * f * km * 1000); }
+    var h = "<defs><marker id='is-k' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.4' markerHeight='3.4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#d9302c'/></marker></defs>";
+    [[500, 60, 1], [250, 760, 1]].forEach(function (c) {
+      var km = c[0], x0 = c[1], gap = km / 500 * 180, i;
+      h += "<g data-step='" + c[2] + "'>";
+      h += "<rect x='" + x0 + "' y='20' width='600' height='280' rx='16' fill='#fff'/>";
+      for (i = 0; i < 3; i++) { var y = 50 + i * gap; if (y > 290) break; h += "<line x1='" + (x0 + 30) + "' y1='" + y + "' x2='" + (x0 + 570) + "' y2='" + y + "' stroke='#495057' stroke-width='4'/><text x='" + (x0 + 40) + "' y='" + (y - 8) + "' font-size='18' font-weight='800' fill='#5f6b80'>" + (1012 - 4 * i) + " hPa</text>"; }
+      h += "<line x1='" + (x0 + 200) + "' y1='" + (50 + gap / 2) + "' x2='" + (x0 + 200 + V(km) * 16) + "' y2='" + (50 + gap / 2) + "' stroke='#d9302c' stroke-width='10' marker-end='url(#is-k)'/>";
+      h += "<text x='" + (x0 + 300) + "' y='285' font-size='24' font-weight='900' text-anchor='middle'>간격 " + km + " km → 약 " + Math.round(V(km)) + " m/s</text></g>";
+    });
+    h += "<text x='1395' y='326' font-size='17' fill='#5f6b80' text-anchor='end'>빨간 화살표 길이는 풍속에 비례 · 북반구 상공의 바람</text>";
+    document.getElementById("isoSvg").innerHTML = h;
+
+    /* 장면 8: 한 지점의 기온 변화 (계단 모양 모식) */
+    var X0 = 120, X1 = 1340, Y0 = 50, Y1 = 260;
+    function X(t) { return X0 + t / 36 * (X1 - X0); }
+    function Y(T) { return Y1 - (T - 8) / 14 * (Y1 - Y0); }
+    var T = [[0, 12], [10, 12.5], [12, 19], [22, 19.5], [24, 11], [36, 10]];
+    var g = "<rect x='" + X0 + "' y='" + Y0 + "' width='" + (X1 - X0) + "' height='" + (Y1 - Y0) + "' fill='#f8fafc' stroke='#161b28' stroke-width='3'/>";
+    g += "<rect x='" + X(11) + "' y='" + Y0 + "' width='" + (X(23) - X(11)) + "' height='" + (Y1 - Y0) + "' fill='#ffe3e3' data-step='2'/>";
+    var d = ""; T.forEach(function (p, i) { d += (i ? " L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); });
+    g += "<path d='" + d + "' fill='none' stroke='#d9302c' stroke-width='6'/>";
+    [0, 12, 24, 36].forEach(function (t) { g += "<text x='" + X(t) + "' y='" + (Y1 + 28) + "' font-size='19' font-weight='800' text-anchor='middle' fill='#5f6b80'>" + t + "시간</text>"; });
+    g += "<text x='" + (X0 - 12) + "' y='" + (Y0 + 20) + "' font-size='19' font-weight='800' text-anchor='end' fill='#5f6b80'>기온</text>";
+    g += "<g data-step='2'><line x1='" + X(11) + "' y1='" + (Y0 - 6) + "' x2='" + X(11) + "' y2='" + Y1 + "' stroke='#d9302c' stroke-width='4' stroke-dasharray='10 6'/><text x='" + X(11) + "' y='" + (Y0 - 14) + "' font-size='21' font-weight='900' fill='#d9302c' text-anchor='middle'>온난 전선 통과</text></g>";
+    g += "<g data-step='3'><line x1='" + X(23) + "' y1='" + (Y0 - 6) + "' x2='" + X(23) + "' y2='" + Y1 + "' stroke='#1462d8' stroke-width='4' stroke-dasharray='10 6'/><text x='" + X(23) + "' y='" + (Y0 - 14) + "' font-size='21' font-weight='900' fill='#1462d8' text-anchor='middle'>한랭 전선 통과</text></g>";
+    var lab = [[5.5, "남동풍 · 약한 비", 1, "#161b28"], [17, "남서풍 · 맑음", 2, "#c92a2a"], [30, "북서풍 · 갬", 3, "#1462d8"]];
+    lab.forEach(function (l) { g += "<text data-step='" + l[2] + "' x='" + X(l[0]) + "' y='" + (Y1 + 66) + "' font-size='24' font-weight='900' text-anchor='middle' fill='" + l[3] + "'>" + l[1] + "</text>"; });
+    g += "<text data-step='3' x='" + X(23.6) + "' y='" + (Y(11) + 40) + "' font-size='20' font-weight='900' fill='#1462d8'>소나기 · 기온 급강하</text>";
+    g += "<text x='1395' y='354' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 낮과 밤의 기온 차는 넣지 않은 모식 그래프</text>";
+    document.getElementById("passSvg").innerHTML = g;
+  })();
+</script>
+</body>
+</html>

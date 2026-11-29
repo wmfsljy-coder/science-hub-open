@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 절대연령과 지층 대비 (지구과학 Ⅱ-1 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  table.clk { border-collapse: collapse; width: 100%; font-size: 28px; }
+  table.clk th, table.clk td { border-bottom: 2px solid var(--line); padding: 10px 14px; text-align: left; }
+  table.clk th { font-size: 22px; color: var(--mute); }
+  .draw2 { stroke-dasharray: 1600; stroke-dashoffset: 1600; transition: stroke-dashoffset 2s ease; }
+  .draw2.on { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { .draw2 { transition: none; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="coverGrid" viewBox="0 0 1600 520" aria-label="100칸짜리 격자 네 개. 반감기가 한 번 지날 때마다 남은 모원소 칸이 절반으로 줄어 100, 50, 25, 12.5칸이 된다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅱ-1 지구의 역사 · 02</p>
+    <h1>절대연령과 지층 대비</h1>
+    <p class="sub" data-step="1">저절로 줄어드는 시계로 몇 년 전인지 잴 수 있을까</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에는 무엇이 먼저인지를 읽었습니다. 오늘은 몇 년 전인지를 잽니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">표지의 격자는 반감기마다 절반씩 줄어드는 모원소입니다. 마지막에 시료 네 개의 나이를 모두 재 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="상자 네 개" data-part="도입">
+  <p class="kicker">도입 · 연대 측정 실험실</p>
+  <h2>탄소-14 하나로 네 시료를 모두 잴 수 있을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>오늘 아침 실험실에 시료 상자 네 개가 들어왔습니다.</p>
+      <table class="ledger mt">
+        <tr><td>㉠ 유적의 숯</td><td class="v">약 1만 2천 년</td></tr>
+        <tr><td>㉡ 공룡 지층 위 응회암</td><td class="v">약 7,000만 년</td></tr>
+        <tr><td>㉢ 화강암</td><td class="v">약 20억 년</td></tr>
+        <tr><td>㉣ 운석</td><td class="v">약 45억 6천만 년</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>반감기 5,730년인 ¹⁴C로 ㉡ 응회암을 잴 수 있을까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 있다. 반감기를 여러 번 곱하기만 하면 된다</div>
+        <div class="opt">㉡ 없다. 모원소가 거의 남지 않아 잴 수가 없다</div>
+        <div class="opt">㉢ 없다. 반감기가 온도와 압력에 따라 달라진다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>실습 연구원은 뉴스에서 늘 탄소 연대 측정이라고 하니 전부 탄소-14로 재면 된다고 말했습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다. 오늘 수업 중간에 직접 확인합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>절대연령</b><span>햇수로 나타낸 암석의 나이</span></div>
+    <div class="card"><b>방사성 동위원소</b><span>저절로 다른 원소로 바뀌는 원소</span></div>
+    <div class="card"><b>반감기</b><span>모원소가 절반이 되는 시간</span></div>
+    <div class="card"><b>지층 대비</b><span>멀리 떨어진 지층을 같은 시기끼리 잇기</span></div>
+    <div class="card"><b>건층</b><span>짧은 시간에 넓게 쌓인 기준 지층</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 줄어드는 시계 → 시계 고르기 → 멀리 떨어진 지층 잇기, 이 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 절대연령과 방사성 동위원소 -->
+<section class="slide" id="s-iso" data-title="저절로 바뀌는 원소" data-part="① 줄어드는 시계">
+  <p class="kicker">① 줄어드는 시계 · 순서가 아니라 햇수</p>
+  <h2>방사성 원소는 저절로 다른 원소로 바뀐다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="광물 속 우라늄-238 원자가 시간이 지나며 하나씩 납-206 원자로 바뀐다">
+    <defs><marker id="is-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5f6b80"/></marker></defs>
+    <rect x="40" y="20" width="520" height="290" rx="22" fill="#f2f5f9"/>
+    <text x="300" y="60" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">마그마가 막 굳었을 때</text>
+    <g fill="#1462d8"><circle cx="150" cy="130" r="26"/><circle cx="240" cy="130" r="26"/><circle cx="330" cy="130" r="26"/><circle cx="420" cy="130" r="26"/>
+      <circle cx="150" cy="220" r="26"/><circle cx="240" cy="220" r="26"/><circle cx="330" cy="220" r="26"/><circle cx="420" cy="220" r="26"/></g>
+    <text x="300" y="290" font-size="21" font-weight="800" fill="#5f6b80" text-anchor="middle">모두 우라늄-238</text>
+    <g data-step="2">
+      <line x1="580" y1="165" x2="800" y2="165" stroke="#5f6b80" stroke-width="7" marker-end="url(#is-a)"/>
+      <text x="690" y="145" font-size="22" font-weight="900" fill="#5f6b80" text-anchor="middle">시간이 흐르면</text>
+      <rect x="840" y="20" width="520" height="290" rx="22" fill="#f2f5f9"/>
+      <text x="1100" y="60" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">반감기 한 번 뒤</text>
+      <g fill="#1462d8"><circle cx="950" cy="130" r="26"/><circle cx="1130" cy="130" r="26"/><circle cx="1040" cy="220" r="26"/><circle cx="1220" cy="220" r="26"/></g>
+      <g fill="#868e96"><rect x="1014" y="104" width="52" height="52" rx="8"/><rect x="1194" y="104" width="52" height="52" rx="8"/><rect x="924" y="194" width="52" height="52" rx="8"/><rect x="1104" y="194" width="52" height="52" rx="8"/></g>
+      <g font-size="21" font-weight="900"><text x="1000" y="290" fill="#1462d8" text-anchor="middle">● 우라늄 4</text><text x="1200" y="290" fill="#5f6b80" text-anchor="middle">■ 납 4</text></g>
+    </g>
+    <text x="1395" y="326" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 원자 수는 단순화 · 처음에 납이 없었다고 가정</text>
+  </svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">암석이 생긴 때를 햇수로 나타낸 나이 → <b class="blank" data-n="1" data-step="1">절대연령</b></p>
+    <p data-step="2">붕괴하는 원래 원소 → <b class="blank" data-n="2" data-step="2">모원소</b> &nbsp;·&nbsp; 붕괴해서 새로 생긴 원소 → <b class="blank" data-n="3" data-step="2">자원소</b></p>
+  </div>
+  <aside class="script">
+    <p>상대연령은 순서만 알려 줄 뿐 몇 년 전인지는 말해 주지 못합니다. 실험실에는 저절로 줄어드는 시계가 있어요.</p>
+    <p data-at="1">암석이 생긴 시기를 숫자, 곧 햇수로 나타낸 것이 빈칸 1번, 절대연령입니다.</p>
+    <p data-at="2">광물 속 우라늄-238 같은 방사성 동위원소는 불안정해서 저절로 납-206으로 바뀝니다. 붕괴하는 원래 원소가 빈칸 2번 모원소, 새로 생긴 원소가 빈칸 3번 자원소예요. 우리가 잴 것은 모원소가 얼마나 남았는가 하나입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 반감기 곡선 -->
+<section class="slide soft" id="s-half" data-title="반으로, 또 반으로" data-part="① 줄어드는 시계">
+  <p class="kicker">① 줄어드는 시계 · 남은 양의 절반씩</p>
+  <h2>반감기마다 남은 모원소가 절반이 된다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="halfSvg" viewBox="0 0 860 470" width="860" height="470" aria-label="가로축은 지나간 반감기 횟수, 세로축은 남은 모원소 비율. 100, 50, 25, 12.5 퍼센트로 줄어드는 곡선"></svg>
+    <div class="lines">
+      <p data-step="1">모원소가 처음의 절반이 되는 시간 → <b class="blank" data-n="4" data-step="1">반감기</b></p>
+      <p data-step="2">100 % → 50 % → 25 % → 12.5 %<br><span class="small">줄어드는 양이 점점 작아지는 곡선</span></p>
+      <p data-step="3">온도·압력을 바꿔도 반감기는 <b class="blank" data-n="5" data-step="3">일정</b>하다</p>
+      <p data-step="4">모원소 : 자원소 = 1 : 7 → 반감기 <b class="blank" data-n="6" data-step="4">3</b>번</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면 미션에서 남은 모원소 비율을 줄여 보던 그래프입니다. 가로축은 반감기 횟수, 세로축은 남은 모원소입니다.</p>
+    <p data-at="1">모원소가 처음 양의 절반이 되는 데 걸리는 시간, 빈칸 4번, 반감기입니다.</p>
+    <p data-at="2">한 번 더 지나면 남은 50 %의 절반, 25 %가 됩니다. 처음 양의 50 %씩 빠지는 게 아니에요. 그래서 줄어드는 양이 점점 작아집니다.</p>
+    <p data-at="3">이 붕괴 빠르기는 뜨겁게 하든 누르든 달라지지 않습니다. 빈칸 5번, 일정해요. 그래서 시계로 쓸 수 있습니다.</p>
+    <p data-at="4">모원소 1, 자원소 7이면 모원소가 8분의 1, 12.5 % 남은 것이니 반감기 빈칸 6번, 3번이 지난 겁니다. 미션의 1 대 7 맞추기가 이것이었어요.</p>
+  </aside>
+</section>
+
+<!-- 6 계산 -->
+<section class="slide" id="s-calc" data-title="나이 = 횟수 × 반감기" data-part="① 줄어드는 시계">
+  <p class="kicker">① 줄어드는 시계 · 계산해 보기</p>
+  <h2>남은 비율에서 횟수를, 횟수에 반감기를 곱한다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg id="calcGrid" viewBox="0 0 520 520" width="520" height="520" aria-label="100칸 격자 가운데 25칸만 모원소로 남아 있다"></svg>
+    <div>
+      <p class="eq" data-step="1">절대연령 = 반감기 횟수 × 반감기</p>
+      <p data-step="2">㉠ 숯의 ¹⁴C가 처음의 <b>25 %</b> 남았다 → 반감기 2번</p>
+      <p class="eq" data-step="3">2 × 5,730년 = <b class="blank" data-n="7" data-step="3">11,460</b>년</p>
+      <p class="small" data-step="3">약 1만 1천 년 · 실제 숯(약 1만 2천 년)은 약 23 %가 남는다</p>
+      <p data-step="4" class="mt">화강암의 ²³⁸U가 <b>50 %</b> 남았다면 → 1 × 44.7억 년 = 44.7억 년</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>격자 100칸이 처음 모원소입니다. 지금은 25칸만 남았어요.</p>
+    <p data-at="1">계산은 한 줄입니다. 반감기가 몇 번 지났는지 세고, 거기에 반감기를 곱합니다.</p>
+    <p data-at="2">숯 속 탄소-14가 25 % 남았다면 100에서 50, 50에서 25, 반감기 2번입니다.</p>
+    <p data-at="3">2 곱하기 5,730은 빈칸 7번, 11,460년. 실제 숯은 약 1만 2천 년이라 23 %쯤 남습니다. 꼭 딱 떨어지는 횟수가 아니어도 곡선에서 읽을 수 있어요.</p>
+    <p data-at="4">반감기가 아주 긴 우라늄-238이 절반 남았다면 44.7억 년입니다. 같은 계산인데 시계가 다르면 잴 수 있는 시간의 폭이 완전히 달라지지요.</p>
+  </aside>
+</section>
+
+<!-- 7 시계 세 개 -->
+<section class="slide" id="s-range" data-title="시계마다 재는 폭이 다르다" data-part="② 시계 고르기">
+  <p class="kicker">② 시계 고르기 · 반감기와 재려는 나이</p>
+  <h2>너무 길어도, 너무 짧아도 잴 수 없다</h2>
+  <table class="clk">
+    <tr><th>방사성 동위원소(모원소)</th><th>자원소</th><th>반감기</th><th>잴 수 있는 범위(어림)</th></tr>
+    <tr data-step="1"><td>¹⁴C 탄소-14</td><td>¹⁴N 질소-14</td><td>5,730년</td><td>약 100년 ~ 5만 7천 년</td></tr>
+    <tr data-step="1"><td>⁴⁰K 칼륨-40</td><td>⁴⁰Ar 아르곤-40</td><td>12.5억 년</td><td>약 2,500만 년 ~</td></tr>
+    <tr data-step="1"><td>²³⁸U 우라늄-238</td><td>²⁰⁶Pb 납-206</td><td>44.7억 년</td><td>약 9,000만 년 ~</td></tr>
+  </table>
+  <div class="lines" style="margin-top:20px">
+    <p data-step="1">어림 기준: 재려는 나이가 반감기의 약 1/50 ~ <b class="blank" data-n="8" data-step="1">10</b>배 안</p>
+    <p data-step="2">너무 길면 → <b>모원소</b>가 거의 남지 않는다 &nbsp;<span class="small">(응회암 7,000만 년 ÷ 5,730년 ≈ 반감기 1만 2천 번)</span></p>
+    <p data-step="3">너무 짧으면 → <b>자원소</b>가 거의 생기지 않는다 &nbsp;<span class="small">(숯을 ⁴⁰K로 재면 자원소 약 0.0007 %)</span></p>
+  </div>
+  <p class="small" data-step="1">반감기는 단원 화면 값 · 교과서에 따라 ⁴⁰K 13억 년, ²³⁸U 45억 년으로 반올림하기도 한다</p>
+  <aside class="script">
+    <p>실험실 시계는 세 개입니다. 반감기가 5,730년, 12.5억 년, 44.7억 년으로 크게 다릅니다.</p>
+    <p data-at="1">단원 화면은 재려는 나이가 반감기의 약 50분의 1에서 빈칸 8번, 10배 안이면 잴 수 있다고 어림합니다. 실제 측정에서 쓰는 어림이고 장비에 따라 달라져요.</p>
+    <p data-at="2">이제 첫 추리입니다. 응회암 7,000만 년을 탄소-14로 재면 반감기가 만 번 넘게 지난 셈이라 모원소가 사실상 0입니다. 잴 수가 없어요. 첫 추리 ㉡이 맞습니다.</p>
+    <p data-at="3">반대로 1만 2천 년 된 숯을 칼륨-40으로 재면 자원소가 거의 생기지 않아 잴 수가 없습니다. 연구원 말대로 초시계로 한 해를 재지 못하고, 달력으로 100 m 달리기를 재지 못하는 것과 같지요.</p>
+  </aside>
+</section>
+
+<!-- 8 시료와 시계 짝짓기 -->
+<section class="slide soft" id="s-match" data-title="시료마다 맞는 시계" data-part="② 시계 고르기">
+  <p class="kicker">② 시계 고르기 · 네 시료에 짝 맞추기</p>
+  <h2>나이의 크기에 맞는 시계를 고른다</h2>
+  <svg id="rangeSvg" class="graph" viewBox="0 0 1400 420" width="1400" height="420" aria-label="눈금 하나가 10배인 시간 축 위에 세 시계가 잴 수 있는 범위 막대와 네 시료의 나이가 표시되어 있다"></svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="2">㉡ 응회암(7,000만 년)에 맞는 시계 → <b class="blank" data-n="9" data-step="2">⁴⁰K</b></p>
+    <p data-step="3">㉢ 화강암·㉣ 운석 → ⁴⁰K, ²³⁸U 모두 가능</p>
+  </div>
+  <aside class="script">
+    <p>가로축은 눈금 하나가 10배씩 커지는 시간 축입니다. 막대는 시계마다 잴 수 있는 범위, 점선은 시료의 나이예요.</p>
+    <p data-at="1">숯 1만 2천 년은 탄소-14 막대 안에 들어갑니다.</p>
+    <p data-at="2">응회암 7,000만 년은 탄소-14 막대를 한참 벗어나고, 우라늄-238 막대에는 조금 못 미칩니다. 빈칸 9번, 칼륨-40이 맞는 시계예요.</p>
+    <p data-at="3">화강암과 운석은 칼륨-40과 우라늄-238 모두로 잴 수 있습니다. 이렇게 네 시료 모두 잴 수 있다는 판정을 받는 것이 단원 화면의 미션이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 지층 대비와 건층 -->
+<section class="slide" id="s-corr" data-title="같은 500만 년, 다른 두께" data-part="③ 지층 대비">
+  <p class="kicker">③ 지층 대비 · 두 지역을 잇는 응회암</p>
+  <h2>같은 시간이라도 쌓인 두께는 다르다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 600 500" width="600" height="500" aria-label="가 지역과 나 지역 기둥. 두 지역 모두 7,400만 년 전과 6,900만 년 전 응회암이 있고, 그 사이 지층이 가 지역은 250 m, 나 지역은 60 m다">
+      <rect x="40" y="40" width="160" height="80" fill="#c9a46c"/><rect x="40" y="120" width="160" height="22" fill="#f4ecf2" stroke="#9c7fae" stroke-width="2"/>
+      <rect x="40" y="142" width="160" height="250" fill="#d6c5a5"/><rect x="40" y="392" width="160" height="22" fill="#f4ecf2" stroke="#9c7fae" stroke-width="2"/>
+      <rect x="40" y="414" width="160" height="60" fill="#6c6f7a"/>
+      <rect x="400" y="120" width="160" height="80" fill="#c9a46c"/><rect x="400" y="200" width="160" height="22" fill="#f4ecf2" stroke="#9c7fae" stroke-width="2"/>
+      <rect x="400" y="222" width="160" height="60" fill="#d6c5a5"/><rect x="400" y="282" width="160" height="22" fill="#f4ecf2" stroke="#9c7fae" stroke-width="2"/>
+      <rect x="400" y="304" width="160" height="100" fill="#6c6f7a"/>
+      <g font-size="23" font-weight="900" fill="#161b28" text-anchor="middle"><text x="120" y="28">가 지역</text><text x="480" y="108">나 지역</text></g>
+      <g font-size="21" font-weight="900" fill="#161b28" text-anchor="middle"><text x="120" y="275">250 m</text><text x="480" y="260">60 m</text></g>
+      <g data-step="1" stroke="#9c36b5" stroke-width="3" stroke-dasharray="8 6"><line x1="200" y1="131" x2="400" y2="211"/><line x1="200" y1="403" x2="400" y2="293"/></g>
+      <g data-step="1" font-size="20" font-weight="900" fill="#862e9c" text-anchor="middle"><text x="300" y="112">6,900만 년 전</text><text x="300" y="444">7,400만 년 전</text></g>
+      <text x="590" y="494" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 두께 비율은 단순화</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">떨어진 지층을 같은 시기끼리 잇기 → <b class="blank" data-n="10" data-step="1">지층 대비</b></p>
+      <p data-step="2">짧은 시간에 넓게 쌓인 기준층 → <b class="blank" data-n="11" data-step="2">건층</b> (열쇠층)</p>
+      <p data-step="3" class="eq" style="font-size:29px">퇴적 속도 = 두께 ÷ 시간 (500만 년)</p>
+      <p data-step="3">가: 250 m → <b class="blank" data-n="12" data-step="3">0.05</b> mm/년</p>
+      <p data-step="4">나: 60 m → <b class="blank" data-n="13" data-step="4">0.012</b> mm/년</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>가 지역과 나 지역에서 똑같은 응회암 두 장이 나왔습니다. 아래 것은 7,400만 년 전, 위 것은 6,900만 년 전이에요. 응회암은 굳는 순간 시계가 켜지는 암석이라 절대연령을 잴 수 있습니다.</p>
+    <p data-at="1">멀리 떨어진 지층 가운데 같은 시기에 쌓인 것을 찾아 잇는 일이 빈칸 10번, 지층 대비입니다.</p>
+    <p data-at="2">화산재처럼 며칠 만에 넓은 지역을 덮은 층은 어디서나 같은 때를 가리킵니다. 이런 기준층이 빈칸 11번, 건층, 열쇠층이라고도 해요. 석탄층도 쓰입니다.</p>
+    <p data-at="3">두 응회암 사이는 똑같이 500만 년. 가 지역은 250 m이니 250,000 mm를 500만 년으로 나누면 빈칸 12번, 1년에 0.05 mm입니다.</p>
+    <p data-at="4">나 지역은 60 m, 빈칸 13번, 0.012 mm예요. 두께가 네 배쯤 달라도 같은 시간입니다. 두께만 보고 시간을 비교하면 안 되는 까닭이에요. 실제 퇴적 속도는 시기마다 달라 이 값은 평균일 뿐입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 화석으로 잇기 -->
+<section class="slide soft" id="s-fossil" data-title="멀리 떨어진 곳은 화석으로" data-part="③ 지층 대비">
+  <p class="kicker">③ 지층 대비 · 가까운 곳과 먼 곳</p>
+  <h2>가까우면 암석의 특징, 멀면 화석으로 잇는다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="왼쪽은 화산재층, 가운데는 삼엽충 화석, 오른쪽은 산호 화석. 앞의 둘은 대비에 쓰고 산호는 시기를 가르지 못한다">
+    <g data-step="1">
+      <rect x="10" y="10" width="440" height="310" rx="22" fill="#fff"/>
+      <text x="230" y="52" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">대비에 쓰는 층</text>
+      <rect x="60" y="80" width="340" height="40" fill="#c9a46c"/><rect x="60" y="120" width="340" height="26" fill="#f4ecf2" stroke="#9c7fae" stroke-width="2"/><rect x="60" y="146" width="340" height="50" fill="#d6c5a5"/>
+      <text x="230" y="139" font-size="19" font-weight="900" fill="#862e9c" text-anchor="middle">화산재층</text>
+      <text x="230" y="240" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">며칠 만에 넓은 지역을 덮음</text>
+      <text x="230" y="282" font-size="23" font-weight="900" fill="#2f9e44" text-anchor="middle">✔ 건층</text>
+    </g>
+    <g data-step="2">
+      <rect x="480" y="10" width="440" height="310" rx="22" fill="#fff"/>
+      <text x="700" y="52" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">대비에 쓰는 화석</text>
+      <g fill="#c2ad89" stroke="#5c4a2c" stroke-width="3"><ellipse cx="700" cy="140" rx="44" ry="58"/></g>
+      <g fill="none" stroke="#5c4a2c" stroke-width="3"><path d="M684 86 L684 194 M716 86 L716 194"/><path d="M660 110 h80 M656 130 h88 M656 150 h88 M660 170 h80"/></g>
+      <text x="700" y="240" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">짧게 번성 · 여러 대륙에서 나옴</text>
+      <text x="700" y="282" font-size="23" font-weight="900" fill="#2f9e44" text-anchor="middle">✔ 삼엽충 · 암모나이트</text>
+    </g>
+    <g data-step="3">
+      <rect x="950" y="10" width="440" height="310" rx="22" fill="#fff"/>
+      <text x="1170" y="52" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">대비에 못 쓰는 것</text>
+      <g fill="none" stroke="#c2255c" stroke-width="5" stroke-linecap="round"><path d="M1170 200 V130 M1170 160 l-34 -34 M1170 150 l30 -36 M1136 126 l-12 -22 M1200 114 l10 -24 M1170 130 l-8 -30"/></g>
+      <text x="1170" y="240" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">따뜻하고 얕은 바다에서 오래 살아옴</text>
+      <text x="1170" y="282" font-size="23" font-weight="900" fill="#c92a2a" text-anchor="middle">✘ 산호 · 환경만 알려 줌</text>
+    </g>
+  </svg>
+  <div class="lines mt">
+    <p data-step="2">넓게 퍼졌다가 짧은 기간에 사라진 생물의 화석 → <b class="blank" data-n="14" data-step="2">표준 화석</b></p>
+    <p data-step="3" class="small">가까운 곳은 암석의 종류·색·퇴적구조(암상)로, 먼 곳은 같은 표준 화석으로 같은 시기를 찾는다</p>
+  </div>
+  <aside class="script">
+    <p>단원 화면 마지막 미션, 대비에 쓸 수 있는 것과 없는 것 나누기입니다.</p>
+    <p data-at="1">며칠 만에 넓은 지역을 덮은 화산재층은 건층으로 씁니다.</p>
+    <p data-at="2">멀리 떨어진 지역은 암석 모양이 크게 달라 화석으로 잇습니다. 넓게 퍼졌다가 짧은 기간에 사라진 생물의 화석, 빈칸 14번, 표준 화석이에요. 다음 시간에 자세히 봅니다.</p>
+    <p data-at="3">산호는 아주 오래 살아와서 시기를 가르지 못합니다. 대신 따뜻하고 얕은 바다였다는 환경을 알려 주지요. 이런 화석은 다음 시간에 시상 화석이라는 이름으로 다시 만납니다.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide" id="s-solve" data-title="네 시료의 판정" data-part="정리">
+  <p class="kicker">사건 해결 · 상자 네 개의 결과</p>
+  <h2>반감기는 늘 같아도 시계마다 재는 폭이 다르다</h2>
+  <table class="ledger">
+    <tr><th>시료</th><th>나이</th><th>맞는 시계</th><th>안 맞는 시계</th></tr>
+    <tr data-step="1"><td>㉠ 숯</td><td>약 1만 2천 년</td><td class="v">¹⁴C</td><td>⁴⁰K · ²³⁸U (자원소가 거의 없음)</td></tr>
+    <tr data-step="2"><td>㉡ 응회암</td><td>약 7,000만 년</td><td class="v">⁴⁰K</td><td>¹⁴C (모원소가 남지 않음)</td></tr>
+    <tr data-step="3"><td>㉢ 화강암</td><td>약 20억 년</td><td class="v">⁴⁰K · ²³⁸U</td><td>¹⁴C</td></tr>
+    <tr data-step="3"><td>㉣ 운석</td><td>약 45억 6천만 년</td><td class="v">⁴⁰K · ²³⁸U</td><td>¹⁴C</td></tr>
+  </table>
+  <p class="big center" data-step="4" style="font-size:36px;margin-top:22px">첫 추리 ㉡ · ¹⁴C로 7,000만 년은 잴 수 없다</p>
+  <aside class="script">
+    <p>처음 상자 네 개로 돌아갑니다.</p>
+    <p data-at="1">숯은 탄소-14. 반감기가 수억 년인 시계로는 자원소가 거의 생기지 않습니다.</p>
+    <p data-at="2">응회암은 칼륨-40. 탄소-14로는 모원소가 남지 않습니다.</p>
+    <p data-at="3">화강암과 운석은 반감기가 긴 두 시계 모두 됩니다.</p>
+    <p data-at="4">첫 추리 ㉡이 정답이었습니다. 다만 실제 암석에는 처음부터 들어 있던 자원소가 있어 그 몫을 빼 주어야 하고, 탄소 연대는 대기 속 비율 변화를 보정한다는 점을 과학자의 눈으로 덧붙여 주세요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 1 : 3이면" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>반감기가 1억 년인 원소의 모원소 : 자원소 = 1 : 3이다. 이 암석의 나이는?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 1억 년</div>
+    <div class="opt right" data-step="1">② 2억 년</div>
+    <div class="opt wrong" data-step="1">③ 3억 년 (자원소가 3이니까)</div>
+    <div class="opt wrong" data-step="1">④ 4억 년</div>
+  </div>
+  <p class="why mt" data-step="2">모원소는 전체의 1/4 = 25 % 남았습니다. 100 → 50 → 25 %, 반감기 2번이므로 2 × 1억 년 = 2억 년입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ③을 고른 학생에게는 비율을 전체에 대한 모원소의 몫으로 바꿔 보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>줄어드는 시계 → 맞는 시계 → 지층 잇기</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>방사성 동위원소</b>의 모원소는 자원소로 바뀌고, 남은 양이 절반이 되는 <b>반감기</b>는 늘 일정하다</li>
+    <li data-k="2" data-step="2"><b>절대연령</b> = 반감기 횟수 × 반감기 (25 % 남음 → 2번, 12.5 % → 3번)</li>
+    <li data-k="3" data-step="3">재려는 나이가 반감기보다 너무 길면 모원소가, 너무 짧으면 자원소가 모자라 잴 수 없다</li>
+    <li data-k="4" data-step="4">떨어진 지층은 <b>건층</b>(응회암)과 표준 화석으로 잇는다(<b>지층 대비</b>). 두께는 시간을 뜻하지 않는다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 약 3만 년 전 동굴 벽화 옆에서 나온 숯의 나이를 재려면?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ ¹⁴C</div>
+        <div class="opt wrong" data-step="1">㉡ ⁴⁰K</div>
+        <div class="opt wrong" data-step="1">㉢ ²³⁸U</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 같은 두 응회암 사이 지층이 A 지역은 100 m, B 지역은 20 m다. 옳은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ A 지역에서 시간이 5배 더 흘렀다</div>
+        <div class="opt right" data-step="2">㉡ A 지역의 퇴적 속도가 5배 빨랐다</div>
+        <div class="opt wrong" data-step="2">㉢ 두 응회암은 서로 다른 시기의 층이다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 3만 년은 반감기 5,730년의 약 5배라 범위 안입니다.</p>
+    <p data-at="2">2번은 ㉡. 같은 건층 사이는 같은 시간이므로 두께 차이는 퇴적 속도 차이입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「반으로, 또 반으로」</h2>
+  <div class="cols">
+    <div class="card"><h3>시계를 직접 골라 보세요</h3><p>1 : 1과 1 : 7 만들기, ¹⁴C의 측정 한계 확인, 네 시료 모두 ‘잴 수 있다’ 판정 받기, 두 지역의 퇴적 속도 맞히기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 지질 시대와 화석</h3><p>공룡관 전시 목록에 익룡이 들어 있습니다. 하늘을 날던 익룡은 공룡일까요?</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 표지: 100칸 격자 네 개(100 · 50 · 25 · 12.5칸) */
+  (function () {
+    var s = "", N = [100, 50, 25, 12.5], X0 = [170, 520, 870, 1220];
+    N.forEach(function (n, g) {
+      for (var k = 0; k < 100; k++) {
+        var r = Math.floor(k / 10), c = k % 10, on = k < Math.floor(n), half = k === Math.floor(n) && n % 1;
+        s += "<rect x='" + (X0[g] + c * 22) + "' y='" + (90 + r * 22) + "' width='18' height='18' rx='3' fill='" + (on ? "#4dabf7" : (half ? "#2b5f8f" : "#2a3142")) + "'/>";
+      }
+      s += "<text x='" + (X0[g] + 108) + "' y='360' fill='#a5d8ff' font-size='26' font-weight='900' text-anchor='middle'>" + n + " %</text>";
+      s += "<text x='" + (X0[g] + 108) + "' y='60' fill='#9aa4b5' font-size='21' font-weight='800' text-anchor='middle'>반감기 " + g + "번</text>";
+    });
+    s += "<text x='1560' y='24' fill='#7b8598' font-size='17' text-anchor='end'>⚠ 칸 하나 = 처음 모원소의 1 %</text>";
+    document.getElementById("coverGrid").innerHTML = s;
+  })();
+  /* 반감기 곡선: x 반감기 횟수 0~4, y 남은 모원소 % */
+  (function () {
+    var X0 = 90, X1 = 820, Y0 = 400, Y1 = 40, s = "";
+    function X(n) { return X0 + n / 4 * (X1 - X0); }
+    function Y(p) { return Y0 - p / 100 * (Y0 - Y1); }
+    s += "<rect x='" + X0 + "' y='" + Y1 + "' width='" + (X1 - X0) + "' height='" + (Y0 - Y1) + "' fill='#fff'/>";
+    [0, 25, 50, 75, 100].forEach(function (p) {
+      s += "<line x1='" + X0 + "' y1='" + Y(p) + "' x2='" + X1 + "' y2='" + Y(p) + "' stroke='#e3e8ef' stroke-width='1.5'/>";
+      s += "<text x='" + (X0 - 12) + "' y='" + (Y(p) + 7) + "' font-size='19' fill='#5f6b80' text-anchor='end'>" + p + "</text>";
+    });
+    for (var n = 0; n <= 4; n++) s += "<text x='" + X(n) + "' y='" + (Y0 + 30) + "' font-size='20' fill='#5f6b80' text-anchor='middle'>" + n + "</text>";
+    s += "<text x='" + ((X0 + X1) / 2) + "' y='" + (Y0 + 62) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='middle'>지나간 반감기 횟수</text>";
+    s += "<text x='20' y='28' font-size='20' font-weight='800' fill='#161b28'>남은 모원소 (%)</text>";
+    var d = "";
+    for (var i = 0; i <= 80; i++) { var t = i / 20; d += (i ? " L" : "M") + X(t).toFixed(1) + " " + Y(100 * Math.pow(0.5, t)).toFixed(1); }
+    s += "<path class='draw2' data-step='1' d='" + d + "' fill='none' stroke='#1462d8' stroke-width='6'/>";
+    [[1, 50, 1], [2, 25, 2], [3, 12.5, 2]].forEach(function (q) {
+      s += "<g data-step='" + q[2] + "'><line x1='" + X(q[0]) + "' y1='" + Y(q[1]) + "' x2='" + X(q[0]) + "' y2='" + Y0 + "' stroke='#d9302c' stroke-width='2.5' stroke-dasharray='6 5'/>" +
+        "<circle cx='" + X(q[0]) + "' cy='" + Y(q[1]) + "' r='9' fill='#d9302c'/>" +
+        "<text x='" + (X(q[0]) + 14) + "' y='" + (Y(q[1]) - 12) + "' font-size='22' font-weight='900' fill='#d9302c'>" + q[1] + " %</text></g>";
+    });
+    s += "<g data-step='4'><rect x='" + (X(3) - 70) + "' y='" + (Y(12.5) - 92) + "' width='190' height='44' rx='10' fill='#fff4e6' stroke='#e8590c' stroke-width='2'/>" +
+      "<text x='" + (X(3) + 25) + "' y='" + (Y(12.5) - 62) + "' font-size='21' font-weight='900' fill='#c2410c' text-anchor='middle'>모 1 : 자 7</text></g>";
+    document.getElementById("halfSvg").innerHTML = s;
+  })();
+  /* 계산 장면 격자: 100칸 중 25칸 */
+  (function () {
+    var s = "";
+    for (var k = 0; k < 100; k++) {
+      var r = Math.floor(k / 10), c = k % 10, on = (r < 5 && c < 5);
+      s += "<rect x='" + (30 + c * 46) + "' y='" + (20 + r * 46) + "' width='40' height='40' rx='6' fill='" + (on ? "#1462d8" : "#dee2e6") + "'/>";
+    }
+    s += "<text x='260' y='512' font-size='21' font-weight='900' fill='#161b28' text-anchor='middle'>■ 남은 모원소 25칸 / 100칸</text>";
+    document.getElementById("calcGrid").innerHTML = s;
+  })();
+  /* 측정 범위: 로그 시간축 10² ~ 10¹¹ 년 */
+  (function () {
+    var X0 = 120, X1 = 1360, L0 = 2, L1 = 11, s = "";
+    function X(y) { return X0 + (Math.log10(y) - L0) / (L1 - L0) * (X1 - X0); }
+    s += "<defs><marker id='rg-a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#161b28'/></marker></defs>";
+    s += "<line x1='" + X0 + "' y1='330' x2='" + (X1 + 20) + "' y2='330' stroke='#161b28' stroke-width='3' marker-end='url(#rg-a)'/>";
+    var lab = { 2: "100년", 3: "1천", 4: "1만", 5: "10만", 6: "100만", 7: "1천만", 8: "1억", 9: "10억", 10: "100억", 11: "1천억" };
+    for (var e = L0; e <= L1; e++) {
+      s += "<line x1='" + X(Math.pow(10, e)) + "' y1='322' x2='" + X(Math.pow(10, e)) + "' y2='338' stroke='#161b28' stroke-width='2'/>";
+      s += "<text x='" + X(Math.pow(10, e)) + "' y='366' font-size='19' fill='#5f6b80' text-anchor='middle'>" + lab[e] + "</text>";
+    }
+    s += "<text x='" + X1 + "' y='398' font-size='19' font-weight='800' fill='#161b28' text-anchor='end'>나이 (년) · 눈금 하나가 10배</text>";
+    var C = [["¹⁴C", 5730, "#e8590c", 70], ["⁴⁰K", 1.25e9, "#2f9e44", 140], ["²³⁸U", 4.47e9, "#7048e8", 210]];
+    C.forEach(function (c) {
+      var a = X(c[1] / 50), b = Math.min(X(c[1] * 10), X1);
+      s += "<g data-step='1'><rect x='" + a.toFixed(1) + "' y='" + c[3] + "' width='" + (b - a).toFixed(1) + "' height='40' rx='10' fill='" + c[2] + "' opacity='.85'/>" +
+        "<text x='" + (a - 12).toFixed(1) + "' y='" + (c[3] + 29) + "' font-size='23' font-weight='900' fill='" + c[2] + "' text-anchor='end'>" + c[0] + "</text></g>";
+    });
+    var S = [["㉠ 숯", 1.2e4, 1], ["㉡ 응회암", 7e7, 2], ["㉢ 화강암", 2e9, 3], ["㉣ 운석", 4.56e9, 3]];
+    S.forEach(function (q, i) {
+      var x = X(q[1]).toFixed(1);
+      s += "<g data-step='" + q[2] + "'><line x1='" + x + "' y1='40' x2='" + x + "' y2='322' stroke='#161b28' stroke-width='3' stroke-dasharray='8 6'/>" +
+        "<text x='" + x + "' y='" + (i === 3 ? 300 : 30) + "' font-size='21' font-weight='900' fill='#161b28' text-anchor='" + (i === 3 ? "start" : "middle") + "' dx='" + (i === 3 ? 8 : 0) + "'>" + q[0] + "</text></g>";
+    });
+    document.getElementById("rangeSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

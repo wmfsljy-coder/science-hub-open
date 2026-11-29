@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>형성평가 · 별의 운동과 질량 (행성우주과학 Ⅱ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<script>
+/* 형성평가 — 행성우주과학 Ⅱ 03 별의 운동과 질량. 값은 단원 화면과 칠판 강의 화면(board-03.html)에 맞춘다. ref = 칠판 장면 번호 */
+(function () {
+  /* 쌍성: 질량 중심 둘레의 두 원 궤도 */
+  var FIG_BIN = "<svg viewBox='0 0 660 220' width='660' height='220' aria-label='질량 중심 둘레를 도는 별 A와 별 B. A는 질량 중심에서 2 AU, B는 6 AU 떨어져 있다'>" +
+    "<circle cx='300' cy='110' r='40' fill='none' stroke='#1c7ed6' stroke-width='2.5'/><circle cx='300' cy='110' r='120' fill='none' stroke='#868e96' stroke-width='2.5' stroke-dasharray='6 5'/>" +
+    "<circle cx='300' cy='110' r='4' fill='#d9302c'/><circle cx='260' cy='110' r='14' fill='#d0ebff' stroke='#1c7ed6' stroke-width='2'/><text x='260' y='115' font-size='13' font-weight='900' fill='#1462d8' text-anchor='middle'>A</text>" +
+    "<circle cx='420' cy='110' r='7' fill='#fff' stroke='#495057' stroke-width='2'/><text x='420' y='94' font-size='13' font-weight='900' fill='#495057' text-anchor='middle'>B</text>" +
+    "<text x='280' y='140' font-size='13' font-weight='800' fill='#161b28' text-anchor='middle'>2 AU</text><text x='360' y='140' font-size='13' font-weight='800' fill='#161b28' text-anchor='middle'>6 AU</text>" +
+    "<line x1='260' y1='128' x2='300' y2='128' stroke='#161b28' stroke-width='1.5'/><line x1='300' y1='128' x2='420' y2='128' stroke='#161b28' stroke-width='1.5'/>" +
+    "<text x='540' y='60' font-size='14' font-weight='800' fill='#161b28'>공전 주기 8년</text><text x='660' y='216' font-size='12' fill='#8a94a6' text-anchor='end'>원 궤도로 단순화, 크기는 비율이 아님</text></svg>";
+
+  window.FORMATIVE = {
+    subject: "행성우주과학", unit: "Ⅱ 태양과 별의 관측", part: "03 별의 운동과 질량",
+    std: ["12행우02-03", "12행우02-04"], board: "board-03.html", sheet: "sheet-03.html", time: "10분",
+    items: [
+      { lv: "기본", type: "mc", ref: 4,
+        q: "별의 시선 속도를 알아내는 데 쓰는 것은?",
+        opts: ["별의 연주 시차", "스펙트럼선의 도플러 이동", "별의 겉보기 등급", "별자리의 모양"],
+        a: 1, why: "별이 다가오면 스펙트럼선이 파란 쪽으로, 멀어지면 붉은 쪽으로 치우칩니다. 이 도플러 이동의 크기로 시선 속도를 구합니다." },
+      { lv: "기본", type: "short", ref: 5,
+        q: "별이 하늘에서 1년 동안 움직인 각도(″/년)를 무엇이라고 할까요?",
+        a: ["고유 운동", "고유운동"], why: "고유 운동은 별의 접선 방향 운동 때문에 생깁니다. 지구 공전 때문에 생기는 연주 시차와 구별합니다." },
+      { lv: "기본", type: "mc", ref: 9,
+        q: "쌍성이 아닌 주계열성의 질량을 어림하는 데 쓰는 관계는?",
+        opts: ["주기-광도 관계", "질량-광도 관계", "허블 법칙", "빈의 변위 법칙"],
+        a: 1, why: "쌍성으로 질량을 잰 주계열성에서 광도가 질량의 약 3.5제곱에 비례한다는 질량-광도 관계를 얻었고, 이것으로 혼자 있는 주계열성의 질량을 어림합니다." },
+      { lv: "발전", type: "mc", ref: 5,
+        q: "고유 운동이 0.5″/년이고 거리가 20 pc인 별의 접선 속도는? (vt = 4.74 μ d)",
+        opts: ["약 4.7 km/s", "약 10 km/s", "약 47 km/s", "약 95 km/s"],
+        a: 2, why: "4.74 × 0.5 × 20 = 47.4 km/s입니다." },
+      { lv: "발전", type: "mc", ref: 8, fig: FIG_BIN,
+        q: "그림은 공통 질량 중심 둘레를 도는 쌍성 A, B입니다. 옳은 것만을 〈보기〉에서 있는 대로 고른 것은? (M₁ + M₂ = a³ ÷ P²)",
+        box: "ㄱ. 두 별의 질량 합은 태양 질량의 8배이다.<br>ㄴ. A의 질량은 B의 3배이다.<br>ㄷ. B가 A보다 무겁다.",
+        opts: ["ㄱ", "ㄴ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄷ"],
+        a: 2, why: "두 별 사이 거리 a = 2 + 6 = 8 AU, P = 8년이므로 질량 합 = 8³ ÷ 8² = 8 태양 질량입니다. 질량 중심까지의 거리가 A 2, B 6이므로 A가 B의 3배(A 6, B 2 태양 질량)입니다." },
+      { lv: "발전", type: "mc", ref: 6,
+        q: "북두칠성의 모양이 10만 년 뒤에 지금과 달라지는 까닭으로 가장 알맞은 것은?",
+        opts: ["지구의 자전축이 기울어 있기 때문", "별자리를 이루는 별들이 저마다 다른 방향과 속도로 움직이기 때문", "별들이 늙어 밝기가 바뀌기 때문", "지구가 태양 둘레를 돌기 때문"],
+        a: 1, why: "별자리의 별들은 같은 방향에 보일 뿐 거리도 운동도 제각각입니다. 각 별의 고유 운동이 쌓여 모양이 바뀝니다." },
+      { lv: "심화", type: "mc", ref: 10,
+        q: "어떤 별의 질량이 태양과 같은데 광도는 태양의 약 18분의 1입니다. 이 별에 대한 판단으로 가장 알맞은 것은?",
+        opts: ["질량-광도 관계에 잘 맞는 주계열성이다", "주계열성이 아니며 백색왜성일 수 있다", "질량을 잘못 잰 것이므로 실제로는 태양보다 18배 무겁다", "거리가 18배 멀어서 어둡게 보일 뿐이다"],
+        a: 1, why: "같은 질량의 주계열성이라면 태양만큼 밝아야 합니다. 관계에서 크게 벗어나므로 주계열성이 아닙니다. 시리우스 B가 이런 별로, 지구만 한 백색왜성입니다. 광도는 실제 밝기라 거리와 관계없습니다." },
+      { lv: "심화", type: "essay", ref: 7,
+        q: "망원경으로 보이지 않는 짝별의 질량을 시리우스 A의 흔들림만으로 구할 수 있는 까닭을 ‘질량 중심’, ‘공전 주기’, ‘케플러 제3법칙’이라는 말을 넣어 설명하세요.",
+        model: "시리우스 A와 짝별은 공통 질량 중심 둘레를 함께 돌기 때문에 A가 흔들린다. 흔들림의 공전 주기와 궤도 크기를 재면 케플러 제3법칙(M₁ + M₂ = a³ ÷ P²)으로 두 별의 질량 합을 구하고, 질량 중심에서 각 별까지의 거리 비로 질량의 비를 알아 짝별의 질량을 따로 구할 수 있다.",
+        rubric: ["두 별이 공통 질량 중심 둘레를 돌아 흔들린다고 썼다", "공전 주기와 궤도 크기로 케플러 제3법칙에서 질량 합을 구한다고 썼다", "질량 중심까지의 거리 비로 각 별의 질량을 나눈다고 설명했다"] }
+    ]
+  };
+})();
+</script>
+<script src="../assets/formative.js"></script>
+</body>
+</html>

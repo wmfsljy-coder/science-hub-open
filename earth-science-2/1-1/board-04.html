@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 태풍과 악기상 (지구과학 Ⅰ-1 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 16px; }
+  .eq { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 230px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="남해안으로 다가오는 태풍. 시계 반대 방향으로 감긴 구름띠 한가운데에 눈이 뚫려 있다">
+      <defs><radialGradient id="cv4-c" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0b0e15"/><stop offset=".12" stop-color="#0b0e15"/><stop offset=".2" stop-color="#f1f3f5"/><stop offset=".6" stop-color="#adb5bd"/><stop offset="1" stop-color="#adb5bd" stop-opacity="0"/></radialGradient></defs>
+      <path d="M980 40 L1180 30 L1230 120 L1190 230 L1250 300 L1120 330 L1040 280 L1000 170 Z" fill="#495057"/>
+      <text x="1110" y="190" fill="#ced4da" font-size="26" font-weight="900" text-anchor="middle">한반도</text>
+      <circle cx="760" cy="360" r="170" fill="url(#cv4-c)"/>
+      <g fill="none" stroke="#dee2e6" stroke-width="10" stroke-linecap="round" opacity=".75">
+        <path d="M760 190 C930 200 950 380 860 460"/><path d="M760 530 C590 520 570 340 660 260"/><path d="M930 360 C920 520 720 560 640 470"/><path d="M590 360 C600 200 800 160 880 250"/>
+      </g>
+      <text x="760" y="372" fill="#ffd43b" font-size="24" font-weight="900" text-anchor="middle">눈</text>
+      <path d="M760 360 Q900 300 1040 260" fill="none" stroke="#ffd43b" stroke-width="6" stroke-dasharray="14 10"/>
+      <text x="1300" y="470" fill="#ffd43b" font-size="26" font-weight="900" text-anchor="middle">2003년 9월 12일 밤</text>
+      <text x="1590" y="510" fill="#7b8598" font-size="17" text-anchor="end">⚠ 크기와 위치는 모식적입니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅰ-1 해수의 순환과 대기의 변화 · 04</p>
+    <h1>태풍과 악기상</h1>
+    <p class="sub" data-step="1">같은 거리인데 한쪽 도시만 무너졌다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 태풍이 어떻게 태어나 움직이고 사라지는지, 그리고 뇌우·폭설·황사 같은 악기상을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">태풍 매미 때 왜 진로 동쪽 도시만 크게 다쳤는지가 오늘의 수수께끼입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="매미가 오던 밤" data-part="도입">
+  <p class="kicker">도입 · 재난 상황실</p>
+  <h2>태풍 중심에서 같은 거리라면 어느 쪽이 더 위험할까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>2003년 9월 12일 밤, 태풍 매미가 경남 해안에 상륙해 북동쪽으로 빠르게 지나갔습니다.</p>
+      <table class="ledger mt">
+        <tr><td>상륙할 때 중심 기압</td><td class="v">954 hPa</td></tr>
+        <tr><td>제주 최대 순간 풍속</td><td class="v">60.0 m/s (우리나라 관측 최고)</td></tr>
+        <tr><td>피해</td><td class="v">진로 동쪽 해안 도시에 집중</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>중심에서 같은 거리라면?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 진행 방향의 오른쪽</div>
+        <div class="opt">㉡ 진행 방향의 왼쪽</div>
+        <div class="opt">㉢ 양쪽이 똑같다</div>
+        <div class="opt">㉣ 중심(눈)이 가장 위험하다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>상황실장의 질문입니다. 같은 태풍이 왜 한쪽만 그렇게 때렸을까요?</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>태풍</b><span>북서 태평양에서 크게 발달한 열대 저기압</span></div>
+    <div class="card"><b>태풍의 눈·눈벽</b><span>고요한 한가운데와 가장 사나운 둘레</span></div>
+    <div class="card"><b>위험 반원</b><span>진행 방향의 오른쪽</span></div>
+    <div class="card"><b>뇌우</b><span>천둥·번개를 동반한 적란운의 소나기</span></div>
+    <div class="card"><b>폭설·황사</b><span>겨울 서해안의 눈과 봄의 흙먼지</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~15번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 태풍의 일생, 구조, 위험 반원, 그리고 악기상 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 태풍의 탄생 -->
+<section class="slide" id="s-born" data-title="태풍의 탄생" data-part="① 태풍의 일생">
+  <p class="kicker">① 태풍의 일생 · 연료는 따뜻한 바다의 수증기</p>
+  <h2>수증기가 응결하며 내놓는 열이 태풍을 키운다</h2>
+  <div class="cols" style="grid-template-columns:720px 1fr;align-items:center">
+    <svg viewBox="0 0 720 470" width="720" height="470" aria-label="따뜻한 열대 바다에서 수증기를 머금은 공기가 모여 올라가고, 응결하며 나온 숨은열이 상승을 더 키워 소용돌이가 강해진다">
+      <defs>
+        <marker id="bn-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+        <marker id="bn-k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+        <linearGradient id="bn-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff922b"/><stop offset="1" stop-color="#1c4f86"/></linearGradient>
+      </defs>
+      <rect x="20" y="380" width="680" height="80" fill="url(#bn-sea)"/>
+      <text x="360" y="430" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">수온 27 ℃ 이상의 열대 바다</text>
+      <g data-step="1"><g stroke="#161b28" stroke-width="6" marker-end="url(#bn-k)"><line x1="60" y1="360" x2="250" y2="360"/><line x1="660" y1="360" x2="470" y2="360"/></g>
+        <g fill="#74c0fc"><circle cx="120" cy="340" r="6"/><circle cx="170" cy="330" r="6"/><circle cx="550" cy="335" r="6"/><circle cx="600" cy="342" r="6"/></g>
+        <text x="360" y="320" font-size="21" font-weight="900" text-anchor="middle">수증기를 머금은 공기가 모인다</text></g>
+      <g data-step="2"><line x1="360" y1="300" x2="360" y2="130" stroke="#d9302c" stroke-width="16" marker-end="url(#bn-r)"/>
+        <g fill="#868e96"><circle cx="300" cy="100" r="50"/><circle cx="370" cy="80" r="60"/><circle cx="440" cy="105" r="48"/><rect x="260" y="100" width="220" height="50" rx="22"/></g>
+        <text x="470" y="210" font-size="21" font-weight="900" fill="#d9302c">응결 → 숨은열 방출</text>
+        <text x="470" y="240" font-size="21" font-weight="900" fill="#d9302c">→ 상승이 더 강해진다</text></g>
+      <g data-step="3"><path d="M150 250 C150 180 220 160 260 200" fill="none" stroke="#7048e8" stroke-width="7" marker-end="url(#bn-k)"/>
+        <text x="40" y="160" font-size="21" font-weight="900" fill="#7048e8">중심 기압 ↓</text><text x="40" y="190" font-size="21" font-weight="900" fill="#7048e8">소용돌이 ↑</text></g>
+      <text x="700" y="22" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 모식도</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">위도 5°~25°, 수온 약 <b class="blank" data-n="1" data-step="1">27</b> ℃ 이상의 열대 바다에서 발생</p>
+      <p data-step="2">태풍의 주된 에너지원: 수증기가 응결하며 내놓는 <b class="blank" data-n="2" data-step="2">숨은열</b>(잠열)</p>
+      <p data-step="3">북서 태평양의 열대 저기압 가운데 중심 최대 풍속 <b class="blank" data-n="3" data-step="3">17</b> m/s 이상 → 태풍</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>태풍의 연료는 따뜻한 바다에서 올라오는 수증기입니다.</p>
+    <p data-at="1">위도 5°에서 25° 사이, 수온 빈칸 1번, 약 27 ℃ 이상인 열대 바다에서 수증기를 잔뜩 머금은 공기가 모여듭니다. 단원 화면에서 수온을 낮추면 태풍이 태어나지 못했죠.</p>
+    <p data-at="2">공기가 올라가 수증기가 응결하면 빈칸 2번, 숨은열이 나옵니다. 그 열이 공기를 더 데워 상승을 더 키웁니다. 스스로 커지는 고리예요.</p>
+    <p data-at="3">중심 기압이 떨어지고 소용돌이가 빨라집니다. 북서 태평양에서 중심 최대 풍속이 빈칸 3번, 17 m/s 이상이 되면 태풍이라고 부릅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 이동과 소멸 -->
+<section class="slide soft" id="s-path" data-title="태풍의 이동과 소멸" data-part="① 태풍의 일생">
+  <p class="kicker">① 태풍의 일생 · 포물선을 그리는 진로</p>
+  <h2>북서쪽으로 가다가 북동쪽으로 꺾인다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;align-items:center">
+    <svg viewBox="0 0 640 480" width="640" height="480" aria-label="저위도에서 발생한 태풍은 무역풍을 따라 북서쪽으로 가다가 북위 25°~30° 부근에서 편서풍을 타고 북동쪽으로 꺾인다">
+      <defs><marker id="pa-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker></defs>
+      <rect x="20" y="20" width="600" height="440" rx="14" fill="#e7f5ff"/>
+      <rect x="20" y="20" width="600" height="160" fill="#f1f3f5" opacity=".7"/>
+      <g stroke="#adb5bd" stroke-width="2" stroke-dasharray="8 6"><line x1="20" y1="180" x2="620" y2="180"/><line x1="20" y1="330" x2="620" y2="330"/></g>
+      <g font-size="19" font-weight="800" fill="#5f6b80"><text x="30" y="174">30°N</text><text x="30" y="324">15°N</text></g>
+      <text x="470" y="110" font-size="22" font-weight="900" fill="#495057" text-anchor="middle">편서풍대</text>
+      <text x="470" y="420" font-size="22" font-weight="900" fill="#1864ab" text-anchor="middle">무역풍대</text>
+      <path d="M520 400 Q360 340 270 230 Q230 150 330 60" fill="none" stroke="#d9302c" stroke-width="9" marker-end="url(#pa-r)"/>
+      <g data-step="1"><text x="450" y="330" font-size="21" font-weight="900" fill="#d9302c">① 북서쪽으로</text></g>
+      <g data-step="2"><circle cx="252" cy="190" r="12" fill="#d9302c"/><text x="80" y="230" font-size="21" font-weight="900" fill="#d9302c">② 전향</text><text x="320" y="70" font-size="21" font-weight="900" fill="#d9302c">③ 북동쪽으로</text></g>
+      <g data-step="3"><text x="400" y="250" font-size="20" font-weight="900" fill="#7048e8">북태평양 고기압 가장자리</text><path d="M400 260 Q330 270 300 320" fill="none" stroke="#7048e8" stroke-width="4" stroke-dasharray="8 6"/></g>
+      <text x="610" y="452" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 대표 진로 모식도</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">처음에는 무역풍과 북태평양 고기압을 따라 북서쪽으로</p>
+      <p data-step="2">북위 25°~30° 부근에서 <b class="blank" data-n="4" data-step="2">편서풍</b>을 타고 북동쪽으로 (전향)</p>
+      <p data-step="3">찬 바다나 육지를 만나 <b class="blank" data-n="5" data-step="3">수증기</b> 공급이 끊기고, 땅의 마찰로 약해져 소멸하거나 온대 저기압으로 바뀐다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>태풍은 태어난 자리에 머물지 않고 주변 바람을 따라 움직입니다.</p>
+    <p data-at="1">처음에는 무역풍과 북태평양 고기압의 가장자리를 따라 북서쪽으로 갑니다.</p>
+    <p data-at="2">북위 25°에서 30° 부근에 오면 빈칸 4번, 편서풍을 타고 북동쪽으로 꺾입니다. 이것을 전향이라고 해요. 그래서 진로가 포물선 모양이 됩니다.</p>
+    <p data-at="3">찬 바다나 육지를 만나면 연료인 빈칸 5번, 수증기 공급이 끊기고, 육지에서는 마찰까지 더해져 급히 약해집니다. 북태평양 고기압이 얼마나 넓게 퍼졌느냐에 따라 달마다 진로가 달라집니다.</p>
+  </aside>
+</section>
+
+<!-- 6 구조 -->
+<section class="slide" id="s-struct" data-title="태풍의 구조" data-part="② 태풍의 구조">
+  <p class="kicker">② 태풍의 구조 · 반으로 잘라 보면</p>
+  <h2>한가운데는 고요하고 둘레가 가장 사납다</h2>
+  <svg class="graph" id="stSvg" viewBox="0 0 1400 420" width="1400" height="420" aria-label="태풍 단면과 중심에서의 거리에 따른 기압과 풍속. 기압은 중심에서 가장 낮고, 풍속은 눈 바로 바깥의 눈벽에서 가장 세며 눈 안에서는 약하다"></svg>
+  <div class="cols c3" style="margin-top:2px">
+    <p data-step="1">약한 하강 기류 · 맑고 바람이 약한 곳: <b class="blank" data-n="6" data-step="1">태풍의 눈</b></p>
+    <p data-step="2">적란운이 둘러싸 최대 풍속·폭우: <b class="blank" data-n="7" data-step="2">눈벽</b></p>
+    <p data-step="3">기압이 가장 낮은 곳: 태풍의 <b class="blank" data-n="8" data-step="3">중심</b></p>
+  </div>
+  <aside class="script">
+    <p>태풍을 반으로 잘라 본 단면과, 중심에서 거리를 옮기며 잰 기압·풍속 그래프입니다.</p>
+    <p data-at="1">한가운데에는 지름 수십 km의 빈칸 6번, 태풍의 눈이 있습니다. 공기가 천천히 내려와 구름이 흩어지니 하늘이 맑고 바람이 약해요. 단원 화면에서 20 km 안쪽에서 확인했죠.</p>
+    <p data-at="2">눈 바로 둘레에는 적란운이 벽처럼 솟은 빈칸 7번, 눈벽이 있습니다. 공기가 가장 세차게 올라가 바람이 가장 세고 비가 가장 많이 쏟아집니다.</p>
+    <p data-at="3">그런데 기압은 다릅니다. 바깥에서 들어올수록 계속 낮아져 빈칸 8번, 중심에서 가장 낮습니다. 바람이 가장 센 곳과 기압이 가장 낮은 곳이 다르다는 점, 꼭 구별하세요.</p>
+  </aside>
+</section>
+
+<!-- 7 위험 반원 -->
+<section class="slide soft" id="s-half" data-title="위험 반원과 가항 반원" data-part="③ 왜 한쪽만">
+  <p class="kicker">③ 왜 한쪽만 · 돌면서 동시에 움직이면</p>
+  <h2>진행 방향의 오른쪽은 바람이 더해진다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;align-items:center">
+    <svg viewBox="0 0 640 480" width="640" height="480" aria-label="북쪽으로 이동하는 북반구 태풍. 시계 반대 방향 회전 바람 40 m/s에 이동 속도 15 m/s가 오른쪽에서는 더해져 55 m/s, 왼쪽에서는 빼져 25 m/s">
+      <defs>
+        <marker id="hf-k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+        <marker id="hf-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+        <marker id="hf-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+      </defs>
+      <path d="M320 70 A190 190 0 0 1 320 450 Z" fill="#ffe3e3" data-step="2"/>
+      <path d="M320 70 A190 190 0 0 0 320 450 Z" fill="#dbe4ff" data-step="3"/>
+      <circle cx="320" cy="260" r="190" fill="none" stroke="#adb5bd" stroke-width="3"/>
+      <g fill="none" stroke="#495057" stroke-width="6" marker-end="url(#hf-k)">
+        <path d="M500 300 A190 190 0 0 0 500 220"/><path d="M140 220 A190 190 0 0 0 140 300"/><path d="M360 74 A190 190 0 0 0 280 74"/><path d="M280 446 A190 190 0 0 0 360 446"/>
+      </g>
+      <circle cx="320" cy="260" r="16" fill="#161b28"/>
+      <g data-step="1"><line x1="320" y1="240" x2="320" y2="120" stroke="#7048e8" stroke-width="12" marker-end="url(#hf-k)"/>
+        <text x="335" y="160" font-size="21" font-weight="900" fill="#7048e8">이동 15 m/s</text></g>
+      <g data-step="2"><line x1="560" y1="340" x2="560" y2="180" stroke="#d9302c" stroke-width="12" marker-end="url(#hf-r)"/>
+        <text x="600" y="270" font-size="24" font-weight="900" fill="#d9302c" text-anchor="middle" transform="rotate(90 600 270)">40 + 15 = 55</text></g>
+      <g data-step="3"><line x1="80" y1="200" x2="80" y2="320" stroke="#1462d8" stroke-width="8" marker-end="url(#hf-b)"/>
+        <text x="40" y="260" font-size="24" font-weight="900" fill="#1462d8" text-anchor="middle" transform="rotate(-90 40 260)">40 − 15 = 25</text></g>
+      <text x="320" y="40" font-size="20" font-weight="900" text-anchor="middle">진행 방향 ↑ · 회전 바람 40 m/s (시계 반대)</text>
+      <text x="630" y="474" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 단순히 더하고 뺀 어림셈</text>
+    </svg>
+    <div class="lines">
+      <p data-step="2">오른쪽: 회전 바람과 이동 방향이 같아 더해진다 → <b class="blank" data-n="9" data-step="2">위험 반원</b></p>
+      <p data-step="3">왼쪽: 서로 반대라 빼진다 → <b class="blank" data-n="10" data-step="3">가항 반원</b></p>
+      <p class="small" data-step="4">태풍이 멈춰 있으면 두 반원의 풍속은 같다 · 빨리 움직일수록 차이가 커진다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>태풍은 제자리에서 돌면서 동시에 움직입니다. 단원 화면에서는 회전 바람을 40 m/s로 고정했죠.</p>
+    <p data-at="1">태풍이 북쪽으로 초속 15 m로 이동한다고 합시다.</p>
+    <p data-at="2">북반구 태풍은 시계 반대 방향으로 돌아서, 진행 방향 오른쪽에서는 바람이 북쪽, 곧 이동 방향과 같은 쪽으로 붑니다. 40 더하기 15, 55 m/s. 빈칸 9번, 위험 반원입니다.</p>
+    <p data-at="3">왼쪽에서는 바람이 남쪽으로 불어 이동과 반대입니다. 40 빼기 15, 25 m/s. 빈칸 10번, 가항 반원. 배가 그나마 지나갈 수 있다는 뜻이에요.</p>
+    <p data-at="4">태풍이 멈춰 있으면 두 반원은 같습니다. 차이를 만드는 것은 이동 속도예요.</p>
+  </aside>
+</section>
+
+<!-- 8 매미 -->
+<section class="slide" id="s-maemi" data-title="매미의 진로와 폭풍 해일" data-part="③ 왜 한쪽만">
+  <p class="kicker">③ 왜 한쪽만 · 2003년 매미</p>
+  <h2>북동쪽으로 달린 태풍의 오른쪽은 남동쪽 해안이었다</h2>
+  <div class="cols" style="grid-template-columns:620px 1fr;align-items:center">
+    <svg viewBox="0 0 620 460" width="620" height="460" aria-label="남해안에 상륙해 북동쪽으로 지나간 태풍. 진로의 오른쪽인 동쪽 해안이 위험 반원에 들었고, 낮은 기압과 바다에서 불어오는 강풍이 바닷물을 끌어올렸다">
+      <defs><marker id="mm-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker></defs>
+      <rect x="10" y="10" width="600" height="440" rx="14" fill="#e7f5ff"/>
+      <path d="M150 20 L330 20 L380 110 L430 180 L450 260 L400 300 L330 320 L250 330 L190 310 L170 250 L140 180 L160 110 Z" fill="#d8e2c8" stroke="#8a9a6e" stroke-width="2"/>
+      <text x="290" y="170" font-size="24" font-weight="900" fill="#4a5a35" text-anchor="middle">한반도</text>
+      <path d="M160 440 Q240 360 290 320 Q380 230 470 120" fill="none" stroke="#d9302c" stroke-width="8" marker-end="url(#mm-r)"/>
+      <g data-step="1"><path d="M290 320 L470 120 L600 200 L600 440 L420 440 Z" fill="#d9302c" opacity=".14"/>
+        <text x="510" y="330" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">위험 반원</text></g>
+      <g data-step="2"><circle cx="350" cy="322" r="10" fill="#7048e8"/><text x="365" y="356" font-size="20" font-weight="900" fill="#7048e8">마산만 해일 약 2.3 m</text></g>
+      <text x="170" y="420" font-size="20" font-weight="900" fill="#d9302c">매미 진로</text>
+      <text x="600" y="444" font-size="16" fill="#5f6b80" text-anchor="end">⚠ 해안선과 진로를 단순화</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">상륙 뒤 북동쪽으로 이동 → 진로의 오른쪽(동쪽) 도시들이 위험 반원</p>
+      <p data-step="2">낮은 기압이 해수면을 들어 올리고 강풍이 바닷물을 해안으로 밀어붙인다: <b class="blank" data-n="11" data-step="2">폭풍 해일</b></p>
+      <p class="small" data-step="3">만조와 겹치면 더 위험 · 마산만은 최고 해수면 약 432 cm까지 올라 시가지가 잠겼다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이제 상황실장의 질문에 답할 수 있습니다.</p>
+    <p data-at="1">매미는 남해안에 상륙한 뒤 북동쪽으로 빠르게 달렸습니다. 북동쪽으로 가는 태풍의 오른쪽은 남동쪽, 곧 진로 동쪽의 해안 도시들입니다. 바로 위험 반원이죠.</p>
+    <p data-at="2">바람만이 아닙니다. 중심의 낮은 기압이 해수면을 들어 올리고, 위험 반원의 강풍이 바다에서 육지 쪽으로 물을 밀어붙였습니다. 빈칸 11번, 폭풍 해일. 마산만에서는 바닷물이 약 2.3 m 끌어올려졌습니다.</p>
+    <p data-at="3">하필 만조와 겹쳐 최고 해수면이 약 432 cm까지 올랐습니다. 태풍 예보에 조석까지 함께 봐야 하는 까닭입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 뇌우 -->
+<section class="slide soft" id="s-storm" data-title="뇌우와 집중 호우" data-part="④ 악기상">
+  <p class="kicker">④ 악기상 · 여름 오후의 적란운</p>
+  <h2>뇌우는 세 단계를 거쳐 자라고 사라진다</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="적운 단계는 상승 기류만 있고, 성숙 단계는 상승 기류와 하강 기류가 함께 있어 천둥·번개·소나기·우박이 내리며, 소멸 단계는 약한 하강 기류만 남아 비가 약해진다">
+    <defs>
+      <marker id="ts-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      <marker id="ts-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+    </defs>
+    <rect x="0" y="300" width="1400" height="14" fill="#c9b48a"/>
+    <g><g fill="#ced4da"><circle cx="230" cy="190" r="70"/><circle cx="190" cy="230" r="50"/><circle cx="270" cy="230" r="50"/></g>
+      <line x1="230" y1="290" x2="230" y2="140" stroke="#d9302c" stroke-width="10" marker-end="url(#ts-r)"/>
+      <text x="230" y="350" font-size="25" font-weight="900" text-anchor="middle">적운 단계</text><text x="230" y="100" font-size="20" font-weight="800" text-anchor="middle" fill="#5f6b80">상승 기류 · 비는 거의 없다</text></g>
+    <g data-step="1"><g fill="#868e96"><rect x="640" y="90" width="120" height="190" rx="40"/><ellipse cx="700" cy="80" rx="170" ry="34"/></g>
+      <line x1="670" y1="280" x2="670" y2="110" stroke="#d9302c" stroke-width="10" marker-end="url(#ts-r)"/><line x1="735" y1="120" x2="735" y2="285" stroke="#1462d8" stroke-width="10" marker-end="url(#ts-b)"/>
+      <path d="M790 150 L770 200 L790 200 L765 255" fill="none" stroke="#ffd43b" stroke-width="6"/>
+      <text x="700" y="350" font-size="25" font-weight="900" text-anchor="middle">성숙 단계</text><text x="700" y="36" font-size="20" font-weight="800" text-anchor="middle" fill="#5f6b80">천둥 · 번개 · 소나기 · 우박</text></g>
+    <g data-step="2"><g fill="#dee2e6"><ellipse cx="1170" cy="120" rx="150" ry="40"/><rect x="1110" y="120" width="120" height="120" rx="40" opacity=".7"/></g>
+      <line x1="1170" y1="150" x2="1170" y2="285" stroke="#1462d8" stroke-width="7" marker-end="url(#ts-b)"/>
+      <text x="1170" y="350" font-size="25" font-weight="900" text-anchor="middle">소멸 단계</text><text x="1170" y="66" font-size="20" font-weight="800" text-anchor="middle" fill="#5f6b80">약한 하강 기류 · 비가 약해진다</text></g>
+    <text x="1395" y="22" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 모식도</text>
+  </svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="1">상승 기류와 하강 기류가 함께 있는 가장 강한 단계: <b class="blank" data-n="12" data-step="1">성숙</b> 단계</p>
+    <p data-step="3">적란운이 한곳에 머물며 시간당 <b class="blank" data-n="13" data-step="3">30</b> mm 이상 쏟아지는 비: 집중 호우</p>
+  </div>
+  <aside class="script">
+    <p>좁은 지역을 짧은 시간에 때리는 날씨를 악기상이라고 합니다. 여름 오후, 햇볕에 달궈진 땅 위에서 자라는 뇌우부터 봅니다.</p>
+    <p data-at="1">적운 단계에서는 상승 기류만 있고 비는 거의 없습니다. 빈칸 12번, 성숙 단계가 되면 상승 기류와 하강 기류가 함께 나타나며 천둥, 번개, 소나기, 우박이 쏟아집니다.</p>
+    <p data-at="2">소멸 단계에서는 약한 하강 기류만 남아 비가 잦아듭니다. 적란운 하나의 수명은 한두 시간입니다.</p>
+    <p data-at="3">그런데 적란운이 한곳에서 잇달아 생기면 비가 그치지 않습니다. 시간당 빈칸 13번, 30 mm 이상의 비가 내리면 집중 호우라고 합니다. 규모가 작아 예보가 어려워 레이더로 지켜봅니다.</p>
+  </aside>
+</section>
+
+<!-- 10 폭설과 황사 -->
+<section class="slide" id="s-snow" data-title="서해안 폭설과 황사" data-part="④ 악기상">
+  <p class="kicker">④ 악기상 · 겨울의 눈과 봄의 흙먼지</p>
+  <h2>찬 공기와 따뜻한 바다, 건조한 땅과 편서풍</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="왼쪽: 시베리아의 찬 공기가 상대적으로 따뜻한 황해를 건너며 열과 수증기를 받아 눈구름이 생겨 서해안에 눈이 내린다. 오른쪽: 몽골과 중국 북부의 건조한 땅에서 떠오른 흙먼지가 편서풍을 타고 우리나라로 온다">
+    <defs>
+      <marker id="sn-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+      <marker id="sn-o" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c2410c"/></marker>
+    </defs>
+    <text x="330" y="30" font-size="24" font-weight="900" text-anchor="middle">겨울 서해안 폭설</text>
+    <rect x="20" y="250" width="440" height="60" fill="#74c0fc"/><rect x="460" y="230" width="190" height="80" fill="#b2c99a"/>
+    <text x="240" y="290" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">황해 (상대적으로 따뜻)</text><text x="555" y="280" font-size="20" font-weight="900" fill="#2b5a1f" text-anchor="middle">서해안</text>
+    <line x1="40" y1="80" x2="300" y2="80" stroke="#1462d8" stroke-width="10" marker-end="url(#sn-b)"/>
+    <text x="40" y="60" font-size="20" font-weight="900" fill="#1462d8">시베리아의 찬 공기</text>
+    <g data-step="1"><g stroke="#e8590c" stroke-width="5"><line x1="150" y1="245" x2="150" y2="195"/><line x1="260" y1="245" x2="260" y2="185"/><line x1="370" y1="245" x2="370" y2="170"/></g>
+      <g fill="#868e96"><ellipse cx="300" cy="150" rx="70" ry="30"/><ellipse cx="430" cy="130" rx="90" ry="40"/><ellipse cx="560" cy="130" rx="80" ry="40"/></g>
+      <g fill="#fff" stroke="#868e96" stroke-width="2"><circle cx="520" cy="190" r="6"/><circle cx="560" cy="205" r="6"/><circle cx="600" cy="188" r="6"/></g>
+      <text x="200" y="230" font-size="18" font-weight="800" fill="#c2410c">열 · 수증기</text></g>
+    <text x="1060" y="30" font-size="24" font-weight="900" text-anchor="middle">봄 황사</text>
+    <g data-step="2"><rect x="760" y="260" width="250" height="50" fill="#e9c46a"/><text x="885" y="294" font-size="20" font-weight="900" fill="#7a5a00" text-anchor="middle">사막 · 황토 지대</text>
+      <g fill="#c2410c" opacity=".55"><circle cx="820" cy="220" r="8"/><circle cx="860" cy="190" r="7"/><circle cx="900" cy="230" r="8"/><circle cx="950" cy="200" r="7"/></g>
+      <path d="M860 170 Q1050 90 1300 180" fill="none" stroke="#c2410c" stroke-width="9" marker-end="url(#sn-o)"/>
+      <text x="1060" y="96" font-size="21" font-weight="900" fill="#c2410c" text-anchor="middle">상층 편서풍</text>
+      <rect x="1240" y="230" width="140" height="80" fill="#b2c99a"/><text x="1310" y="280" font-size="20" font-weight="900" fill="#2b5a1f" text-anchor="middle">우리나라</text></g>
+    <text x="1395" y="350" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 모식도</text>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="1">바다와 공기의 온도 차 <b class="blank" data-n="14" data-step="1">해기차</b>가 클수록 눈구름이 잘 자란다 <span class="small">(단원 화면: 15 ℃ 이상)</span></p>
+    <p data-step="2">건조한 땅의 흙먼지가 편서풍을 타고 오는 봄(3~5월) 현상: <b class="blank" data-n="15" data-step="2">황사</b></p>
+  </div>
+  <aside class="script">
+    <p>겨울과 봄의 악기상입니다.</p>
+    <p data-at="1">겨울에 시베리아 고기압이 확장하면 찬 공기가 상대적으로 따뜻한 황해를 건넙니다. 아래에서 열과 수증기를 받은 공기는 불안정해져 눈구름이 솟고, 서해안에 폭설이 내립니다. 바다와 공기의 온도 차, 빈칸 14번, 해기차가 클수록 잘 자라요. 단원 화면에서 15 ℃ 이상으로 키워 보았죠.</p>
+    <p data-at="2">봄에는 몽골과 중국 북부의 건조한 땅에서 강한 바람에 떠오른 흙먼지가 상층 편서풍을 타고 날아옵니다. 빈칸 15번, 황사입니다. 땅이 녹아 푸석해지는 3~5월에 많아요.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide soft" id="s-check1" data-title="확인 · 태풍의 눈" data-part="④ 악기상">
+  <p class="kicker">확인</p>
+  <h2>태풍의 눈에 대한 설명으로 옳은 것은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 바람이 가장 세게 분다</div>
+    <div class="opt right" data-step="1">② 약한 하강 기류가 있어 하늘이 맑고 바람이 약하다</div>
+    <div class="opt wrong" data-step="1">③ 기압이 주변보다 높다</div>
+    <div class="opt wrong" data-step="1">④ 적란운이 가장 높이 솟아 폭우가 내린다</div>
+  </div>
+  <p class="why mt" data-step="2">바람이 가장 센 곳과 폭우가 내리는 곳은 눈 둘레의 눈벽입니다. 기압은 눈(중심)에서 가장 낮습니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①을 고른 학생에게는 단면 그래프의 풍속 곡선을 다시 보여 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>태어나고, 꺾이고, 한쪽이 더 세다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">수온 27 ℃ 이상 바다에서 <b>숨은열</b>로 발달, 최대 풍속 17 m/s 이상이면 <b>태풍</b> · 편서풍대에서 전향</li>
+    <li data-k="2" data-step="2"><b>태풍의 눈</b>은 맑고 고요하고, <b>눈벽</b>에서 바람이 가장 세다 · 기압은 중심이 가장 낮다</li>
+    <li data-k="3" data-step="3">진행 방향 오른쪽은 <b>위험 반원</b>(바람이 더해짐), 왼쪽은 가항 반원 · 폭풍 해일 주의</li>
+    <li data-k="4" data-step="4">악기상: <b>뇌우</b>(성숙 단계)·집중 호우 · 해기차가 만드는 서해안 폭설 · 편서풍을 타는 <b>황사</b></li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 북쪽으로 10 m/s로 이동하는 태풍의 회전 바람이 40 m/s일 때, 진행 방향 오른쪽의 풍속은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 30 m/s</div>
+        <div class="opt wrong" data-step="1">㉡ 40 m/s</div>
+        <div class="opt right" data-step="1">㉢ 50 m/s</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 태풍이 육지에 상륙하면 급히 약해지는 까닭은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 수증기 공급이 끊기고 마찰이 커져서</div>
+        <div class="opt wrong" data-step="2">㉡ 편서풍이 사라져서</div>
+        <div class="opt wrong" data-step="2">㉢ 기압이 더 낮아져서</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. 오른쪽에서는 40 더하기 10, 50 m/s입니다.</p>
+    <p data-at="2">2번은 ㉠. 연료인 수증기가 끊기고 땅의 마찰이 바람을 줄입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「매미가 오던 밤」</h2>
+  <div class="cols">
+    <div class="card"><h3>연구관이 되어 보세요</h3><p>940 hPa 아래로 태풍 키우기, 눈벽 찾기, 오른쪽 반원 55 m/s 만들기, 뇌우 세 단계 살펴보기, 해기차로 눈구름 키우기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 단원 · 대기와 해양의 상호작용</h3><p>바다와 대기는 서로 밀고 당깁니다. 바람 한 줄기가 지구 반대편의 가뭄까지 만드는 엘니뇨를 만나 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 장면 6: 태풍 단면(위) + 거리에 따른 기압·풍속(아래). 눈 반지름 약 20 km, 최대 풍속은 약 30 km */
+    var h = "";
+    var C = 700, K = 2.0; /* 1 km = 2 px, 화면 ±300 km 중 ±250 km 표시 */
+    function X(km) { return C + km * K; }
+    h += "<defs><marker id='st-r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.4' markerHeight='3.4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#d9302c'/></marker><marker id='st-b' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3.4' markerHeight='3.4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#1462d8'/></marker></defs>";
+    h += "<rect x='" + X(-250) + "' y='160' width='" + (500 * K) + "' height='10' fill='#74c0fc'/>";
+    [-1, 1].forEach(function (s) {
+      h += "<path d='M" + X(s * 22) + " 158 L" + X(s * 22) + " 40 Q" + X(s * 40) + " 26 " + X(s * 70) + " 34 L" + X(s * 60) + " 158 Z' fill='#868e96'/>";
+      h += "<path d='M" + X(s * 90) + " 158 Q" + X(s * 100) + " 80 " + X(s * 130) + " 90 L" + X(s * 135) + " 158 Z' fill='#adb5bd'/>";
+      h += "<path d='M" + X(s * 165) + " 158 Q" + X(s * 175) + " 105 " + X(s * 200) + " 112 L" + X(s * 205) + " 158 Z' fill='#ced4da'/>";
+    });
+    h += "<g data-step='1'><line x1='" + X(0) + "' y1='50' x2='" + X(0) + "' y2='140' stroke='#1462d8' stroke-width='6' marker-end='url(#st-b)'/><text x='" + X(0) + "' y='22' font-size='20' font-weight='900' text-anchor='middle' fill='#1462d8'>눈</text></g>";
+    h += "<g data-step='2'><line x1='" + X(40) + "' y1='150' x2='" + X(40) + "' y2='50' stroke='#d9302c' stroke-width='6' marker-end='url(#st-r)'/><text x='" + X(85) + "' y='20' font-size='20' font-weight='900' fill='#d9302c'>눈벽 (가장 센 상승)</text></g>";
+    /* 그래프 */
+    var GY0 = 200, GY1 = 380;
+    h += "<rect x='" + X(-250) + "' y='" + GY0 + "' width='" + (500 * K) + "' height='" + (GY1 - GY0) + "' fill='#f8fafc' stroke='#161b28' stroke-width='2'/>";
+    var dp = "", dv = "", km;
+    function vel(r) { r = Math.abs(r); return r < 30 ? 50 * r / 30 : 50 * Math.pow(30 / r, 0.6); }
+    function prs(r) { r = Math.abs(r); return 1010 - 60 * Math.exp(-r / 70); }
+    for (km = -250; km <= 250; km += 2) {
+      var yv = GY1 - vel(km) / 55 * (GY1 - GY0 - 10), yp = GY0 + 10 + (1012 - prs(km)) / 64 * (GY1 - GY0 - 20);
+      dv += (km === -250 ? "M" : " L") + X(km).toFixed(1) + " " + yv.toFixed(1);
+      dp += (km === -250 ? "M" : " L") + X(km).toFixed(1) + " " + yp.toFixed(1);
+    }
+    h += "<g data-step='2'><path d='" + dv + "' fill='none' stroke='#d9302c' stroke-width='5'/><text x='" + X(70) + "' y='" + (GY0 + 30) + "' font-size='20' font-weight='900' fill='#d9302c'>풍속 (눈벽에서 최대)</text></g>";
+    h += "<g data-step='3'><path d='" + dp + "' fill='none' stroke='#1462d8' stroke-width='5' stroke-dasharray='12 6'/><text x='" + X(-245) + "' y='" + (GY1 - 12) + "' font-size='20' font-weight='900' fill='#1462d8'>기압 (중심에서 최저)</text></g>";
+    [-200, -100, 0, 100, 200].forEach(function (k) { h += "<text x='" + X(k) + "' y='" + (GY1 + 24) + "' font-size='18' font-weight='800' text-anchor='middle' fill='#5f6b80'>" + Math.abs(k) + "</text>"; });
+    h += "<text x='" + X(250) + "' y='" + (GY1 + 24) + "' font-size='18' font-weight='800' text-anchor='end' fill='#5f6b80'>중심에서의 거리(km)</text>";
+    h += "<text x='1395' y='192' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 높이를 크게 과장함 · 실제 태풍은 지름 수백 km, 높이 15 km 안팎</text>";
+    document.getElementById("stSvg").innerHTML = h;
+  })();
+</script>
+</body>
+</html>

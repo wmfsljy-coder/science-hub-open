@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 해수의 성질과 표층 순환 (지구과학 Ⅰ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 16px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 230px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="동해에 띄운 관측 부표. 바람은 북쪽으로 불었는데 부표는 동쪽으로 비껴가 발견되었다">
+      <defs>
+        <radialGradient id="cv1-sea" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#1c4f86"/><stop offset="1" stop-color="#0b1f3a"/></radialGradient>
+        <marker id="cv1-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffd43b"/></marker>
+        <marker id="cv1-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ff8a80"/></marker>
+        <marker id="cv1-g" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#aab3c5"/></marker>
+      </defs>
+      <rect x="200" y="20" width="1200" height="480" rx="30" fill="url(#cv1-sea)"/>
+      <g stroke="#ffd43b" stroke-width="7" marker-end="url(#cv1-y)" opacity=".85">
+        <line x1="330" y1="430" x2="330" y2="270"/><line x1="430" y1="460" x2="430" y2="300"/><line x1="1270" y1="430" x2="1270" y2="270"/>
+      </g>
+      <text x="380" y="250" fill="#ffd43b" font-size="26" font-weight="900" text-anchor="middle">남풍 (남 → 북)</text>
+      <line x1="800" y1="360" x2="800" y2="140" stroke="#aab3c5" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#cv1-g)"/>
+      <circle cx="800" cy="110" r="26" fill="none" stroke="#aab3c5" stroke-width="4" stroke-dasharray="8 6"/>
+      <text x="840" y="100" fill="#aab3c5" font-size="24" font-weight="800">예상 지점</text>
+      <line x1="800" y1="360" x2="1110" y2="360" stroke="#ff8a80" stroke-width="8" marker-end="url(#cv1-r)"/>
+      <circle cx="800" cy="360" r="16" fill="#ffa94d" stroke="#fff" stroke-width="4"/>
+      <circle cx="1150" cy="360" r="18" fill="#ffa94d" stroke="#fff" stroke-width="4"/>
+      <text x="1150" y="420" fill="#ff8a80" font-size="26" font-weight="900" text-anchor="middle">발견 지점</text>
+      <text x="800" y="410" fill="#dee2e6" font-size="22" font-weight="800" text-anchor="middle">부표를 띄운 곳</text>
+      <g transform="translate(1340 80)"><line x1="0" y1="30" x2="0" y2="-20" stroke="#dee2e6" stroke-width="4"/><text x="0" y="-28" fill="#dee2e6" font-size="22" font-weight="900" text-anchor="middle">N</text></g>
+      <text x="1390" y="490" fill="#7b8598" font-size="17" text-anchor="end">⚠ 거리는 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅰ-1 해수의 순환과 대기의 변화 · 01</p>
+    <h1>해수의 성질과 표층 순환</h1>
+    <p class="sub" data-step="1">바람은 북쪽으로, 부표는 동쪽으로</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 바닷물이 깊이에 따라 어떻게 다른지, 그리고 바람이 바닷물을 어떻게 움직이는지 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 수수께끼, 북쪽으로 부는 바람에 부표가 왜 동쪽으로 갔는지는 마지막에 풉니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="어긋난 부표" data-part="도입">
+  <p class="kicker">도입 · 관측선 한바다호</p>
+  <h2>바람이 부는 쪽으로 해류도 흐를까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>1893년 난센의 프람호는 얼음이 늘 <b>바람의 오른쪽</b>으로 비껴 흐르는 것을 기록했습니다. 130여 년 뒤 동해에서 같은 일이 생겼습니다.</p>
+      <table class="ledger mt">
+        <tr><td>한 달 동안의 바람</td><td class="v">남풍 (남 → 북)</td></tr>
+        <tr><td>부표의 실제 표류</td><td class="v">거의 정동쪽</td></tr>
+        <tr><td>남은 기록</td><td class="v">0~1,000 m 수온·염분, 시료 3병</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>대기 대순환의 바람과 표층 해류의 방향은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 정확히 같다</div>
+        <div class="opt">㉡ 대체로 비슷하지만 정확히 같지는 않다</div>
+        <div class="opt">㉢ 서로 반대다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>부표 아래에는 수십 m 깊이까지 장비 줄이 늘어져 있어서, 부표는 맨 위 물만이 아니라 그 아래 층 전체와 함께 떠밀립니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다. 표류 이야기는 바닷물부터 살펴본 다음 돌아옵니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>수온 약층</b><span>깊이에 따라 수온이 급격히 떨어지는 층</span></div>
+    <div class="card"><b>수온 염분도</b><span>수온과 염분으로 밀도를 읽는 그래프</span></div>
+    <div class="card"><b>수괴</b><span>수온·염분이 비슷한 물 덩어리</span></div>
+    <div class="card"><b>표층 순환</b><span>바람이 돌리는 거대한 해류의 고리</span></div>
+    <div class="card"><b>에크만 수송</b><span>바람의 직각으로 옮겨 가는 표층 해수</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~15번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 바닷물의 층, 밀도, 그리고 바람이 만드는 흐름 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 층상 구조 -->
+<section class="slide" id="s-layer" data-title="해수의 층상 구조" data-part="① 깊이에 따라">
+  <p class="kicker">① 깊이에 따라 · 부표가 남긴 수온 기록</p>
+  <h2>바닷물은 세 층으로 나뉜다</h2>
+  <div class="cols" style="grid-template-columns:780px 1fr;align-items:center">
+    <svg viewBox="0 0 780 470" width="780" height="470" aria-label="깊이에 따른 수온 그래프. 위쪽은 수온이 일정하고, 그 아래에서 급격히 떨어지고, 더 깊은 곳은 거의 변하지 않는다">
+      <rect x="110" y="40" width="640" height="34" fill="#d0ebff" data-step="1"/>
+      <rect x="110" y="74" width="640" height="236" fill="#ffe8cc" data-step="2"/>
+      <rect x="110" y="310" width="640" height="130" fill="#dbe4ff" data-step="3"/>
+      <g font-size="19" font-weight="800" fill="#161b28">
+        <line x1="110" y1="40" x2="750" y2="40" stroke="#161b28" stroke-width="3"/><line x1="110" y1="40" x2="110" y2="440" stroke="#161b28" stroke-width="3"/>
+        <text x="110" y="28" text-anchor="middle">0</text><text x="366" y="28" text-anchor="middle">10</text><text x="622" y="28" text-anchor="middle">20</text>
+        <text x="750" y="64" text-anchor="end" fill="#5f6b80" font-size="18">수온(℃) →</text>
+        <text x="98" y="46" text-anchor="end">0</text><text x="98" y="182" text-anchor="end">500</text><text x="98" y="316" text-anchor="end">1000</text><text x="98" y="446" text-anchor="end">1500</text>
+        <text x="20" y="250" transform="rotate(-90 20 250)" text-anchor="middle">깊이(m)</text>
+      </g>
+      <path d="M673 40 L673 74 L596 96 L468 132 L340 185 L264 249 L238 310 L200 440" fill="none" stroke="#d9302c" stroke-width="6"/>
+      <g font-size="22" font-weight="900" text-anchor="end">
+        <text x="740" y="64" fill="#1864ab" data-step="1">거의 일정</text>
+        <text x="740" y="200" fill="#c2410c" data-step="2">급격히 떨어진다</text>
+        <text x="740" y="380" fill="#364fc7" data-step="3">거의 변하지 않는다</text>
+      </g>
+      <text x="750" y="466" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 중위도 바다의 대표 모양 · 계절마다 달라진다</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">바람이 섞어 수온이 고른 맨 위층: <b class="blank" data-n="1" data-step="1">혼합층</b></p>
+      <p data-step="2">수온이 급격히 떨어지는 층: <b class="blank" data-n="2" data-step="2">수온 약층</b><br><span class="small">매우 안정해 위아래 물이 섞이지 않는다</span></p>
+      <p data-step="3">수온 변화가 거의 없는 깊은 층: <b class="blank" data-n="3" data-step="3">심해층</b><br><span class="small">전체 해수 부피의 약 80 %</span></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>부표가 매달고 있던 장비의 깊이별 수온 기록입니다. 세로축이 깊이라서 아래로 갈수록 깊어집니다.</p>
+    <p data-at="1">맨 위는 햇빛을 받아 따뜻하고, 바람이 휘저어 수온이 거의 같습니다. 빈칸 1번, 혼합층이에요.</p>
+    <p data-at="2">그 아래에서 수온이 뚝뚝 떨어집니다. 빈칸 2번, 수온 약층. 아래가 차갑고 무거우니 매우 안정해서, 위아래 물이 섞이지 못하게 막는 뚜껑 노릇을 합니다.</p>
+    <p data-at="3">더 깊이 가면 수온이 거의 변하지 않습니다. 빈칸 3번, 심해층. 바닷물 부피의 약 80 %가 이 층입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 위도별 -->
+<section class="slide soft" id="s-lat" data-title="위도에 따라 다른 층" data-part="① 깊이에 따라">
+  <p class="kicker">① 깊이에 따라 · 위도대를 바꿔 내려가 보면</p>
+  <h2>고위도 바다에는 수온 약층이 거의 없다</h2>
+  <svg class="graph" id="latSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="저위도, 중위도, 고위도의 깊이에 따른 수온. 고위도는 표층도 차가워 위아래 수온이 거의 같다"></svg>
+  <p class="center mt" data-step="3">표층이 차가워 위아래 수온 차가 거의 없는 곳: <b class="blank" data-n="4" data-step="3">고위도</b> → 표층수가 깊이 가라앉을 수 있다</p>
+  <aside class="script">
+    <p>단원 화면에서 관측점을 세 위도대에 내려 보았죠. 같은 눈금으로 나란히 놓았습니다.</p>
+    <p data-at="1">저위도는 표층이 아주 따뜻해 위아래 수온 차가 크고, 수온 약층이 강하게 나타납니다.</p>
+    <p data-at="2">중위도는 혼합층, 수온 약층, 심해층 세 층이 가장 뚜렷하게 갈립니다. 바람이 센 중위도는 혼합층도 두꺼운 편이에요.</p>
+    <p data-at="3">빈칸 4번, 고위도는 표층부터 차가워서 수온 약층이 거의 없습니다. 뚜껑이 없으니 차가운 표층수가 깊이 가라앉을 수 있어요. 다음 시간 심층 순환의 출발점입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 밀도와 T-S도 -->
+<section class="slide" id="s-ts" data-title="밀도와 수온 염분도" data-part="② 바닷물의 신분증">
+  <p class="kicker">② 바닷물의 신분증 · 채수 시료 세 병</p>
+  <h2>수온과 염분을 함께 찍으면 밀도가 보인다</h2>
+  <div class="cols" style="grid-template-columns:720px 1fr;align-items:center">
+    <svg id="tsSvg" viewBox="0 0 720 520" width="720" height="520" aria-label="가로축 염분, 세로축 수온인 수온 염분도. 휘어진 등밀도선과 정점 ㄱ, ㄴ, ㄷ"></svg>
+    <div class="lines">
+      <p data-step="1">해수의 밀도는 수온이 <b class="blank" data-n="5" data-step="1">낮을</b>수록, 염분이 <b class="blank" data-n="6" data-step="1">높을</b>수록 크다</p>
+      <p data-step="2">수온과 염분을 한 그래프에: <b class="blank" data-n="7" data-step="2">수온 염분도</b>(T-S도)</p>
+      <p data-step="3">정점 ㄱ(16 ℃) σt 25.38 &gt; 정점 ㄴ(7 ℃) σt 25.03<br><span class="small">수온이 높아도 염분이 높으면 더 무거울 수 있다</span></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>시료 세 병은 눈으로 보면 똑같은 바닷물입니다. 수온과 염분을 재서 한 그래프에 찍어 봅니다.</p>
+    <p data-at="1">밀도는 차가울수록, 짤수록 커집니다. 빈칸 5번 낮을, 빈칸 6번 높을. 그래프에서 오른쪽 아래로 갈수록 무겁습니다.</p>
+    <p data-at="2">가로축 염분, 세로축 수온인 이 그래프가 빈칸 7번, 수온 염분도입니다. 휘어진 선은 밀도가 같은 점을 이은 등밀도선이에요.</p>
+    <p data-at="3">정점 ㄱ은 16 ℃로 따뜻한데 σt 25.38, 정점 ㄴ은 7 ℃로 찬데 σt 25.03입니다. ㄴ은 염분이 낮아서 오히려 가볍습니다. 수온만 보고 무게를 말하면 안 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 7 수괴 -->
+<section class="slide soft" id="s-mass" data-title="수괴" data-part="② 바닷물의 신분증">
+  <p class="kicker">② 바닷물의 신분증 · 시료를 이름표로</p>
+  <h2>같은 자리에 모이는 물 덩어리에 이름을 붙인다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🌊</div><b class="nm">정점 ㄱ</b><p>16.0 ℃ · 34.5 psu<br>고온 고염 · 대마 난류수</p></div>
+    <div class="card" data-step="1"><div class="ic">🏞️</div><b class="nm">정점 ㄴ</b><p>7.0 ℃ · 32.0 psu<br>저온 저염 · 황해 저층 냉수</p></div>
+    <div class="card" data-step="1"><div class="ic">🧊</div><b class="nm">정점 ㄷ</b><p>1.0 ℃ · 34.1 psu<br>저온 고염 · 동해 고유수 (σt 27.34)</p></div>
+  </div>
+  <p class="center mt2" data-step="2">수온과 염분이 거의 같은 해수 덩어리: <b class="blank" data-n="8" data-step="2">수괴</b></p>
+  <p class="center small" data-step="3">밀도가 다른 수괴는 만나도 쉽게 섞이지 않는다 · 셋 중 가장 무거운 물은 정점 ㄷ</p>
+  <aside class="script">
+    <p>세 시료의 수온과 염분입니다. 수온 염분도 위에서 서로 멀리 떨어져 있었죠.</p>
+    <p data-at="1">따뜻하고 짠 ㄱ은 쿠로시오에서 갈라져 온 대마 난류수, 차고 싱거운 ㄴ은 황해 바닥에 갇힌 냉수, 차고 짠 ㄷ은 동해 깊은 곳의 물입니다.</p>
+    <p data-at="2">이렇게 수온과 염분이 거의 같아 한 덩어리로 움직이는 물을 빈칸 8번, 수괴라고 합니다. 수온 염분도는 수괴의 신분증이에요.</p>
+    <p data-at="3">밀도가 다른 수괴는 만나도 잘 섞이지 않습니다. 셋 중 가장 무거운 물은 σt 27.34인 정점 ㄷ입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 표층 순환 -->
+<section class="slide" id="s-gyre" data-title="표층 순환" data-part="③ 바람이 돌리는 바다">
+  <p class="kicker">③ 바람이 돌리는 바다 · 대기 대순환과 표층 순환</p>
+  <h2>바람의 띠가 바다에 커다란 고리를 만든다</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg viewBox="0 0 760 500" width="760" height="500" aria-label="북반구 대양. 저위도의 무역풍과 중위도의 편서풍 사이에 시계 방향의 아열대 순환, 편서풍과 극동풍 사이에 시계 반대 방향의 아한대 순환">
+      <defs>
+        <marker id="gy-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e0a800"/></marker>
+        <marker id="gy-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+        <marker id="gy-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+      </defs>
+      <rect x="120" y="20" width="520" height="460" rx="14" fill="#e7f5ff" stroke="#74c0fc" stroke-width="3"/>
+      <g font-size="19" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="108" y="487">0°</text><text x="108" y="334">30°N</text><text x="108" y="180">60°N</text></g>
+      <g stroke="#adb5bd" stroke-width="2" stroke-dasharray="8 6"><line x1="120" y1="328" x2="640" y2="328"/><line x1="120" y1="174" x2="640" y2="174"/></g>
+      <g data-step="1" stroke="#e0a800" stroke-width="8">
+        <line x1="580" y1="420" x2="420" y2="420" marker-end="url(#gy-y)"/><line x1="360" y1="420" x2="200" y2="420" marker-end="url(#gy-y)"/>
+        <line x1="180" y1="250" x2="340" y2="250" marker-end="url(#gy-y)"/><line x1="400" y1="250" x2="560" y2="250" marker-end="url(#gy-y)"/>
+        <line x1="580" y1="80" x2="420" y2="80" marker-end="url(#gy-y)"/><line x1="360" y1="80" x2="200" y2="80" marker-end="url(#gy-y)"/>
+      </g>
+      <g data-step="1" font-size="21" font-weight="900" fill="#a07800">
+        <text x="652" y="428">무역풍</text><text x="652" y="258">편서풍</text><text x="652" y="88">극동풍</text>
+      </g>
+      <g data-step="2" fill="none" stroke="#d9302c" stroke-width="7">
+        <path d="M380 245 A220 90 0 0 1 600 335" marker-end="url(#gy-r)"/>
+        <path d="M600 335 A220 90 0 0 1 380 425" marker-end="url(#gy-r)"/>
+        <path d="M380 425 A220 90 0 0 1 160 335" marker-end="url(#gy-r)"/>
+        <path d="M160 335 A220 90 0 0 1 380 245" marker-end="url(#gy-r)"/>
+      </g>
+      <text data-step="2" x="380" y="343" font-size="23" font-weight="900" fill="#d9302c" text-anchor="middle">아열대 순환</text>
+      <g data-step="3" fill="none" stroke="#1462d8" stroke-width="7">
+        <path d="M380 225 A200 70 0 0 0 580 155" marker-end="url(#gy-b)"/>
+        <path d="M580 155 A200 70 0 0 0 380 85" marker-end="url(#gy-b)"/>
+        <path d="M380 85 A200 70 0 0 0 180 155" marker-end="url(#gy-b)"/>
+        <path d="M180 155 A200 70 0 0 0 380 225" marker-end="url(#gy-b)"/>
+      </g>
+      <text data-step="3" x="380" y="163" font-size="23" font-weight="900" fill="#1462d8" text-anchor="middle">아한대 순환</text>
+      <text x="640" y="18" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 대양을 네모로 단순화한 모식도</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">0°~30°: <b class="blank" data-n="9" data-step="1">무역풍</b> → 해류가 서쪽으로<br>30°~60°: <b class="blank" data-n="10" data-step="1">편서풍</b> → 해류가 동쪽으로</p>
+      <p data-step="2">북반구 아열대 순환은 <b class="blank" data-n="11" data-step="2">시계</b> 방향<br><span class="small">남반구는 시계 반대 방향 (바람이 적도를 사이에 두고 대칭)</span></p>
+      <p data-step="3">편서풍과 극동풍 사이: 시계 반대 방향의 아한대 순환</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이제 표류 이야기로 돌아갑니다. 대양 전체에서 바다를 돌리는 힘은 대기 대순환의 바람입니다.</p>
+    <p data-at="1">적도에서 30°까지는 동쪽에서 부는 빈칸 9번, 무역풍. 30°에서 60°까지는 서쪽에서 부는 빈칸 10번, 편서풍입니다. 해류도 그 바람을 따라 서쪽, 동쪽으로 흐르죠.</p>
+    <p data-at="2">두 바람 사이에서 해류가 대륙에 막혀 돌아 나가며 커다란 고리를 만듭니다. 북반구 아열대 순환은 빈칸 11번, 시계 방향입니다. 남반구는 거울처럼 시계 반대 방향이에요.</p>
+    <p data-at="3">편서풍과 극동풍 사이에는 반대로 도는 아한대 순환이 생깁니다. 단원 화면에서 바람을 켜고 끄며 두 순환을 따로 만들어 보았죠.</p>
+  </aside>
+</section>
+
+<!-- 9 에크만 수송 -->
+<section class="slide soft" id="s-ekman" data-title="에크만 수송" data-part="③ 바람이 돌리는 바다">
+  <p class="kicker">③ 바람이 돌리는 바다 · 층층이 휘어지는 물</p>
+  <h2>표층 해수 전체는 바람의 직각으로 옮겨 간다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;align-items:center">
+    <svg viewBox="0 0 640 500" width="640" height="500" aria-label="위에서 본 북반구 바다. 바람은 북쪽으로 불고, 표층 물은 바람의 오른쪽 약 45°로, 아래층으로 갈수록 더 오른쪽으로 휘며 약해진다. 모두 더한 수송은 바람의 오른쪽 90°인 동쪽">
+      <defs>
+        <marker id="ek-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e0a800"/></marker>
+        <marker id="ek-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+        <marker id="ek-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      </defs>
+      <rect x="20" y="20" width="600" height="460" rx="20" fill="#e7f5ff"/>
+      <circle cx="260" cy="300" r="8" fill="#161b28"/>
+      <g data-step="1"><line x1="260" y1="300" x2="260" y2="70" stroke="#e0a800" stroke-width="12" marker-end="url(#ek-y)"/>
+        <text x="280" y="90" font-size="24" font-weight="900" fill="#a07800">바람 (남풍)</text></g>
+      <g data-step="2" stroke="#1462d8" marker-end="url(#ek-b)">
+        <line x1="260" y1="300" x2="394" y2="166" stroke-width="7"/>
+        <line x1="260" y1="300" x2="370" y2="230" stroke-width="6" opacity=".85"/>
+        <line x1="260" y1="300" x2="342" y2="282" stroke-width="5" opacity=".7"/>
+        <line x1="260" y1="300" x2="310" y2="320" stroke-width="4" opacity=".55"/>
+      </g>
+      <text data-step="2" x="404" y="160" font-size="22" font-weight="900" fill="#1462d8">표층 물 (약 45°)</text>
+      <text data-step="2" x="330" y="360" font-size="20" font-weight="800" fill="#1462d8">깊을수록 더 휘고 약해진다</text>
+      <g data-step="3"><line x1="260" y1="300" x2="520" y2="300" stroke="#d9302c" stroke-width="14" marker-end="url(#ek-r)"/>
+        <text x="420" y="430" font-size="24" font-weight="900" fill="#d9302c" text-anchor="middle">모두 더한 수송: 오른쪽 90°</text></g>
+      <g transform="translate(580 70)"><line x1="0" y1="30" x2="0" y2="-14" stroke="#161b28" stroke-width="4"/><text x="0" y="-22" font-size="20" font-weight="900" text-anchor="middle">N</text></g>
+      <text x="610" y="472" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 이상적인 깊은 바다에서의 모식도</text>
+    </svg>
+    <div class="lines">
+      <p data-step="2">움직이는 물을 휘게 하는 힘: <b class="blank" data-n="12" data-step="2">전향력</b><br><span class="small">북반구 오른쪽, 남반구 왼쪽 · 적도에서 0</span></p>
+      <p data-step="3">표층 해수 전체의 평균 이동(에크만 수송)<br>= 북반구에서 바람의 <b class="blank" data-n="13" data-step="3">오른쪽 90°</b></p>
+      <p class="small" data-step="4">남반구에서는 바람의 왼쪽 90° · 실제 바다는 지형·성층 때문에 45°~90° 사이로 어긋나기도 한다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>여기가 오늘의 핵심입니다. 위에서 내려다본 북반구 바다예요.</p>
+    <p data-at="1">바람은 남쪽에서 북쪽으로 불었습니다.</p>
+    <p data-at="2">바람이 맨 위 물을 끌지만, 움직이기 시작한 물은 빈칸 12번, 전향력 때문에 북반구에서는 오른쪽으로 휩니다. 맨 위 물은 약 45° 휘고, 그 물이 아래층을 끌면 아래층은 더 휘고 더 약해집니다.</p>
+    <p data-at="3">층층이 다른 방향을 모두 더하면 바람의 빈칸 13번, 오른쪽 90°를 향합니다. 이것이 에크만 수송입니다.</p>
+    <p data-at="4">남반구라면 왼쪽 90°입니다. 단원 화면에서 반구를 바꿔 수송이 반대로 도는 것을 확인했죠.</p>
+  </aside>
+</section>
+
+<!-- 10 지형류 -->
+<section class="slide" id="s-geo" data-title="지형류" data-part="③ 바람이 돌리는 바다">
+  <p class="kicker">③ 바람이 돌리는 바다 · 볼록해진 해수면</p>
+  <h2>두 힘이 맞서면 해류는 경사를 따라 돈다</h2>
+  <svg class="graph" viewBox="0 0 1400 400" width="1400" height="400" aria-label="왼쪽: 에크만 수송이 아열대 순환 가운데로 물을 모아 해수면이 볼록해진다. 오른쪽: 위에서 보면 바깥으로 미는 압력 경도력과 안쪽으로 미는 전향력이 균형을 이루어 해류가 등고선을 따라 시계 방향으로 돈다">
+    <defs>
+      <marker id="ge-k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+      <marker id="ge-g" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2f9e44"/></marker>
+      <marker id="ge-v" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7048e8"/></marker>
+      <marker id="ge-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+    </defs>
+    <text x="320" y="34" font-size="24" font-weight="900" text-anchor="middle">옆에서 본 단면</text>
+    <path d="M20 230 Q320 120 620 230 L620 360 L20 360 Z" fill="#a5d8ff"/>
+    <path d="M20 230 Q320 120 620 230" fill="none" stroke="#1462d8" stroke-width="5"/>
+    <g data-step="1" stroke="#161b28" stroke-width="6" marker-end="url(#ge-k)"><line x1="60" y1="270" x2="220" y2="250"/><line x1="580" y1="270" x2="420" y2="250"/></g>
+    <text data-step="1" x="320" y="310" font-size="22" font-weight="900" text-anchor="middle">에크만 수송이 물을 가운데로 모은다</text>
+    <text data-step="1" x="320" y="150" font-size="22" font-weight="900" fill="#1462d8" text-anchor="middle">해수면 볼록 (수십 cm)</text>
+    <text x="320" y="392" font-size="17" fill="#5f6b80" text-anchor="middle">⚠ 높이를 크게 과장함</text>
+    <text x="1040" y="34" font-size="24" font-weight="900" text-anchor="middle">위에서 본 모습 (북반구) · 해류는 시계 방향</text>
+    <g fill="none" stroke="#74c0fc" stroke-width="3"><ellipse cx="1040" cy="210" rx="300" ry="160"/><ellipse cx="1040" cy="210" rx="200" ry="105"/><ellipse cx="1040" cy="210" rx="100" ry="52"/></g>
+    <text x="1040" y="218" font-size="24" font-weight="900" fill="#1462d8" text-anchor="middle">높음</text>
+    <g data-step="2"><line x1="1062" y1="318" x2="1062" y2="382" stroke="#2f9e44" stroke-width="7" marker-end="url(#ge-g)"/>
+      <text x="1080" y="386" font-size="21" font-weight="900" fill="#2f9e44">압력 경도력 (바깥으로)</text></g>
+    <g data-step="3"><line x1="1018" y1="384" x2="1018" y2="322" stroke="#7048e8" stroke-width="7" marker-end="url(#ge-v)"/>
+      <text x="1002" y="386" font-size="21" font-weight="900" fill="#7048e8" text-anchor="end">전향력 (안쪽으로)</text></g>
+    <g data-step="4" fill="none" stroke="#d9302c" stroke-width="7">
+      <path d="M1040 105 A200 105 0 0 1 1240 210" marker-end="url(#ge-r)"/><path d="M1240 210 A200 105 0 0 1 1040 315" marker-end="url(#ge-r)"/>
+      <path d="M1040 315 A200 105 0 0 1 840 210" marker-end="url(#ge-r)"/><path d="M840 210 A200 105 0 0 1 1040 105" marker-end="url(#ge-r)"/>
+    </g>
+  </svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="2">기울어진 해수면이 물을 바깥으로 미는 힘: <b class="blank" data-n="14" data-step="2">압력 경도력</b></p>
+    <p data-step="4">전향력과 균형을 이루며 등수압선과 나란히 흐르는 해류: <b class="blank" data-n="15" data-step="4">지형류</b></p>
+  </div>
+  <aside class="script">
+    <p>에크만 수송은 순환 가장자리의 물을 한가운데로 밀어 넣습니다.</p>
+    <p data-at="1">물이 모이니 아열대 순환 한가운데 해수면이 수십 cm 볼록해집니다. 그림은 크게 과장했어요.</p>
+    <p data-at="2">볼록한 언덕에서는 물이 바깥으로 흘러내리려 합니다. 이 힘이 빈칸 14번, 압력 경도력입니다.</p>
+    <p data-at="3">그런데 흘러내리기 시작한 물은 전향력 때문에 오른쪽으로 휘고, 전향력은 안쪽을 향하게 됩니다.</p>
+    <p data-at="4">두 힘이 균형을 이루면 물은 내려가지 않고 언덕 둘레를 따라 돕니다. 빈칸 15번, 지형류입니다. 단원 화면에서 경사를 키우면 지형류가 빨라졌죠.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide soft" id="s-solve" data-title="항해사에게 보내는 답장" data-part="③ 바람이 돌리는 바다">
+  <p class="kicker">사건 해결 · 항해사에게 보내는 답장</p>
+  <h2>부표는 에크만층과 함께 동쪽으로 갔다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🌬️</div><b class="nm">바람</b><p>한 달 내내 남풍<br>(북쪽으로 불었다)</p></div>
+    <div class="card" data-step="2"><div class="ic">🌀</div><b class="nm">전향력</b><p>움직이는 물이 층마다<br>조금씩 더 오른쪽으로</p></div>
+    <div class="card" data-step="3"><div class="ic">🛟</div><b class="nm">부표</b><p>수십 m 층 전체를 따라<br>바람의 오른쪽 90° = 동쪽</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">바람의 방향과 해류의 방향은 <span class="c-blue">똑같지 않다</span></p>
+  <aside class="script">
+    <p>항해사에게 보낼 답장을 세 줄로 정리합니다.</p>
+    <p data-at="1">바람은 한 달 내내 남쪽에서 북쪽으로 불었습니다.</p>
+    <p data-at="2">움직이기 시작한 물은 전향력 때문에 층마다 조금씩 더 오른쪽으로 휘었습니다.</p>
+    <p data-at="3">부표는 줄을 늘어뜨려 수십 m 층 전체와 함께 움직였으니, 그 층 전체의 수송 방향인 오른쪽 90°, 곧 동쪽으로 간 것입니다.</p>
+    <p data-at="4">첫 추리는 ㉡이 가깝습니다. 대양 규모로는 바람을 따라 돌지만, 방향이 똑같지는 않아요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 남반구의 에크만 수송" data-part="③ 바람이 돌리는 바다">
+  <p class="kicker">확인</p>
+  <h2>남반구 바다에 남풍(북쪽으로 부는 바람)이 계속 불면, 에크만 수송은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 북쪽 (바람과 같은 방향)</div>
+    <div class="opt wrong" data-step="1">② 동쪽 (바람의 오른쪽 90°)</div>
+    <div class="opt right" data-step="1">③ 서쪽 (바람의 왼쪽 90°)</div>
+    <div class="opt wrong" data-step="1">④ 남쪽 (바람과 반대 방향)</div>
+  </div>
+  <p class="why mt" data-step="2">남반구에서는 전향력이 움직이는 물을 왼쪽으로 휘게 하므로, 에크만 수송은 바람의 왼쪽 90°입니다. 북쪽을 향하는 바람의 왼쪽은 서쪽입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다. 먼저 북반구라면 어디일지 떠올리게 합니다.</p>
+    <p data-at="1">정답은 ③. ②를 고른 학생은 반구를 바꾸지 않은 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>층을 읽고, 밀도를 읽고, 바람의 직각을 읽는다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">바닷물은 <b>혼합층 · 수온 약층 · 심해층</b>. 고위도는 수온 약층이 거의 없다</li>
+    <li data-k="2" data-step="2">밀도는 수온이 낮고 염분이 높을수록 크다. <b>수온 염분도</b>로 밀도와 <b>수괴</b>를 읽는다</li>
+    <li data-k="3" data-step="3">무역풍·편서풍이 <b>표층 순환</b>을 돌린다. 북반구 아열대 순환은 시계 방향</li>
+    <li data-k="4" data-step="4"><b>에크만 수송</b>은 북반구에서 바람의 오른쪽 90°, 볼록해진 해수면에서 <b>지형류</b>가 돈다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 수온 10 ℃·염분 35 psu인 물 A와 수온 10 ℃·염분 33 psu인 물 B. 더 무거운 물은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ A</div>
+        <div class="opt wrong" data-step="1">㉡ B</div>
+        <div class="opt wrong" data-step="1">㉢ 수온이 같으니 같다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 북태평양 아열대 순환에서 중위도(약 40°N)를 흐르는 해류의 방향은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 동에서 서로</div>
+        <div class="opt right" data-step="2">㉡ 서에서 동으로</div>
+        <div class="opt wrong" data-step="2">㉢ 북에서 남으로</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 수온이 같으면 염분이 높은 쪽이 무겁습니다.</p>
+    <p data-at="2">2번은 ㉡. 중위도는 편서풍대라 해류가 서에서 동으로 흐릅니다. 북태평양 해류가 이 구간이에요.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「바람과 어긋난 부표」</h2>
+  <div class="cols">
+    <div class="card"><h3>관측사가 되어 보세요</h3><p>위도대마다 수온 약층 찾기, 세 정점의 밀도 읽기, 두 순환 만들기, 에크만 수송을 정동쪽으로 돌리기, 지형류 1.0 m/s 만들기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 심층 순환</h3><p>고위도에는 수온 약층이라는 뚜껑이 없었습니다. 차갑고 무거워진 물은 그 길로 바닥까지 내려가 1,000년의 여행을 떠납니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 장면 5: 위도별 수온 연직 분포 (같은 눈금 세 그래프) */
+    var P = [
+      { n: "저위도", c: "#e8590c", pts: [[28, 0], [28, 60], [24, 110], [15, 200], [8, 400], [5, 700], [4, 1000]], s: 1, t: "수온 약층이 강하다" },
+      { n: "중위도", c: "#d9302c", pts: [[18, 0], [18, 120], [15, 220], [10, 420], [6, 700], [4, 1000]], s: 2, t: "세 층이 가장 뚜렷" },
+      { n: "고위도", c: "#1462d8", pts: [[2.5, 0], [2.3, 200], [2.0, 500], [1.8, 1000]], s: 3, t: "위아래가 거의 같다" }
+    ];
+    var h = "";
+    P.forEach(function (p, i) {
+      var x0 = 70 + i * 460, w = 360, y0 = 60, hh = 280;
+      function X(T) { return x0 + T / 30 * w; }
+      function Y(d) { return y0 + d / 1000 * hh; }
+      h += "<g data-step='" + p.s + "'>";
+      h += "<text x='" + (x0 + w / 2) + "' y='30' font-size='26' font-weight='900' text-anchor='middle' fill='" + p.c + "'>" + p.n + "</text>";
+      h += "<rect x='" + x0 + "' y='" + y0 + "' width='" + w + "' height='" + hh + "' fill='#fff' stroke='#c9d1dd' stroke-width='2'/>";
+      [0, 10, 20, 30].forEach(function (t) { h += "<text x='" + X(t) + "' y='" + (y0 - 8) + "' font-size='18' font-weight='800' text-anchor='middle' fill='#5f6b80'>" + t + "</text>"; });
+      h += "<text x='" + (x0 - 8) + "' y='" + (y0 + 6) + "' font-size='18' font-weight='800' text-anchor='end' fill='#5f6b80'>0</text><text x='" + (x0 - 8) + "' y='" + (y0 + hh) + "' font-size='18' font-weight='800' text-anchor='end' fill='#5f6b80'>1000</text>";
+      var d = ""; p.pts.forEach(function (q, k) { d += (k ? " L" : "M") + X(q[0]).toFixed(1) + " " + Y(q[1]).toFixed(1); });
+      h += "<path d='" + d + "' fill='none' stroke='" + p.c + "' stroke-width='6'/>";
+      h += "<text x='" + (x0 + w / 2) + "' y='" + (y0 + hh + 30) + "' font-size='22' font-weight='900' text-anchor='middle' fill='#161b28'>" + p.t + "</text></g>";
+    });
+    h += "<text x='1395' y='398' font-size='18' fill='#5f6b80' text-anchor='end'>가로 수온(℃) · 세로 깊이(m) · ⚠ 대표 모양을 단순화</text>";
+    document.getElementById("latSvg").innerHTML = h;
+
+    /* 장면 6: 수온 염분도 — 단원 화면과 같은 간단한 상태 방정식 σt(T, S) */
+    function sig(T, S) { return 28.14 - 0.0735 * T - 0.00469 * T * T + (0.802 - 0.002 * T) * (S - 35); }
+    function tFor(s, S) { var a = 0.00469, b = 0.0735 + 0.002 * (S - 35), c = -(28.14 + 0.802 * (S - 35) - s), dd = b * b - 4 * a * c; return dd < 0 ? null : (-b + Math.sqrt(dd)) / (2 * a); }
+    var L = 90, R = 690, T0 = 40, B = 450;
+    function XS(S) { return L + (S - 31.5) / 4 * (R - L); }
+    function YT(T) { return B - T / 20 * (B - T0); }
+    var g = "<rect x='" + L + "' y='" + T0 + "' width='" + (R - L) + "' height='" + (B - T0) + "' fill='#f8fafc' stroke='#161b28' stroke-width='3'/>";
+    [32, 33, 34, 35].forEach(function (S) { g += "<text x='" + XS(S) + "' y='" + (B + 28) + "' font-size='19' font-weight='800' text-anchor='middle'>" + S + "</text>"; });
+    [0, 5, 10, 15, 20].forEach(function (T) { g += "<text x='" + (L - 10) + "' y='" + (YT(T) + 7) + "' font-size='19' font-weight='800' text-anchor='end'>" + T + "</text>"; });
+    g += "<text x='" + R + "' y='" + (B + 58) + "' font-size='19' font-weight='800' text-anchor='end' fill='#5f6b80'>염분 (psu)</text><text x='" + L + "' y='26' font-size='19' font-weight='800' fill='#5f6b80'>수온 (℃)</text>";
+    g += "<g data-step='2'>";
+    [24, 25, 26, 27, 28].forEach(function (s) {
+      var d = "", S, T, first = true;
+      for (S = 31.5; S <= 35.5001; S += 0.05) { T = tFor(s, S); if (T === null || T < 0 || T > 20) continue; d += (first ? "M" : " L") + XS(S).toFixed(1) + " " + YT(T).toFixed(1); first = false; }
+      if (d) { g += "<path d='" + d + "' fill='none' stroke='#9aa4b5' stroke-width='2.5' stroke-dasharray='8 6'/>"; }
+      var Tl = tFor(s, 35.3); if (Tl !== null && Tl > 1 && Tl < 19.5) g += "<text x='" + (XS(35.3) - 6) + "' y='" + (YT(Tl) - 8) + "' font-size='18' font-weight='800' fill='#5f6b80' text-anchor='end'>σt " + s + "</text>";
+    });
+    g += "<text x='" + (L + 14) + "' y='" + (B - 14) + "' font-size='19' font-weight='800' fill='#1462d8'>↘ 오른쪽 아래일수록 무겁다</text></g>";
+    var st = [["ㄱ", 16.0, 34.5, "#e8590c"], ["ㄴ", 7.0, 32.0, "#2f9e44"], ["ㄷ", 1.0, 34.1, "#1462d8"]];
+    st.forEach(function (q) {
+      g += "<g><circle cx='" + XS(q[2]) + "' cy='" + YT(q[1]) + "' r='13' fill='" + q[3] + "' stroke='#fff' stroke-width='3'/>";
+      g += "<text x='" + (XS(q[2]) + 18) + "' y='" + (YT(q[1]) - 12) + "' font-size='23' font-weight='900' fill='" + q[3] + "'>" + q[0] + "</text></g>";
+    });
+    g += "<g data-step='3'>";
+    st.slice(0, 2).forEach(function (q) { g += "<text x='" + (XS(q[2]) + 18) + "' y='" + (YT(q[1]) + 24) + "' font-size='19' font-weight='900' fill='" + q[3] + "'>σt " + sig(q[1], q[2]).toFixed(2) + "</text>"; });
+    g += "</g>";
+    document.getElementById("tsSvg").innerHTML = g;
+  })();
+</script>
+</body>
+</html>

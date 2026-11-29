@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 행성과 소천체 (행성우주과학 Ⅰ-2 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 230px; }
+  .three .ic { font-size: 52px; }
+  .three b.nm { display: block; font-size: 32px; margin: 6px 0; }
+  .three p { font-size: 26px; color: var(--mute); margin-bottom: 6px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="심사대 위에 놓인 명왕성, 에리스, 세레스와 그 뒤의 얼음 천체 띠">
+      <defs>
+        <radialGradient id="cv5-p" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#f1d3b3"/><stop offset="1" stop-color="#7a5634"/></radialGradient>
+        <radialGradient id="cv5-e" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#f8f9fa"/><stop offset="1" stop-color="#868e96"/></radialGradient>
+        <radialGradient id="cv5-c" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ced4da"/><stop offset="1" stop-color="#495057"/></radialGradient>
+      </defs>
+      <g fill="#7b8598" opacity=".7"><circle cx="120" cy="90" r="5"/><circle cx="260" cy="60" r="4"/><circle cx="420" cy="110" r="6"/><circle cx="600" cy="70" r="4"/><circle cx="1000" cy="80" r="5"/><circle cx="1180" cy="50" r="4"/><circle cx="1360" cy="100" r="6"/><circle cx="1500" cy="70" r="4"/></g>
+      <rect x="300" y="380" width="1000" height="40" rx="8" fill="#343a40"/>
+      <circle cx="520" cy="290" r="90" fill="url(#cv5-p)"/>
+      <circle cx="820" cy="292" r="88" fill="url(#cv5-e)"/>
+      <circle cx="1100" cy="344" r="36" fill="url(#cv5-c)"/>
+      <g font-size="26" font-weight="900" text-anchor="middle"><text x="520" y="465" fill="#f1d3b3">명왕성</text><text x="820" y="465" fill="#e9ecef">에리스</text><text x="1100" y="465" fill="#ced4da">세레스</text></g>
+      <text x="1560" y="24" fill="#7b8598" font-size="18" text-anchor="end">⚠ 세 천체의 크기 비율은 실제와 조금 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅰ-2 우주 탐사와 행성계 · 02</p>
+    <h1>행성과 소천체</h1>
+    <p class="sub" data-step="1">2006년, 명왕성은 왜 행성 자리에서 내려왔을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 행성과 소천체를 가르는 기준, 행성끼리의 차이, 그리고 탐사선이 보내온 자료로 소천체의 속을 읽는 법을 봅니다. 여러분은 국제천문연맹의 심사 위원입니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">명왕성은 작아지지도, 궤도가 바뀌지도 않았습니다. 그런데 왜일까요?</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="명왕성의 자격 심사" data-part="도입">
+  <p class="kicker">도입 · 2006년 8월, 국제천문연맹(IAU) 총회</p>
+  <h2>후보는 셋, 행성은 몇 개가 되어야 할까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <table class="ledger">
+        <tr><td>명왕성</td><td class="v">지름 2,377 km · 카이퍼대</td></tr>
+        <tr><td>에리스(2005 발견)</td><td class="v">지름 2,326 km · 명왕성보다 약 27 % 무겁다</td></tr>
+        <tr><td>세레스(1801 발견)</td><td class="v">지름 939 km · 한때 ‘행성’</td></tr>
+      </table>
+      <p class="small mt">에리스를 행성으로 인정하면, 카이퍼대에서 앞으로 나올 수십 개도 모두 행성이 됩니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>명왕성이 내려온 가장 큰 까닭은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 다른 행성보다 너무 작아서</div>
+        <div class="opt">㉡ 자기 궤도 주변의 다른 천체들을 치우지 못해서</div>
+        <div class="opt">㉢ 태양이 아니라 카이퍼대를 돌고 있어서</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1930년에 발견된 명왕성은 76년 동안 아홉 번째 행성이었습니다. 그런데 1992년부터 해왕성 바깥에서 얼음 천체가 줄줄이 나오더니, 2005년 에리스가 발견됐어요. 크기는 비슷한데 더 무거웠습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>행성의 정의</b><span>2006년 IAU가 정한 세 조건</span></div>
+    <div class="card"><b>왜소행성</b><span>둥글지만 궤도 주변을 치우지 못한 천체</span></div>
+    <div class="card"><b>소행성과 혜성</b><span>암석질 소천체와 얼음 소천체</span></div>
+    <div class="card"><b>평균 밀도</b><span>질량 ÷ 부피, 천체의 속을 알려 준다</span></div>
+    <div class="card"><b>돌무더기 천체</b><span>조각들이 헐겁게 모인 소행성</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 심사 기준, 행성끼리의 비교, 소천체 탐사 자료 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 행성의 세 조건 -->
+<section class="slide" id="s-iau" data-title="행성의 세 조건" data-part="① 자격 심사">
+  <p class="kicker">① 자격 심사 · 2006년 IAU가 정한 기준</p>
+  <h2>행성이 되려면 세 조건을 모두 갖춰야 한다</h2>
+  <svg class="graph" viewBox="0 0 1400 280" width="1400" height="280" aria-label="조건 1 태양 둘레를 직접 돈다, 조건 2 자기 중력으로 구에 가까운 모양, 조건 3 자기 궤도 둘레를 치웠다">
+    <defs><radialGradient id="ia-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f08c00"/></radialGradient>
+      <radialGradient id="ia-p" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#1864ab"/></radialGradient></defs>
+    <g data-step="1"><rect x="0" y="0" width="440" height="230" rx="20" fill="#f1f6ff"/>
+      <circle cx="140" cy="120" r="34" fill="url(#ia-sun)"/><ellipse cx="160" cy="120" rx="140" ry="70" fill="none" stroke="#1c7ed6" stroke-width="3"/><circle cx="300" cy="120" r="16" fill="url(#ia-p)"/>
+      <text x="220" y="40" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">① 태양 둘레를 직접 돈다</text>
+      <text x="380" y="214" font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">위성이 아니다</text></g>
+    <g data-step="2"><rect x="480" y="0" width="440" height="230" rx="20" fill="#f1f6ff"/>
+      <circle cx="610" cy="130" r="56" fill="url(#ia-p)"/>
+      <path d="M760 110 l20 -26 l36 -6 l24 20 l4 34 l-26 26 l-40 2 l-22 -20 Z" fill="#868e96"/>
+      <text x="700" y="40" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">② 구에 가까운 모양</text>
+      <text x="610" y="214" font-size="19" font-weight="800" fill="#2b8a3e" text-anchor="middle">○ 둥글다</text><text x="800" y="214" font-size="19" font-weight="800" fill="#c92a2a" text-anchor="middle">✕ 울퉁불퉁</text></g>
+    <g data-step="3"><rect x="960" y="0" width="440" height="230" rx="20" fill="#f1f6ff"/>
+      <path d="M990 150 A190 80 0 0 1 1370 150" fill="none" stroke="#1c7ed6" stroke-width="3"/>
+      <circle cx="1180" cy="72" r="18" fill="url(#ia-p)"/>
+      <g fill="#868e96"><circle cx="1020" cy="118" r="4"/><circle cx="1350" cy="120" r="4"/></g>
+      <text x="1180" y="40" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">③ 궤도 둘레를 치웠다</text>
+      <text x="1180" y="214" font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">비슷한 천체가 거의 남지 않음</text></g>
+    <text x="1395" y="272" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 모식도</text>
+  </svg>
+  <div class="lines mt">
+    <p data-step="2">② 질량이 충분해 <b class="blank" data-n="1" data-step="2">자기 중력</b>으로 구에 가까운 모양을 이룬다(정역학 평형)</p>
+    <p data-step="3">③ 자기 궤도에서 주변 천체에 대해 <b class="blank" data-n="2" data-step="3">지배적</b>인 역할을 한다 = 궤도 둘레를 치웠다</p>
+  </div>
+  <aside class="script">
+    <p>총회가 정한 행성의 조건은 셋입니다.</p>
+    <p data-at="1">첫째, 태양 둘레를 직접 돕니다. 다른 천체를 도는 위성이 아니어야 해요.</p>
+    <p data-at="2">둘째, 질량이 충분히 커서 빈칸 1번, 자기 중력으로 둥근 모양을 이룹니다. 작은 소행성은 중력이 약해 울퉁불퉁하죠.</p>
+    <p data-at="3">셋째, 자기 궤도에서 빈칸 2번, 지배적인 역할을 해야 합니다. 궤도 둘레의 비슷한 천체들을 끌어당기거나 튕겨 내서 치웠다는 뜻입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 판정 -->
+<section class="slide soft" id="s-judge" data-title="행성 · 왜소행성 · 소천체" data-part="① 자격 심사">
+  <p class="kicker">① 자격 심사 · 조건을 몇 개 갖췄나</p>
+  <h2>같은 세 조건으로 세 무리가 갈린다</h2>
+  <svg class="graph" viewBox="0 0 1400 400" width="1400" height="400" aria-label="조건 1을 만족하지 못하면 위성, 1만 만족하면 태양계 소천체, 1과 2를 만족하면 왜소행성, 세 조건을 모두 만족하면 행성인 판정 흐름">
+    <defs><marker id="jd-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <g font-size="23" font-weight="900" text-anchor="middle">
+      <rect x="20" y="40" width="250" height="80" rx="16" fill="#fff" stroke="#161b28" stroke-width="3"/><text x="145" y="90">① 태양을 직접?</text>
+      <rect x="400" y="40" width="250" height="80" rx="16" fill="#fff" stroke="#161b28" stroke-width="3"/><text x="525" y="90">② 둥근가?</text>
+      <rect x="780" y="40" width="250" height="80" rx="16" fill="#fff" stroke="#161b28" stroke-width="3"/><text x="905" y="90">③ 궤도를 치웠나?</text>
+    </g>
+    <g stroke="#161b28" stroke-width="4" marker-end="url(#jd-a)">
+      <line x1="274" y1="80" x2="394" y2="80"/><line x1="654" y1="80" x2="774" y2="80"/><line x1="1034" y1="80" x2="1144" y2="80"/>
+      <line x1="145" y1="124" x2="145" y2="214"/><line x1="525" y1="124" x2="525" y2="214"/><line x1="905" y1="124" x2="905" y2="214"/>
+    </g>
+    <g font-size="20" font-weight="900" fill="#2b8a3e"><text x="334" y="70" text-anchor="middle">예</text><text x="714" y="70" text-anchor="middle">예</text><text x="1090" y="70" text-anchor="middle">예</text></g>
+    <g font-size="20" font-weight="900" fill="#c92a2a"><text x="160" y="176">아니요</text><text x="540" y="176">아니요</text><text x="920" y="176">아니요</text></g>
+    <g data-step="1"><rect x="1150" y="40" width="240" height="80" rx="16" fill="#1c7ed6"/><text x="1270" y="90" font-size="25" font-weight="900" fill="#fff" text-anchor="middle">행성</text><text x="1270" y="150" font-size="20" font-weight="800" fill="#1864ab" text-anchor="middle">지구 · 수성 · 목성</text></g>
+    <g data-step="2"><rect x="780" y="220" width="250" height="80" rx="16" fill="#2b8a3e"/><text x="905" y="270" font-size="25" font-weight="900" fill="#fff" text-anchor="middle">왜소행성</text><text x="905" y="334" font-size="20" font-weight="800" fill="#2b8a3e" text-anchor="middle">명왕성 · 에리스 · 세레스</text></g>
+    <g data-step="3"><rect x="400" y="220" width="250" height="80" rx="16" fill="#e8590c"/><text x="525" y="270" font-size="25" font-weight="900" fill="#fff" text-anchor="middle">태양계 소천체</text><text x="525" y="334" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">이토카와 · 베스타 · 혜성</text></g>
+    <g data-step="4"><rect x="20" y="220" width="250" height="80" rx="16" fill="#868e96"/><text x="145" y="270" font-size="25" font-weight="900" fill="#fff" text-anchor="middle">위성</text><text x="145" y="334" font-size="20" font-weight="800" fill="#495057" text-anchor="middle">달 (후보 아님)</text></g>
+  </svg>
+  <div class="cols">
+    <p data-step="2">①②만 만족: <b class="blank" data-n="3" data-step="2">왜소행성</b></p>
+    <p data-step="3">①만 만족: <b class="blank" data-n="4" data-step="3">태양계 소천체</b></p>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 심사대처럼 조건을 하나씩 따져 봅니다.</p>
+    <p data-at="1">세 조건을 모두 만족하면 행성입니다. 가장 작은 수성도 여기에 들어요.</p>
+    <p data-at="2">태양을 돌고 둥글지만 궤도를 치우지 못했다면 빈칸 3번, 왜소행성입니다. 명왕성, 에리스, 세레스가 여기에 들었습니다.</p>
+    <p data-at="3">태양은 돌지만 둥글지도 못하면 빈칸 4번, 태양계 소천체입니다. 대부분의 소행성과 혜성이에요.</p>
+    <p data-at="4">태양이 아니라 행성을 도는 달은 처음부터 후보가 아닙니다.</p>
+  </aside>
+</section>
+
+<!-- 6 μ -->
+<section class="slide" id="s-mu" data-title="궤도 정리 지수 μ" data-part="① 자격 심사">
+  <p class="kicker">① 자격 심사 · 세 번째 조건을 수로 재면</p>
+  <h2>명왕성은 작아서가 아니라 ③에서 걸렸다</h2>
+  <p class="center" data-step="1" style="font-size:28px">μ = 자기 질량 ÷ 같은 궤도 영역을 도는 다른 천체들의 질량 합</p>
+  <svg id="muSvg" class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="궤도 정리 지수 μ를 10배씩 커지는 눈금으로 비교: 지구 170만, 목성 63만, 수성 9만 1천은 1보다 훨씬 크고, 세레스 0.33, 에리스 0.10, 명왕성 0.077은 1보다 작다"></svg>
+  <div class="cols">
+    <p data-step="3">명왕성의 μ = <b class="blank" data-n="5" data-step="3">0.077</b></p>
+    <p data-step="3">→ 궤도 영역에 자기 질량의 약 <b class="blank" data-n="6" data-step="3">13</b>배 되는 천체가 남아 있다</p>
+  </div>
+  <aside class="script">
+    <p>세 번째 조건은 눈으로는 못 봅니다. 그래서 궤도 정리 지수 μ를 씁니다. 자기 질량을, 같은 궤도 영역을 함께 도는 다른 천체들의 질량 합으로 나눈 값이에요.</p>
+    <p data-at="1">μ가 1보다 훨씬 크면 그 자리의 주인입니다.</p>
+    <p data-at="2">행성은 모두 수만에서 수백만입니다. 가장 작은 수성도 9만이 넘어요.</p>
+    <p data-at="3">명왕성은 빈칸 5번, 0.077. 1을 0.077로 나누면 약 13, 자기 질량의 빈칸 6번, 13배쯤 되는 천체가 궤도 영역에 그대로 남아 있다는 뜻입니다. 명왕성이 걸린 것은 크기가 아니라 세 번째 조건이었습니다. 다만 IAU 결의문에는 수치 기준이 없고, μ는 한 천문학자가 제안한 지표라는 점도 밝혀 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 7 평균 밀도 -->
+<section class="slide soft" id="s-dens" data-title="지구형 행성과 목성형 행성" data-part="② 행성의 두 무리">
+  <p class="kicker">② 행성의 두 무리 · 겉모습 말고 속을 보자</p>
+  <h2>평균 밀도로 여덟 행성을 두 무리로 가른다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="dnSvg" viewBox="0 0 860 440" width="860" height="440" aria-label="여덟 행성의 평균 밀도 막대그래프. 수성 5.43, 금성 5.24, 지구 5.51, 화성 3.93은 크고, 목성 1.33, 토성 0.69, 천왕성 1.27, 해왕성 1.64는 작다"></svg>
+    <div class="lines">
+      <p class="small" data-step="1">밀도 = 질량 ÷ (4/3·π·r³)</p>
+      <p data-step="2">밀도 큰 넷: <b class="blank" data-n="7" data-step="2">지구형</b><br><span class="small">암석·금속 · 작고 단단하다</span></p>
+      <p data-step="2">밀도 작은 넷: <b class="blank" data-n="8" data-step="2">목성형</b><br><span class="small">기체·얼음 · 크고 무겁다</span></p>
+      <p class="small" data-step="3">토성 0.69 g/cm³ — 물보다 작다 · 목성형은 크고 무겁지만 밀도가 작고 고리와 위성이 많다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>행성끼리도 한 덩어리가 아닙니다. 겉보기 크기 말고 평균 밀도를 봅시다. 질량을 부피로 나누면 됩니다.</p>
+    <p data-at="1">여덟 행성의 밀도를 막대로 세웠습니다.</p>
+    <p data-at="2">1.6과 3.9 사이에 기준선을 그으면 정확히 넷씩 갈립니다. 위쪽 넷이 빈칸 7번, 지구형 행성. 암석과 금속이 주성분입니다. 아래쪽 넷이 빈칸 8번, 목성형 행성. 가벼운 기체와 얼음이 주성분이라 크고 무겁지만 밀도는 작아요.</p>
+    <p data-at="3">토성은 0.69로 물보다도 작습니다. 다만 큰 행성 속에서는 압력 때문에 물질이 눌려 밀도가 커지니, 평균 밀도 하나로 성분을 확정할 수는 없다는 점도 기억하세요.</p>
+  </aside>
+</section>
+
+<!-- 8 소행성과 혜성 -->
+<section class="slide" id="s-small" data-title="소행성과 혜성의 고향" data-part="③ 소천체 탐사">
+  <p class="kicker">③ 소천체 탐사 · 행성보다 작은 천체들</p>
+  <h2>소행성은 화성과 목성 사이에, 혜성은 먼 얼음 띠에서</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="태양에서 바깥쪽으로 화성과 목성 사이의 소행성대, 해왕성 바깥의 카이퍼대, 가장 바깥을 공처럼 둘러싼 오르트 구름">
+    <defs><radialGradient id="sm-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f08c00"/></radialGradient></defs>
+    <circle cx="40" cy="150" r="30" fill="url(#sm-sun)"/>
+    <line x1="70" y1="150" x2="1390" y2="150" stroke="#dee2e6" stroke-width="3"/>
+    <g font-size="19" font-weight="800" fill="#161b28" text-anchor="middle">
+      <circle cx="110" cy="150" r="6" fill="#4dabf7"/><text x="110" y="196">지구</text>
+      <circle cx="160" cy="150" r="6" fill="#e8590c"/><text x="160" y="124">화성</text>
+      <circle cx="300" cy="150" r="16" fill="#e0b47c"/><text x="300" y="196">목성</text>
+      <circle cx="580" cy="150" r="12" fill="#4c6ef5"/><text x="580" y="196">해왕성</text>
+    </g>
+    <g data-step="1"><g fill="#868e96"><circle cx="196" cy="140" r="3"/><circle cx="210" cy="160" r="3"/><circle cx="224" cy="146" r="3"/><circle cx="238" cy="158" r="3"/><circle cx="252" cy="142" r="3"/><circle cx="204" cy="150" r="3"/><circle cx="244" cy="150" r="3"/></g>
+      <text x="224" y="250" font-size="21" font-weight="900" fill="#495057" text-anchor="middle">소행성대</text><text x="224" y="276" font-size="18" font-weight="800" fill="#5f6b80" text-anchor="middle">암석질</text></g>
+    <g data-step="2"><rect x="620" y="120" width="200" height="60" rx="30" fill="#a5d8ff" opacity=".7"/><text x="720" y="250" font-size="21" font-weight="900" fill="#1864ab" text-anchor="middle">카이퍼대 · 30~50 AU</text><text x="720" y="276" font-size="18" font-weight="800" fill="#5f6b80" text-anchor="middle">얼음 천체 · 명왕성</text></g>
+    <g data-step="3"><path d="M1060 20 Q1300 150 1060 280" fill="none" stroke="#74c0fc" stroke-width="22" opacity=".45"/><text x="1240" y="250" font-size="21" font-weight="900" fill="#1864ab" text-anchor="middle">오르트 구름 · 2,000~100,000 AU</text><text x="1240" y="276" font-size="18" font-weight="800" fill="#5f6b80" text-anchor="middle">공 모양으로 둘러쌈</text></g>
+    <text x="10" y="296" font-size="18" fill="#5f6b80">⚠ 거리는 바깥으로 갈수록 크게 줄임</text>
+  </svg>
+  <div class="lines mt">
+    <p data-step="1">울퉁불퉁한 암석질, 수 m~수백 km의 소행성은 주로 화성과 목성 사이 <b class="blank" data-n="9" data-step="1">소행성대</b>에</p>
+    <p data-step="2">얼음·먼지 덩어리인 혜성의 고향: 해왕성 바깥 <b class="blank" data-n="10" data-step="2">카이퍼대</b>와 더 먼 오르트 구름</p>
+    <p class="small" data-step="3">작은 소천체는 분화를 거치지 않아 태양계 초기 물질을 그대로 간직한다 · 운석 구덩이가 많아 대기가 거의 없음을 알 수 있다</p>
+  </div>
+  <aside class="script">
+    <p>행성보다 작은 천체들, 소천체의 자리를 봅시다.</p>
+    <p data-at="1">소행성은 울퉁불퉁한 암석 천체로, 크기가 작아 둥글지 못합니다. 대부분 화성과 목성 사이, 빈칸 9번, 소행성대에 무리 지어 있어요. 무리 속에 있으니 궤도를 치우지 못하죠.</p>
+    <p data-at="2">혜성은 얼음과 먼지 덩어리입니다. 해왕성 바깥 30~50 AU의 빈칸 10번, 카이퍼대와, 2,000~100,000 AU에서 공처럼 태양계를 둘러싼 오르트 구름이 고향입니다. 명왕성도 카이퍼대에 있습니다.</p>
+    <p data-at="3">작은 소천체는 속이 녹아 층으로 나뉘는 분화를 겪지 않아, 태양계가 처음 생길 때의 물질을 간직하고 있습니다. 그래서 탐사선이 흙을 가져오는 거예요.</p>
+  </aside>
+</section>
+
+<!-- 9 류구 돌무더기 -->
+<section class="slide soft" id="s-rubble" data-title="류구의 속" data-part="③ 소천체 탐사">
+  <p class="kicker">③ 소천체 탐사 · 하야부사2가 보내온 자료</p>
+  <h2>평균 밀도가 돌 알갱이보다 훨씬 작다면?</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 420" width="560" height="420" aria-label="속이 꽉 찬 암석 덩어리와, 크고 작은 돌 조각이 빈틈을 두고 헐겁게 모인 돌무더기 천체의 단면 비교">
+      <g data-step="1"><circle cx="140" cy="180" r="110" fill="#868e96"/><text x="140" y="330" font-size="21" font-weight="900" fill="#161b28" text-anchor="middle">꽉 찬 암석이라면</text><text x="140" y="358" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">약 2.7 g/cm³</text></g>
+      <g data-step="2"><circle cx="420" cy="180" r="110" fill="#f1f3f5" stroke="#495057" stroke-width="3"/>
+        <g fill="#868e96"><circle cx="380" cy="120" r="30"/><circle cx="450" cy="110" r="22"/><circle cx="470" cy="180" r="32"/><circle cx="400" cy="200" r="26"/><circle cx="440" cy="250" r="24"/><circle cx="360" cy="230" r="18"/><circle cx="345" cy="170" r="14"/><circle cx="500" cy="230" r="12"/><circle cx="420" cy="160" r="10"/></g>
+        <text x="420" y="330" font-size="21" font-weight="900" fill="#161b28" text-anchor="middle">류구(실제)</text><text x="420" y="358" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">1.19 g/cm³</text></g>
+      <text x="552" y="410" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 단면 모식도</text>
+    </svg>
+    <div class="lines">
+      <p class="eq" data-step="1">류구: 반지름 약 448 m, 질량 약 4.5×10¹¹ kg → 평균 밀도 1.19 g/cm³</p>
+      <p data-step="2">빈틈 비율 ≈ 1 − 1.19 ÷ 2.7 ≈ 56 % → 속이 절반 넘게 빈 <b class="blank" data-n="11" data-step="2">돌무더기</b> 천체</p>
+      <p class="small" data-step="3">큰 천체가 부서진 조각들이 약한 중력으로 다시 헐겁게 모인 것 · 베누도 1.19 g/cm³</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>하야부사2는 류구에서, 오시리스-렉스는 베누에서 흙을 가져왔습니다. 탐사선이 붙잡힌 궤도로 질량을, 사진으로 크기를 쟀어요.</p>
+    <p data-at="1">평균 밀도가 1.19 g/cm³밖에 안 됐습니다. 그런데 가져온 돌 알갱이 자체는 약 2.7입니다.</p>
+    <p data-at="2">1에서 1.19 나누기 2.7을 빼면 약 0.56. 속의 절반 넘게가 빈틈이라는 뜻입니다. 빈칸 11번, 돌무더기 천체예요.</p>
+    <p data-at="3">큰 천체가 부서진 조각들이 약한 중력으로 다시 모인 것입니다. 탐사 자료는 겉으로 보이지 않는 속까지 알려 줍니다. 같은 밀도가 작은 천체라도 토성과 류구는 까닭이 다르다는 점, 생각해 보세요.</p>
+  </aside>
+</section>
+
+<!-- 10 혜성의 꼬리 -->
+<section class="slide" id="s-tail" data-title="혜성의 꼬리" data-part="③ 소천체 탐사">
+  <p class="kicker">③ 소천체 탐사 · 핼리 혜성을 궤도 위에서 움직이면</p>
+  <h2>혜성의 꼬리는 늘 뒤로 끌릴까</h2>
+  <svg id="tlSvg" class="graph" viewBox="0 0 1400 420" width="1400" height="420" aria-label="태양에 다가오는 혜성의 꼬리는 뒤쪽, 근일점에서는 바깥쪽, 멀어지는 혜성의 꼬리는 진행 방향 앞쪽을 향한다. 꼬리는 늘 태양의 반대쪽을 향한다"></svg>
+  <div class="lines">
+    <p data-step="2">얼음이 승화해 코마와 꼬리가 생기고, 태양풍·빛의 압력에 밀려 꼬리는 태양의 <b class="blank" data-n="12" data-step="2">반대쪽</b>을 향한다</p>
+    <p data-step="3">그래서 태양에서 멀어질 때는 꼬리가 진행 방향 <b class="blank" data-n="13" data-step="3">앞쪽</b>으로 뻗는다</p>
+  </div>
+  <aside class="script">
+    <p>다들 혜성의 꼬리는 자동차 매연처럼 뒤로 끌린다고 생각하죠. 확인해 봅시다.</p>
+    <p data-at="1">멀리 있을 때 혜성은 얼어붙은 핵뿐이라 꼬리가 없습니다. 대략 3 AU 안쪽으로 들어와야 생겨요.</p>
+    <p data-at="2">태양에 가까워지면 얼음이 승화해 핵 둘레에 코마가 생기고, 태양풍과 빛의 압력에 밀려 꼬리가 빈칸 12번, 태양의 반대쪽으로 뻗습니다.</p>
+    <p data-at="3">그러니 태양에서 멀어지는 동안에는 꼬리가 빈칸 13번, 진행 방향 앞쪽에 있습니다. 꼬리가 앞장서서 가는 거예요.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide soft" id="s-solve" data-title="심사 결과서" data-part="③ 소천체 탐사">
+  <p class="kicker">사건 해결 · 명왕성에게 보내는 심사 결과서</p>
+  <h2>명왕성은 작아서 쫓겨난 것이 아니다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">✅</div><b class="nm">① 만족</b><p>태양 둘레를<br>직접 돈다</p></div>
+    <div class="card" data-step="2"><div class="ic">✅</div><b class="nm">② 만족</b><p>자기 중력으로<br>둥글다</p></div>
+    <div class="card" data-step="3"><div class="ic">❌</div><b class="nm">③ 불만족</b><p>μ = 0.077<br>궤도를 치우지 못했다</p></div>
+  </div>
+  <p class="big center" style="margin-top:56px" data-step="4">첫 추리의 답은 <span class="c-blue">㉡ 궤도 주변을 치우지 못해서</span></p>
+  <aside class="script">
+    <p>명왕성에게 결과서를 보냅니다.</p>
+    <p data-at="1">첫째 조건 만족.</p>
+    <p data-at="2">둘째 조건 만족.</p>
+    <p data-at="3">셋째 조건 불만족. 그래서 왜소행성입니다.</p>
+    <p data-at="4">첫 추리 정답은 ㉡. ㉠을 고른 학생에게는 수성도 작지만 행성이라는 점을, ㉢을 고른 학생에게는 카이퍼대 천체도 태양을 돈다는 점을 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 세레스" data-part="③ 소천체 탐사">
+  <p class="kicker">확인</p>
+  <h2>둥근 세레스가 행성이 아닌 까닭은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">① 태양이 아니라 목성을 돌기 때문</div>
+    <div class="opt wrong" data-step="1">② 자기 중력으로 둥근 모양을 이루지 못했기 때문</div>
+    <div class="opt right" data-step="1">③ 소행성대 속에 있어 궤도 둘레를 치우지 못했기 때문</div>
+    <div class="opt wrong" data-step="1">④ 행성보다 늦게 발견되었기 때문</div>
+  </div>
+  <p class="why mt" data-step="2">세레스는 태양을 돌고 둥글지만(①② 만족), 소행성대의 수많은 천체 속에 있어 μ가 0.33에 그칩니다. 그래서 소행성대의 유일한 왜소행성입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ③. 발견 연도는 기준이 아닙니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>정의로 가르고, 밀도로 들여다본다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">행성: ① 태양을 직접 공전 ② 구에 가까운 모양 ③ 궤도에서 지배적 → ①②만이면 <b>왜소행성</b>, ①만이면 태양계 소천체</li>
+    <li data-k="2" data-step="2">명왕성은 ③에서 걸렸다(μ = 0.077) · 작아서가 아니다</li>
+    <li data-k="3" data-step="3"><b>평균 밀도</b>로 지구형(크다)과 목성형(작다)이 갈린다 · 류구는 빈틈 많은 <b>돌무더기 천체</b></li>
+    <li data-k="4" data-step="4">소행성은 소행성대, 혜성은 카이퍼대·오르트 구름 · 꼬리는 태양의 반대쪽</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 태양을 직접 돌고 둥글지만 μ가 0.1인 천체는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 행성</div>
+        <div class="opt right" data-step="1">㉡ 왜소행성</div>
+        <div class="opt wrong" data-step="1">㉢ 위성</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 반지름이 지구의 약 11배, 평균 밀도 1.3 g/cm³인 행성은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 지구형 행성</div>
+        <div class="opt right" data-step="2">㉡ 목성형 행성</div>
+        <div class="opt wrong" data-step="2">㉢ 왜소행성</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. ①②는 만족하지만 μ가 1보다 작아 ③을 만족하지 못합니다. 에리스가 이런 경우예요.</p>
+    <p data-at="2">2번은 ㉡. 크고 밀도가 작은 목성형 행성, 목성입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「명왕성의 자격 심사」</h2>
+  <div class="cols">
+    <div class="card"><h3>심사 위원이 되어 보세요</h3><p>후보 천체 심사, 기준선으로 행성 가르기, 관측 기록 맞히기, 류구의 빈틈 비율 찾기, 꼬리가 앞장서는 자리 찾기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 외계 행성계 탐사</h3><p>1995년, 태양과 비슷한 별이 4일 남짓한 주기로 흔들리고 있었습니다. 무엇이 별을 흔들고 있었을까요?</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 장면 6: 궤도 정리 지수 μ (0.01 ~ 10⁷, 로그 막대) */
+    var L0 = 260, PD = 115;
+    function MX(m) { return L0 + (Math.log(m) / Math.LN10 + 2) * PD; }
+    var rows = [["지구", 1700000, "170만", "#1c7ed6", 2], ["목성", 630000, "63만", "#1c7ed6", 2], ["수성", 91000, "9만 1천", "#1c7ed6", 2],
+                ["세레스", 0.33, "0.33", "#2b8a3e", 3], ["에리스", 0.10, "0.10", "#2b8a3e", 3], ["명왕성", 0.077, "0.077", "#2b8a3e", 3]];
+    var s = "";
+    [0.01, 1, 100, 10000, 1000000].forEach(function (m, i) { s += "<text x='" + MX(m) + "' y='352' font-size='18' font-weight='800' fill='#5f6b80' text-anchor='middle'>" + ["0.01", "1", "100", "1만", "100만"][i] + "</text>"; });
+    rows.forEach(function (r, i) {
+      var y = 10 + i * 52;
+      s += "<g data-step='" + r[4] + "'><text x='" + (L0 - 14) + "' y='" + (y + 30) + "' font-size='23' font-weight='900' fill='#161b28' text-anchor='end'>" + r[0] + "</text>";
+      s += "<rect x='" + L0 + "' y='" + (y + 8) + "' width='" + (MX(r[1]) - L0).toFixed(1) + "' height='32' rx='8' fill='" + r[3] + "'/>";
+      s += "<text x='" + (MX(r[1]) + 12).toFixed(1) + "' y='" + (y + 32) + "' font-size='22' font-weight='900' fill='#161b28'>" + r[2] + "</text></g>";
+    });
+    s += "<g data-step='1'><line x1='" + MX(1) + "' y1='0' x2='" + MX(1) + "' y2='326' stroke='#d9302c' stroke-width='4' stroke-dasharray='10 7'/><text x='" + (MX(1) + 10) + "' y='326' font-size='19' font-weight='900' fill='#c92a2a'>μ = 1</text></g>";
+    s += "<text x='1395' y='352' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 10배씩 커지는 눈금</text>";
+    document.getElementById("muSvg").innerHTML = s;
+
+    /* 장면 7: 평균 밀도 막대 (g/cm³) */
+    var P = [["수성", 5.43], ["금성", 5.24], ["지구", 5.51], ["화성", 3.93], ["목성", 1.33], ["토성", 0.69], ["천왕성", 1.27], ["해왕성", 1.64]];
+    var X0 = 70, Y1 = 380, H = 330;
+    function DY(d) { return Y1 - d / 6 * H; }
+    var g = "";
+    [0, 2, 4, 6].forEach(function (d) { g += "<line x1='" + X0 + "' y1='" + DY(d) + "' x2='850' y2='" + DY(d) + "' stroke='#dee2e6' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + (DY(d) + 7) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='end'>" + d + "</text>"; });
+    P.forEach(function (p, i) {
+      var x = X0 + 18 + i * 96, terr = i < 4;
+      g += "<rect x='" + x + "' y='" + DY(p[1]).toFixed(1) + "' width='70' height='" + (Y1 - DY(p[1])).toFixed(1) + "' rx='6' fill='" + (terr ? "#c2410c" : "#f59f00") + "'/>";
+      g += "<text x='" + (x + 35) + "' y='" + (DY(p[1]) - 8).toFixed(1) + "' font-size='19' font-weight='900' fill='#161b28' text-anchor='middle'>" + p[1] + "</text>";
+      g += "<text x='" + (x + 35) + "' y='" + (Y1 + 26) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + p[0] + "</text>";
+    });
+    g += "<line x1='" + X0 + "' y1='" + Y1 + "' x2='850' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    g += "<g data-step='2'><line x1='" + X0 + "' y1='" + DY(2.8) + "' x2='850' y2='" + DY(2.8) + "' stroke='#1462d8' stroke-width='4' stroke-dasharray='12 8'/><text x='846' y='" + (DY(2.8) - 10) + "' font-size='19' font-weight='900' fill='#1462d8' text-anchor='end'>기준선 (1.6과 3.9 사이)</text></g>";
+    g += "<g data-step='3'><line x1='" + X0 + "' y1='" + DY(1) + "' x2='850' y2='" + DY(1) + "' stroke='#2b8a3e' stroke-width='3' stroke-dasharray='6 6'/><text x='" + (X0 - 8) + "' y='" + (DY(1) + 6) + "' font-size='18' font-weight='900' fill='#2b8a3e' text-anchor='end'>물</text></g>";
+    g += "<text x='" + X0 + "' y='22' font-size='19' font-weight='800' fill='#5f6b80'>평균 밀도(g/cm³)</text>";
+    document.getElementById("dnSvg").innerHTML = g;
+
+    /* 장면 10: 혜성의 꼬리 — 늘 태양의 반대쪽 */
+    var CX = 600, CY = 215, A = 400, B = 170, C = Math.sqrt(A * A - B * B), SX = CX + C;
+    var t = "<defs><radialGradient id='tl-sun' cx='.5' cy='.5' r='.5'><stop offset='0' stop-color='#fff3bf'/><stop offset='1' stop-color='#f08c00'/></radialGradient>";
+    t += "<marker id='tl-k' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#161b28'/></marker></defs>";
+    t += "<ellipse cx='" + CX + "' cy='" + CY + "' rx='" + A + "' ry='" + B + "' fill='none' stroke='#adb5bd' stroke-width='3' stroke-dasharray='10 8'/>";
+    t += "<circle cx='" + SX.toFixed(1) + "' cy='" + CY + "' r='18' fill='url(#tl-sun)'/>";
+    function cm(E, step, lab, dx, dy) {
+      var x = CX + A * Math.cos(E), y = CY + B * Math.sin(E), ux = x - SX, uy = y - CY, L = Math.sqrt(ux * ux + uy * uy); ux /= L; uy /= L;
+      var tx = x + ux * 70, ty = y + uy * 70, px = -uy * 16, py = ux * 16;
+      var vx = -A * Math.sin(E), vy = B * Math.cos(E), vl = Math.sqrt(vx * vx + vy * vy); vx /= vl; vy /= vl;
+      var o = "<g data-step='" + step + "'><path d='M" + x.toFixed(1) + " " + y.toFixed(1) + " L" + (tx + px).toFixed(1) + " " + (ty + py).toFixed(1) + " L" + (tx - px).toFixed(1) + " " + (ty - py).toFixed(1) + " Z' fill='#74c0fc' opacity='.75'/>";
+      o += "<circle cx='" + x.toFixed(1) + "' cy='" + y.toFixed(1) + "' r='9' fill='#e9ecef' stroke='#1864ab' stroke-width='3'/>";
+      o += "<line x1='" + (x - vx * 6).toFixed(1) + "' y1='" + (y - vy * 6).toFixed(1) + "' x2='" + (x + vx * 56).toFixed(1) + "' y2='" + (y + vy * 56).toFixed(1) + "' stroke='#161b28' stroke-width='4' marker-end='url(#tl-k)'/>";
+      o += "<text x='" + (x + dx).toFixed(1) + "' y='" + (y + dy).toFixed(1) + "' font-size='21' font-weight='900' fill='#161b28' text-anchor='middle'>" + lab + "</text></g>";
+      return o;
+    }
+    t += "<g data-step='1'><circle cx='" + (CX - A) + "' cy='" + CY + "' r='9' fill='#e9ecef' stroke='#1864ab' stroke-width='3'/><text x='" + (CX - A + 20) + "' y='" + (CY + 44) + "' font-size='21' font-weight='900' fill='#5f6b80'>멀 때 · 꼬리 없음</text></g>";
+    t += cm(-1.1, 2, "다가올 때 · 꼬리는 뒤로", -10, 56);
+    t += cm(0, 2, "근일점", 20, 52);
+    t += cm(1.1, 3, "멀어질 때 · 꼬리가 앞으로", -10, -40);
+    t += "<text x='1395' y='414' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 궤도·꼬리 크기는 과장 · 화살표는 진행 방향</text>";
+    document.getElementById("tlSvg").innerHTML = t;
+  })();
+</script>
+</body>
+</html>

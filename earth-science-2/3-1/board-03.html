@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 일식과 월식 (지구과학 Ⅲ-1 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 240px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .tight p { margin-bottom: 8px; }
+  table.ledger.sm { font-size: 25px; }
+  table.ledger.sm td { padding: 9px 12px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="태양, 달, 지구가 거의 한 줄로 서고 달의 그림자가 지구 표면에 작은 점으로 떨어진다">
+      <defs>
+        <radialGradient id="cv-sun"><stop offset="0" stop-color="#fff3bf"/><stop offset=".7" stop-color="#ffb000"/><stop offset="1" stop-color="#ff8c00" stop-opacity=".2"/></radialGradient>
+        <radialGradient id="cv-earth" cx=".35" cy=".35"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#0b3d7a"/></radialGradient>
+      </defs>
+      <circle cx="80" cy="260" r="230" fill="url(#cv-sun)"/>
+      <path d="M760 248 L1290 258 L1290 262 L760 272 Z" fill="#000" opacity=".55"/>
+      <path d="M760 248 L1300 200 L1300 320 L760 272 Z" fill="#000" opacity=".25"/>
+      <circle cx="1420" cy="260" r="140" fill="url(#cv-earth)"/>
+      <ellipse cx="1283" cy="260" rx="5" ry="9" fill="#000"/>
+      <circle cx="760" cy="260" r="12" fill="#ced4da"/>
+      <text x="760" y="226" fill="#dee2e6" font-size="24" font-weight="900" text-anchor="middle">달</text>
+      <text x="1420" y="440" fill="#a5d8ff" font-size="24" font-weight="900" text-anchor="middle">지구</text>
+      <text x="1560" y="26" fill="#7b8598" font-size="17" text-anchor="end">⚠ 크기와 거리는 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅲ-1 태양계 천체 · 03</p>
+    <h1>일식과 월식</h1>
+    <p class="sub" data-step="1">삭은 매달 오는데 일식은 왜 드물까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 태양, 지구, 달이 줄을 설 때 생기는 일식과 월식을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 물음은 오늘 마지막에 식의 달력으로 풉니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="한 달에 한 번이 아닌 일식" data-part="도입">
+  <p class="kicker">도입 · 동아리가 모은 기록</p>
+  <h2>일식은 왜 매달 일어나지 않을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <table class="ledger sm">
+        <tr><td>삭이 돌아오는 주기</td><td class="v">평균 29.53일</td></tr>
+        <tr><td>2024-04-08</td><td class="v">개기 일식 (북아메리카)</td></tr>
+        <tr><td>2024-10-02</td><td class="v">금환 일식 (남아메리카)</td></tr>
+        <tr><td>2025-03-14</td><td class="v">개기 월식</td></tr>
+        <tr><td>개기 일식 띠의 폭</td><td class="v">대개 100~200 km</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>삭은 한 달에 한 번인데, 일식은 왜 드물까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 삭일 때마다 지구 그림자가 달을 가려서</div>
+        <div class="opt">㉡ 삭이어도 달이 태양의 위나 아래로 비껴가서</div>
+        <div class="opt">㉢ 낮에만 일어나 사람들이 잘 몰라서</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>2024년 4월 8일 북아메리카의 좁은 띠 위에 대낮의 어둠이 4분 동안 내려앉았습니다. 그해 10월 2일 남아메리카에서는 해가 반지 모양으로 남았어요. 동아리 2학년이 묻습니다. 삭은 한 달에 한 번인데 일식은 왜 한 해에 두세 번뿐이냐고요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>삭과 망</b><span>달이 태양 쪽에 올 때와 반대쪽에 올 때</span></div>
+    <div class="card"><b>본그림자·반그림자</b><span>빛이 모두 가려진 곳과 일부만 가려진 곳</span></div>
+    <div class="card"><b>개기·부분·금환 일식</b><span>태양이 가려지는 세 가지 모습</span></div>
+    <div class="card"><b>개기·부분 월식·반영식</b><span>달이 가려지는 세 가지 모습</span></div>
+    <div class="card"><b>교점</b><span>달의 궤도가 황도면을 지나는 자리</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~16번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 식이 생기는 원리, 종류, 그리고 왜 드문지를 차례로 봅니다.</p></aside>
+</section>
+
+<!-- 4 삭과 망 -->
+<section class="slide" id="s-basic" data-title="일식과 월식의 배치" data-part="① 식의 원리">
+  <p class="kicker">① 식의 원리 · 세 천체가 줄을 서면</p>
+  <h2>일식은 삭, 월식은 망에 일어난다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="왼쪽: 태양-달-지구 순서로 서면 달의 그림자가 지구에 떨어져 일식. 오른쪽: 태양-지구-달 순서로 서면 달이 지구 그림자에 들어가 월식">
+    <defs>
+      <radialGradient id="ba-sun"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f59f00"/></radialGradient>
+      <clipPath id="ba-c1"><rect x="20" y="20" width="660" height="230" rx="16"/></clipPath>
+      <clipPath id="ba-c2"><rect x="720" y="20" width="660" height="230" rx="16"/></clipPath>
+    </defs>
+    <g data-step="1">
+      <rect x="20" y="20" width="660" height="230" rx="16" fill="#0b1a3a"/>
+      <circle cx="40" cy="135" r="90" fill="url(#ba-sun)" clip-path="url(#ba-c1)"/>
+      <path d="M400 125 L590 132 L590 138 L400 145 Z" fill="#000" opacity=".7"/>
+      <circle cx="400" cy="135" r="12" fill="#ced4da"/><text x="400" y="104" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">달</text>
+      <circle cx="600" cy="135" r="42" fill="#1c7ed6"/><text x="600" y="206" font-size="22" font-weight="900" fill="#a5d8ff" text-anchor="middle">지구</text>
+      <text x="350" y="284" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">태양 – 달 – 지구 → 일식</text>
+    </g>
+    <g data-step="2">
+      <rect x="720" y="20" width="660" height="230" rx="16" fill="#0b1a3a"/>
+      <circle cx="740" cy="135" r="90" fill="url(#ba-sun)" clip-path="url(#ba-c2)"/>
+      <path d="M1100 93 L1340 120 L1340 150 L1100 177 Z" fill="#000" opacity=".7" clip-path="url(#ba-c2)"/>
+      <circle cx="1100" cy="135" r="42" fill="#1c7ed6"/><text x="1100" y="206" font-size="22" font-weight="900" fill="#a5d8ff" text-anchor="middle">지구</text>
+      <circle cx="1300" cy="135" r="12" fill="#c0573a"/><text x="1300" y="104" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">달</text>
+      <text x="1050" y="284" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">태양 – 지구 – 달 → 월식</text>
+    </g>
+    <text x="1395" y="16" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 크기와 거리는 비율이 아닙니다</text>
+  </svg>
+  <div class="tight" style="margin-top:8px">
+    <p data-step="1">달이 태양 쪽에 올 때(<b class="blank" data-n="1" data-step="1">삭</b>) 달의 그림자가 지구에 떨어지면 일식</p>
+    <p data-step="2">달이 태양 반대쪽에 올 때(<b class="blank" data-n="2" data-step="2">망</b>) 달이 지구 그림자에 들어가면 월식</p>
+    <p data-step="3">태양은 달보다 약 400배 크고 약 400배 멀다 → 두 천체의 시지름은 약 <b class="blank" data-n="3" data-step="3">0.5</b>°로 비슷</p>
+  </div>
+  <aside class="script">
+    <p>지구는 태양 둘레를 1년에 한 번, 달은 지구 둘레를 한 달에 한 번 돕니다. 세 천체가 나란히 서면 식이 일어날 수 있어요.</p>
+    <p data-at="1">달이 태양 쪽에 와서 보이지 않는 때, 빈칸 1번, 삭입니다. 이때 달의 그림자가 지구에 떨어지면 태양이 가려지는 일식이에요.</p>
+    <p data-at="2">달이 태양 반대쪽에 와서 둥글게 빛나는 때, 빈칸 2번, 망입니다. 이때 달이 지구 그림자 속으로 들어가면 월식이에요.</p>
+    <p data-at="3">태양은 달보다 약 400배 크지만 약 400배 멀리 있습니다. 그래서 하늘에서 두 천체의 크기, 곧 시지름이 빈칸 3번, 약 0.5°로 비슷해요. 달이 태양을 딱 덮을 수 있는 까닭입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 본그림자와 반그림자 -->
+<section class="slide soft" id="s-shadow" data-title="본그림자와 반그림자" data-part="① 식의 원리">
+  <p class="kicker">① 식의 원리 · 달의 그림자 속에 서면</p>
+  <h2>어느 그림자에 서 있느냐가 일식의 모습을 정한다</h2>
+  <svg class="graph" id="shSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="태양 빛이 달에 가려 달 뒤에 아주 어두운 본그림자와 그 둘레의 흐린 반그림자가 생긴다. 본그림자가 닿은 곳은 개기 일식, 반그림자가 닿은 곳은 부분 일식"></svg>
+  <div class="cols tight" style="margin-top:4px;gap:24px">
+    <p data-step="1">빛이 모두 가려진 <b class="blank" data-n="4" data-step="1">본그림자</b> 속 → 개기 일식</p>
+    <p data-step="2">빛이 일부만 가려진 <b class="blank" data-n="5" data-step="2">반그림자</b> 속 → 부분 일식</p>
+  </div>
+  <p class="center" data-step="3">달의 공전 때문에 본그림자는 지표를 서쪽에서 <b class="blank" data-n="6" data-step="3">동쪽</b>으로 지나간다</p>
+  <aside class="script">
+    <p>달 뒤에 생기는 그림자를 크게 그렸습니다. 태양은 점이 아니라 커다란 원이라 그림자가 두 겹이 됩니다.</p>
+    <p data-at="1">태양 빛이 모두 가려지는 가운데의 아주 어두운 부분, 빈칸 4번, 본그림자입니다. 여기에 선 사람은 태양이 완전히 가려지는 개기 일식을 봐요. 하늘이 어두워지고 코로나가 보입니다.</p>
+    <p data-at="2">그 둘레에 빛이 일부만 가려진 흐린 부분, 빈칸 5번, 반그림자입니다. 여기서는 태양의 일부만 가려지는 부분 일식이에요. 띠에서 100 km만 벗어나도 해가 일부만 가려졌던 까닭입니다.</p>
+    <p data-at="3">본그림자는 지표 위를 움직입니다. 달이 1초에 약 1 km를 가고 적도의 지표는 약 0.46 km를 가니, 그림자는 서쪽에서 빈칸 6번, 동쪽으로 훑고 지나갑니다. 지구 자전이 더 빠를 것 같지만 거리로 따지면 달이 더 빨라요.</p>
+  </aside>
+</section>
+
+<!-- 6 개기와 금환 -->
+<section class="slide" id="s-annular" data-title="개기 일식과 금환 일식" data-part="① 식의 원리">
+  <p class="kicker">① 식의 원리 · 같은 삭, 다른 거리</p>
+  <h2>달이 멀면 태양을 다 덮지 못한다</h2>
+  <svg class="graph" id="anSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="왼쪽: 달이 가까우면 본그림자가 지표에 닿아 개기 일식, 달이 태양을 완전히 덮는다. 오른쪽: 달이 멀면 본그림자가 지표 앞에서 끝나 금환 일식, 태양의 테두리가 고리처럼 남는다"></svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="1">달과 지구의 궤도는 타원 → 달의 <b class="blank" data-n="7" data-step="1">시지름</b>이 태양보다 크면 개기 일식</p>
+    <p data-step="2">달이 멀어 시지름이 태양보다 작으면 테두리가 고리로 남는 <b class="blank" data-n="8" data-step="2">금환 일식</b></p>
+    <p class="small" data-step="3">개기 일식 띠의 폭은 넓어야 200 km 남짓 · 곳에 따라 개기와 금환이 함께 나타나면 혼성 일식</p>
+  </div>
+  <aside class="script">
+    <p>4월 8일은 해가 완전히 가려졌고 10월 2일은 반지가 남았습니다. 같은 해, 같은 달인데요.</p>
+    <p data-at="1">달도 지구도 타원 궤도를 돕니다. 달이 가까우면 크게, 멀면 작게 보이죠. 달의 빈칸 7번, 시지름이 태양보다 크면 본그림자가 지표에 닿아 개기 일식이 됩니다.</p>
+    <p data-at="2">달이 멀어 태양보다 작게 보이면 본그림자가 지표에 못 미치고, 태양의 테두리가 반지처럼 남습니다. 빈칸 8번, 금환 일식이에요.</p>
+    <p data-at="3">개기 일식의 띠는 넓어야 200 km 남짓입니다. 같은 날 지구가 둥글어서 어떤 곳은 개기, 어떤 곳은 금환이 되기도 하는데 이것이 혼성 일식입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 월식 -->
+<section class="slide soft" id="s-lunar" data-title="월식의 종류" data-part="① 식의 원리">
+  <p class="kicker">① 식의 원리 · 지구 그림자를 정면에서 보면</p>
+  <h2>달이 지나는 길이 월식의 종류를 정한다</h2>
+  <svg class="graph" id="luSvg" viewBox="0 0 1400 390" width="1400" height="390" aria-label="지구 그림자를 정면에서 본 그림. 가운데 진한 본그림자와 둘레의 흐린 반그림자. 달이 본그림자 한가운데를 지나면 개기 월식, 일부만 지나면 부분 월식, 반그림자만 지나면 반영식"></svg>
+  <div class="cols tight" style="margin-top:4px;gap:24px">
+    <p data-step="1">달 전체가 지구의 본그림자에 들어간다: <b class="blank" data-n="9" data-step="1">개기 월식</b> (붉은 달)</p>
+    <p data-step="3">달이 지구의 반그림자만 지난다: <b class="blank" data-n="10" data-step="3">반영식</b> (조금 어두워질 뿐)</p>
+  </div>
+  <aside class="script">
+    <p>지구 그림자를 달 쪽에서 정면으로 바라본 그림입니다. 가운데가 본그림자, 둘레가 반그림자예요. 달은 오른쪽에서 왼쪽, 곧 서에서 동으로 지나갑니다. 그래서 월식은 달의 왼쪽부터 가려져요.</p>
+    <p data-at="1">달이 본그림자 한가운데를 지나 전체가 들어가면 빈칸 9번, 개기 월식입니다. 지구 대기를 지나며 굴절된 빛 가운데 붉은빛이 달에 닿아 달이 붉게 보입니다.</p>
+    <p data-at="2">달의 일부만 본그림자를 지나면 부분 월식입니다.</p>
+    <p data-at="3">반그림자만 지나면 밝기가 조금 줄 뿐이라 맨눈으로는 알아채기 어렵습니다. 빈칸 10번, 반영식이에요. 월식은 밤인 곳이면 어디서나 보이고 오래 갑니다. 일식이 좁은 띠에서 몇 분인 것과 다르죠.</p>
+  </aside>
+</section>
+
+<!-- 8 5.1° -->
+<section class="slide" id="s-tilt" data-title="5.1°의 기울기" data-part="② 왜 드물까">
+  <p class="kicker">② 왜 드물까 · 두 장의 유리판</p>
+  <h2>달의 궤도면은 황도면에 기울어 있다</h2>
+  <svg class="graph" id="tiSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="왼쪽: 교점이 태양 쪽을 향하지 않을 때 삭이 되면 달이 황도면 위에 떠 있어 그림자가 지구 위로 비껴간다. 오른쪽: 교점이 태양 쪽을 향할 때 삭이 되면 달이 황도면 위에 있어 그림자가 지구에 닿는다"></svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="1">달의 공전 궤도면(백도면)은 황도면에 약 <b class="blank" data-n="11" data-step="1">5.1</b>° 기울어 있다 → 삭이어도 대개 비껴간다</p>
+    <p data-step="2">두 면이 만나는 선 위의 자리, <b class="blank" data-n="12" data-step="2">교점</b> 가까이에서 삭이나 망이 되어야 식이 일어난다</p>
+  </div>
+  <aside class="script">
+    <p>지구가 태양 둘레를 도는 판과 달이 지구 둘레를 도는 판은 두 장의 유리판처럼 살짝 엇갈려 있습니다.</p>
+    <p data-at="1">달의 궤도면, 곧 백도면은 황도면에 빈칸 11번, 약 5.1° 기울어 있어요. 그래서 삭이 되어도 달이 대개 태양의 위나 아래로 비껴가고, 그림자는 지구를 벗어납니다. 아주 얕은 기울기지만 달이 지구 지름의 약 30배나 멀리 있어서 조금만 비껴도 그림자가 지구에 닿지 않아요.</p>
+    <p data-at="2">두 면이 만나는 선 위, 달이 황도면을 지나는 자리가 빈칸 12번, 교점입니다. 달이 교점 가까이 있을 때 삭이 되면 일식, 망이 되면 월식이 일어납니다.</p>
+  </aside>
+</section>
+
+<!-- 9 식한 -->
+<section class="slide soft" id="s-limit" data-title="식한" data-part="② 왜 드물까">
+  <p class="kicker">② 왜 드물까 · 교점에서 얼마나 가까워야 하나</p>
+  <h2>식은 교점 둘레의 좁은 구간에서만 일어난다</h2>
+  <svg class="graph" id="liSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="하늘에서 태양이 지나는 길(황도)과 달이 지나는 길(백도)이 교점에서 엇갈린다. 교점에서 약 16° 안쪽에서는 일식, 약 11° 안쪽에서는 월식이 일어날 수 있다"></svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="2">식이 일어날 수 있는 교점 둘레의 한계: <b class="blank" data-n="13" data-step="2">식한</b> (일식 약 16°, 월식 약 11° 안쪽)</p>
+    <p data-step="3">기울기가 0°라면? → 삭마다 일식, 망마다 월식 · 한 달에 두 번씩</p>
+  </div>
+  <aside class="script">
+    <p>이번에는 하늘에서 본 그림입니다. 태양이 지나는 길이 황도, 달이 지나는 길이 백도예요. 두 길은 교점에서 엇갈립니다.</p>
+    <p data-at="1">교점에서 멀어질수록 달은 황도에서 위아래로 벗어납니다. 그림에서는 기울기를 크게 늘려 그렸어요.</p>
+    <p data-at="2">태양이 교점에서 약 16° 안쪽에 있을 때 삭이 오면 일식, 약 11° 안쪽에서 망이 오면 월식이 일어날 수 있습니다. 이 한계가 빈칸 13번, 식한입니다.</p>
+    <p data-at="3">단원 화면에서 기울기를 0°로 두었더니 삭마다 일식, 망마다 월식이 일어났죠. 5.1°가 하늘을 완전히 바꿔 놓은 거예요.</p>
+  </aside>
+</section>
+
+<!-- 10 식의 계절 -->
+<section class="slide" id="s-season" data-title="식의 달력" data-part="② 왜 드물까">
+  <p class="kicker">② 왜 드물까 · 두 주기가 어긋나면</p>
+  <h2>식은 약 173일마다 몰려서 온다</h2>
+  <svg class="graph" id="seSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="2024년 4월 8일부터 1년 동안의 삭과 망. 약 173일마다 돌아오는 식의 계절 안에 든 삭과 망에서만 일식과 월식이 일어났다"></svg>
+  <div class="cols tight" style="margin-top:6px;gap:24px">
+    <p data-step="1">삭에서 다음 삭까지 29.53일: <b class="blank" data-n="14" data-step="1">삭망월</b></p>
+    <p data-step="2">교점에서 같은 교점까지 27.21일: <b class="blank" data-n="15" data-step="2">교점월</b></p>
+  </div>
+  <p class="center" data-step="3">두 주기가 어긋나 식이 일어날 수 있는 기간(식의 계절)이 약 <b class="blank" data-n="16" data-step="3">173</b>일마다 돌아온다</p>
+  <aside class="script">
+    <p>2024년 4월 8일 개기 일식을 0일로 두고 1년 동안의 삭과 망을 늘어놓았습니다. 노란 띠는 태양이 교점 가까이 있는 기간이에요.</p>
+    <p data-at="1">삭에서 다음 삭까지는 29.53일, 빈칸 14번, 삭망월입니다.</p>
+    <p data-at="2">달이 교점에서 같은 교점으로 돌아오는 데는 27.21일, 빈칸 15번, 교점월입니다. 두 주기가 서로 어긋나 있어요.</p>
+    <p data-at="3">그래서 삭이나 망이 교점 가까이에 오는 기간, 식의 계절은 약 빈칸 16번, 173일마다 돌아옵니다. 177일 뒤 10월 2일에 금환 일식, 340일쯤 뒤 3월 14일에 개기 월식이 일어났죠. 식은 고르게 퍼지지 않고 몰려서 일어납니다.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide" id="s-solve" data-title="그림자가 지나간 자리" data-part="② 왜 드물까">
+  <p class="kicker">사건 해결 · 세 가지 답</p>
+  <h2>삭마다 일식이 아닌 까닭은 5.1°였다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">📐</div><b class="nm">왜 드문가</b><p>백도면이 5.1° 기울어<br>교점 가까운 삭에만 일식</p></div>
+    <div class="card" data-step="2"><div class="ic">💍</div><b class="nm">왜 모양이 다른가</b><p>달이 가까우면 개기<br>멀면 금환</p></div>
+    <div class="card" data-step="3"><div class="ic">📅</div><b class="nm">언제 오나</b><p>식의 계절이<br>약 173일마다</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">일식은 <span class="c-blue">교점 가까이에서 맞은 삭</span>에만 일어난다</p>
+  <aside class="script">
+    <p>동아리 2학년의 물음에 세 가지로 답합니다.</p>
+    <p data-at="1">백도면이 5.1° 기울어 있어서, 교점 가까이에서 맞은 삭에만 일식이 일어납니다.</p>
+    <p data-at="2">같은 일식이라도 달이 가까우면 개기, 멀면 금환입니다.</p>
+    <p data-at="3">삭망월과 교점월이 어긋나 식의 계절이 약 173일마다 돌아옵니다.</p>
+    <p data-at="4">첫 추리의 답은 ㉡이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 기울기가 0°라면" data-part="② 왜 드물까">
+  <p class="kicker">확인</p>
+  <h2>백도면이 황도면과 나란하다면 식은 어떻게 될까?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt right" data-step="1">① 삭마다 일식, 망마다 월식이 일어난다</div>
+    <div class="opt wrong" data-step="1">② 일식은 사라지고 월식만 남는다</div>
+    <div class="opt wrong" data-step="1">③ 지금처럼 한 해에 두세 번 일어난다</div>
+    <div class="opt wrong" data-step="1">④ 모든 일식이 금환 일식이 된다</div>
+  </div>
+  <p class="why mt" data-step="2">기울기가 없으면 삭과 망마다 세 천체가 한 평면 위에서 줄을 서므로 한 달에 일식과 월식이 한 번씩 일어납니다. 개기인지 금환인지는 기울기가 아니라 거리가 정합니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ①. ④를 고른 학생에게는 개기와 금환을 가르는 것이 거리라는 점을 다시 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>줄을 서고, 그림자에 들고, 교점에서 만난다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">일식은 <b>삭</b>, 월식은 <b>망</b>에 일어난다 · 태양과 달의 시지름은 약 0.5°로 비슷</li>
+    <li data-k="2" data-step="2">본그림자 속은 <b>개기 일식</b>, 반그림자 속은 부분 일식, 달이 멀면 <b>금환 일식</b> · 그림자는 서→동</li>
+    <li data-k="3" data-step="3">월식: 본그림자에 모두 들면 <b>개기 월식</b>, 일부면 부분 월식, 반그림자만 지나면 <b>반영식</b></li>
+    <li data-k="4" data-step="4">백도면이 약 5.1° 기울어 <b>교점</b> 가까이에서만 식 → 식의 계절이 약 173일마다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 교점 가까이에서 삭이 되었는데 달이 지구에서 가장 먼 무렵이다. 일어나는 식은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 개기 일식</div>
+        <div class="opt right" data-step="1">㉡ 금환 일식</div>
+        <div class="opt wrong" data-step="1">㉢ 개기 월식</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 망에 달 전체가 지구의 반그림자만 지나갔다. 이 현상은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 개기 월식</div>
+        <div class="opt wrong" data-step="2">㉡ 부분 월식</div>
+        <div class="opt right" data-step="2">㉢ 반영식</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 삭이니 일식이고, 달이 멀어 작게 보이니 금환입니다.</p>
+    <p data-at="2">2번은 ㉢. 본그림자를 지나지 않았으니 조금 어두워질 뿐인 반영식이에요.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 단원" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「그림자가 지나간 자리」</h2>
+  <div class="cols">
+    <div class="card"><h3>그림자를 직접 움직여 보세요</h3><p>기울기 0°와 5.1° 견주기, 거리로 개기와 금환 만들기, 2024년 4월 8일부터 식의 달력 넘기기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 단원 · 별과 우주의 진화</h3><p>태양계를 벗어나 별빛 속으로 갑니다. 별빛을 무지개처럼 펼치면 별의 온도와 크기가 보입니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    function f(v) { return v.toFixed(1); }
+
+    /* 장면 5: 본그림자·반그림자 (태양 반지름 56, 달 반지름 24, 거리는 크게 과장) */
+    var Sx = 60, Sr = 56, Mx = 700, Mr = 24, Y = 190, Ex = 1530, Er = 400, s = "";
+    s += "<defs><radialGradient id='sh-sun'><stop offset='0' stop-color='#fff3bf'/><stop offset='1' stop-color='#f59f00'/></radialGradient>" +
+      "<radialGradient id='sh-earth' cx='.2' cy='.5'><stop offset='0' stop-color='#4dabf7'/><stop offset='1' stop-color='#1864ab'/></radialGradient>" +
+      "<clipPath id='sh-ec'><circle cx='" + Ex + "' cy='" + Y + "' r='" + Er + "'/></clipPath></defs>";
+    s += "<rect x='0' y='0' width='1400' height='380' rx='18' fill='#0b1a3a'/>";
+    s += "<circle cx='" + Sx + "' cy='" + Y + "' r='" + Sr + "' fill='url(#sh-sun)'/>";
+    s += "<circle cx='" + Ex + "' cy='" + Y + "' r='" + Er + "' fill='url(#sh-earth)'/>";
+    var su = (Mr - Sr) / (Mx - Sx), sp = (Mr + Sr) / (Mx - Sx), X2 = 1180, X3 = 1400;
+    var umb = "M" + Mx + " " + (Y - Mr) + " L" + X2 + " " + Y + " L" + Mx + " " + (Y + Mr) + " Z";
+    var pen = "M" + Mx + " " + (Y - Mr) + " L" + X3 + " " + f(Y - Mr - sp * (X3 - Mx)) + " L" + X3 + " " + f(Y + Mr + sp * (X3 - Mx)) + " L" + Mx + " " + (Y + Mr) + " Z";
+    s += "<g data-step='2'><path d='" + pen + "' fill='#adb5bd' opacity='.35'/>" +
+      "<line x1='" + Sx + "' y1='" + (Y - Sr) + "' x2='" + X3 + "' y2='" + f(Y - Sr + sp * (X3 - Sx)) + "' stroke='#ffe066' stroke-width='1.5' stroke-dasharray='6 6'/>" +
+      "<line x1='" + Sx + "' y1='" + (Y + Sr) + "' x2='" + X3 + "' y2='" + f(Y + Sr - sp * (X3 - Sx)) + "' stroke='#ffe066' stroke-width='1.5' stroke-dasharray='6 6'/>" +
+      "<text x='1010' y='" + (Y - 110) + "' font-size='23' font-weight='900' fill='#e9ecef' text-anchor='middle'>반그림자</text>" +
+      "<text x='1160' y='" + (Y - 60) + "' font-size='21' font-weight='900' fill='#fff'>← 부분 일식</text></g>";
+    s += "<g data-step='1'><path d='" + umb + "' fill='#000' opacity='.85'/>" +
+      "<line x1='" + Sx + "' y1='" + (Y - Sr) + "' x2='" + X2 + "' y2='" + Y + "' stroke='#ffe066' stroke-width='1.5'/>" +
+      "<line x1='" + Sx + "' y1='" + (Y + Sr) + "' x2='" + X2 + "' y2='" + Y + "' stroke='#ffe066' stroke-width='1.5'/>" +
+      "<ellipse cx='1135' cy='" + Y + "' rx='8' ry='12' fill='#000'/>" +
+      "<text x='800' y='" + (Y + 8) + "' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>본그림자</text>" +
+      "<text x='1160' y='" + (Y + 8) + "' font-size='21' font-weight='900' fill='#fff'>← 개기 일식</text></g>";
+    s += "<circle cx='" + Mx + "' cy='" + Y + "' r='" + Mr + "' fill='#ced4da'/><text x='" + Mx + "' y='" + (Y - 40) + "' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>달</text>";
+    s += "<text x='" + Sx + "' y='" + (Y + 90) + "' font-size='22' font-weight='900' fill='#ffe066' text-anchor='middle'>태양</text>";
+    s += "<text x='1330' y='" + (Y + 150) + "' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>지구</text>";
+    s += "<text x='1390' y='372' font-size='18' fill='#9aa4b5' text-anchor='end'>⚠ 크기와 거리는 크게 과장한 모식도</text>";
+    document.getElementById("shSvg").innerHTML = s;
+
+    /* 장면 6: 개기(달 가까움) · 금환(달 멂) — 한 판의 국소 좌표 */
+    function panel(ox, near, step, title) {
+      var Y0 = 150, sx = ox + 40, sr = 26, mx = ox + (near ? 340 : 290), mr = near ? 14 : 12, ex = ox + 900, er = 300, surf = ox + 600;
+      var k = (sr - mr) / (mx - sx), apex = mx + mr / k, g = "";
+      g += "<g data-step='" + step + "'><rect x='" + ox + "' y='10' width='660' height='280' rx='16' fill='#0b1a3a'/>";
+      g += "<clipPath id='an-c" + step + "'><rect x='" + ox + "' y='10' width='660' height='280' rx='16'/></clipPath>";
+      g += "<g clip-path='url(#an-c" + step + ")'>";
+      g += "<circle cx='" + sx + "' cy='" + Y0 + "' r='" + sr + "' fill='#ffd43b'/>";
+      g += "<circle cx='" + ex + "' cy='" + Y0 + "' r='" + er + "' fill='#1c7ed6'/>";
+      if (near) g += "<path d='M" + mx + " " + (Y0 - mr) + " L" + f(apex) + " " + Y0 + " L" + mx + " " + (Y0 + mr) + " Z' fill='#000' opacity='.85'/>";
+      else {
+        g += "<path d='M" + mx + " " + (Y0 - mr) + " L" + f(apex) + " " + Y0 + " L" + mx + " " + (Y0 + mr) + " Z' fill='#000' opacity='.85'/>";
+        var w = k * (surf + 6 - apex);
+        g += "<path d='M" + f(apex) + " " + Y0 + " L" + (surf + 6) + " " + f(Y0 - w) + " L" + (surf + 6) + " " + f(Y0 + w) + " Z' fill='#868e96' opacity='.6'/>";
+      }
+      g += "<circle cx='" + mx + "' cy='" + Y0 + "' r='" + mr + "' fill='#ced4da'/>";
+      g += "</g>";
+      g += "<text x='" + (ox + 20) + "' y='44' font-size='23' font-weight='900' fill='#fff'>" + title + "</text>";
+      g += "<text x='" + mx + "' y='" + (Y0 + 44) + "' font-size='20' font-weight='800' fill='#fff' text-anchor='middle'>달</text>";
+      g += near ? "<text x='" + (ox + 450) + "' y='" + (Y0 - 36) + "' font-size='20' font-weight='800' fill='#ffe066' text-anchor='middle'>본그림자가 지표에 닿는다</text>"
+                : "<text x='" + (ox + 430) + "' y='" + (Y0 - 36) + "' font-size='20' font-weight='800' fill='#ffe066' text-anchor='middle'>본그림자가 지표 앞에서 끝난다</text>";
+      /* 지구에서 본 모습 */
+      var ix = ox + 470, iy = 240;
+      g += "<circle cx='" + ix + "' cy='" + iy + "' r='30' fill='#ffd43b'/>";
+      if (near) g += "<circle cx='" + ix + "' cy='" + iy + "' r='38' fill='none' stroke='#fff3bf' stroke-width='4' opacity='.6'/><circle cx='" + ix + "' cy='" + iy + "' r='32' fill='#111'/>";
+      else g += "<circle cx='" + ix + "' cy='" + iy + "' r='24' fill='#111'/>";
+      g += "<text x='" + (ix - 46) + "' y='" + (iy + 8) + "' font-size='19' font-weight='800' fill='#fff' text-anchor='end'>지구에서 보면</text>";
+      g += "</g>";
+      return g;
+    }
+    var a = panel(20, true, 1, "달이 가까울 때 → 개기 일식") + panel(720, false, 2, "달이 멀 때 → 금환 일식");
+    a += "<text x='1395' y='322' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 크기와 거리는 크게 과장한 모식도</text>";
+    document.getElementById("anSvg").innerHTML = a;
+
+    /* 장면 7: 지구 그림자 단면과 달의 세 길 (달은 오른쪽→왼쪽, 서→동) */
+    var CX = 700, CY = 195, l = "";
+    l += "<defs><marker id='lu-a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#495057'/></marker></defs>";
+    l += "<rect x='0' y='0' width='1400' height='390' rx='18' fill='#0b1a3a'/>";
+    l += "<circle cx='" + CX + "' cy='" + CY + "' r='175' fill='#495057' opacity='.55'/>";
+    l += "<circle cx='" + CX + "' cy='" + CY + "' r='98' fill='#212529'/>";
+    l += "<text x='" + (CX + 186) + "' y='" + (CY - 150) + "' font-size='21' font-weight='800' fill='#ced4da'>반그림자</text>";
+    l += "<text x='" + CX + "' y='" + (CY + 8) + "' font-size='21' font-weight='800' fill='#868e96' text-anchor='middle' data-hide='1'>본그림자</text>";
+    function path(y, step, col, lab, moonFill) {
+      return "<g data-step='" + step + "'><line x1='1250' y1='" + y + "' x2='170' y2='" + y + "' stroke='#dee2e6' stroke-width='2.5' stroke-dasharray='9 7' marker-end='url(#lu-a)'/>" +
+        "<circle cx='" + CX + "' cy='" + y + "' r='30' fill='" + moonFill + "' stroke='#dee2e6' stroke-width='1.5'/>" +
+        "<text x='1260' y='" + (y + 8) + "' font-size='22' font-weight='900' fill='" + col + "'>" + lab + "</text></g>";
+    }
+    l += path(CY, 1, "#ff8787", "개기 월식", "#a33a2a");
+    l += path(CY - 112, 2, "#ffd8a8", "부분 월식", "url(#lu-half)");
+    l += "<defs><linearGradient id='lu-half' x1='0' x2='0' y1='0' y2='1'><stop offset='.55' stop-color='#e9ecef'/><stop offset='.55' stop-color='#5c3b33'/></linearGradient></defs>";
+    l += path(CY + 160, 3, "#ced4da", "반영식", "#adb5bd");
+    l += "<text x='150' y='40' font-size='20' font-weight='800' fill='#ced4da'>← 동</text><text x='1250' y='40' font-size='20' font-weight='800' fill='#ced4da'>서 →</text>";
+    l += "<text x='1390' y='382' font-size='18' fill='#9aa4b5' text-anchor='end'>⚠ 그림자와 달의 크기 비는 단순화</text>";
+    document.getElementById("luSvg").innerHTML = l;
+
+    /* 장면 8: 교점이 태양을 향하지 않을 때 / 향할 때 (기울기 과장) */
+    function tiltPanel(ox, aligned, step, title) {
+      var Y0 = 175, ex = ox + 470, g = "";
+      g += "<g data-step='" + step + "'><rect x='" + ox + "' y='10' width='660' height='300' rx='16' fill='#fff'/>";
+      g += "<text x='" + (ox + 330) + "' y='44' font-size='23' font-weight='900' fill='#161b28' text-anchor='middle'>" + title + "</text>";
+      g += "<circle cx='" + (ox + 20) + "' cy='" + Y0 + "' r='60' fill='#ffd43b' clip-path='url(#ti-c" + step + ")'/>";
+      g += "<clipPath id='ti-c" + step + "'><rect x='" + ox + "' y='10' width='660' height='300' rx='16'/></clipPath>";
+      g += "<line x1='" + (ox + 40) + "' y1='" + Y0 + "' x2='" + (ox + 650) + "' y2='" + Y0 + "' stroke='#1462d8' stroke-width='3'/>";
+      g += "<text x='" + (ox + 92) + "' y='" + (Y0 - 12) + "' font-size='19' font-weight='800' fill='#1462d8'>황도면</text>";
+      var rot = aligned ? 0 : 20, rx = 130, ry = 34;
+      g += "<ellipse cx='" + ex + "' cy='" + Y0 + "' rx='" + rx + "' ry='" + ry + "' fill='none' stroke='#e8590c' stroke-width='3' transform='rotate(" + rot + " " + ex + " " + Y0 + ")'/>";
+      var mx = ex - rx * Math.cos(rot * Math.PI / 180), my = Y0 - rx * Math.sin(rot * Math.PI / 180);
+      g += "<circle cx='" + ex + "' cy='" + Y0 + "' r='24' fill='#1c7ed6'/><text x='" + ex + "' y='" + (Y0 + 64) + "' font-size='20' font-weight='900' fill='#1462d8' text-anchor='middle'>지구</text>";
+      g += "<path d='M" + f(mx) + " " + f(my - 9) + " L" + (ex + 30) + " " + f(my - 9 + (aligned ? 6 : 6)) + " L" + (ex + 30) + " " + f(my + 9 - 6) + " L" + f(mx) + " " + f(my + 9) + " Z' fill='#000' opacity='.55'/>";
+      g += "<circle cx='" + f(mx) + "' cy='" + f(my) + "' r='10' fill='#868e96'/>";
+      g += "<text x='" + f(mx - 14) + "' y='" + f(my - 16) + "' font-size='19' font-weight='800' fill='#495057' text-anchor='end'>달 (삭)</text>";
+      g += aligned ? "<text x='" + (ox + 330) + "' y='290' font-size='21' font-weight='900' fill='#2f9e44' text-anchor='middle'>그림자가 지구에 닿는다 → 일식</text>"
+                   : "<text x='" + (ox + 330) + "' y='290' font-size='21' font-weight='900' fill='#d9302c' text-anchor='middle'>달이 황도면 위로 비껴간다 → 식 없음</text>";
+      if (!aligned) g += "<text x='" + (ex + 100) + "' y='" + (Y0 - 70) + "' font-size='19' font-weight='800' fill='#e8590c'>백도면</text>";
+      else g += "<text x='" + (ex + 60) + "' y='" + (Y0 - 44) + "' font-size='19' font-weight='800' fill='#e8590c'>백도면</text>";
+      g += "</g>";
+      return g;
+    }
+    var t = tiltPanel(20, false, 1, "교점에서 먼 삭") + tiltPanel(720, true, 2, "교점 가까운 삭");
+    t += "<text x='1395' y='326' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 기울기(실제 5.1°)와 크기·거리는 크게 과장</text>";
+    document.getElementById("tiSvg").innerHTML = t;
+
+    /* 장면 9: 황도와 백도, 식한 (1° = 18 px, 기울기는 3배 과장) */
+    var NX = 700, NY = 170, D = 18, slope = Math.tan(5.1 * 3 * Math.PI / 180), q = "";
+    q += "<rect x='0' y='0' width='1400' height='330' rx='18' fill='#0b1a3a'/>";
+    q += "<g data-step='2'><rect x='" + (NX - 16 * D) + "' y='30' width='" + (32 * D) + "' height='270' fill='#ffe066' opacity='.18'/>" +
+      "<rect x='" + (NX - 11 * D) + "' y='30' width='" + (22 * D) + "' height='270' fill='#ffe066' opacity='.2'/>" +
+      "<text x='" + (NX - 16 * D + 8) + "' y='56' font-size='19' font-weight='800' fill='#ffe066'>일식 가능 (±16°)</text>" +
+      "<text x='" + NX + "' y='292' font-size='19' font-weight='800' fill='#ffe066' text-anchor='middle'>월식 가능 (±11°)</text></g>";
+    q += "<line x1='40' y1='" + NY + "' x2='1360' y2='" + NY + "' stroke='#ffd43b' stroke-width='4'/><text x='60' y='" + (NY - 12) + "' font-size='21' font-weight='900' fill='#ffd43b'>황도 (태양의 길)</text>";
+    q += "<line x1='40' y1='" + f(NY + slope * (NX - 40)) + "' x2='1360' y2='" + f(NY - slope * (1360 - NX)) + "' stroke='#dee2e6' stroke-width='4'/>";
+    q += "<text x='1340' y='" + f(NY - slope * 640 + 34) + "' font-size='21' font-weight='900' fill='#dee2e6' text-anchor='end'>백도 (달의 길)</text>";
+    q += "<circle cx='" + NX + "' cy='" + NY + "' r='9' fill='#ff6b6b'/><text x='" + (NX + 16) + "' y='" + (NY + 34) + "' font-size='21' font-weight='900' fill='#ff8787'>교점</text>";
+    q += "<g data-step='1'><circle cx='1120' cy='" + f(NY - slope * 420) + "' r='16' fill='#ced4da'/><circle cx='1120' cy='" + NY + "' r='18' fill='#ffd43b'/>" +
+      "<line x1='1145' y1='" + NY + "' x2='1145' y2='" + f(NY - slope * 420) + "' stroke='#ff8787' stroke-width='3'/>" +
+      "<text x='1160' y='" + f(NY - slope * 210) + "' font-size='19' font-weight='800' fill='#ff8787'>교점에서 멀면 비껴간다</text></g>";
+    q += "<text x='1390' y='322' font-size='18' fill='#9aa4b5' text-anchor='end'>⚠ 기울기를 3배쯤 늘려 그림</text>";
+    document.getElementById("liSvg").innerHTML = q;
+
+    /* 장면 10: 식의 달력 — 0일 = 2024-04-08. 삭 29.5306일, 식의 계절 중심 0·173.3·346.6일(폭 ±15일) */
+    var X0 = 80, K = 3.4, YN = 120, YF = 200, e = "";
+    function X(d) { return X0 + d * K; }
+    e += "<g data-step='3'>";
+    [0, 173.3, 346.6].forEach(function (c) { e += "<rect x='" + f(X(Math.max(c - 15, -12))) + "' y='60' width='" + f(Math.min(c + 15, 372) * K - Math.max(c - 15, -12) * K) + "' height='170' rx='8' fill='#ffe066' opacity='.45'/>"; });
+    e += "<line x1='" + X(0) + "' y1='252' x2='" + f(X(173.3)) + "' y2='252' stroke='#e8590c' stroke-width='3'/><text x='" + f(X(86.7)) + "' y='278' font-size='20' font-weight='900' fill='#e8590c' text-anchor='middle'>약 173일</text>";
+    e += "<line x1='" + f(X(173.3)) + "' y1='252' x2='" + f(X(346.6)) + "' y2='252' stroke='#e8590c' stroke-width='3'/><text x='" + f(X(260)) + "' y='278' font-size='20' font-weight='900' fill='#e8590c' text-anchor='middle'>약 173일</text>";
+    e += "</g>";
+    e += "<line x1='" + X0 + "' y1='" + YN + "' x2='" + X(370) + "' y2='" + YN + "' stroke='#adb5bd' stroke-width='2'/><line x1='" + X0 + "' y1='" + YF + "' x2='" + X(370) + "' y2='" + YF + "' stroke='#adb5bd' stroke-width='2'/>";
+    e += "<text x='" + (X0 - 28) + "' y='" + (YN + 7) + "' font-size='20' font-weight='900' fill='#161b28' text-anchor='end'>삭</text><text x='" + (X0 - 28) + "' y='" + (YF + 7) + "' font-size='20' font-weight='900' fill='#161b28' text-anchor='end'>망</text>";
+    var nm = "", fm = "";
+    for (var n = 0; n <= 12; n++) {
+      var dn = n * 29.5306, df = dn + 14.765;
+      nm += "<circle cx='" + f(X(dn)) + "' cy='" + YN + "' r='9' fill='#212529'/>";
+      if (df < 370) fm += "<circle cx='" + f(X(df)) + "' cy='" + YF + "' r='9' fill='#fff' stroke='#212529' stroke-width='2.5'/>";
+    }
+    e += "<g data-step='1'>" + nm + "<text x='" + f(X(14.8)) + "' y='" + (YN - 18) + "' font-size='18' font-weight='800' fill='#495057' text-anchor='middle'>29.53일</text></g>";
+    e += "<g>" + fm + "</g>";
+    e += "<g data-step='3'>" +
+      "<circle cx='" + X(0) + "' cy='" + YN + "' r='17' fill='none' stroke='#d9302c' stroke-width='4'/><text x='" + (X(0) + 6) + "' y='42' font-size='18' font-weight='900' fill='#d9302c' text-anchor='middle'>04-08 개기 일식</text>" +
+      "<circle cx='" + f(X(177.2)) + "' cy='" + YN + "' r='17' fill='none' stroke='#d9302c' stroke-width='4'/><text x='" + f(X(177.2)) + "' y='42' font-size='18' font-weight='900' fill='#d9302c' text-anchor='middle'>10-02 금환 일식</text>" +
+      "<circle cx='" + f(X(339.6)) + "' cy='" + YF + "' r='17' fill='none' stroke='#d9302c' stroke-width='4'/><text x='" + f(X(339.6)) + "' y='" + (YF + 46) + "' font-size='18' font-weight='900' fill='#d9302c' text-anchor='middle'>이듬해 03-14 개기 월식</text></g>";
+    e += "<g data-step='2'><text x='" + X(370) + "' y='300' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>교점월 27.21일 → 삭과 교점이 매달 조금씩 어긋난다</text></g>";
+    e += "<text x='" + X0 + "' y='320' font-size='18' fill='#5f6b80'>0일 = 2024년 4월 8일 · 노란 띠: 식의 계절(어림)</text>";
+    document.getElementById("seSvg").innerHTML = e;
+  })();
+</script>
+</body>
+</html>

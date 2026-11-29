@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 별까지의 거리 (행성우주과학 Ⅱ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 250px; }
+  .three .ic { font-size: 60px; }
+  .three b.nm { display: block; font-size: 36px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="태양 둘레를 도는 지구의 1월과 7월 자리에서 가까운 별을 바라본 두 시선">
+      <defs><radialGradient id="cv2-s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f59f00"/></radialGradient></defs>
+      <ellipse cx="1120" cy="400" rx="300" ry="70" fill="none" stroke="#4dabf7" stroke-width="3" stroke-dasharray="10 8"/>
+      <circle cx="1120" cy="400" r="40" fill="url(#cv2-s)"/>
+      <circle cx="820" cy="400" r="16" fill="#4dabf7"/><circle cx="1420" cy="400" r="16" fill="#4dabf7"/>
+      <circle cx="1120" cy="90" r="9" fill="#fff"/>
+      <line x1="820" y1="400" x2="1120" y2="90" stroke="#ffd43b" stroke-width="3"/>
+      <line x1="1420" y1="400" x2="1120" y2="90" stroke="#ffd43b" stroke-width="3"/>
+      <text x="820" y="450" fill="#a5d8ff" font-size="22" font-weight="900" text-anchor="middle">1월</text>
+      <text x="1420" y="450" fill="#a5d8ff" font-size="22" font-weight="900" text-anchor="middle">7월</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 각과 거리는 아주 크게 과장했습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅱ 태양과 별의 관측 · 02</p>
+    <h1>별까지의 거리</h1>
+    <p class="sub" data-step="1">300년 동안 아무도 재지 못한 각도</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 별까지의 거리를 재는 두 가지 자, 연주 시차와 밝기를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">코페르니쿠스 이후 300년 동안 아무도 재지 못한 각도가 있었습니다. 그 까닭이 첫 질문입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="300년 동안 못 잰 각도" data-part="도입">
+  <p class="kicker">도입 · 1838년, 베셀</p>
+  <h2>지구가 돈다면 가까운 별은 옮겨 보여야 한다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>반년 뒤 지구는 태양 반대편, 약 3억 km 떨어진 자리에 갑니다. 그런데 300년 동안 별의 움직임을 잡은 사람이 없었습니다.</p>
+      <table class="ledger mt">
+        <tr><td>베셀이 고른 별</td><td class="v">백조자리 61번 별</td></tr>
+        <tr><td>잰 기간</td><td class="v">8년</td></tr>
+        <tr><td>베셀의 결과</td><td class="v">0.314초각</td></tr>
+        <tr><td>1초각</td><td class="v">1도의 3,600분의 1</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>300년 동안 아무도 잡지 못한 까닭은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 사실은 지구가 돌지 않기 때문</div>
+        <div class="opt">㉡ 별이 너무 멀어 각도가 너무 작기 때문</div>
+        <div class="opt">㉢ 별이 너무 빨리 움직여 따라갈 수 없기 때문</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>0.314초각은 5 km 밖에 세운 100원짜리 동전이 이루는 각도쯤입니다. 표의 숫자가 단서예요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>연주 시차</b><span>반년 사이 별의 방향 차이의 절반</span></div>
+    <div class="card"><b>파섹</b><span>시차가 1초각인 거리</span></div>
+    <div class="card"><b>겉보기 등급</b><span>실제로 보이는 밝기</span></div>
+    <div class="card"><b>절대 등급</b><span>10 pc에 놓았을 때의 밝기</span></div>
+    <div class="card"><b>거리 지수</b><span>두 등급의 차이 m − M</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 손가락 실험 -->
+<section class="slide" id="s-finger" data-title="손가락으로 해 보는 시차" data-part="① 연주 시차">
+  <p class="kicker">① 연주 시차 · 지금 바로 해 보기</p>
+  <h2>가까운 손가락일수록 더 크게 튄다</h2>
+  <svg class="graph" viewBox="0 0 1400 380" width="1400" height="380" aria-label="왼눈과 오른눈으로 번갈아 보면 손가락이 칠판 앞에서 옮겨 보인다. 손가락이 가까울수록 옮겨 보이는 폭이 크다">
+    <rect x="0" y="20" width="1400" height="60" rx="10" fill="#2d6049"/>
+    <g font-size="20" font-weight="800" fill="#e9f5ee" text-anchor="middle"><text x="200" y="58">1</text><text x="400" y="58">2</text><text x="600" y="58">3</text><text x="800" y="58">4</text><text x="1000" y="58">5</text><text x="1200" y="58">6</text></g>
+    <text x="1390" y="108" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="end">뒤쪽 칠판(먼 배경)</text>
+    <circle cx="660" cy="350" r="14" fill="#1f9be0"/><circle cx="740" cy="350" r="14" fill="#8b5cf6"/>
+    <text x="620" y="356" font-size="20" font-weight="900" fill="#1f9be0" text-anchor="end">왼눈</text>
+    <text x="780" y="356" font-size="20" font-weight="900" fill="#8b5cf6">오른눈</text>
+    <rect x="692" y="220" width="16" height="40" rx="8" fill="#f4a261"/>
+    <line x1="660" y1="350" x2="808" y2="80" stroke="#1f9be0" stroke-width="3"/>
+    <line x1="740" y1="350" x2="592" y2="80" stroke="#8b5cf6" stroke-width="3"/>
+    <text x="720" y="214" font-size="20" font-weight="900" fill="#161b28">멀리 뻗은 손가락</text>
+    <g data-step="1">
+      <rect x="692" y="292" width="16" height="30" rx="8" fill="#e76f51"/>
+      <line x1="660" y1="350" x2="1130" y2="80" stroke="#1f9be0" stroke-width="3" stroke-dasharray="10 6"/>
+      <line x1="740" y1="350" x2="270" y2="80" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="10 6"/>
+      <text x="520" y="310" font-size="20" font-weight="900" fill="#c2410c" text-anchor="end">당긴 손가락 → 크게 튄다</text>
+    </g>
+    <text x="1395" y="374" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 거리와 각은 보기 좋게 바꿈</text>
+  </svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">두 자리에서 본 방향 차이 = <b class="blank" data-n="1" data-step="1">시차</b> → 가까울수록 크다</p>
+    <p data-step="2" class="small">두 눈 ↔ 1월·7월의 지구 · 손가락 ↔ 가까운 별 · 칠판 ↔ 아주 먼 배경별</p>
+  </div>
+  <aside class="script">
+    <p>다 같이 팔을 뻗어 손가락 하나를 세우고, 왼눈과 오른눈을 번갈아 감아 보세요. 손가락이 칠판 앞에서 옮겨 다니죠.</p>
+    <p data-at="1">손가락을 얼굴 쪽으로 당기면 훨씬 크게 튑니다. 두 자리에서 본 방향의 차이가 빈칸 1번, 시차입니다. 가까울수록 커요.</p>
+    <p data-at="2">별에서는 두 눈 대신 1월과 7월의 지구, 손가락 대신 가까운 별, 칠판 대신 아주 먼 배경별이 됩니다. 다만 가장 가까운 별도 공전 궤도 지름의 13만 배가 넘게 멀어서, 별의 시차는 1초각도 안 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 5 연주 시차 -->
+<section class="slide" id="s-para" data-title="연주 시차" data-part="① 연주 시차">
+  <p class="kicker">① 연주 시차 · 지구 공전 궤도가 두 눈</p>
+  <h2>반년 사이 별의 방향 차이, 그 절반</h2>
+  <svg class="graph" viewBox="0 0 1400 400" width="1400" height="400" aria-label="1월과 7월의 지구에서 가까운 별을 본 두 방향선. 두 방향선이 이루는 각의 절반이 연주 시차">
+    <defs><radialGradient id="pa-s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#f59f00"/></radialGradient></defs>
+    <ellipse cx="700" cy="330" rx="260" ry="50" fill="none" stroke="#1c7ed6" stroke-width="3" stroke-dasharray="10 8"/>
+    <circle cx="700" cy="330" r="30" fill="url(#pa-s)"/><text x="700" y="392" font-size="21" font-weight="900" fill="#e8590c" text-anchor="middle">태양</text>
+    <circle cx="440" cy="330" r="14" fill="#1c7ed6"/><circle cx="960" cy="330" r="14" fill="#1c7ed6"/>
+    <text x="440" y="372" font-size="21" font-weight="900" fill="#1c7ed6" text-anchor="middle">1월의 지구</text>
+    <text x="960" y="372" font-size="21" font-weight="900" fill="#1c7ed6" text-anchor="middle">7월의 지구</text>
+    <circle cx="700" cy="110" r="10" fill="#161b28"/><text x="722" y="104" font-size="22" font-weight="900" fill="#161b28">가까운 별</text>
+    <g fill="#868e96"><circle cx="160" cy="24" r="5"/><circle cx="1240" cy="24" r="5"/><circle cx="420" cy="20" r="4"/><circle cx="1000" cy="22" r="4"/></g>
+    <text x="80" y="60" font-size="19" font-weight="800" fill="#5f6b80">먼 배경별</text>
+    <g data-step="1">
+      <line x1="440" y1="330" x2="830" y2="0" stroke="#e8590c" stroke-width="3"/>
+      <line x1="960" y1="330" x2="570" y2="0" stroke="#e8590c" stroke-width="3"/>
+    </g>
+    <g data-step="2">
+      <line x1="700" y1="330" x2="700" y2="110" stroke="#161b28" stroke-width="3" stroke-dasharray="8 6"/>
+      <line x1="700" y1="330" x2="440" y2="330" stroke="#161b28" stroke-width="4"/>
+      <path d="M 669.5 135.8 A 40 40 0 0 0 700 150" fill="none" stroke="#d9302c" stroke-width="5"/>
+      <text x="676" y="184" font-size="28" font-weight="900" fill="#d9302c" text-anchor="middle">p</text>
+      <text x="570" y="318" font-size="20" font-weight="900" fill="#161b28" text-anchor="middle">1 AU</text>
+    </g>
+    <text x="1395" y="394" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 실제 연주 시차는 1초각도 안 된다. 각을 크게 과장</text>
+  </svg>
+  <div class="lines" style="margin-top:4px">
+    <p data-step="2">반년 사이 별의 방향 차이(최대 시차)의 <b class="blank" data-n="2" data-step="2">절반</b> = 연주 시차 p</p>
+    <p data-step="3">별이 멀수록 작아진다 → 연주 시차는 거리에 <b class="blank" data-n="3" data-step="3">반비례</b></p>
+  </div>
+  <aside class="script">
+    <p>지구가 1월 자리와 7월 자리에서 같은 별을 봅니다.</p>
+    <p data-at="1">두 자리에서 그은 방향선이 별에서 만납니다. 배경별에 견주면 방향이 조금 다르죠.</p>
+    <p data-at="2">이 방향 차이의 빈칸 2번, 절반이 연주 시차 p입니다. 태양과 지구 사이 1 AU를 밑변으로 한 각이라고 보면 됩니다.</p>
+    <p data-at="3">별을 더 멀리 옮기면 각이 좁아집니다. 연주 시차는 거리에 빈칸 3번, 반비례해요.</p>
+  </aside>
+</section>
+
+<!-- 6 파섹 -->
+<section class="slide soft" id="s-pc" data-title="파섹과 거리 계산" data-part="① 연주 시차">
+  <p class="kicker">① 연주 시차 · 거리로 바꾸기</p>
+  <h2>시차가 1초각인 거리를 1파섹이라 한다</h2>
+  <p class="formula" data-step="1">거리(pc) = 1 ÷ 연주 시차(″)</p>
+  <div class="cols mt">
+    <div class="card">
+      <p data-step="1">시차가 1″인 거리 → 1 <b class="blank" data-n="4" data-step="1">파섹</b>(pc)</p>
+      <p data-step="2">1 pc ≈ <b class="blank" data-n="5" data-step="2">3.26</b> 광년 ≈ 206,265 AU</p>
+    </div>
+    <div class="card" data-step="3">
+      <table class="ledger">
+        <tr><th>연주 시차</th><th style="text-align:right">거리</th></tr>
+        <tr><td>1.00″</td><td class="v">1 pc</td></tr>
+        <tr><td>0.10″</td><td class="v">10 pc</td></tr>
+        <tr><td>백조자리 61 (베셀 0.314″)</td><td class="v">약 3.2 pc</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="small mt" data-step="3">오늘날 측정값은 0.286″(약 3.5 pc). 베셀의 값과 10 % 안쪽에서 맞는다.</p>
+  <aside class="script">
+    <p>시차와 거리가 반비례하니 아주 간단한 식이 나옵니다.</p>
+    <p data-at="1">시차가 1초각인 거리를 빈칸 4번, 1파섹이라고 정했습니다. 시차의 parallax와 초의 second를 합친 이름이에요.</p>
+    <p data-at="2">1파섹은 빈칸 5번, 약 3.26광년입니다.</p>
+    <p data-at="3">시차가 0.1초각이면 10 pc. 베셀의 0.314초각은 1 ÷ 0.314로 약 3.2 pc입니다. 오늘날 값 3.5 pc와 꽤 가깝죠.</p>
+  </aside>
+</section>
+
+<!-- 7 등급과 밝기 -->
+<section class="slide" id="s-mag" data-title="겉보기 등급과 절대 등급" data-part="② 밝기로 재는 거리">
+  <p class="kicker">② 밝기로 재는 거리 · 등급</p>
+  <h2>보이는 밝기와 실제 밝기를 따로 적는다</h2>
+  <svg class="graph" viewBox="0 0 1400 250" width="1400" height="250" aria-label="같은 별을 10 pc에 놓았을 때와 더 먼 곳에 놓았을 때. 멀수록 어둡게 보여 등급 숫자가 커진다">
+    <circle cx="80" cy="120" r="26" fill="#1c7ed6"/><text x="80" y="180" font-size="21" font-weight="900" fill="#1c7ed6" text-anchor="middle">관측자</text>
+    <line x1="120" y1="120" x2="1360" y2="120" stroke="#ced4da" stroke-width="3"/>
+    <g data-step="1"><circle cx="420" cy="120" r="30" fill="#ffd43b" stroke="#f08c00" stroke-width="3"/>
+      <text x="420" y="60" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">10 pc에 놓으면</text>
+      <text x="420" y="196" font-size="22" font-weight="900" fill="#c2410c" text-anchor="middle">절대 등급 M</text></g>
+    <g data-step="2"><circle cx="1150" cy="120" r="12" fill="#ffe8a3" stroke="#f08c00" stroke-width="2"/>
+      <text x="1150" y="60" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">실제 자리</text>
+      <text x="1150" y="196" font-size="22" font-weight="900" fill="#1462d8" text-anchor="middle">겉보기 등급 m</text></g>
+    <text x="1395" y="244" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 별 크기는 밝기를 나타낸 그림</text>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="1">등급이 5 작아지면 밝기 <b class="blank" data-n="6" data-step="1">100</b>배 (1등급 ≈ 2.5배), 숫자가 작을수록 밝다</p>
+    <p data-step="2">절대 등급 M: 별을 <b class="blank" data-n="7" data-step="2">10</b> pc에 놓았을 때의 등급<br>겉보기 등급 m: 실제로 보이는 등급</p>
+  </div>
+  <aside class="script">
+    <p>시차로는 가까운 별밖에 못 잽니다. 그래서 두 번째 자, 밝기를 씁니다. 먼저 등급을 정리해요.</p>
+    <p data-at="1">등급은 숫자가 작을수록 밝습니다. 5등급 차이가 빈칸 6번, 100배. 1등급 차이는 약 2.5배입니다. 같은 별을 10 pc에 놓았을 때의 등급이 절대 등급 M.</p>
+    <p data-at="2">실제 자리에서 보이는 등급이 겉보기 등급 m. 기준 거리가 빈칸 7번, 10 pc입니다. 더 멀면 어두워져 m의 숫자가 커져요.</p>
+  </aside>
+</section>
+
+<!-- 8 거리 지수 -->
+<section class="slide" id="s-dm" data-title="거리 지수" data-part="② 밝기로 재는 거리">
+  <p class="kicker">② 밝기로 재는 거리 · 두 등급의 차이</p>
+  <h2>m − M이 클수록 멀리 있다</h2>
+  <p class="formula" data-step="1">m − M = 5 log d − 5 &nbsp;<span class="small">(d: pc)</span></p>
+  <div class="cols mt">
+    <div class="card">
+      <p data-step="1">두 등급의 차이 m − M → <b class="blank" data-n="8" data-step="1">거리 지수</b></p>
+      <p data-step="2">같은 별을 멀리 놓을수록 겉보기 등급의 숫자가 <b class="blank" data-n="9" data-step="2">커진다</b></p>
+      <table class="ledger mt" data-step="2">
+        <tr><td>m − M = 0</td><td class="v">10 pc</td></tr>
+        <tr><td>m − M &gt; 0</td><td class="v">10 pc보다 멀다</td></tr>
+        <tr><td>m − M &lt; 0</td><td class="v">10 pc보다 가깝다</td></tr>
+      </table>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>별 A (태양과 비슷한 별)</h3>
+      <p class="eq">M = 4.8, m = 8.31</p>
+      <p class="eq">m − M = 3.51 → log d = 1.70</p>
+      <p class="eq">d ≈ <b class="blank" data-n="10" data-step="3">50</b> pc</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>절대 등급을 알면 겉보기 등급과 견주어 거리를 알 수 있습니다.</p>
+    <p data-at="1">두 등급의 차이 m − M을 빈칸 8번, 거리 지수라고 합니다. 밝기가 거리의 제곱에 반비례한다는 데서 이 식이 나와요.</p>
+    <p data-at="2">같은 별을 멀리 놓으면 겉보기 등급 숫자가 빈칸 9번, 커집니다. 거리 지수가 0이면 정확히 10 pc예요.</p>
+    <p data-at="3">단원 화면의 별 A를 계산해 봅시다. 3.51에 5를 더해 5로 나누면 log d가 1.70, 거리는 빈칸 10번, 약 50 pc입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 시차의 한계 -->
+<section class="slide soft" id="s-limit" data-title="연주 시차의 한계" data-part="③ 두 자 견주기">
+  <p class="kicker">③ 두 자 견주기 · 오차에 묻히는 시차</p>
+  <h2>시차가 오차의 세 배는 되어야 믿을 수 있다</h2>
+  <svg class="graph" id="limSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="별 다섯 개의 연주 시차 막대와 19세기 망원경으로 믿을 수 있는 기준선 0.15초각"></svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="2">19세기 망원경(오차 ±0.05″)으로는 다섯 중 두 개만 → 장비의 <b class="blank" data-n="11" data-step="2">정밀도</b>가 한계를 정한다</p>
+    <p data-step="3" class="small">베셀의 장비로는 몇 pc가 한계, 오늘날 가이아 위성도 수천 pc를 넘기면 힘들다</p>
+  </div>
+  <aside class="script">
+    <p>연주 시차는 가정 없이 기하학만으로 거리를 주는 가장 믿을 만한 자입니다. 그런데 한계가 있어요.</p>
+    <p data-at="1">별 다섯 개의 시차입니다. 멀수록 막대가 짧아요.</p>
+    <p data-at="2">시차가 오차의 세 배는 되어야 쓸 만하다고 보면, 19세기 망원경 오차 ±0.05초각의 세 배인 0.15초각을 넘는 별은 두 개뿐입니다. 빈칸 11번, 장비의 정밀도가 한계를 정합니다.</p>
+    <p data-at="3">그래서 300년 동안 못 잡았던 거예요. 오늘날 가이아 위성도 수천 pc를 넘기면 어려워집니다.</p>
+  </aside>
+</section>
+
+<!-- 10 사다리 -->
+<section class="slide" id="s-ladder" data-title="두 자를 이어 붙인다" data-part="③ 두 자 견주기">
+  <p class="kicker">③ 두 자 견주기 · 가까운 곳은 시차로, 먼 곳은 밝기로</p>
+  <h2>두 자는 경쟁이 아니라 이어 쓰는 사다리</h2>
+  <div class="cols">
+    <div class="card blue" data-step="1"><h3>연주 시차</h3><p>✔ 기하학만으로 잰다, 가장 믿을 만하다</p><p>✘ 가까운 별만 (시차가 오차에 묻힌다)</p></div>
+    <div class="card yel" data-step="1"><h3>거리 지수</h3><p>✔ 훨씬 먼 별·은하까지 잴 수 있다</p><p>✘ 절대 등급을 알아야 한다</p></div>
+  </div>
+  <div class="lines mt2">
+    <p data-step="2">절대 등급은 시차로 거리를 아는 가까운 별에서 얻는다 → 두 자를 <b class="blank" data-n="12" data-step="2">이어 붙여</b> 쓴다</p>
+    <p data-step="3">별빛을 가리는 <b class="blank" data-n="13" data-step="3">성간 티끌</b>을 보정하지 않으면 밝기로 잰 거리가 실제보다 멀게 나온다</p>
+  </div>
+  <aside class="script">
+    <p>두 자를 견주어 봅시다.</p>
+    <p data-at="1">연주 시차는 믿을 만하지만 가깝고, 거리 지수는 멀리까지 가지만 절대 등급이라는 가정이 필요합니다.</p>
+    <p data-at="2">그 절대 등급은 어디서 올까요? 시차로 거리를 아는 가까운 별에서 얻습니다. 그래서 두 자는 빈칸 12번, 이어 붙여 쓰는 사다리예요.</p>
+    <p data-at="3">하나 더. 별빛이 오는 길에 빈칸 13번, 성간 티끌이 있으면 별이 더 어둡게 보여 거리가 멀게 나옵니다. 이건 은하와 우주 단원에서 자세히 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 시차로 거리 구하기" data-part="③ 두 자 견주기">
+  <p class="kicker">확인</p>
+  <h2>연주 시차가 0.25″인 별까지의 거리는?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 0.25 pc</div>
+    <div class="opt wrong" data-step="1">② 2.5 pc</div>
+    <div class="opt right" data-step="1">③ 4 pc</div>
+    <div class="opt wrong" data-step="1">④ 25 pc</div>
+  </div>
+  <p class="why mt" data-step="2">거리(pc) = 1 ÷ 0.25 = 4 pc. 시차가 작을수록 거리는 멀다(반비례).</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ③. ①을 고른 학생은 시차와 거리를 비례로 생각한 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>가까운 곳은 시차로, 먼 곳은 밝기로</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>연주 시차</b> = 반년 사이 방향 차이의 절반, 거리에 반비례 → 거리(pc) = 1 ÷ p(″)</li>
+    <li data-k="2" data-step="2">1 <b>파섹</b> = 시차 1″인 거리 ≈ 3.26 광년</li>
+    <li data-k="3" data-step="3"><b>거리 지수</b> m − M = 5 log d − 5, 0이면 10 pc, 클수록 멀다</li>
+    <li data-k="4" data-step="4">시차는 정밀도가 한계, 밝기는 절대 등급 가정이 필요 → 두 자를 이어 붙인다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 겉보기 등급 6, 절대 등급 1인 별까지의 거리는? (성간 티끌은 없다고 본다)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 10 pc</div>
+        <div class="opt wrong" data-step="1">㉡ 50 pc</div>
+        <div class="opt right" data-step="1">㉢ 100 pc</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 연주 시차로 거리를 재기 어려운 별은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 시차가 측정 오차에 묻힐 만큼 먼 별</div>
+        <div class="opt wrong" data-step="2">㉡ 겉보기 등급이 아주 작은 밝은 별</div>
+        <div class="opt wrong" data-step="2">㉢ 태양에서 가장 가까운 별</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. m − M = 5이므로 5 log d = 10, d = 100 pc입니다.</p>
+    <p data-at="2">2번은 ㉠.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「8년 동안 잰 각도」</h2>
+  <div class="cols">
+    <div class="card"><h3>두 가지 자로 직접 재 보세요</h3><p>손가락 시차, 별을 옮겨 보는 시차와 거리, 1월·7월 사진으로 별 찾기, 별 A·B·C의 거리, 장비 정밀도 바꾸기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 별의 운동과 질량</h3><p>곧게 가지 않고 흔들리는 시리우스. 별이 어떻게 움직이는지 재고, 보이지 않는 짝별의 무게를 답니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 별 다섯 개의 연주 시차(단원 화면 값)와 19세기 망원경 기준선(오차 ±0.05″의 세 배 = 0.15″). 세로 0~0.8″ → 290~30 */
+  (function () {
+    var svg = document.getElementById("limSvg"), Y0 = 30, Y1 = 290, X0 = 180;
+    var S = [["별 ㄱ", 0.742], ["별 ㄴ", 0.379], ["별 ㄷ", 0.129], ["별 ㄹ", 0.040], ["별 ㅁ", 0.0125]];
+    function Y(p) { return Y1 - p / 0.8 * (Y1 - Y0); }
+    var s = "<line x1='" + X0 + "' y1='" + Y1 + "' x2='1380' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    S.forEach(function (q, i) {
+      var x = 260 + i * 230, ok = q[1] >= 0.15;
+      s += "<g data-step='1'><rect x='" + x + "' y='" + Y(q[1]) + "' width='120' height='" + (Y1 - Y(q[1])) + "' rx='8' fill='" + (ok ? "#1c7ed6" : "#adb5bd") + "'/>";
+      s += "<text x='" + (x + 60) + "' y='" + (Y(q[1]) - 10) + "' font-size='22' font-weight='900' fill='#161b28' text-anchor='middle'>" + q[1] + "″</text></g>";
+      s += "<text x='" + (x + 60) + "' y='" + (Y1 + 32) + "' font-size='22' font-weight='900' fill='#161b28' text-anchor='middle'>" + q[0] + "</text>";
+    });
+    s += "<g data-step='2'><line x1='" + X0 + "' y1='" + Y(0.15) + "' x2='1380' y2='" + Y(0.15) + "' stroke='#d9302c' stroke-width='4' stroke-dasharray='12 8'/>";
+    s += "<text x='" + (X0 - 10) + "' y='" + (Y(0.15) + 7) + "' font-size='20' font-weight='900' fill='#d9302c' text-anchor='end'>0.15″</text>";
+    s += "<text x='1380' y='" + (Y(0.15) - 12) + "' font-size='21' font-weight='900' fill='#d9302c' text-anchor='end'>이보다 짧으면 오차에 묻힌다</text></g>";
+    s += "<text x='" + (X0 - 10) + "' y='" + (Y1 + 7) + "' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>0″</text>";
+    s += "<text x='1395' y='22' font-size='18' fill='#5f6b80' text-anchor='end'>연주 시차 (초각)</text>";
+    svg.innerHTML = s;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 기압과 날씨 변화 (지구과학 Ⅰ-1 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-0N.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구과학 · Ⅰ-1 해수의 순환과 대기의 변화 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 기압과 날씨 변화</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~15)</p>
+  <h2>① 기압과 바람</h2>
+  <ul>
+    <li>저기압 중심: 지상의 공기가 모여 <b class="blank" data-n="1">상승 기류</b> → 단열 팽창으로 냉각 → 구름·비 (흐림)</li>
+    <li>고기압 중심: <b class="blank" data-n="2">하강 기류</b> → 단열 압축으로 승온 → 구름이 사라져 맑음, 지상에서 발산</li>
+    <li>북반구 저기압 둘레의 지상풍은 <b class="blank" data-n="3">시계 반대</b> 방향으로 불어 들어가고, 고기압에서는 시계 방향으로 불어 나간다.</li>
+    <li>등압선 간격이 <b class="blank" data-n="4">좁을</b>수록 기압 경도력이 커져 바람이 세다. (4 hPa 차이: 500 km → 약 8 m/s, 250 km → 약 16 m/s)</li>
+    <li>상공에서 기압 경도력과 전향력이 균형을 이루어 등압선과 나란히 부는 바람: <b class="blank" data-n="5">지균풍</b></li>
+  </ul>
+  <h2>② 전선이 지나가면 (중위도 저기압)</h2>
+  <table>
+    <tr><th></th><th>위치 · 생기는 방법</th><th>구름 · 강수</th><th>통과한 뒤</th></tr>
+    <tr><td><b class="blank" data-n="6">온난 전선</b></td><td>남동쪽 · 따뜻한 공기가 찬 공기 위로 오름 (완만)</td><td><b class="blank" data-n="8">층운형</b> · 넓은 지역에 약한 비</td><td>기온 ↑ · 맑음 · <b class="blank" data-n="10">남서풍</b></td></tr>
+    <tr><td><b class="blank" data-n="7">한랭 전선</b></td><td>남서쪽 · 찬 공기가 따뜻한 공기를 파고듦 (급함)</td><td><b class="blank" data-n="9">적운형</b> · 좁은 지역에 소나기</td><td>기온 급히 ↓ · <b class="blank" data-n="11">북서풍</b> · 갬</td></tr>
+  </table>
+  <ul>
+    <li>통과 순서: 남동풍·약한 비 → 온난 전선 통과 → 온난 구역(맑음) → 소나기 → 한랭 전선 통과 → 기압 상승·갬</li>
+  </ul>
+  <h2>③ 모레를 말하기 (이동과 영상)</h2>
+  <ul>
+    <li>저기압 중심: 학교 서쪽 2,400 → 1,440 → 480 km (하루 960 km) → 960 km ÷ 24 h = <b class="blank" data-n="12">40</b> km/h</li>
+    <li>우리나라의 기압계가 서에서 동으로 이동하는 까닭: <b class="blank" data-n="13">편서풍</b></li>
+    <li>가시 영상: 두꺼운 구름일수록 밝다(낮에만) · 구름 꼭대기가 높을수록 밝고 밤에도 보이는 <b class="blank" data-n="14">적외 영상</b> · 강수의 위치와 세기를 보여 주는 <b class="blank" data-n="15">레이더 영상</b></li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 한랭 전선이 막 지나간 지점의 변화는? &nbsp;㉠ 기온 ↑·남서풍 &nbsp;㉡ 기온 ↓·북서풍 &nbsp;㉢ 약한 비가 하루 넘게 <span class="ans">→ ㉡</span></p>
+    <p>2. 저기압 중심이 하루 720 km씩 동쪽으로 간다. 이동 속력은? &nbsp;㉠ 20 km/h &nbsp;㉡ 30 km/h &nbsp;㉢ 72 km/h <span class="ans">→ ㉡</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>모레 저기압 중심이 학교 동쪽 480 km에 있을 때 학교의 날씨를 '한랭 전선'과 '북서풍'이라는 말을 넣어 한 문장으로 예보하세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「일기도 세 장」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

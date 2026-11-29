@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 은하의 분류와 특이 은하 (지구과학 Ⅲ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 240px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .tight p { margin-bottom: 8px; }
+  table.ledger.sm { font-size: 25px; }
+  table.ledger.sm td, table.ledger.sm th { padding: 9px 12px; }
+  .pec .card { text-align: center; padding: 22px 24px; }
+  .pec h3 { font-size: 30px; margin-bottom: 8px; }
+  .pec p { font-size: 25px; margin-bottom: 6px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="전파 망원경이 하늘을 향하고, 별처럼 작은 밝은 점 하나에서 가느다란 빛줄기가 한쪽으로 뻗어 있다">
+      <defs><radialGradient id="cv-q"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#d0ebff"/><stop offset="1" stop-color="#74c0fc" stop-opacity="0"/></radialGradient></defs>
+      <rect x="0" y="0" width="1600" height="520" fill="#06070d"/>
+      <g fill="#dee2e6" opacity=".8"><circle cx="120" cy="60" r="2"/><circle cx="400" cy="140" r="1.6"/><circle cx="700" cy="40" r="2"/><circle cx="1500" cy="80" r="2"/><circle cx="1300" cy="380" r="1.6"/><circle cx="900" cy="420" r="1.6"/><circle cx="560" cy="300" r="1.4"/></g>
+      <circle cx="1040" cy="200" r="60" fill="url(#cv-q)"/><circle cx="1040" cy="200" r="7" fill="#fff"/>
+      <path d="M1046 196 L1250 120" stroke="#a5d8ff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <text x="1040" y="290" fill="#a5d8ff" font-size="26" font-weight="900" text-anchor="middle">3C 273</text>
+      <path d="M140 520 L200 420 L260 520 Z" fill="#343a40"/>
+      <path d="M90 380 Q200 300 330 360 Q260 470 160 450 Z" fill="#868e96"/>
+      <line x1="210" y1="400" x2="320" y2="300" stroke="#adb5bd" stroke-width="5"/>
+      <text x="1560" y="26" fill="#7b8598" font-size="17" text-anchor="end">⚠ 크기와 거리는 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅲ-2 별과 우주의 진화 · 03</p>
+    <h1>은하의 분류와 특이 은하</h1>
+    <p class="sub" data-step="1">별처럼 보이는 작은 점의 정체</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 은하를 모양으로 나누는 허블의 분류와, 보통 은하와 다른 특이 은하를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">1963년, 강한 전파원 3C 273의 자리에는 별처럼 작은 점 하나가 있었습니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="3C 273" data-part="도입">
+  <p class="kicker">도입 · 전파로 찾은 자리</p>
+  <h2>별처럼 작은 점, 정체는 무엇일까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <table class="ledger sm">
+        <tr><td>겉모습</td><td class="v">지름을 잴 수 없는 점</td></tr>
+        <tr><td>수소 선</td><td class="v">붉은 쪽으로 15.8 % 밀림</td></tr>
+        <tr><td>전파와 빛줄기</td><td class="v">강한 전파, 한쪽으로 뻗은 제트</td></tr>
+        <tr><td>밝기</td><td class="v">며칠 만에 눈에 띄게 변함</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>3C 273은 무엇일까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 우리은하 안의 아주 밝은 별</div>
+        <div class="opt">㉡ 아주 멀리 있는 은하의 밝은 중심</div>
+        <div class="opt">㉢ 새로운 원소로 된 천체</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>분광 담당은 어떤 원소의 선인지 하나도 못 맞추겠다고 했습니다. 마르텐 슈미트는 익숙한 수소 선이 통째로 붉은 쪽으로 밀려 있다는 것을 알아챘어요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>허블의 분류</b><span>은하를 모양으로 나눈 소리굽쇠 그림</span></div>
+    <div class="card"><b>타원·나선·불규칙</b><span>보통 은하의 세 갈래</span></div>
+    <div class="card"><b>특이 은하</b><span>보통 은하와 다른 스펙트럼</span></div>
+    <div class="card"><b>활동 은하핵</b><span>은하 전체보다 밝은 중심핵</span></div>
+    <div class="card"><b>퀘이사</b><span>별처럼 보이는 아주 먼 은하</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~15번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 보통 은하를 먼저 정리하고, 그다음 특이 은하의 정체를 밝힙니다.</p></aside>
+</section>
+
+<!-- 4 소리굽쇠 -->
+<section class="slide" id="s-fork" data-title="허블의 소리굽쇠" data-part="① 허블의 분류">
+  <p class="kicker">① 허블의 분류 · 모양만 보고 나눈다</p>
+  <h2>은하는 타원, 나선, 불규칙으로 나뉜다</h2>
+  <svg class="graph" id="fkSvg" viewBox="0 0 1400 340" width="1400" height="340" aria-label="허블의 소리굽쇠 그림. 왼쪽에 둥근 것부터 납작한 것까지 타원 은하 E0~E7, 가운데 S0에서 두 갈래로 나뉘어 위는 정상 나선 은하 Sa·Sb·Sc, 아래는 막대 나선 은하 SBa·SBb·SBc, 따로 불규칙 은하 Irr"></svg>
+  <div class="tight" style="margin-top:4px">
+    <p data-step="1">허블은 은하를 <b class="blank" data-n="1" data-step="1">모양</b>으로 나눴다 · 나선팔 없이 둥근 <b class="blank" data-n="2" data-step="1">타원 은하</b>(E)</p>
+    <p data-step="2">둥근 중심부를 나선팔이 감싼다: 정상 나선 은하(S) · 안드로메다은하</p>
+    <p data-step="3">중심부가 막대 모양: <b class="blank" data-n="3" data-step="3">막대 나선 은하</b>(SB) · 우리은하</p>
+    <p data-step="4">일정한 모양이 없다: <b class="blank" data-n="4" data-step="4">불규칙 은하</b>(Irr)</p>
+  </div>
+  <aside class="script">
+    <p>허블은 안드로메다은하가 우리은하 밖에 있다는 것을 밝힌 뒤, 수많은 외부 은하를 모양으로 나눴습니다.</p>
+    <p data-at="1">빈칸 1번, 모양 하나만 보고 나눈 거예요. 나선팔 없이 공이나 타원처럼 생긴 것이 빈칸 2번, 타원 은하, 기호는 E입니다.</p>
+    <p data-at="2">둥근 중심부인 팽대부를 나선팔이 감싼 것이 나선 은하입니다. 중심부가 둥글면 정상 나선 은하, S예요. 안드로메다은하가 여기에 속합니다.</p>
+    <p data-at="3">중심부가 막대 모양이면 빈칸 3번, 막대 나선 은하, SB입니다. 우리은하가 막대 나선 은하예요.</p>
+    <p data-at="4">어디에도 속하지 않고 모양이 일정하지 않으면 빈칸 4번, 불규칙 은하입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 세부 분류 -->
+<section class="slide soft" id="s-sub" data-title="E0~E7, a·b·c" data-part="① 허블의 분류">
+  <p class="kicker">① 허블의 분류 · 다시 잘게 나누면</p>
+  <h2>타원은 납작한 정도, 나선은 팽대부와 팔</h2>
+  <svg class="graph" id="sbSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="왼쪽: 타원 은하는 둥근 E0부터 가장 납작한 E7까지. 오른쪽: 나선 은하는 a에서 c로 갈수록 팽대부가 작아지고 나선팔이 느슨해진다"></svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="1">E 뒤의 숫자 = <b class="blank" data-n="5" data-step="1">편평도</b> &nbsp;e = 10(1 − b/a) · E0은 둥글고 E7이 가장 납작하다</p>
+    <p data-step="2">a → c: 은하 전체에서 <b class="blank" data-n="6" data-step="2">팽대부</b>가 차지하는 비율이 작아지고 나선팔이 느슨해진다</p>
+  </div>
+  <aside class="script">
+    <p>각 유형은 다시 잘게 나뉩니다.</p>
+    <p data-at="1">타원 은하는 납작한 정도, 빈칸 5번, 편평도로 나눕니다. 긴지름 a와 짧은지름 b로 e = 10(1 − b/a)를 계산해 E 뒤에 붙여요. 둥글면 E0, 가장 납작한 것이 E7입니다.</p>
+    <p data-at="2">나선 은하는 a, b, c로 나눕니다. a에서 c로 갈수록 중심의 빈칸 6번, 팽대부가 차지하는 비율이 작아지고 나선팔이 느슨하게 풀립니다.</p>
+  </aside>
+</section>
+
+<!-- 6 은하의 별과 기체 -->
+<section class="slide" id="s-color" data-title="은하마다 다른 별과 기체" data-part="① 허블의 분류">
+  <p class="kicker">① 허블의 분류 · 색이 말해 주는 것</p>
+  <h2>성간 물질이 많을수록 젊고 파란 별이 많다</h2>
+  <svg class="graph" id="coSvg" viewBox="0 0 1400 180" width="1400" height="180" aria-label="타원 은하는 붉은색, 나선 은하는 팔이 파랗고 중심이 붉은색, 불규칙 은하는 파란색 조각들"></svg>
+  <table class="ledger sm" data-step="1" style="margin-top:6px">
+    <tr><th></th><th>타원 은하</th><th>나선 은하</th><th>불규칙 은하</th></tr>
+    <tr><td>가스·먼지 (<b class="blank" data-n="7" data-step="1">성간 물질</b>)</td><td>적다</td><td>나선팔에 많다</td><td>풍부하다</td></tr>
+    <tr><td>별</td><td>늙고 붉은 별</td><td>팔: 젊고 파란 별 · 중심: 늙은 별</td><td>젊고 파란 별</td></tr>
+  </table>
+  <p class="center mt" data-step="3">허블의 분류는 모양에 따른 것이지 은하의 <b class="blank" data-n="8" data-step="3">진화 순서</b>가 아니다</p>
+  <aside class="script">
+    <p>단원 화면에서 은하 여덟 개를 네 무리로 나눠 봤죠. 무리마다 안에 든 별과 기체가 다릅니다.</p>
+    <p data-at="1">별이 태어나는 재료인 가스와 먼지, 빈칸 7번, 성간 물질이 열쇠입니다. 타원 은하는 성간 물질이 적어 별이 거의 태어나지 않고 늙은 붉은 별이 많아요.</p>
+    <p data-at="2">나선 은하는 팔에 성간 물질이 많아 젊고 파란 별이 태어나고, 중심부에는 늙은 별이 모여 있습니다. 불규칙 은하는 성간 물질이 풍부해 젊은 별이 많아 파랗습니다.</p>
+    <p data-at="3">소리굽쇠의 순서를 보고 은하가 E에서 S로 변해 간다고 생각하기 쉬운데, 그렇지 않습니다. 허블의 분류는 빈칸 8번, 진화 순서가 아니라 모양에 따른 것이에요.</p>
+  </aside>
+</section>
+
+<!-- 7 특이 은하 -->
+<section class="slide soft" id="s-pec" data-title="세 가지 특이 은하" data-part="② 특이 은하">
+  <p class="kicker">② 특이 은하 · 스펙트럼이 남다른 은하</p>
+  <h2>중심핵이 유난히 밝은 은하들</h2>
+  <div class="cols c3 pec">
+    <div class="card" data-step="1">
+      <svg viewBox="0 0 360 170" width="360" height="170" aria-label="은하핵에서 양쪽으로 좁은 제트가 뻗고 끝에 넓은 로브가 있다"><rect x="0" y="0" width="360" height="170" rx="14" fill="#0b1a3a"/><ellipse cx="50" cy="85" rx="40" ry="34" fill="#e64980" opacity=".6"/><ellipse cx="310" cy="85" rx="40" ry="34" fill="#e64980" opacity=".6"/><line x1="70" y1="85" x2="290" y2="85" stroke="#ffa8a8" stroke-width="4"/><ellipse cx="180" cy="85" rx="30" ry="16" fill="#ffd8a8"/><circle cx="180" cy="85" r="6" fill="#fff"/><text x="50" y="150" font-size="18" font-weight="800" fill="#ffc9de" text-anchor="middle">로브</text><text x="235" y="72" font-size="18" font-weight="800" fill="#ffc9de" text-anchor="middle">제트</text></svg>
+      <h3><b class="blank" data-n="9" data-step="1">전파 은하</b></h3>
+      <p>전파를 아주 강하게 낸다</p><p>양쪽으로 제트, 끝에 로브</p>
+    </div>
+    <div class="card" data-step="2">
+      <svg viewBox="0 0 360 170" width="360" height="170" aria-label="나선 은하처럼 생겼는데 중심핵이 유난히 밝다"><rect x="0" y="0" width="360" height="170" rx="14" fill="#0b1a3a"/><ellipse cx="180" cy="85" rx="130" ry="54" fill="#4dabf7" opacity=".35"/><path d="M180 85 Q260 40 300 90 M180 85 Q100 130 60 80" fill="none" stroke="#a5d8ff" stroke-width="5"/><circle cx="180" cy="85" r="24" fill="#fff3bf" opacity=".9"/><circle cx="180" cy="85" r="10" fill="#fff"/></svg>
+      <h3><b class="blank" data-n="10" data-step="2">세이퍼트 은하</b></h3>
+      <p>대부분 나선 은하 모양</p><p>중심핵이 밝고 넓은 방출선</p>
+    </div>
+    <div class="card" data-step="3">
+      <svg viewBox="0 0 360 170" width="360" height="170" aria-label="별처럼 작은 점으로 보이고 스펙트럼선이 붉은 쪽으로 크게 밀려 있다"><rect x="0" y="0" width="360" height="170" rx="14" fill="#0b1a3a"/><circle cx="180" cy="80" r="40" fill="#d0ebff" opacity=".25"/><circle cx="180" cy="80" r="8" fill="#fff"/><g fill="#dee2e6"><circle cx="60" cy="40" r="2.5"/><circle cx="300" cy="130" r="2.5"/><circle cx="290" cy="40" r="2"/></g><text x="180" y="150" font-size="18" font-weight="800" fill="#a5d8ff" text-anchor="middle">별처럼 보이는 점</text></svg>
+      <h3><b class="blank" data-n="11" data-step="3">퀘이사</b></h3>
+      <p>매우 멀리 있어 별처럼 보인다</p><p>적색 편이가 매우 크다</p>
+    </div>
+  </div>
+  <p class="small center mt" data-step="4">셋 모두 중심핵에서 막대한 에너지를 낸다 → 활동 은하</p>
+  <aside class="script">
+    <p>모양 말고 스펙트럼이 보통 은하와 다른 은하들이 있습니다. 특이 은하라고 해요.</p>
+    <p data-at="1">빈칸 9번, 전파 은하는 전파를 아주 강하게 냅니다. 은하핵에서 양쪽으로 좁은 물질의 흐름인 제트가 뻗고, 그 끝에 전파가 넓게 퍼진 로브가 있어요.</p>
+    <p data-at="2">빈칸 10번, 세이퍼트 은하는 모양은 대부분 나선 은하인데 중심핵이 유난히 밝습니다. 폭이 넓은 방출선은 중심핵의 물질이 아주 빠르게 돈다는 뜻이에요.</p>
+    <p data-at="3">빈칸 11번, 퀘이사는 너무 멀어서 별처럼 점으로 보입니다. 적색 편이가 매우 커요.</p>
+    <p data-at="4">셋 모두 중심핵이 막대한 에너지를 내는 활동 은하로 묶입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 적색 편이 -->
+<section class="slide" id="s-z" data-title="15.8 % 밀린 수소 선" data-part="② 특이 은하">
+  <p class="kicker">② 특이 은하 · 슈미트가 읽은 스펙트럼</p>
+  <h2>익숙한 수소 선이 통째로 붉은 쪽으로 밀려 있었다</h2>
+  <svg class="graph" id="zSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="위: 실험실 수소 선 434.0, 486.1, 656.3 nm. 아래: 3C 273에서는 같은 선이 502.6, 562.9, 760.0 nm로 모두 15.8 % 길어져 있다"></svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="2">파장이 15.8 % 길어졌다 → 적색 편이 z = <b class="blank" data-n="12" data-step="2">0.158</b></p>
+    <p data-step="3">후퇴 속도 ≈ z × 빛의 속도 ≈ 약 47,000 km/s → 아주 멀다 (H₀ = 70으로 어림하면 약 22억 광년)</p>
+  </div>
+  <aside class="script">
+    <p>슈미트의 눈에 들어온 것은 수소 선의 간격이었습니다.</p>
+    <p data-at="1">위는 실험실의 수소 선, 아래는 3C 273의 선입니다. 선 사이의 비율이 똑같아요. 새로운 원소가 아니라 수소였습니다.</p>
+    <p data-at="2">모든 선이 15.8 %씩 길어져 있습니다. 길어진 비율이 적색 편이 z, 빈칸 12번, 0.158입니다.</p>
+    <p data-at="3">z에 빛의 속도를 곱하면 후퇴 속도가 초속 약 4만 7천 km입니다. 다음 시간에 배울 허블-르메트르 법칙으로 어림하면 약 22억 광년이에요. 그렇게 멀리서 이만큼 밝다면 우리은하 전체보다 수백 배 밝아야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 9 강착 원반 -->
+<section class="slide soft" id="s-engine" data-title="중심의 엔진" data-part="② 특이 은하">
+  <p class="kicker">② 특이 은하 · 별을 다 모아도 모자라는 에너지</p>
+  <h2>블랙홀로 빨려 드는 물질이 빛을 낸다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="enSvg" viewBox="0 0 860 440" width="860" height="440" aria-label="가운데 블랙홀을 둘러싼 강착 원반이 뜨겁게 빛나고, 위아래로 제트가 뿜어져 나온다. 오른쪽 막대는 질량이 빛으로 바뀌는 비율: 핵융합 약 0.7 %, 강착 원반 약 10 %"></svg>
+    <div class="tight">
+      <p data-step="1">활동 은하핵의 중심: <b class="blank" data-n="13" data-step="1">거대 질량 블랙홀</b>과 강착 원반</p>
+      <p data-step="2">빨려 드는 물질 질량의 약 <b class="blank" data-n="14" data-step="2">10</b> %가 빛으로 (핵융합은 약 0.7 %)</p>
+      <p class="small" data-step="3">많이 삼킬수록 중심핵이 밝아진다 · 세이퍼트 은하·전파 은하·퀘이사는 같은 엔진</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>은하 수백 개만큼의 빛을 어디서 낼까요? 별을 아무리 모아도 안 됩니다. 남은 답은 중력뿐이에요.</p>
+    <p data-at="1">활동 은하의 중심에는 빈칸 13번, 거대 질량 블랙홀이 있습니다. 물질이 곧바로 떨어지지 않고 둘레를 돌며 원반을 이루는데, 이것이 강착 원반이에요.</p>
+    <p data-at="2">원반의 물질이 빨려 들며 마찰로 뜨거워져, 질량의 약 빈칸 14번, 10 %가 빛으로 바뀝니다. 별의 핵융합이 약 0.7 %인 것과 비교하면 훨씬 효율적이죠.</p>
+    <p data-at="3">많이 삼킬수록 밝아집니다. 블랙홀 자체는 빛을 내지 않지만 그 둘레가 은하에서 가장 밝은 곳이 되는 거예요. 세 특이 은하는 겉모습이 달라도 같은 엔진, 활동 은하핵을 가졌습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 변광과 크기 -->
+<section class="slide" id="s-size" data-title="며칠 만의 변광" data-part="② 특이 은하">
+  <p class="kicker">② 특이 은하 · 깜박이는 속도로 크기를 잰다</p>
+  <h2>며칠 만에 밝기가 변하면 그 중심은 아주 작다</h2>
+  <svg class="graph" id="szSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="크기 비교 막대(로그 눈금). 해왕성 궤도 지름 60 AU, 1광일 약 173 AU, 100광일 약 1만 7천 AU, 우리은하 지름 10만 광년 약 63억 AU"></svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="1">천체의 크기 ≤ 밝기가 변하는 시간 × <b class="blank" data-n="15" data-step="1">빛의 속도</b></p>
+    <p data-step="2">하루 만에 변하면 1광일(약 173 AU) 이하 → 지름 10만 광년인 은하에 견주면 한 점</p>
+  </div>
+  <aside class="script">
+    <p>3C 273은 며칠 사이에 밝기가 눈에 띄게 변합니다. 지름 10만 광년의 은하가 통째로 며칠 만에 밝아졌다 어두워질 수 있을까요?</p>
+    <p data-at="1">없습니다. 신호는 빛보다 빠를 수 없으니, 한쪽 끝의 변화가 반대쪽 끝까지 전해지려면 시간이 걸려요. 그래서 크기는 밝기가 변하는 시간 곱하기 빈칸 15번, 빛의 속도보다 클 수 없습니다.</p>
+    <p data-at="2">하루 만에 변한다면 1광일, 약 173 AU 이하입니다. 해왕성 궤도 지름의 세 배쯤이에요. 은하 지름에 견주면 수천만분의 일, 거의 한 점입니다. 그렇게 작은 곳에서 그만한 빛을 내려면 블랙홀의 강착 원반밖에 없습니다. 이 값은 크기의 최댓값이라는 점도 기억하세요.</p>
+  </aside>
+</section>
+
+<!-- 11 사건 해결 -->
+<section class="slide" id="s-solve" data-title="점의 정체" data-part="② 특이 은하">
+  <p class="kicker">사건 해결 · 세 가지 단서</p>
+  <h2>3C 273은 아주 먼 은하의 중심핵, 퀘이사였다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🔴</div><b class="nm">적색 편이</b><p>z = 0.158<br>아주 멀리 있다</p></div>
+    <div class="card" data-step="2"><div class="ic">💡</div><b class="nm">밝기</b><p>은하 전체보다 밝은 중심핵<br>→ 별빛이 묻혀 점으로</p></div>
+    <div class="card" data-step="3"><div class="ic">⏱️</div><b class="nm">변광</b><p>며칠 만에 변한다<br>→ 중심부는 아주 작다</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">작은 곳에서 큰 빛을 내는 <span class="c-blue">거대 질량 블랙홀의 강착 원반</span></p>
+  <aside class="script">
+    <p>세 단서를 모읍니다.</p>
+    <p data-at="1">적색 편이 0.158은 아주 멀리 있다는 뜻입니다.</p>
+    <p data-at="2">그 거리에서 이만큼 밝으려면 중심핵이 은하 전체보다 훨씬 밝아야 하고, 그래서 둘레의 별빛이 묻혀 점처럼 보였습니다.</p>
+    <p data-at="3">며칠 만의 변광은 그 빛이 아주 작은 곳에서 나온다는 증거입니다.</p>
+    <p data-at="4">첫 추리의 답은 ㉡이었습니다. 이런 천체를 별 비슷한 것이라는 뜻으로 퀘이사라고 부릅니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 변광 시간과 크기" data-part="② 특이 은하">
+  <p class="kicker">확인</p>
+  <h2>밝기가 2일 만에 크게 변하는 은하핵의 최대 크기는?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt right" data-step="1">① 약 2광일</div>
+    <div class="opt wrong" data-step="1">② 약 2광년</div>
+    <div class="opt wrong" data-step="1">③ 은하 지름만 하다</div>
+    <div class="opt wrong" data-step="1">④ 빨리 깜박일수록 크다</div>
+  </div>
+  <p class="why mt" data-step="2">크기는 빛의 속도 × 변광 시간을 넘을 수 없으므로 빛이 2일 동안 가는 거리, 약 2광일(약 350 AU)이 최댓값입니다. 빨리 변할수록 작습니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ①. ④를 고른 학생에게는 빨리 깜박일수록 강력하고 큰 천체라는 오해를 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>모양으로 나누고, 빛으로 정체를 밝힌다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">허블의 분류: <b>타원</b>(E0~E7, 편평도) · <b>정상 나선</b>(S)·<b>막대 나선</b>(SB)(a→c 팽대부↓) · <b>불규칙</b></li>
+    <li data-k="2" data-step="2">성간 물질: 타원 적다(늙고 붉은 별) · 나선팔·불규칙 많다(젊고 파란 별) · 분류 ≠ 진화 순서</li>
+    <li data-k="3" data-step="3">특이 은하: <b>전파 은하</b>(제트·로브), <b>세이퍼트 은하</b>(밝은 핵), <b>퀘이사</b>(점, 큰 적색 편이)</li>
+    <li data-k="4" data-step="4">활동 은하핵 = 거대 질량 블랙홀 + 강착 원반 · 크기 ≤ 변광 시간 × 빛의 속도</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 성간 물질이 가장 적고 늙고 붉은 별이 많은 은하는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 타원 은하</div>
+        <div class="opt wrong" data-step="1">㉡ 나선 은하</div>
+        <div class="opt wrong" data-step="1">㉢ 불규칙 은하</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 퀘이사가 별처럼 점으로 보이는 까닭은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 실제 크기가 별만 해서</div>
+        <div class="opt right" data-step="2">㉡ 아주 멀고, 중심핵이 은하 전체보다 훨씬 밝아서</div>
+        <div class="opt wrong" data-step="2">㉢ 우리은하 안에 있어서</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 성간 물질이 적어 별이 거의 태어나지 않습니다.</p>
+    <p data-at="2">2번은 ㉡. 둘레의 별빛이 밝은 중심핵에 묻혀 점처럼 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「은하 동물원」</h2>
+  <div class="cols">
+    <div class="card"><h3>은하 동물원을 꾸려 보세요</h3><p>E0·E7·Sa·Sc 은하 만들기, 은하 여덟 개 나누기, 은하 하나보다 밝은 점 만들기, 변광 시간으로 크기 재기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 우주의 팽창과 진화</h3><p>오늘 본 적색 편이는 퀘이사만의 일이 아닙니다. 거의 모든 은하가 우리에게서 멀어지고 있습니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    function f(v) { return v.toFixed(1); }
+    /* 나선 은하 그림: bulge 비율 b(0~1), wind(팔 감김), bar 여부 */
+    function spiral(cx, cy, R, b, wind, bar, id) {
+      var s = "<g><ellipse cx='" + cx + "' cy='" + cy + "' rx='" + R + "' ry='" + (R * 0.62) + "' fill='#4dabf7' opacity='.18'/>";
+      var arms = "";
+      [0, Math.PI].forEach(function (ph) {
+        var d = "";
+        for (var t = 0; t <= 1; t += 0.04) {
+          var r = (bar ? R * 0.42 : R * b * 0.9) + t * (R - (bar ? R * 0.42 : R * b * 0.9)), a = ph + t * wind;
+          var x = cx + r * Math.cos(a), y = cy + r * 0.62 * Math.sin(a);
+          if (bar && t === 0) { x = cx + R * 0.42 * Math.cos(ph); y = cy; }
+          d += (t === 0 ? "M" : " L") + f(x) + " " + f(y);
+        }
+        arms += "<path d='" + d + "' fill='none' stroke='#a5d8ff' stroke-width='4.5'/>";
+      });
+      s += arms;
+      if (bar) s += "<rect x='" + f(cx - R * 0.42) + "' y='" + f(cy - 6) + "' width='" + f(R * 0.84) + "' height='12' rx='6' fill='#ffd8a8'/>";
+      s += "<ellipse cx='" + cx + "' cy='" + cy + "' rx='" + f(R * b * 0.8) + "' ry='" + f(R * b * 0.62) + "' fill='#ffd8a8'/></g>";
+      return s;
+    }
+
+    /* 장면 4: 소리굽쇠 */
+    var k = "<rect x='0' y='0' width='1400' height='340' rx='18' fill='#0b1a3a'/>";
+    function ell(cx, cy, rx, ry, lab) { return "<ellipse cx='" + cx + "' cy='" + cy + "' rx='" + rx + "' ry='" + ry + "' fill='#ffc078'/><ellipse cx='" + cx + "' cy='" + cy + "' rx='" + (rx * 0.5) + "' ry='" + (ry * 0.5) + "' fill='#fff3bf' opacity='.7'/><text x='" + cx + "' y='" + (cy + 70) + "' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>" + lab + "</text>"; }
+    k += "<g data-step='1'>" + ell(110, 160, 44, 44, "E0") + ell(240, 160, 48, 34, "E3") + ell(370, 160, 52, 16, "E7") +
+      "<text x='240' y='50' font-size='24' font-weight='900' fill='#ffc078' text-anchor='middle'>타원 은하</text></g>";
+    k += "<g data-step='2'><path d='M440 160 L540 160 L620 80 L1250 80' fill='none' stroke='#868e96' stroke-width='4'/>" +
+      "<ellipse cx='520' cy='160' rx='46' ry='14' fill='#ffd8a8'/><ellipse cx='520' cy='160' rx='22' ry='12' fill='#fff3bf'/><text x='520' y='206' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>S0</text>" +
+      spiral(720, 80, 58, 0.5, 2.2, false) + "<text x='720' y='140' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>Sa</text>" +
+      spiral(900, 80, 60, 0.32, 3.2, false) + "<text x='900' y='140' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>Sb</text>" +
+      spiral(1080, 80, 62, 0.18, 4.2, false) + "<text x='1080' y='140' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>Sc</text>" +
+      "<text x='1330' y='86' font-size='22' font-weight='900' fill='#74c0fc' text-anchor='end'>정상 나선</text></g>";
+    k += "<g data-step='3'><path d='M540 160 L620 250 L1250 250' fill='none' stroke='#868e96' stroke-width='4'/>" +
+      spiral(720, 250, 58, 0.36, 2.0, true) + "<text x='720' y='310' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>SBa</text>" +
+      spiral(900, 250, 60, 0.26, 2.8, true) + "<text x='900' y='310' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>SBb</text>" +
+      spiral(1080, 250, 62, 0.16, 3.6, true) + "<text x='1080' y='310' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>SBc</text>" +
+      "<text x='1330' y='256' font-size='22' font-weight='900' fill='#74c0fc' text-anchor='end'>막대 나선</text></g>";
+    k += "<g data-step='4'><g fill='#74c0fc' opacity='.75'><circle cx='1280' cy='160' r='16'/><circle cx='1306' cy='150' r='10'/><circle cx='1262' cy='176' r='9'/><circle cx='1300' cy='178' r='12'/><circle cx='1322' cy='166' r='7'/></g><text x='1290' y='214' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>Irr</text></g>";
+    k += "<text x='20' y='330' font-size='17' fill='#9aa4b5'>⚠ 모양만 단순화한 그림 · 화살표가 진화 방향을 뜻하지 않는다</text>";
+    document.getElementById("fkSvg").innerHTML = k;
+
+    /* 장면 5: 세부 분류 */
+    var b = "<rect x='20' y='10' width='640' height='280' rx='18' fill='#0b1a3a'/><rect x='740' y='10' width='640' height='280' rx='18' fill='#0b1a3a'/>";
+    b += "<g data-step='1'>";
+    [[110, 1.0, "E0", "b/a = 1"], [340, 0.7, "E3", "b/a = 0.7"], [560, 0.3, "E7", "b/a = 0.3"]].forEach(function (q) {
+      var a = 70, bb = a * q[1];
+      b += "<ellipse cx='" + q[0] + "' cy='140' rx='" + a + "' ry='" + f(bb) + "' fill='#ffc078'/><ellipse cx='" + q[0] + "' cy='140' rx='" + (a * 0.5) + "' ry='" + f(bb * 0.5) + "' fill='#fff3bf' opacity='.7'/>" +
+        "<text x='" + q[0] + "' y='245' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>" + q[2] + "</text><text x='" + q[0] + "' y='275' font-size='19' font-weight='800' fill='#ced4da' text-anchor='middle'>" + q[3] + "</text>";
+    });
+    b += "<line x1='490' y1='140' x2='630' y2='140' stroke='#fff' stroke-width='2' stroke-dasharray='5 4'/><text x='560' y='80' font-size='18' font-weight='800' fill='#fff' text-anchor='middle'>a</text>";
+    b += "<text x='340' y='44' font-size='22' font-weight='900' fill='#ffc078' text-anchor='middle'>둥글다 → 납작하다</text></g>";
+    b += "<g data-step='2'>" + spiral(850, 130, 80, 0.5, 2.0, false) + spiral(1060, 130, 80, 0.32, 3.2, false) + spiral(1270, 130, 80, 0.16, 4.4, false) +
+      "<text x='850' y='245' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>Sa</text><text x='1060' y='245' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>Sb</text><text x='1270' y='245' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>Sc</text>" +
+      "<text x='1060' y='275' font-size='19' font-weight='800' fill='#ced4da' text-anchor='middle'>팽대부 작아짐 · 팔이 느슨해짐</text>" +
+      "<text x='1060' y='44' font-size='22' font-weight='900' fill='#74c0fc' text-anchor='middle'>a → b → c</text></g>";
+    document.getElementById("sbSvg").innerHTML = b;
+
+    /* 장면 6: 세 은하의 색 */
+    var c = "<defs><radialGradient id='co-e'><stop offset='0' stop-color='#fff3bf'/><stop offset='.5' stop-color='#ffa94d'/><stop offset='1' stop-color='#c92a2a' stop-opacity='0'/></radialGradient></defs>";
+    c += "<rect x='0' y='0' width='1400' height='180' rx='18' fill='#0b1a3a'/>";
+    c += "<ellipse cx='330' cy='90' rx='110' ry='70' fill='url(#co-e)'/>";
+    c += spiral(700, 90, 120, 0.3, 3.4, false).replace("fill='#ffd8a8'/></g>", "fill='#ffa94d'/></g>");
+    c += "<g fill='#74c0fc' opacity='.8'><circle cx='1060' cy='86' r='26'/><circle cx='1100' cy='66' r='16'/><circle cx='1030' cy='112' r='14'/><circle cx='1110' cy='110' r='20'/><circle cx='1140' cy='84' r='10'/></g>";
+    c += "<text x='330' y='172' font-size='19' font-weight='800' fill='#ffc078' text-anchor='middle'>붉다</text><text x='700' y='172' font-size='19' font-weight='800' fill='#a5d8ff' text-anchor='middle'>팔은 파랗고 중심은 붉다</text><text x='1085' y='172' font-size='19' font-weight='800' fill='#a5d8ff' text-anchor='middle'>파랗다</text>";
+    document.getElementById("coSvg").innerHTML = c;
+
+    /* 장면 8: 실험실 수소 선과 3C 273 (z = 0.158) */
+    var X0 = 200, W = 1050, L0 = 380, L1 = 800;
+    function X(l) { return X0 + (l - L0) / (L1 - L0) * W; }
+    var z = "<defs><linearGradient id='z-rb' x1='0' x2='1' y1='0' y2='0'><stop offset='0' stop-color='#6f2dbd'/><stop offset='.2' stop-color='#3b5bdb'/><stop offset='.38' stop-color='#15aabf'/><stop offset='.5' stop-color='#40c057'/><stop offset='.62' stop-color='#fcc419'/><stop offset='.76' stop-color='#fd7e14'/><stop offset='1' stop-color='#c92a2a'/></linearGradient></defs>";
+    var lab = [434.0, 486.1, 656.3], nm = ["Hγ", "Hβ", "Hα"];
+    z += "<text x='" + (X0 - 20) + "' y='72' font-size='23' font-weight='900' fill='#161b28' text-anchor='end'>실험실</text>";
+    z += "<rect x='" + X0 + "' y='40' width='" + W + "' height='50' rx='6' fill='#111'/>";
+    lab.forEach(function (l, i) { z += "<rect x='" + f(X(l) - 4) + "' y='40' width='8' height='50' fill='#fff'/><text x='" + f(X(l)) + "' y='30' font-size='19' font-weight='900' fill='#161b28' text-anchor='middle'>" + nm[i] + " " + l.toFixed(1) + "</text>"; });
+    z += "<g data-step='1'><text x='" + (X0 - 20) + "' y='222' font-size='23' font-weight='900' fill='#161b28' text-anchor='end'>3C 273</text>";
+    z += "<rect x='" + X0 + "' y='190' width='" + W + "' height='50' rx='6' fill='#111'/>";
+    lab.forEach(function (l, i) { var l2 = l * 1.158; z += "<rect x='" + f(X(l2) - 4) + "' y='190' width='8' height='50' fill='#fff'/><text x='" + f(X(l2)) + "' y='268' font-size='19' font-weight='900' fill='#161b28' text-anchor='middle'>" + l2.toFixed(1) + "</text>"; });
+    z += "</g><g data-step='2'>";
+    lab.forEach(function (l) { z += "<line x1='" + f(X(l)) + "' y1='94' x2='" + f(X(l * 1.158)) + "' y2='186' stroke='#d9302c' stroke-width='3' stroke-dasharray='8 6'/>"; });
+    z += "<text x='820' y='146' font-size='21' font-weight='900' fill='#d9302c' text-anchor='middle'>모두 1.158배 → 붉은 쪽으로</text></g>";
+    z += "<text x='" + X0 + "' y='296' font-size='18' font-weight='800' fill='#5f6b80'>파장 (nm) · 380</text><text x='" + X(L1) + "' y='296' font-size='18' font-weight='800' fill='#5f6b80' text-anchor='end'>800</text>";
+    z += "<text x='1395' y='318' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 퀘이사는 밝은 방출선 · 선 폭은 단순화</text>";
+    document.getElementById("zSvg").innerHTML = z;
+
+    /* 장면 9: 블랙홀·강착 원반·제트 + 효율 막대 */
+    var e = "<defs><radialGradient id='en-d'><stop offset='.12' stop-color='#000'/><stop offset='.14' stop-color='#fff3bf'/><stop offset='.45' stop-color='#ff922b'/><stop offset='1' stop-color='#c92a2a' stop-opacity='0'/></radialGradient>" +
+      "<linearGradient id='en-j' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#74c0fc' stop-opacity='0'/><stop offset='1' stop-color='#a5d8ff'/></linearGradient>" +
+      "<linearGradient id='en-j2' x1='0' x2='0' y1='1' y2='0'><stop offset='0' stop-color='#74c0fc' stop-opacity='0'/><stop offset='1' stop-color='#a5d8ff'/></linearGradient></defs>";
+    e += "<rect x='0' y='0' width='860' height='440' rx='20' fill='#0b1a3a'/>";
+    e += "<g data-step='3'><path d='M280 220 L262 20 L298 20 Z' fill='url(#en-j)'/><path d='M280 220 L262 420 L298 420 Z' fill='url(#en-j2)'/>" +
+      "<text x='310' y='50' font-size='20' font-weight='900' fill='#a5d8ff'>제트</text></g>";
+    e += "<g data-step='1'><ellipse cx='280' cy='220' rx='230' ry='70' fill='url(#en-d)'/><circle cx='280' cy='220' r='26' fill='#000' stroke='#ffd43b' stroke-width='2'/>" +
+      "<text x='280' y='330' font-size='22' font-weight='900' fill='#ffc078' text-anchor='middle'>강착 원반</text><text x='280' y='160' font-size='20' font-weight='900' fill='#fff' text-anchor='middle'>블랙홀</text></g>";
+    e += "<g data-step='2'><text x='690' y='60' font-size='21' font-weight='900' fill='#fff' text-anchor='middle'>질량이 빛으로 바뀌는 비율</text>" +
+      "<rect x='590' y='" + (380 - 0.7 * 28) + "' width='70' height='" + (0.7 * 28) + "' fill='#ffd43b'/><text x='625' y='410' font-size='19' font-weight='800' fill='#fff' text-anchor='middle'>핵융합</text><text x='625' y='" + (370 - 0.7 * 28) + "' font-size='20' font-weight='900' fill='#ffd43b' text-anchor='middle'>0.7 %</text>" +
+      "<rect x='720' y='" + (380 - 10 * 28) + "' width='70' height='" + (10 * 28) + "' fill='#ff922b'/><text x='755' y='410' font-size='19' font-weight='800' fill='#fff' text-anchor='middle'>강착 원반</text><text x='755' y='" + (370 - 10 * 28) + "' font-size='20' font-weight='900' fill='#ff922b' text-anchor='middle'>약 10 %</text>" +
+      "<line x1='570' y1='380' x2='810' y2='380' stroke='#dee2e6' stroke-width='2'/></g>";
+    e += "<text x='12' y='432' font-size='16' fill='#9aa4b5'>⚠ 크기는 비율이 아닌 모식도 · 효율은 어림값</text>";
+    document.getElementById("enSvg").innerHTML = e;
+
+    /* 장면 10: 크기 비교 (로그 눈금, AU) */
+    var SX0 = 120, SX1 = 1340, a0 = 0, a1 = 10;
+    function SX(au) { return SX0 + (Math.log10(au) - a0) / (a1 - a0) * (SX1 - SX0); }
+    var s = "<rect x='0' y='0' width='1400' height='320' rx='18' fill='#f4f6fa'/>";
+    s += "<line x1='" + SX0 + "' y1='250' x2='" + SX1 + "' y2='250' stroke='#161b28' stroke-width='3'/>";
+    [[1, "1 AU"], [100, "100"], [1e4, "1만"], [1e6, "100만"], [1e8, "1억"], [1e10, "100억 AU"]].forEach(function (q) { s += "<line x1='" + f(SX(q[0])) + "' y1='244' x2='" + f(SX(q[0])) + "' y2='256' stroke='#161b28' stroke-width='3'/><text x='" + f(SX(q[0])) + "' y='282' font-size='18' font-weight='800' fill='#161b28' text-anchor='middle'>" + q[1] + "</text>"; });
+    function bar(au, y, col, txt, step, inside) {
+      return "<g data-step='" + step + "'><rect x='" + SX0 + "' y='" + y + "' width='" + f(SX(au) - SX0) + "' height='30' rx='6' fill='" + col + "'/>" + (inside ? "<text x='" + f(SX(au) - 14) + "' y='" + (y + 23) + "' font-size='20' font-weight='900' fill='#fff' text-anchor='end'>" : "<text x='" + f(SX(au) + 12) + "' y='" + (y + 23) + "' font-size='20' font-weight='900' fill='#161b28'>") + txt + "</text></g>";
+    }
+    s += bar(60, 30, "#adb5bd", "해왕성 궤도 지름 60 AU", 2);
+    s += bar(173, 75, "#ff922b", "1광일 ≈ 173 AU (하루 만에 변광)", 2);
+    s += bar(17300, 120, "#ffc078", "100광일 ≈ 1만 7천 AU", 2);
+    s += bar(6.3e9, 165, "#4dabf7", "우리은하 지름 10만 광년 ≈ 63억 AU", 3, true);
+    s += "<g data-step='1'><text x='" + SX1 + "' y='310' font-size='18' font-weight='800' fill='#5f6b80' text-anchor='end'>크기 ≤ 변광 시간 × 빛의 속도 (최댓값)</text></g>";
+    s += "<text x='" + SX0 + "' y='310' font-size='17' fill='#5f6b80'>⚠ 가로축은 10배마다 같은 간격(로그 눈금)</text>";
+    document.getElementById("szSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

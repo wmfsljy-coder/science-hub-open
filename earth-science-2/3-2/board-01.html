@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 별의 분광형과 물리량 (지구과학 Ⅲ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 240px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .tight p { margin-bottom: 8px; }
+  table.ledger.sm { font-size: 25px; }
+  table.ledger.sm td { padding: 9px 12px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="유리 건판 위에 별의 스펙트럼 띠가 여러 줄 나란히 찍혀 있고, 띠마다 검은 흡수선의 자리와 굵기가 다르다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅲ-2 별과 우주의 진화 · 01</p>
+    <h1>별의 분광형과 물리량</h1>
+    <p class="sub" data-step="1">O·B·A·F·G·K·M은 무엇의 순서일까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 별빛을 무지개처럼 펼쳐 별의 온도, 밝기, 크기를 알아내는 방법을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">알파벳 순서가 아닌 이 이상한 줄의 정체를 오늘 밝힙니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="하버드의 건판" data-part="도입">
+  <p class="kicker">도입 · 1890년대 하버드 대학 천문대</p>
+  <h2>수소 선이 가장 진한 별에 수소가 가장 많을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>건판 한 장에 별 수백 개의 스펙트럼. 플레밍은 <b>수소 흡수선이 진한 순서</b>대로 A, B, C … 를 붙였습니다.</p>
+      <table class="ledger mt sm">
+        <tr><td>어떤 별</td><td class="v">수소 선이 굵고 진하다</td></tr>
+        <tr><td>어떤 별</td><td class="v">수소 선은 희미, 금속 선이 빽빽</td></tr>
+        <tr><td>가장 붉은 별</td><td class="v">선 대신 넓은 띠</td></tr>
+        <tr><td>가장 푸른 별</td><td class="v">수소 선이 다시 약하다</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>수소 선이 가장 진한 A형 별에는 수소가 가장 많이 들어 있을까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 그렇다, 선이 진할수록 그 원소가 많다</div>
+        <div class="opt">㉡ 아니다, 선의 세기를 정하는 다른 것이 있다</div>
+        <div class="opt">㉢ 수소 선의 세기는 모든 별이 같다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>수십만 장의 건판을 여성 연구원들이 하나하나 분류했습니다. 그런데 캐넌이 그 순서대로 늘어놓자 별의 색이 뒤죽박죽이 됐어요. 색 순서로 다시 놓으니 O–B–A–F–G–K–M이 되었습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>흡수 스펙트럼</b><span>별빛 속 검은 흡수선</span></div>
+    <div class="card"><b>분광형</b><span>흡수선으로 별을 나눈 O·B·A·F·G·K·M</span></div>
+    <div class="card"><b>빈의 변위 법칙</b><span>뜨거울수록 짧은 파장에서 가장 밝다</span></div>
+    <div class="card"><b>슈테판·볼츠만 법칙</b><span>온도의 네제곱으로 밝아진다</span></div>
+    <div class="card"><b>H-R도</b><span>온도와 광도로 별을 찍은 그림</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~15번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 별빛을 펼치고, 온도와 광도를 재고, 한 장의 그림에 별을 찍습니다.</p></aside>
+</section>
+
+<!-- 4 스펙트럼 -->
+<section class="slide" id="s-spec" data-title="세 가지 스펙트럼" data-part="① 별빛의 줄">
+  <p class="kicker">① 별빛의 줄 · 프리즘으로 펼치면</p>
+  <h2>별빛에는 검은 선이 지나간다</h2>
+  <svg class="graph" id="spSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="위: 모든 파장이 이어진 연속 스펙트럼. 가운데: 연속 스펙트럼 위에 검은 흡수선이 있는 흡수 스펙트럼. 아래: 검은 바탕에 밝은 선만 있는 방출 스펙트럼"></svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="2">별의 대기가 특정 파장을 흡수해 생긴 검은 선: <b class="blank" data-n="1" data-step="2">흡수선</b></p>
+    <p data-step="3">별빛은 연속 스펙트럼 위에 흡수선이 있는 <b class="blank" data-n="2" data-step="3">흡수 스펙트럼</b> · 검은 선 자리에도 빛은 조금 남는다</p>
+  </div>
+  <aside class="script">
+    <p>프리즘 같은 분광기로 빛을 파장별로 펼친 것이 스펙트럼입니다. 세 가지가 있어요.</p>
+    <p data-at="1">뜨거운 물체가 내는 빛은 모든 파장이 끊김 없이 이어집니다. 연속 스펙트럼이에요.</p>
+    <p data-at="2">별빛을 자세히 보면 중간중간 검은 선이 지나갑니다. 별의 대기에 있는 물질이 특정 파장의 빛을 흡수한 자리, 빈칸 1번, 흡수선입니다. 1814년 프라운호퍼가 태양에서 처음 찾았어요.</p>
+    <p data-at="3">그래서 별빛은 빈칸 2번, 흡수 스펙트럼입니다. 밝은 선만 있는 것은 방출 스펙트럼이고요. 하나 조심할 점, 흡수선이 검게 보여도 빛이 0은 아닙니다. 옆 파장보다 덜 올 뿐이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 분광형 -->
+<section class="slide soft" id="s-class" data-title="O·B·A·F·G·K·M" data-part="① 별빛의 줄">
+  <p class="kicker">① 별빛의 줄 · 캐넌이 다시 세운 줄</p>
+  <h2>O에서 M으로 갈수록 차갑고 붉다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="분광형 O, B, A, F, G, K, M 별의 색과 표면 온도. O는 30,000 K 넘는 파란색, M은 3,500 K 아래의 붉은색">
+    <defs>
+      <radialGradient id="cl-o"><stop offset="0" stop-color="#e7f0ff"/><stop offset="1" stop-color="#6a8dff"/></radialGradient>
+      <radialGradient id="cl-b"><stop offset="0" stop-color="#f1f6ff"/><stop offset="1" stop-color="#9db7ff"/></radialGradient>
+      <radialGradient id="cl-a"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe6ff"/></radialGradient>
+      <radialGradient id="cl-f"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff4d6"/></radialGradient>
+      <radialGradient id="cl-g"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffe066"/></radialGradient>
+      <radialGradient id="cl-k"><stop offset="0" stop-color="#ffe8cc"/><stop offset="1" stop-color="#ffa94d"/></radialGradient>
+      <radialGradient id="cl-m"><stop offset="0" stop-color="#ffc9c9"/><stop offset="1" stop-color="#f03e3e"/></radialGradient>
+      <marker id="cl-ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker>
+    </defs>
+    <rect x="20" y="10" width="1360" height="200" rx="18" fill="#0b1a3a"/>
+    <g font-size="40" font-weight="900" fill="#fff" text-anchor="middle">
+      <circle cx="120" cy="100" r="54" fill="url(#cl-o)"/><text x="120" y="114" fill="#0b1a3a">O</text>
+      <circle cx="310" cy="100" r="50" fill="url(#cl-b)"/><text x="310" y="114" fill="#0b1a3a">B</text>
+      <circle cx="500" cy="100" r="46" fill="url(#cl-a)"/><text x="500" y="114" fill="#0b1a3a">A</text>
+      <circle cx="690" cy="100" r="42" fill="url(#cl-f)"/><text x="690" y="114" fill="#0b1a3a">F</text>
+      <circle cx="880" cy="100" r="40" fill="url(#cl-g)"/><text x="880" y="114" fill="#0b1a3a">G</text>
+      <circle cx="1070" cy="100" r="38" fill="url(#cl-k)"/><text x="1070" y="114" fill="#0b1a3a">K</text>
+      <circle cx="1260" cy="100" r="36" fill="url(#cl-m)"/><text x="1260" y="114" fill="#0b1a3a">M</text>
+    </g>
+    <g data-step="2" font-size="21" font-weight="800" fill="#fff" text-anchor="middle">
+      <text x="120" y="190">30,000 K 이상</text><text x="310" y="190">10,000~30,000</text><text x="500" y="190">7,500~10,000</text>
+      <text x="690" y="190">6,000~7,500</text><text x="880" y="190">5,000~6,000</text><text x="1070" y="190">3,500~5,000</text><text x="1260" y="190">3,500 K 미만</text>
+    </g>
+    <g data-step="2"><line x1="120" y1="240" x2="1260" y2="240" stroke="#495057" stroke-width="4" marker-end="url(#cl-ar)"/>
+      <text x="690" y="276" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">표면 온도가 낮아진다 · 파란색 → 붉은색</text></g>
+    <g data-step="3"><text x="880" y="40" font-size="20" font-weight="900" fill="#ffe066" text-anchor="middle">태양 G2</text><text x="500" y="40" font-size="20" font-weight="900" fill="#e7f0ff" text-anchor="middle">직녀성 A0</text></g>
+    <text x="1395" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 별의 색은 실제보다 진하게 칠함</text>
+  </svg>
+  <div class="tight" style="margin-top:8px">
+    <p data-step="1">흡수선의 모습으로 별을 나눈 것: <b class="blank" data-n="3" data-step="1">분광형</b> (O·B·A·F·G·K·M, 다시 0~9로 나눈다)</p>
+    <p data-step="2">캐넌의 줄은 별의 <b class="blank" data-n="4" data-step="2">표면 온도</b> 순서였다</p>
+    <p data-step="3">약 5,800 K인 태양의 분광형: <b class="blank" data-n="5" data-step="3">G2</b> · 약 10,000 K인 직녀성은 A0</p>
+  </div>
+  <aside class="script">
+    <p>처음에는 수소 선의 세기로 A부터 P까지 알파벳순으로 나눴습니다. 너무 많고 순서도 어색했죠.</p>
+    <p data-at="1">캐넌은 이를 일곱 갈래로 줄여 여러 흡수선의 세기에 따라 다시 나눴습니다. 빈칸 3번, 분광형이에요. 각 분광형은 다시 0부터 9까지 잘게 나눕니다.</p>
+    <p data-at="2">이 줄을 온도로 읽으면 깔끔합니다. O에서 M으로 갈수록 빈칸 4번, 표면 온도가 낮아지고 색은 파란색에서 붉은색으로 바뀝니다.</p>
+    <p data-at="3">태양은 약 5,800 K로 빈칸 5번, G2형, 직녀성은 약 10,000 K로 A0형입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 흡수선의 세기 -->
+<section class="slide" id="s-lines" data-title="흡수선의 세기와 온도" data-part="① 별빛의 줄">
+  <p class="kicker">① 별빛의 줄 · 선의 세기를 정하는 것</p>
+  <h2>수소 선은 가운데 온도에서 가장 진하다</h2>
+  <svg class="graph" id="liSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="분광형에 따른 흡수선의 세기. 이온화된 헬륨은 O형, 수소는 A형, 이온화된 칼슘은 G·K형, 산화 타이타늄은 M형에서 가장 세다"></svg>
+  <div class="tight" style="margin-top:6px">
+    <p data-step="1">수소 흡수선이 가장 센 분광형: <b class="blank" data-n="6" data-step="1">A</b>형 (약 9,500 K) → 더 뜨거우면 이온화, 더 차가우면 들뜨지 못한다</p>
+    <p data-step="3">가장 차가운 M형: <b class="blank" data-n="7" data-step="3">산화 타이타늄</b>(TiO) 같은 분자의 넓은 흡수띠</p>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 온도만 움직이며 수소 선을 보았죠. 원소마다 선이 가장 진한 온도가 따로 있습니다.</p>
+    <p data-at="1">수소 선은 빈칸 6번, A형, 약 9,500 K에서 가장 진합니다. 더 뜨거우면 수소가 이온화되어 빛을 흡수할 전자가 남지 않고, 더 차가우면 전자가 충분히 들뜨지 못해 가시광선을 흡수하지 못해요.</p>
+    <p data-at="2">그러니 A형에 수소가 가장 많은 게 아닙니다. 선의 세기를 정하는 것은 원소의 양보다 온도예요. 1925년 세실리아 페인이 계산으로 보여 주었고, 별은 어느 것이나 대부분 수소와 헬륨이었습니다. 이온화된 헬륨 선은 아주 뜨거운 O형에서만 나타나요.</p>
+    <p data-at="3">가장 차가운 M형에서는 원자가 모여 분자가 됩니다. 빈칸 7번, 산화 타이타늄 같은 분자가 넓은 흡수띠를 만들어요. 가장 붉은 별에 보이던 넓은 띠가 이것입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 빈의 변위 법칙 -->
+<section class="slide soft" id="s-wien" data-title="빈의 변위 법칙" data-part="② 흑체 복사">
+  <p class="kicker">② 흑체 복사 · 별은 흑체에 가깝다</p>
+  <h2>뜨거울수록 짧은 파장에서 가장 밝다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="wiSvg" viewBox="0 0 860 470" width="860" height="470" aria-label="온도 6,000 K, 5,000 K, 4,000 K, 3,000 K 흑체의 플랑크 곡선. 온도가 높을수록 곡선이 높고, 가장 센 파장이 짧은 쪽으로 옮겨 간다"></svg>
+    <div class="tight">
+      <p data-step="1">온도가 높을수록 모든 파장에서 더 많이 내놓는다</p>
+      <p data-step="2">최대 에너지를 내는 파장은 온도에 반비례: <b class="blank" data-n="8" data-step="2">빈의 변위 법칙</b></p>
+      <p class="formula" data-step="2" style="font-size:34px">λ<sub>max</sub> = a ÷ T</p>
+      <p class="small" data-step="2">a ≈ 2,898 μm·K · 5,800 K → 약 0.50 μm (가시광선)</p>
+      <p data-step="3" class="mt">파란 별은 뜨겁고, 붉은 별은 차갑다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>들어온 복사를 모두 흡수하고 같은 만큼 내놓는 이상적인 물체를 흑체라고 합니다. 별은 흑체에 가까워요.</p>
+    <p data-at="1">플랑크 곡선입니다. 온도가 높은 흑체일수록 모든 파장에서 더 많은 에너지를 내놓습니다.</p>
+    <p data-at="2">꼭대기의 위치를 보세요. 온도가 높을수록 가장 센 파장이 짧아집니다. 빈칸 8번, 빈의 변위 법칙이에요. 람다 맥스는 상수 나누기 온도. 태양 5,800 K를 넣으면 약 0.5 μm, 가시광선입니다.</p>
+    <p data-at="3">그래서 뜨거운 별은 파란 쪽 빛이 많아 파랗게, 차가운 별은 붉게 보입니다. 별의 색이 곧 온도계예요.</p>
+  </aside>
+</section>
+
+<!-- 8 슈테판·볼츠만 법칙 -->
+<section class="slide" id="s-sb" data-title="슈테판·볼츠만 법칙과 광도" data-part="② 흑체 복사">
+  <p class="kicker">② 흑체 복사 · 온도와 크기가 밝기를 나눠 맡는다</p>
+  <h2>광도는 온도의 네제곱과 표면적에 비례한다</h2>
+  <svg class="graph" id="sbSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="왼쪽: 표면 1 m²가 1초에 내는 에너지는 온도가 2배이면 16배. 오른쪽: 온도가 같아도 반지름이 3배이면 표면적이 9배라 광도도 9배"></svg>
+  <div class="tight" style="margin-top:4px">
+    <p data-step="1">표면 1 m²가 1초에 내놓는 에너지 E = σT⁴: <b class="blank" data-n="9" data-step="1">슈테판·볼츠만 법칙</b></p>
+    <p data-step="2">표면 온도가 2배 → 1 m²의 에너지는 2⁴ = <b class="blank" data-n="10" data-step="2">16</b>배</p>
+    <p data-step="3">별 전체가 1초에 내놓는 에너지 L = 4πR² · σT⁴: <b class="blank" data-n="11" data-step="3">광도</b> → 온도와 광도를 알면 반지름이 나온다</p>
+  </div>
+  <aside class="script">
+    <p>색을 알았으니 다음은 밝기입니다.</p>
+    <p data-at="1">흑체 표면 1 m²가 1초에 내놓는 에너지는 표면 온도의 네제곱에 비례합니다. 빈칸 9번, 슈테판·볼츠만 법칙이에요.</p>
+    <p data-at="2">네제곱이 무섭습니다. 온도가 2배가 되면 2의 네제곱, 빈칸 10번, 16배가 돼요. 단원 화면 미션에서 확인했죠.</p>
+    <p data-at="3">여기에 별의 겉넓이 4πR²를 곱하면 별 전체가 1초에 내는 에너지, 빈칸 11번, 광도입니다. 온도가 같아도 반지름이 3배면 겉넓이가 9배라 광도도 9배예요. 거꾸로 분광형으로 온도를, 절대 등급으로 광도를 알면 만져 볼 수 없는 별의 반지름까지 계산됩니다.</p>
+  </aside>
+</section>
+
+<!-- 9 H-R도 -->
+<section class="slide soft" id="s-hr" data-title="H-R도" data-part="③ H-R도">
+  <p class="kicker">③ H-R도 · 헤르츠스프룽과 러셀</p>
+  <h2>온도와 광도로 찍으면 별들은 몇 무리로 뭉친다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="hrSvg" viewBox="0 0 860 480" width="860" height="480" aria-label="가로축 표면 온도(왼쪽이 뜨겁다), 세로축 광도인 H-R도. 왼쪽 위에서 오른쪽 아래로 주계열, 오른쪽 위에 거성, 맨 위에 초거성, 왼쪽 아래에 백색왜성"></svg>
+    <div class="tight">
+      <p data-step="1">왼쪽 위 → 오른쪽 아래의 띠, 별의 80~90 %: <b class="blank" data-n="12" data-step="1">주계열성</b> (태양 포함)</p>
+      <p data-step="2">오른쪽 위, 차가운데 밝다: <b class="blank" data-n="13" data-step="2">거성</b></p>
+      <p data-step="3">맨 위, 가장 밝고 크다: <b class="blank" data-n="14" data-step="3">초거성</b></p>
+      <p data-step="4">왼쪽 아래, 뜨거운데 어둡다: <b class="blank" data-n="15" data-step="4">백색왜성</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>가로축에 표면 온도를, 왼쪽이 뜨겁게 놓습니다. 세로축은 광도예요. 별을 하나씩 찍었더니 아무 데나 흩어지지 않았습니다.</p>
+    <p data-at="1">대부분의 별, 80에서 90 %가 왼쪽 위에서 오른쪽 아래로 이어지는 띠에 모입니다. 빈칸 12번, 주계열성이에요. 태양도 여기 있습니다.</p>
+    <p data-at="2">오른쪽 위의 무리는 표면 온도가 낮은데 광도가 큽니다. 광도 식을 떠올리면 반지름이 아주 크다는 뜻이죠. 빈칸 13번, 거성입니다. 반지름이 태양의 10~100배쯤 돼요.</p>
+    <p data-at="3">맨 위는 더 밝고 큰 빈칸 14번, 초거성입니다.</p>
+    <p data-at="4">왼쪽 아래는 뜨거운데 어둡습니다. 아주 작다는 뜻이에요. 빈칸 15번, 백색왜성입니다. 점선은 반지름이 같은 선이니 함께 읽어 보세요.</p>
+  </aside>
+</section>
+
+<!-- 10 사건 해결 -->
+<section class="slide" id="s-solve" data-title="별 목록의 비밀" data-part="③ H-R도">
+  <p class="kicker">사건 해결 · 캐넌의 줄을 다시 읽으면</p>
+  <h2>O–B–A–F–G–K–M은 온도의 순서였다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🌡️</div><b class="nm">선의 세기</b><p>원소의 양이 아니라 온도가 정한다<br>수소 선은 A형에서 최대</p></div>
+    <div class="card" data-step="2"><div class="ic">📏</div><b class="nm">두 법칙</b><p>빈의 법칙으로 온도,<br>슈테판·볼츠만 법칙으로 반지름</p></div>
+    <div class="card" data-step="3"><div class="ic">📊</div><b class="nm">H-R도</b><p>주계열·거성·초거성·백색왜성<br>네 무리로 뭉친다</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">A형 별은 <span class="c-blue">수소가 많아서가 아니라 온도가 알맞아서</span> 수소 선이 진하다</p>
+  <aside class="script">
+    <p>하버드 지하 방의 수수께끼를 정리합니다.</p>
+    <p data-at="1">흡수선의 세기는 온도가 정합니다. 그래서 수소 선 순서로 늘어놓으면 알파벳이 깨질 수밖에 없었어요.</p>
+    <p data-at="2">온도를 알면 색이, 광도를 견주면 반지름이 나옵니다.</p>
+    <p data-at="3">온도와 광도를 한 장에 찍은 H-R도에서 별들은 네 무리로 뭉쳤습니다.</p>
+    <p data-at="4">첫 추리의 답은 ㉡이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 반지름 구하기" data-part="③ H-R도">
+  <p class="kicker">확인</p>
+  <h2>태양과 표면 온도가 같고 광도가 100배인 별의 반지름은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 태양의 100배</div>
+    <div class="opt right" data-step="1">② 태양의 10배</div>
+    <div class="opt wrong" data-step="1">③ 태양의 4배</div>
+    <div class="opt wrong" data-step="1">④ 태양과 같다 (온도가 같으므로)</div>
+  </div>
+  <p class="why mt" data-step="2">L = 4πR²σT⁴에서 온도가 같으면 광도는 반지름의 제곱에 비례합니다. 100배 밝으려면 R² = 100, 반지름은 10배입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①은 제곱을 빠뜨린 답, ④는 색이 같으면 크기도 같다고 생각한 답입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>펼치고, 재고, 찍는다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">별빛은 <b>흡수 스펙트럼</b> · 흡수선으로 나눈 <b>분광형</b> O→M은 표면 온도가 낮아지는 순서</li>
+    <li data-k="2" data-step="2">흡수선의 세기는 온도가 정한다: 수소는 A형, 이온화된 헬륨은 O형, TiO는 M형에서 세다</li>
+    <li data-k="3" data-step="3"><b>빈의 변위 법칙</b> λ<sub>max</sub> = a/T · <b>슈테판·볼츠만 법칙</b> E = σT⁴ · 광도 L = 4πR²σT⁴</li>
+    <li data-k="4" data-step="4"><b>H-R도</b>: 주계열성(80~90 %), 거성, 초거성, 백색왜성</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 최대 에너지를 내는 파장이 별 A는 1,000 nm, 별 B는 500 nm이다. 표면 온도가 높은 별은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ A</div>
+        <div class="opt right" data-step="1">㉡ B</div>
+        <div class="opt wrong" data-step="1">㉢ 둘이 같다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 표면 온도는 3,500 K로 낮은데 광도가 태양의 수천 배인 별은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 백색왜성</div>
+        <div class="opt wrong" data-step="2">㉡ 주계열성</div>
+        <div class="opt right" data-step="2">㉢ 적색 거성·초거성</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 최대 에너지 파장은 온도에 반비례하니 파장이 절반인 B가 두 배 뜨겁습니다.</p>
+    <p data-at="2">2번은 ㉢. 차가운데 밝으려면 반지름이 매우 커야 합니다. H-R도의 오른쪽 위예요.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「여자들의 별 목록」</h2>
+  <div class="cols">
+    <div class="card"><h3>건판을 직접 분류해 보세요</h3><p>수소 선이 가장 센 온도 찾기, 온도와 반지름으로 광도 만들기, H-R도에서 세 무리 찾아가기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 별의 진화</h3><p>H-R도 위의 별들은 한자리에 머물지 않습니다. 별은 어디서 태어나, 어떤 길을 따라 늙어 갈까요?</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    function f(v) { return v.toFixed(1); }
+    /* 무지개 띠 그라데이션 */
+    function rainbow(id) {
+      return "<linearGradient id='" + id + "' x1='0' x2='1' y1='0' y2='0'><stop offset='0' stop-color='#6f2dbd'/><stop offset='.16' stop-color='#3b5bdb'/><stop offset='.33' stop-color='#15aabf'/><stop offset='.5' stop-color='#40c057'/><stop offset='.66' stop-color='#fcc419'/><stop offset='.82' stop-color='#fd7e14'/><stop offset='1' stop-color='#c92a2a'/></linearGradient>";
+    }
+
+    /* 표지: 건판 위 스펙트럼 띠 */
+    var c = "<defs>" + rainbow("cv-rb") + "</defs><rect x='0' y='0' width='1600' height='520' fill='#0b0e15'/>";
+    c += "<rect x='160' y='30' width='1280' height='460' rx='14' fill='#1f2533' stroke='#495057' stroke-width='3'/>";
+    var sets = [[0.62, 0.70, 0.85], [0.45, 0.55, 0.66, 0.74, 0.8], [0.2, 0.33, 0.47, 0.62, 0.7, 0.86], [0.3, 0.38, 0.52, 0.58, 0.64, 0.72, 0.9], [0.1, 0.35, 0.6], [0.15, 0.22, 0.4, 0.5, 0.56, 0.78]];
+    sets.forEach(function (ls, i) {
+      var y = 60 + i * 72, x0 = 220, w = 1160;
+      c += "<rect x='" + x0 + "' y='" + y + "' width='" + w + "' height='40' rx='4' fill='url(#cv-rb)' opacity='.9'/>";
+      ls.forEach(function (p, j) { c += "<rect x='" + f(x0 + p * w) + "' y='" + y + "' width='" + (j % 2 ? 6 : 10) + "' height='40' fill='#0b0e15' opacity='.85'/>"; });
+    });
+    c += "<text x='1560' y='26' fill='#7b8598' font-size='17' text-anchor='end'>⚠ 실제 건판은 흑백 사진입니다</text>";
+    document.getElementById("cvSvg").innerHTML = c;
+
+    /* 장면 4: 세 가지 스펙트럼 */
+    var s = "<defs>" + rainbow("sp-rb") + "</defs>";
+    var X0 = 300, W = 1000, lines = [0.18, 0.31, 0.47, 0.62, 0.8];
+    s += "<g data-step='1'><text x='" + (X0 - 24) + "' y='62' font-size='25' font-weight='900' fill='#161b28' text-anchor='end'>연속 스펙트럼</text><rect x='" + X0 + "' y='30' width='" + W + "' height='50' rx='6' fill='url(#sp-rb)'/></g>";
+    s += "<g data-step='2'><text x='" + (X0 - 24) + "' y='162' font-size='25' font-weight='900' fill='#161b28' text-anchor='end'>흡수 스펙트럼</text><rect x='" + X0 + "' y='130' width='" + W + "' height='50' rx='6' fill='url(#sp-rb)'/>";
+    lines.forEach(function (p) { s += "<rect x='" + f(X0 + p * W) + "' y='130' width='8' height='50' fill='#111' opacity='.82'/>"; });
+    s += "<text x='" + (X0 + W + 14) + "' y='162' font-size='21' font-weight='800' fill='#d9302c'>← 별빛</text></g>";
+    s += "<g data-step='3'><text x='" + (X0 - 24) + "' y='262' font-size='25' font-weight='900' fill='#161b28' text-anchor='end'>방출 스펙트럼</text><rect x='" + X0 + "' y='230' width='" + W + "' height='50' rx='6' fill='#111'/>";
+    s += "<clipPath id='sp-cp'>";
+    lines.forEach(function (p) { s += "<rect x='" + f(X0 + p * W) + "' y='230' width='8' height='50'/>"; });
+    s += "</clipPath><rect x='" + X0 + "' y='230' width='" + W + "' height='50' fill='url(#sp-rb)' clip-path='url(#sp-cp)'/></g>";
+    s += "<text x='" + X0 + "' y='318' font-size='20' font-weight='800' fill='#5f6b80'>짧은 파장 (보라)</text><text x='" + (X0 + W) + "' y='318' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>긴 파장 (빨강)</text>";
+    document.getElementById("spSvg").innerHTML = s;
+
+    /* 장면 6: 분광형에 따른 흡수선 세기 (모양만 나타낸 모식 곡선) */
+    var LX0 = 120, LX1 = 1340, LY0 = 30, LY1 = 290, types = ["O5", "B0", "A0", "F0", "G0", "K0", "M0", "M5"];
+    function TX(i) { return LX0 + i / (types.length - 1) * (LX1 - LX0); }
+    function curve(mu, sig, amp, col, w) {
+      var d = "";
+      for (var u = 0; u <= 7; u += 0.05) { var v = amp * Math.exp(-Math.pow((u - mu) / sig, 2) / 2); d += (u === 0 ? "M" : " L") + f(TX(u)) + " " + f(LY1 - v * (LY1 - LY0)); }
+      return "<path d='" + d + "' fill='none' stroke='" + col + "' stroke-width='" + (w || 5) + "'/>";
+    }
+    var l = "<line x1='" + LX0 + "' y1='" + LY1 + "' x2='" + LX1 + "' y2='" + LY1 + "' stroke='#161b28' stroke-width='3'/><line x1='" + LX0 + "' y1='" + LY0 + "' x2='" + LX0 + "' y2='" + LY1 + "' stroke='#161b28' stroke-width='3'/>";
+    types.forEach(function (t, i) { l += "<text x='" + f(TX(i)) + "' y='" + (LY1 + 30) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='middle'>" + t + "</text>"; });
+    l += "<text x='" + LX0 + "' y='" + (LY1 + 60) + "' font-size='19' font-weight='800' fill='#5f6b80'>← 뜨겁다</text><text x='" + LX1 + "' y='" + (LY1 + 60) + "' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>차갑다 →</text>";
+    l += "<text x='" + (LX0 - 14) + "' y='" + (LY0 + 10) + "' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>세기</text>";
+    l += "<g data-step='2'>" + curve(0, 0.55, 0.62, "#7048e8", 4) + "<text x='" + f(TX(0) + 18) + "' y='" + f(LY1 - 0.62 * 260 - 10) + "' font-size='20' font-weight='900' fill='#7048e8'>이온화된 헬륨</text>" +
+      curve(4.4, 0.9, 0.72, "#e8590c", 4) + "<text x='" + f(TX(4.4)) + "' y='" + f(LY1 - 0.72 * 260 - 12) + "' font-size='20' font-weight='900' fill='#e8590c' text-anchor='middle'>이온화된 칼슘</text></g>";
+    l += "<g data-step='1'>" + curve(2, 0.75, 0.95, "#d9302c", 7) + "<text x='" + f(TX(2)) + "' y='" + f(LY1 - 0.95 * 260 - 12) + "' font-size='23' font-weight='900' fill='#d9302c' text-anchor='middle'>수소</text></g>";
+    l += "<g data-step='3'>" + curve(7.3, 0.9, 0.85, "#2f9e44", 5) + "<text x='" + f(TX(6.6)) + "' y='" + f(LY0 + 34) + "' font-size='20' font-weight='900' fill='#2f9e44' text-anchor='middle'>산화 타이타늄 (분자)</text></g>";
+    l += "<text x='1395' y='18' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 대표 곡선의 모양만 나타낸 모식도</text>";
+    document.getElementById("liSvg").innerHTML = l;
+
+    /* 장면 7: 플랑크 곡선 B ∝ λ⁻⁵ / (exp(14388/(λT)) − 1), λ: μm */
+    var PX0 = 90, PX1 = 830, PY0 = 60, PY1 = 400, LM = 3.0;
+    function B(lam, T) { return Math.pow(lam, -5) / (Math.exp(14388 / (lam * T)) - 1); }
+    var Bmax = B(2898 / 6000, 6000);
+    function PX(lam) { return PX0 + lam / LM * (PX1 - PX0); }
+    function PY(v) { return PY1 - v / Bmax * (PY1 - PY0); }
+    var p = "<rect x='0' y='0' width='860' height='470' rx='20' fill='#fff'/>";
+    p += "<rect x='" + f(PX(0.38)) + "' y='" + PY0 + "' width='" + f(PX(0.75) - PX(0.38)) + "' height='" + (PY1 - PY0) + "' fill='url(#wi-vis)' opacity='.35'/>";
+    p += "<defs>" + rainbow("wi-vis") + "</defs>";
+    p += "<text x='" + f(PX(0.56)) + "' y='" + (PY0 - 6) + "' font-size='18' font-weight='800' fill='#495057' text-anchor='middle'>가시광선</text>";
+    p += "<line x1='" + PX0 + "' y1='" + PY1 + "' x2='" + PX1 + "' y2='" + PY1 + "' stroke='#161b28' stroke-width='3'/><line x1='" + PX0 + "' y1='" + PY0 + "' x2='" + PX0 + "' y2='" + PY1 + "' stroke='#161b28' stroke-width='3'/>";
+    [0.5, 1.0, 1.5, 2.0, 2.5, 3.0].forEach(function (v) { p += "<text x='" + f(PX(v)) + "' y='" + (PY1 + 28) + "' font-size='19' font-weight='800' fill='#161b28' text-anchor='middle'>" + v.toFixed(1) + "</text>"; });
+    p += "<text x='" + PX1 + "' y='" + (PY1 + 58) + "' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>파장 (μm)</text>";
+    p += "<text x='" + (PX0 - 6) + "' y='36' font-size='18' font-weight='800' fill='#5f6b80'>복사 에너지의 세기</text>";
+    var cols = { 6000: "#1462d8", 5000: "#2f9e44", 4000: "#e8590c", 3000: "#d9302c" }, curves = "", peaks = "", pk = [];
+    [6000, 5000, 4000, 3000].forEach(function (T) {
+      var d = "";
+      for (var lam = 0.1; lam <= LM; lam += 0.01) d += (lam === 0.1 ? "M" : " L") + f(PX(lam)) + " " + f(PY(B(lam, T)));
+      curves += "<path d='" + d + "' fill='none' stroke='" + cols[T] + "' stroke-width='5'/>";
+      var lm = 2898 / T, bm = B(lm, T);
+      pk.push([PX(lm), PY(bm)]);
+      peaks += "<circle cx='" + f(PX(lm)) + "' cy='" + f(PY(bm)) + "' r='8' fill='" + cols[T] + "'/>";
+      var tx = T === 3000 ? PX(1.95) : PX(lm) + 16, ty = T === 3000 ? PY(bm) - 14 : (T === 6000 ? PY(bm) + 26 : PY(bm) - 10); if (T === 6000) tx = PX(lm) + 26;
+      curves += "<text x='" + f(tx) + "' y='" + f(ty) + "' font-size='20' font-weight='900' fill='" + cols[T] + "'>" + T.toLocaleString() + " K</text>";
+    });
+    p += "<g data-step='1'>" + curves + "</g>";
+    var pl = "M" + pk.map(function (q) { return f(q[0]) + " " + f(q[1]); }).join(" L");
+    p += "<g data-step='2'>" + peaks + "<path d='" + pl + "' fill='none' stroke='#161b28' stroke-width='2.5' stroke-dasharray='8 6'/>" +
+      "<text x='" + f(PX(1.15)) + "' y='" + f(PY(Bmax * 0.55)) + "' font-size='21' font-weight='900' fill='#161b28'>λ<tspan font-size='15'>max</tspan>가 짧아진다 ←</text></g>";
+    p += "<text x='850' y='36' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 6,000 K 꼭대기를 1로 둔 상댓값</text>";
+    document.getElementById("wiSvg").innerHTML = p;
+
+    /* 장면 8: 1 m² 막대와 크기 비교 */
+    var b = "<defs><radialGradient id='sb-st'><stop offset='0' stop-color='#fffbe6'/><stop offset='1' stop-color='#ffd43b'/></radialGradient></defs>";
+    b += "<g data-step='1'><rect x='20' y='10' width='660' height='280' rx='18' fill='#f4f6fa'/>" +
+      "<text x='350' y='44' font-size='23' font-weight='900' fill='#161b28' text-anchor='middle'>표면 1 m²가 1초에 내는 에너지</text>" +
+      "<rect x='150' y='251' width='90' height='11' fill='#ffa94d'/><text x='195' y='282' font-size='20' font-weight='800' fill='#161b28' text-anchor='middle'>T</text>" +
+      "<text x='195' y='236' font-size='21' font-weight='900' fill='#e8590c' text-anchor='middle'>1</text></g>";
+    b += "<g data-step='2'><rect x='420' y='86' width='90' height='176' fill='#4dabf7'/><text x='465' y='282' font-size='20' font-weight='800' fill='#161b28' text-anchor='middle'>2T</text>" +
+      "<text x='465' y='78' font-size='23' font-weight='900' fill='#1462d8' text-anchor='middle'>16배</text>" +
+      "<text x='300' y='170' font-size='22' font-weight='900' fill='#161b28' text-anchor='middle'>2⁴ = 16</text></g>";
+    b += "<g data-step='3'><rect x='720' y='10' width='660' height='280' rx='18' fill='#f4f6fa'/>" +
+      "<text x='1050' y='44' font-size='23' font-weight='900' fill='#161b28' text-anchor='middle'>온도가 같을 때 · 광도 ∝ 반지름²</text>" +
+      "<circle cx='860' cy='170' r='30' fill='url(#sb-st)'/><text x='860' y='240' font-size='20' font-weight='800' fill='#161b28' text-anchor='middle'>R → 광도 1</text>" +
+      "<circle cx='1150' cy='160' r='90' fill='url(#sb-st)'/><text x='1150' y='276' font-size='20' font-weight='800' fill='#161b28' text-anchor='middle'>3R → 광도 9</text></g>";
+    b += "<text x='1395' y='298' font-size='17' fill='#5f6b80' text-anchor='end'>⚠ 막대 높이는 비례 · 별의 크기는 비례</text>";
+    document.getElementById("sbSvg").innerHTML = b;
+
+    /* 장면 9: H-R도 (가로: log T, 30,000~2,500 K / 세로: log L, 10⁻⁴~10⁶) */
+    var HX0 = 110, HX1 = 840, HY0 = 20, HY1 = 420, lt0 = Math.log10(30000), lt1 = Math.log10(2500);
+    function HX(T) { return HX0 + (lt0 - Math.log10(T)) / (lt0 - lt1) * (HX1 - HX0); }
+    function HY(L) { return HY1 - (Math.log10(L) + 4) / 10 * (HY1 - HY0); }
+    var h = "<rect x='0' y='0' width='860' height='480' rx='20' fill='#0b1a3a'/>";
+    h += "<clipPath id='hr-cp'><rect x='" + HX0 + "' y='" + HY0 + "' width='" + (HX1 - HX0) + "' height='" + (HY1 - HY0) + "'/></clipPath>";
+    h += "<line x1='" + HX0 + "' y1='" + HY1 + "' x2='" + HX1 + "' y2='" + HY1 + "' stroke='#dee2e6' stroke-width='2.5'/><line x1='" + HX0 + "' y1='" + HY0 + "' x2='" + HX0 + "' y2='" + HY1 + "' stroke='#dee2e6' stroke-width='2.5'/>";
+    [30000, 10000, 6000, 3000].forEach(function (T) { h += "<text x='" + f(HX(T)) + "' y='" + (HY1 + 26) + "' font-size='18' font-weight='800' fill='#dee2e6' text-anchor='middle'>" + T.toLocaleString() + "</text>"; });
+    h += "<text x='" + HX1 + "' y='" + (HY1 + 52) + "' font-size='18' font-weight='800' fill='#ced4da' text-anchor='end'>표면 온도 (K)</text>";
+    [[1e-4, "10⁻⁴"], [1e-2, "10⁻²"], [1, "1"], [1e2, "10²"], [1e4, "10⁴"], [1e6, "10⁶"]].forEach(function (q) { h += "<text x='" + (HX0 - 10) + "' y='" + f(HY(q[0]) + 6) + "' font-size='18' font-weight='800' fill='#dee2e6' text-anchor='end'>" + q[1] + "</text>"; });
+    h += "<text x='14' y='" + (HY0 + 6) + "' font-size='17' font-weight='800' fill='#ced4da'>광도</text><text x='14' y='" + (HY0 + 26) + "' font-size='17' font-weight='800' fill='#ced4da'>(태양=1)</text>";
+    /* 반지름이 같은 선 L = R²(T/5800)⁴ */
+    var rl = "";
+    [[0.01, "0.01 R☉"], [1, "1 R☉"], [100, "100 R☉"]].forEach(function (q) {
+      var d = "", R = q[0];
+      for (var lg = lt1; lg <= lt0; lg += 0.02) { var T = Math.pow(10, lg); d += (lg === lt1 ? "M" : " L") + f(HX(T)) + " " + f(HY(R * R * Math.pow(T / 5800, 4))); }
+      rl += "<path d='" + d + "' fill='none' stroke='#748ffc' stroke-width='2' stroke-dasharray='7 6' clip-path='url(#hr-cp)'/>";
+    });
+    rl += "<text x='" + f(HX(3300)) + "' y='" + f(HY(100 * 100 * Math.pow(3300 / 5800, 4)) - 10) + "' font-size='16' font-weight='800' fill='#91a7ff' text-anchor='middle'>100 R☉</text>";
+    rl += "<text x='" + f(HX(3300)) + "' y='" + f(HY(Math.pow(3300 / 5800, 4)) - 10) + "' font-size='16' font-weight='800' fill='#91a7ff' text-anchor='middle'>1 R☉</text>";
+    rl += "<text x='" + f(HX(20000)) + "' y='" + f(HY(1e-4 * Math.pow(20000 / 5800, 4)) - 10) + "' font-size='16' font-weight='800' fill='#91a7ff' text-anchor='middle'>0.01 R☉</text>";
+    h += rl;
+    var ms = [[30000, 4e4], [20000, 2e3], [10000, 60], [7500, 6], [5800, 1], [5000, 0.35], [4000, 0.08], [3000, 0.004]];
+    var md = "M" + ms.map(function (q) { return f(HX(q[0])) + " " + f(HY(q[1])); }).join(" L");
+    h += "<g data-step='1'><path d='" + md + "' fill='none' stroke='#ffe066' stroke-width='34' stroke-linecap='round' stroke-linejoin='round' opacity='.45'/>" +
+      "<circle cx='" + f(HX(5800)) + "' cy='" + f(HY(1)) + "' r='10' fill='#ffd43b' stroke='#fff' stroke-width='2'/><text x='" + f(HX(5800) + 16) + "' y='" + f(HY(1) + 30) + "' font-size='19' font-weight='900' fill='#ffe066'>태양</text>" +
+      "<text x='" + f(HX(15000)) + "' y='" + f(HY(400) + 46) + "' font-size='22' font-weight='900' fill='#ffe066' transform='rotate(28 " + f(HX(15000)) + " " + f(HY(400) + 46) + ")' text-anchor='middle'>주계열</text></g>";
+    h += "<g data-step='2'><ellipse cx='" + f(HX(4500)) + "' cy='" + f(HY(120)) + "' rx='70' ry='42' fill='#ff922b' opacity='.55'/><text x='" + f(HX(4500)) + "' y='" + f(HY(120) + 7) + "' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>거성</text></g>";
+    h += "<g data-step='3'><rect x='" + f(HX(25000)) + "' y='" + f(HY(8e5)) + "' width='" + f(HX(3200) - HX(25000)) + "' height='" + f(HY(1e4) - HY(8e5)) + "' rx='30' fill='#ff6b6b' opacity='.4'/><text x='" + f(HX(7000)) + "' y='" + f(HY(9e4) + 8) + "' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>초거성</text></g>";
+    h += "<g data-step='4'><ellipse cx='" + f(HX(13000)) + "' cy='" + f(HY(1.5e-3)) + "' rx='80' ry='30' fill='#dee2e6' opacity='.5'/><text x='" + f(HX(13000)) + "' y='" + f(HY(1.5e-3) + 7) + "' font-size='20' font-weight='900' fill='#fff' text-anchor='middle'>백색왜성</text></g>";
+    h += "<text x='12' y='472' font-size='16' fill='#9aa4b5'>⚠ 경계는 어림 · 점선: 반지름이 같은 선</text>";
+    document.getElementById("hrSvg").innerHTML = h;
+  })();
+</script>
+</body>
+</html>

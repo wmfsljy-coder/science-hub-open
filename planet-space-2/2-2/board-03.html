@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 은하의 질량과 암흑 물질 (행성우주과학 Ⅲ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 250px; }
+  .three .ic { font-size: 60px; }
+  .three b.nm { display: block; font-size: 36px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="나선 은하와 그것을 넓게 감싼 보라색 헤일로">
+      <defs>
+        <radialGradient id="cv23-h" cx="50%" cy="50%" r="50%"><stop offset=".3" stop-color="#9775fa" stop-opacity=".35"/><stop offset="1" stop-color="#9775fa" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cv23-c" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#fff3bf" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="1120" cy="260" r="250" fill="url(#cv23-h)"/>
+      <g fill="none" stroke="#a5d8ff" stroke-width="10" opacity=".7" stroke-linecap="round">
+        <path d="M1120 260 C 1180 200, 1260 230, 1250 300 S 1130 380, 1040 320"/>
+        <path d="M1120 260 C 1060 320, 980 290, 990 220 S 1110 140, 1200 200"/>
+      </g>
+      <circle cx="1120" cy="260" r="60" fill="url(#cv23-c)"/>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 헤일로는 실제로 보이지 않고 경계도 뚜렷하지 않습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅲ 은하와 우주 · 03</p>
+    <h1>은하의 질량과 암흑 물질</h1>
+    <p class="sub" data-step="1">보이지 않는 것의 무게</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 은하가 도는 빠르기로 은하의 질량을 재고, 그 속에서 빛을 내지 않는 물질을 찾아냅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">1970년대 베라 루빈이 얻은 뜻밖의 그래프가 주인공입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="루빈의 그래프" data-part="도입">
+  <p class="kicker">도입 · 1970년대, 베라 루빈과 켄트 포드</p>
+  <h2>은하 바깥쪽 별은 얼마나 빨리 돌까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>안드로메다 은하의 스펙트럼을 바깥쪽까지 찍어, 별빛의 도플러 이동으로 별이 은하 중심을 도는 빠르기를 쟀습니다.</p>
+      <table class="ledger mt">
+        <tr><td>은하의 빛</td><td class="v">대부분 중심 가까이</td></tr>
+        <tr><td>바깥으로 갈수록</td><td class="v">별빛이 빠르게 사라진다</td></tr>
+        <tr><td>태양계 바깥 행성</td><td class="v">안쪽 행성보다 느리다</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>은하 바깥쪽 별의 회전 속도는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 태양계 바깥 행성처럼 점점 느려진다</div>
+        <div class="opt">㉡ 바깥에서도 거의 같은 빠르기로 돈다</div>
+        <div class="opt">㉢ 바깥으로 갈수록 훨씬 빨라진다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>루빈은 “질량도 빛이 있는 중심에 몰려 있을 테니 바깥쪽 별은 느리게 돌아야 한다”고 생각했습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>회전 속도 곡선</b><span>거리에 따른 회전 속도</span></div>
+    <div class="card"><b>케플러 회전</b><span>멀수록 느려지는 회전</span></div>
+    <div class="card"><b>강체 회전</b><span>멀수록 빨라지는 회전</span></div>
+    <div class="card"><b>암흑 물질</b><span>빛을 내지 않는 질량</span></div>
+    <div class="card"><b>헤일로</b><span>은하를 공처럼 감싼 분포</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 케플러 회전 -->
+<section class="slide" id="s-kep" data-title="태양계의 규칙" data-part="① 케플러 회전">
+  <p class="kicker">① 케플러 회전 · 질량이 가운데 몰린 계</p>
+  <h2>질량이 한가운데에 있으면 바깥은 느려진다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="kepSvg" viewBox="0 0 820 440" width="820" height="440" aria-label="태양에서의 거리와 행성의 공전 속도. 지구 29.8, 목성 13.1, 해왕성 5.4 km/s로 멀수록 느리다"></svg>
+    <div class="lines">
+      <p class="formula" style="font-size:34px" data-step="1">v = 29.8 ÷ √(거리/1 AU) km/s</p>
+      <p data-step="1">목성(5.20 AU): 29.8 ÷ 2.28 ≈ <b class="blank" data-n="1" data-step="1">13.1</b> km/s</p>
+      <p data-step="2">공전 속도는 거리의 <b class="blank" data-n="2" data-step="2">제곱근</b>에 반비례</p>
+      <p data-step="3">멀수록 느려지는 회전 → <b class="blank" data-n="3" data-step="3">케플러 회전</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>먼저 규칙을 눈으로 확인합시다. 태양계는 질량이 거의 전부 태양에 있는 계예요.</p>
+    <p data-at="1">지구는 초속 29.8 km. 목성은 5.20 AU이니 29.8을 √5.20, 약 2.28로 나누면 빈칸 1번, 약 13.1 km/s입니다. 해왕성은 약 5.4.</p>
+    <p data-at="2">공전 속도는 거리의 빈칸 2번, 제곱근에 반비례합니다. 거리가 4배면 속도는 절반.</p>
+    <p data-at="3">이렇게 멀수록 느려지는 회전이 빈칸 3번, 케플러 회전입니다. 은하의 질량도 중심에 몰려 있다면 바깥 별은 이렇게 느려져야 해요.</p>
+  </aside>
+</section>
+
+<!-- 5 회전 속도 재기 -->
+<section class="slide soft" id="s-dop" data-title="회전 속도를 재는 법" data-part="② 회전 속도 곡선">
+  <p class="kicker">② 회전 속도 곡선 · 도플러 이동으로 잰다</p>
+  <h2>다가오는 쪽은 파랗게, 멀어지는 쪽은 붉게 치우친다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="비스듬히 보이는 은하 원반에서 한쪽은 다가와 청색 편이, 반대쪽은 멀어져 적색 편이가 나타난다">
+    <defs>
+      <radialGradient id="dp-g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3bf"/><stop offset=".3" stop-color="#ffe8a3"/><stop offset="1" stop-color="#4dabf7" stop-opacity=".25"/></radialGradient>
+      <marker id="dp-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1c7ed6"/></marker>
+      <marker id="dp-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+    </defs>
+    <rect x="0" y="0" width="1400" height="290" rx="18" fill="#0f1424"/>
+    <ellipse cx="700" cy="140" rx="420" ry="80" fill="url(#dp-g)"/>
+    <g data-step="1">
+      <path d="M380 180 Q 330 140 380 100" fill="none" stroke="#74c0fc" stroke-width="6" marker-end="url(#dp-b)"/>
+      <path d="M1020 100 Q 1070 140 1020 180" fill="none" stroke="#ff8787" stroke-width="6" marker-end="url(#dp-r)"/>
+      <text x="200" y="250" font-size="23" font-weight="900" fill="#74c0fc">다가온다 → 청색 편이</text>
+      <text x="1200" y="250" font-size="23" font-weight="900" fill="#ff8787" text-anchor="end">멀어진다 → 적색 편이</text>
+    </g>
+    <g data-step="2"><text x="700" y="40" font-size="23" font-weight="900" fill="#ffe066" text-anchor="middle">중성 수소가 내는 21 cm 전파 → 티끌에 막히지 않는다</text></g>
+    <text x="1390" y="282" font-size="18" fill="#adb5bd" text-anchor="end">⚠ 회전 방향과 크기는 그림</text>
+  </svg>
+  <div class="lines" style="margin-top:8px">
+    <p data-step="1">스펙트럼선의 치우침(도플러 이동) → 별과 기체가 중심을 도는 빠르기</p>
+    <p data-step="2">별빛이 사라진 바깥에서도 중성 수소가 내는 <b class="blank" data-n="4" data-step="2">21</b> cm 전파로 잴 수 있다</p>
+  </div>
+  <aside class="script">
+    <p>은하가 도는 빠르기는 어떻게 잴까요?</p>
+    <p data-at="1">비스듬히 보이는 은하에서 한쪽은 우리 쪽으로 다가오고 반대쪽은 멀어집니다. 다가오는 쪽 스펙트럼선은 파란 쪽, 멀어지는 쪽은 붉은 쪽으로 치우쳐요. 치우친 만큼이 속도입니다.</p>
+    <p data-at="2">별빛이 거의 없는 바깥에서도 중성 수소 기체가 빈칸 4번, 21 cm 파장의 전파를 냅니다. 전파는 티끌에 잘 막히지 않아서 우리은하의 회전도 이것으로 잽니다.</p>
+  </aside>
+</section>
+
+<!-- 6 회전 속도 곡선 -->
+<section class="slide" id="s-curve" data-title="평평한 회전 속도 곡선" data-part="② 회전 속도 곡선">
+  <p class="kicker">② 회전 속도 곡선 · 관측과 예상</p>
+  <h2>20 kpc 바깥에서도 속도가 줄지 않는다</h2>
+  <svg class="graph" id="rcSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="은하 중심에서의 거리에 따른 회전 속도. 관측 곡선은 바깥에서도 약 220 km/s로 거의 일정하고, 보이는 물질만으로 예상한 곡선은 바깥으로 갈수록 줄어든다"></svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="1">중심 부근: 거리에 비례해 빨라진다 → <b class="blank" data-n="5" data-step="1">강체 회전</b></p>
+    <p data-step="2">바깥: 보이는 물질로 예상한 곡선은 줄어드는데, 관측은 거의 <b class="blank" data-n="6" data-step="2">일정</b>하다</p>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 은하 모형 곡선입니다. 가로축은 중심에서의 거리, 세로축은 회전 속도예요.</p>
+    <p data-at="1">중심 가까이에서는 거리에 비례해 빨라집니다. 판을 돌릴 때처럼 모든 부분이 같은 각속도로 도는 빈칸 5번, 강체 회전입니다.</p>
+    <p data-at="2">점선은 보이는 별과 기체만 넣어 예상한 곡선, 바깥으로 갈수록 줄어듭니다. 그런데 관측점은 20 kpc 바깥까지 거의 빈칸 6번, 일정합니다. 첫 추리의 답이 나왔죠. ㉡입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 질량 구하기 -->
+<section class="slide soft" id="s-mass" data-title="속도로 질량 구하기" data-part="③ 질량과 암흑 물질">
+  <p class="kicker">③ 질량과 암흑 물질 · 회전 속도는 저울</p>
+  <h2>그 반지름 안쪽에 얼마나 많은 질량이 있는가</h2>
+  <p class="formula" data-step="1">M = v² r ÷ G &nbsp;<span class="small">(r 안쪽의 질량)</span></p>
+  <div class="cols mt">
+    <div class="card">
+      <p data-step="1">만유인력이 구심력 → 질량은 회전 속도의 <b class="blank" data-n="7" data-step="1">제곱</b>과 거리에 비례</p>
+      <p data-step="2">속도가 일정하면 안쪽 질량이 거리에 <b class="blank" data-n="8" data-step="2">비례</b>해 계속 늘어난다</p>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>태양 궤도 (약 8 kpc, 약 230 km/s)</h3>
+      <p class="eq">안쪽 질량 ≈ 1 × 10¹¹ 태양 질량</p>
+      <p class="small">그런데 바깥은 별빛이 거의 없다 → 빛을 내지 않는 질량</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>속도를 알면 질량을 알 수 있습니다.</p>
+    <p data-at="1">별을 붙잡아 돌게 하는 힘이 안쪽 질량의 만유인력이니, 반지름 r 안쪽의 질량은 v 제곱 곱하기 r 나누기 G. 회전 속도의 빈칸 7번, 제곱에 비례합니다.</p>
+    <p data-at="2">속도가 바깥까지 일정하면 질량은 거리에 빈칸 8번, 비례해 계속 늘어납니다. 바깥으로 갈수록 질량이 더해지고 있다는 뜻이에요.</p>
+    <p data-at="3">태양 궤도 안쪽만 해도 약 10¹¹ 태양 질량. 그런데 바깥에는 별빛이 거의 없습니다. 빛이 없는 곳에 질량이 있는 거예요.</p>
+  </aside>
+</section>
+
+<!-- 8 암흑 물질의 양 -->
+<section class="slide" id="s-dm" data-title="보이는 물질과 암흑 물질" data-part="③ 질량과 암흑 물질">
+  <p class="kicker">③ 질량과 암흑 물질 · 관측 질량 − 보이는 질량</p>
+  <h2>바깥으로 갈수록 보이지 않는 질량이 더 많다</h2>
+  <svg class="graph" id="dmSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="거리에 따라 회전 속도로 구한 질량과 보이는 물질의 질량. 6 kpc에서 차이가 보이는 물질과 같아지고, 20 kpc에서는 차이가 보이는 물질의 2.7배"></svg>
+  <div class="lines" style="margin-top:4px">
+    <p data-step="1">회전 속도로 구한 질량 − 보이는 물질 = 빛을 내지 않는 <b class="blank" data-n="9" data-step="1">암흑 물질</b></p>
+    <p data-step="2">약 <b class="blank" data-n="10" data-step="2">6</b> kpc에서 둘이 같아지고, 20 kpc 안쪽에서는 암흑 물질이 보이는 물질의 약 <b class="blank" data-n="11" data-step="3">2.7</b>배</p>
+  </div>
+  <aside class="script">
+    <p>관측 속도로 구한 질량에서 보이는 물질의 질량을 빼 봅시다. 두 곡선의 단위는 100억 태양 질량입니다.</p>
+    <p data-at="1">남는 것이 빛을 내지 않는 질량, 빈칸 9번 암흑 물질입니다.</p>
+    <p data-at="2">중심 가까이에서는 보이는 물질이 많지만, 빈칸 10번, 약 6 kpc에서 둘이 같아집니다.</p>
+    <p data-at="3">20 kpc 안쪽을 다 합치면 암흑 물질이 보이는 물질의 빈칸 11번, 약 2.7배. 은하의 질량은 대부분 우리가 볼 수 없는 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 헤일로와 다른 증거 -->
+<section class="slide soft" id="s-halo" data-title="암흑 물질 헤일로" data-part="③ 질량과 암흑 물질">
+  <p class="kicker">③ 질량과 암흑 물질 · 은하를 감싼 보이지 않는 공</p>
+  <h2>암흑 물질은 은하를 공처럼 넓게 감싸고 있다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 430" width="560" height="430" aria-label="옆에서 본 은하 원반을 훨씬 크게 감싼 공 모양 암흑 물질 헤일로">
+      <defs><radialGradient id="hl-g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9775fa" stop-opacity=".55"/><stop offset="1" stop-color="#9775fa" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="280" cy="210" r="205" fill="url(#hl-g)" data-step="1"/>
+      <ellipse cx="280" cy="210" rx="170" ry="14" fill="#74c0fc"/>
+      <ellipse cx="280" cy="210" rx="36" ry="22" fill="#ffd8a8"/>
+      <text x="280" y="250" font-size="21" font-weight="900" fill="#1864ab" text-anchor="middle">빛나는 원반</text>
+      <text x="280" y="50" font-size="22" font-weight="900" fill="#5f3dc4" text-anchor="middle" data-step="1">암흑 물질 헤일로</text>
+      <text x="550" y="424" font-size="16" fill="#5f6b80" text-anchor="end">⚠ 실제로는 보이지 않고 경계도 흐릿하다</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">은하를 공처럼 넓게 감싼 분포 → <b class="blank" data-n="12" data-step="1">암흑 물질 헤일로</b></p>
+      <p data-step="2">다른 증거: 은하단 은하들의 빠른 운동, 빛을 휘게 하는 <b class="blank" data-n="13" data-step="2">중력 렌즈</b>, 우주 배경 복사</p>
+      <p data-step="3" class="small">현재 우주: 보통 물질 약 4.9 % · 암흑 물질 약 26.2 % · 암흑 에너지 약 68.9 %. 암흑 물질의 정체는 아직 모른다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>그럼 암흑 물질은 어디에 있을까요?</p>
+    <p data-at="1">바깥까지 질량이 고르게 더해지려면, 빛나는 원반보다 훨씬 크게 공 모양으로 퍼져 있어야 합니다. 빈칸 12번, 암흑 물질 헤일로예요. 앞 단원의 별 헤일로와 이름은 같지만 훨씬 넓습니다.</p>
+    <p data-at="2">증거는 회전 곡선만이 아닙니다. 은하단 속 은하들이 너무 빨리 움직이는 것, 그리고 질량이 빛을 휘게 하는 빈칸 13번, 중력 렌즈로 잰 질량도 보이는 것보다 큽니다.</p>
+    <p data-at="3">우주 전체로 보면 암흑 물질이 보통 물질의 다섯 배쯤입니다. 그런데 그 정체는 아직 밝혀지지 않았어요.</p>
+  </aside>
+</section>
+
+<!-- 10 사건 해결 -->
+<section class="slide" id="s-solve" data-title="빛이 없는 곳의 질량" data-part="③ 질량과 암흑 물질">
+  <p class="kicker">사건 해결 · 루빈의 그래프가 말한 것</p>
+  <h2>빛이 없는 곳에도 질량은 있었다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🪐</div><b class="nm">예상</b><p>질량이 중심에 몰렸다면<br>케플러 회전처럼 느려져야</p></div>
+    <div class="card" data-step="2"><div class="ic">📈</div><b class="nm">관측</b><p>바깥에서도<br>회전 속도가 거의 일정</p></div>
+    <div class="card" data-step="3"><div class="ic">🌑</div><b class="nm">결론</b><p>빛을 내지 않는 질량이<br>헤일로로 은하를 감싼다</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">은하의 질량은 대부분 <span class="c-blue">보이지 않는 것</span>이다</p>
+  <aside class="script">
+    <p>처음 질문으로 돌아갑니다.</p>
+    <p data-at="1">빛이 중심에 몰려 있으니 루빈은 바깥 별이 느려질 거라 예상했습니다.</p>
+    <p data-at="2">관측은 달랐어요. 바깥에서도 거의 같은 빠르기로 돕니다.</p>
+    <p data-at="3">그렇다면 빛을 내지 않는 질량이 바깥까지 넓게 퍼져 있어야 합니다.</p>
+    <p data-at="4">첫 추리는 ㉡이었습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide soft" id="s-check1" data-title="확인 · 평평한 곡선의 뜻" data-part="③ 질량과 암흑 물질">
+  <p class="kicker">확인</p>
+  <h2>회전 속도 곡선이 바깥까지 평평하다는 것이 뜻하는 것은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 은하 바깥에는 질량이 거의 없다</div>
+    <div class="opt right" data-step="1">② 빛을 내지 않는 질량이 바깥까지 계속 더해진다</div>
+    <div class="opt wrong" data-step="1">③ 바깥 별들은 은하에 붙잡혀 있지 않다</div>
+    <div class="opt wrong" data-step="1">④ 은하 전체가 단단한 판처럼 돈다</div>
+  </div>
+  <p class="why mt" data-step="2">M = v²r ÷ G에서 v가 일정하면 r 안쪽 질량이 r에 비례해 늘어납니다. 바깥은 별빛이 거의 없으니 늘어난 질량은 빛을 내지 않는 물질입니다. 단단한 판처럼 돌면 속도가 거리에 비례해 커져야 합니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ④를 고른 학생에게는 강체 회전은 속도가 거리에 비례해 커지는 것이라고 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>회전 속도는 보이지 않는 질량까지 다는 저울</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">질량이 중심에 몰린 계는 <b>케플러 회전</b>: 속도가 거리의 제곱근에 반비례 (지구 29.8 · 목성 13.1 · 해왕성 5.4 km/s)</li>
+    <li data-k="2" data-step="2">은하의 <b>회전 속도 곡선</b>: 중심은 강체 회전, 바깥은 거의 일정 (도플러 이동, 21 cm 전파)</li>
+    <li data-k="3" data-step="3">M = v²r ÷ G → 속도가 일정하면 질량이 거리에 비례해 늘어난다</li>
+    <li data-k="4" data-step="4">약 6 kpc에서 같아지고 20 kpc 안쪽은 <b>암흑 물질</b>이 약 2.7배, 은하를 헤일로로 감싼다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 질량이 한가운데에 몰린 계에서 거리가 4배가 되면 공전 속도는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 1/2배</div>
+        <div class="opt wrong" data-step="1">㉡ 1/4배</div>
+        <div class="opt wrong" data-step="1">㉢ 2배</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 같은 반지름에서 회전 속도가 2배인 은하라면, 그 안쪽 질량은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 2배</div>
+        <div class="opt right" data-step="2">㉡ 4배</div>
+        <div class="opt wrong" data-step="2">㉢ 같다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. √4 = 2이므로 절반입니다.</p>
+    <p data-at="2">2번은 ㉡. 질량은 속도의 제곱에 비례합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「보이지 않는 것의 무게」</h2>
+  <div class="cols">
+    <div class="card"><h3>보이지 않는 무게를 직접 달아 보세요</h3><p>세 행성의 공전 속도 맞히기, 관측점에 맞는 헤일로 세기 찾기, 암흑 물질과 보이는 물질이 같아지는 거리 찾기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 적색 편이 탐사와 우주의 구조</h3><p>은하 1,100개의 스펙트럼에 깊이를 넣자 나타난 ‘막대 인간’. 우주의 거대한 그물을 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 단원 화면의 회전 곡선 모형: 보이는 물질 Mvis(r) (10^10 M☉), 헤일로 세기 190 km/s, 핵 반지름 4 kpc */
+  var KV = 207.4;
+  function Mvis(r) { return 6.0 * (1 - Math.exp(-r / 3) * (1 + r / 3)); }
+  function vvis(r) { return KV * Math.sqrt(Mvis(r) / r); }
+  function vhalo(r) { return 190 * r / Math.sqrt(r * r + 16); }
+  function vtot(r) { var a = vvis(r), b = vhalo(r); return Math.sqrt(a * a + b * b); }
+  function Mobs(r) { var v = vtot(r) / KV; return v * v * r; }
+  function frame(X0, X1, Y0, Y1, xt, yt, xl, yl) {
+    var s = "<line x1='" + X0 + "' y1='" + Y1 + "' x2='" + X1 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/><line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X0 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    xt.forEach(function (q) { s += "<text x='" + q[0] + "' y='" + (Y1 + 30) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='middle'>" + q[1] + "</text>"; });
+    yt.forEach(function (q) { s += "<text x='" + (X0 - 12) + "' y='" + (q[0] + 7) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='end'>" + q[1] + "</text>"; });
+    s += "<text x='" + X1 + "' y='" + (Y1 - 14) + "' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>" + xl + "</text>";
+    s += "<text x='" + (X0 + 12) + "' y='" + (Y0 + 4) + "' font-size='20' font-weight='800' fill='#5f6b80'>" + yl + "</text>";
+    return s;
+  }
+  (function () {   /* 태양계 공전 속도: 가로 0~32 AU → 110~790, 세로 0~35 km/s → 400~30 */
+    var X0 = 110, X1 = 790, Y0 = 30, Y1 = 400;
+    function X(a) { return X0 + a / 32 * (X1 - X0); } function Y(v) { return Y1 - v / 35 * (Y1 - Y0); }
+    var s = frame(X0, X1, Y0, Y1, [[X(0), "0"], [X(10), "10"], [X(20), "20"], [X(30), "30"]], [[Y(0), "0"], [Y(10), "10"], [Y(20), "20"], [Y(30), "30"]], "태양에서의 거리 (AU) →", "공전 속도 (km/s)");
+    var d = "", a;
+    for (a = 0.6; a <= 32; a += 0.2) d += (a === 0.6 ? "M" : " L") + X(a).toFixed(1) + " " + Y(29.8 / Math.sqrt(a)).toFixed(1);
+    s += "<path data-step='2' d='" + d + "' fill='none' stroke='#7048e8' stroke-width='4' stroke-dasharray='10 7'/>";
+    [[1, 29.8, "지구 29.8", "#1c7ed6"], [5.2, 13.1, "목성 13.1", "#f08c00"], [30.07, 5.4, "해왕성 5.4", "#7048e8"]].forEach(function (p) {
+      s += "<circle cx='" + X(p[0]) + "' cy='" + Y(p[1]) + "' r='12' fill='" + p[3] + "'/><text x='" + (X(p[0]) + 18) + "' y='" + (Y(p[1]) - 14) + "' font-size='22' font-weight='900' fill='" + p[3] + "'" + (p[0] > 20 ? " text-anchor='end'" : "") + ">" + p[2] + "</text>";
+    });
+    document.getElementById("kepSvg").innerHTML = s;
+  })();
+  (function () {   /* 회전 속도 곡선: 가로 0~22 kpc → 140~1340, 세로 0~280 km/s → 340~30 */
+    var X0 = 140, X1 = 1340, Y0 = 30, Y1 = 340;
+    function X(r) { return X0 + r / 22 * (X1 - X0); } function Y(v) { return Y1 - v / 280 * (Y1 - Y0); }
+    var s = frame(X0, X1, Y0, Y1, [[X(0), "0"], [X(5), "5"], [X(10), "10"], [X(15), "15"], [X(20), "20"]], [[Y(0), "0"], [Y(100), "100"], [Y(200), "200"]], "은하 중심에서의 거리 (kpc) →", "회전 속도 (km/s)");
+    var dt = "", dv = "", r;
+    for (r = 0.2; r <= 21; r += 0.2) { dt += (r === 0.2 ? "M" : " L") + X(r).toFixed(1) + " " + Y(vtot(r)).toFixed(1); dv += (r === 0.2 ? "M" : " L") + X(r).toFixed(1) + " " + Y(vvis(r)).toFixed(1); }
+    s += "<g data-step='1'><rect x='" + X(0) + "' y='" + Y0 + "' width='" + (X(2) - X(0)) + "' height='" + (Y1 - Y0) + "' fill='rgba(47,158,68,.12)'/><text x='" + X(1) + "' y='" + (Y1 - 40) + "' font-size='20' font-weight='900' fill='#2f9e44' text-anchor='middle'>강체</text></g>";
+    s += "<path d='" + dt + "' fill='none' stroke='#1462d8' stroke-width='6'/>";
+    var JIT = [-2.1, 2.6, -1.4, 2.2, -2.7, 1.5, 2.8, -1.9, 1.2, -2.4];
+    [2, 4, 6, 8, 10, 12, 14, 16, 18, 20].forEach(function (rr, i) { s += "<circle cx='" + X(rr) + "' cy='" + Y(vtot(rr) + JIT[i]) + "' r='9' fill='#161b28'/>"; });
+    s += "<text x='" + X(21) + "' y='" + (Y(vtot(21)) - 18) + "' font-size='22' font-weight='900' fill='#1462d8' text-anchor='end'>관측</text>";
+    s += "<g data-step='2'><path d='" + dv + "' fill='none' stroke='#f08c00' stroke-width='5' stroke-dasharray='12 8'/><text x='" + X(21) + "' y='" + (Y(vvis(21)) + 34) + "' font-size='22' font-weight='900' fill='#e8590c' text-anchor='end'>보이는 물질만으로 예상</text></g>";
+    s += "<text x='1395' y='374' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 우리은하와 비슷하게 맞춘 단순한 모형</text>";
+    document.getElementById("rcSvg").innerHTML = s;
+  })();
+  (function () {   /* 안쪽 질량: 가로 0~22 kpc, 세로 0~25 (10^10 태양 질량) */
+    var X0 = 140, X1 = 1340, Y0 = 30, Y1 = 320;
+    function X(r) { return X0 + r / 22 * (X1 - X0); } function Y(m) { return Y1 - m / 25 * (Y1 - Y0); }
+    var s = frame(X0, X1, Y0, Y1, [[X(0), "0"], [X(5), "5"], [X(10), "10"], [X(15), "15"], [X(20), "20"]], [[Y(0), "0"], [Y(10), "10"], [Y(20), "20"]], "은하 중심에서의 거리 (kpc) →", "r 안쪽 질량 (100억 태양 질량)");
+    var dm = "", dv = "", dd = "", r;
+    for (r = 0.2; r <= 21; r += 0.2) { dm += (r === 0.2 ? "M" : " L") + X(r).toFixed(1) + " " + Y(Mobs(r)).toFixed(1); dv += (r === 0.2 ? "M" : " L") + X(r).toFixed(1) + " " + Y(Mvis(r)).toFixed(1); dd += (r === 0.2 ? "M" : " L") + X(r).toFixed(1) + " " + Y(Mobs(r) - Mvis(r)).toFixed(1); }
+    s += "<path d='" + dm + "' fill='none' stroke='#1462d8' stroke-width='6'/><text x='" + X(20.5) + "' y='" + (Y(Mobs(20.5)) - 14) + "' font-size='22' font-weight='900' fill='#1462d8' text-anchor='end'>회전 속도로 구한 질량</text>";
+    s += "<path d='" + dv + "' fill='none' stroke='#f08c00' stroke-width='5'/><text x='" + X(20.5) + "' y='" + (Y(Mvis(20.5)) + 32) + "' font-size='22' font-weight='900' fill='#e8590c' text-anchor='end'>보이는 물질</text>";
+    s += "<g data-step='1'><path d='" + dd + "' fill='none' stroke='#7048e8' stroke-width='5' stroke-dasharray='12 8'/><text x='" + X(16) + "' y='" + (Y(Mobs(16) - Mvis(16)) - 14) + "' font-size='22' font-weight='900' fill='#5f3dc4' text-anchor='end'>차이 = 암흑 물질</text></g>";
+    s += "<g data-step='2'><line x1='" + X(6) + "' y1='" + Y1 + "' x2='" + X(6) + "' y2='" + Y(Mvis(6)) + "' stroke='#d9302c' stroke-width='3' stroke-dasharray='8 6'/><circle cx='" + X(6) + "' cy='" + Y(Mvis(6)) + "' r='10' fill='#d9302c'/></g>";
+    s += "<g data-step='3'><line x1='" + X(20) + "' y1='" + Y(Mvis(20)) + "' x2='" + X(20) + "' y2='" + Y(Mobs(20) - Mvis(20)) + "' stroke='#d9302c' stroke-width='4'/></g>";
+    document.getElementById("dmSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

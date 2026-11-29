@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 용승·침강과 엔소(ENSO) (지구과학 Ⅰ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-0N.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구과학 · Ⅰ-2 대기와 해양의 상호작용과 기후 변화 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 용승·침강과 엔소(ENSO)</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+  <h2>① 바람과 바다 (용승과 침강)</h2>
+  <ul>
+    <li>바람 때문에 표층수가 빠져나가 깊은 곳의 찬물이 올라오는 현상: <b class="blank" data-n="1">용승</b> / 표층수가 몰려 아래로 가라앉는 현상: <b class="blank" data-n="2">침강</b></li>
+    <li>용승한 찬물에는 <b class="blank" data-n="3">영양염</b>이 풍부해 플랑크톤이 늘고 좋은 어장이 된다.</li>
+    <li>남반구의 에크만 수송은 바람 방향의 <b class="blank" data-n="4">왼쪽</b> 90° → 페루 해안을 따라 북쪽으로 부는 바람 → 표층수가 먼바다로 → 연안 용승 (북반구 동해안은 남풍일 때)</li>
+    <li>적도를 따라 부는 무역풍 → 표층수가 북반구는 북쪽, 남반구는 남쪽으로 갈라져 찬물이 올라온다: <b class="blank" data-n="5">적도 용승</b></li>
+  </ul>
+  <h2>② 열대 태평양 (평상시 · 엘니뇨 · 라니냐)</h2>
+  <ul>
+    <li>평상시: 동에서 서로 부는 <b class="blank" data-n="6">무역풍</b>이 따뜻한 표층수를 서쪽에 쌓는다. 서쪽 상승(저기압·비), 동쪽 하강(고기압·건조)의 동서 순환: <b class="blank" data-n="7">워커 순환</b></li>
+  </ul>
+  <table>
+    <tr><th></th><th>무역풍</th><th>동태평양 용승 · 수온 약층</th><th>동태평양 표층 수온</th></tr>
+    <tr><td>엘니뇨</td><td>무역풍이 <b class="blank" data-n="8">약해지면</b></td><td>용승 약화 · 수온 약층 깊어짐</td><td>평년보다 높다 (+0.5 ℃ 이상 수개월): <b class="blank" data-n="9">엘니뇨</b></td></tr>
+    <tr><td>라니냐</td><td>강해지면</td><td>용승 강화 · 수온 약층 얕아짐</td><td>평년보다 낮다 (−0.5 ℃ 이하): <b class="blank" data-n="10">라니냐</b></td></tr>
+  </table>
+  <h2>③ 바다와 대기는 한 몸 (남방진동 · 엔소 · 원격 상관)</h2>
+  <ul>
+    <li>동·서태평양의 기압이 시소처럼 엇갈려 변하는 현상: <b class="blank" data-n="11">남방진동</b> (2~7년 간격으로 불규칙) · 엘니뇨 때 서태평양 기압 ↑, 동태평양 기압 ↓</li>
+    <li>엘니뇨·라니냐(바다)와 남방진동(대기)을 묶어 부르는 이름: <b class="blank" data-n="12">엔소(ENSO)</b></li>
+    <li>엘니뇨 해: 상승 기류가 동쪽으로 옮겨 가 인도네시아·오스트레일리아 북부는 <b class="blank" data-n="13">가뭄</b>, 페루·에콰도르 해안은 홍수</li>
+    <li>멀리 떨어진 곳의 날씨가 함께 바뀌는 현상: <b class="blank" data-n="14">원격 상관</b> (우리나라: 엘니뇨 해 11~12월 강수 ↑·기온 ↑ 경향)</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 엘니뇨 시기 동태평양에서 평년보다 커지는 것은? &nbsp;㉠ 표층 수온 &nbsp;㉡ 용승의 세기 &nbsp;㉢ 기압 <span class="ans">→ ㉠</span></p>
+    <p>2. 남반구 대륙 서쪽 해안에서 연안 용승이 일어나는 바람은? &nbsp;㉠ 해안을 따라 남쪽으로 &nbsp;㉡ 해안을 따라 북쪽으로 &nbsp;㉢ 바다에서 육지로 <span class="ans">→ ㉡</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>1972년 페루 앞바다가 따뜻해졌는데 멸치가 사라진 까닭을 '무역풍'과 '용승'이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「멸치가 사라진 해」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

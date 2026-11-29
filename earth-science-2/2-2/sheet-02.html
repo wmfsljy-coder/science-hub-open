@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 변성 작용과 암석의 순환 (지구과학 Ⅱ-2 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+  p, li { line-height: 1.62; }
+  h2 { margin: 8px 0 4px; }
+  .write { height: 46px; }
+  td, th { padding: 3px 8px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">지구과학 · Ⅱ-2 한반도의 암석 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 변성 작용과 암석의 순환</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+  <h2>① 변성 작용과 엽리</h2>
+  <ul>
+    <li>기존 암석이 고온·고압에서 고체인 채로 광물과 조직이 바뀜: <b class="blank" data-n="1">변성 작용</b></li>
+    <li>고체 속에서 원자가 자리를 옮겨 새 광물이 자람: <b class="blank" data-n="2">재결정</b> 작용</li>
+    <li>누르는 힘에 수직으로 납작한 광물이 늘어서 생긴 줄무늬: <b class="blank" data-n="3">엽리</b> (쌓인 것도, 녹은 것도 아니다)</li>
+  </ul>
+  <table>
+    <tr><th>셰일이 받은 온도 (깊은 곳)</th><th>200~400 °C</th><th>400~600 °C</th><th>600~800 °C</th><th>800 °C 넘음</th></tr>
+    <tr><td>암석</td><td><b class="blank" data-n="4">점판암</b></td><td>편암</td><td><b class="blank" data-n="5">편마암</b></td><td><b class="blank" data-n="6">부분 용융</b> (변성의 끝)</td></tr>
+  </table>
+  <ul><li>등급이 오를수록 알갱이가 굵어지고 엽리가 뚜렷해진다. (교과서: 점판암 → 천매암 → 편암 → 편마암)</li></ul>
+  <h2>② 접촉 변성과 광역 변성</h2>
+  <table>
+    <tr><th></th><th><b class="blank" data-n="7">접촉 변성</b> 작용</th><th><b class="blank" data-n="10">광역 변성</b> 작용</th></tr>
+    <tr><td>원인 · 범위</td><td>관입한 마그마의 열 · 둘레 수십~수백 m</td><td>조산대의 열과 압력 · 수백 km</td></tr>
+    <tr><td>암석</td><td>셰일 → <b class="blank" data-n="8">혼펠스</b>, 석회암 → <b class="blank" data-n="9">대리암</b>, 사암 → 규암</td><td>점판암 · 편암 · 편마암</td></tr>
+    <tr><td>엽리</td><td>거의 없다 (열만 받음)</td><td>뚜렷하다 (한 방향으로 눌림)</td></tr>
+  </table>
+  <h2>③ 암석의 순환</h2>
+  <ul>
+    <li>마그마 →(냉각·고결)→ 화성암 →(<b class="blank" data-n="11">풍화·침식</b>·운반)→ 퇴적물 →(<b class="blank" data-n="12">속성 작용</b>)→ 퇴적암 →(변성 작용)→ 변성암 →(<b class="blank" data-n="13">용융</b>)→ 마그마</li>
+    <li>암석이 새로 생기고 바뀌며 이어지는 과정: <b class="blank" data-n="14">암석의 순환</b> → 지름길도 있다(화성암 → 변성암, 변성암 → 퇴적물).</li>
+    <li>움직이는 힘: 지구 내부 에너지(판의 운동·마그마·변성)와 태양 복사 에너지(물·바람의 풍화·침식)</li>
+  </ul>
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 줄무늬가 뚜렷한 편마암이 생긴 곳은? &nbsp;㉠ 얕은 바다 밑 퇴적층 &nbsp;㉡ 판이 부딪치는 조산대 깊은 곳 &nbsp;㉢ 지표로 흘러나온 용암 <span class="ans">→ ㉡</span></p>
+    <p>2. 퇴적물이 다져지고 굳어 퇴적암이 되는 과정은? &nbsp;㉠ 변성 작용 &nbsp;㉡ 속성 작용 &nbsp;㉢ 냉각·고결 <span class="ans">→ ㉡</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>화단의 편마암 자갈에 검고 흰 줄무늬가 생긴 까닭을 '변성 작용'과 '엽리'라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「돌 한 덩이의 일생」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

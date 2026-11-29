@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 심층 순환과 우리 바다 (지구과학 Ⅰ-1 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 16px; }
+  .eq { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 230px; }
+  .three .ic { font-size: 56px; }
+  .three b.nm { display: block; font-size: 34px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="그린란드 앞바다에서 차갑고 짠 물이 바닥까지 가라앉아 남쪽으로 흘러간다">
+      <defs>
+        <linearGradient id="cv2-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c4f86"/><stop offset="1" stop-color="#06142a"/></linearGradient>
+        <marker id="cv2-v" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b197fc"/></marker>
+        <marker id="cv2-o" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffa94d"/></marker>
+      </defs>
+      <rect x="0" y="150" width="1600" height="370" fill="url(#cv2-sea)"/>
+      <path d="M1260 150 L1600 150 L1600 40 L1380 60 L1300 110 Z" fill="#e9ecef"/>
+      <text x="1470" y="110" fill="#495057" font-size="26" font-weight="900" text-anchor="middle">그린란드</text>
+      <g fill="#dee2e6" opacity=".9"><rect x="1080" y="140" width="90" height="14" rx="5"/><rect x="1180" y="142" width="60" height="12" rx="5"/></g>
+      <path d="M1180 170 C1190 300 1180 400 1100 450 L200 470" fill="none" stroke="#b197fc" stroke-width="16" marker-end="url(#cv2-v)" opacity=".9"/>
+      <path d="M150 190 L1060 190" fill="none" stroke="#ffa94d" stroke-width="10" marker-end="url(#cv2-o)" stroke-dasharray="2 0"/>
+      <text x="600" y="175" fill="#ffa94d" font-size="26" font-weight="900" text-anchor="middle">따뜻한 표층 해류 →</text>
+      <text x="640" y="440" fill="#d0bfff" font-size="26" font-weight="900" text-anchor="middle">← 차갑고 무거운 심층수</text>
+      <text x="1220" y="300" fill="#d0bfff" font-size="24" font-weight="900">가라앉는다</text>
+      <text x="1590" y="508" fill="#7b8598" font-size="17" text-anchor="end">⚠ 깊이와 물의 띠는 크게 과장했습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅰ-1 해수의 순환과 대기의 변화 · 02</p>
+    <h1>심층 순환과 우리 바다</h1>
+    <p class="sub" data-step="1">1,000년을 도는 물이 느려지고 있다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 바람이 아닌 다른 힘이 돌리는 깊은 바다의 흐름과, 우리 바다의 해류를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">빙상이 녹으면 이 흐름이 왜 느려질 수 있는지가 오늘의 수수께끼입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="녹아내리는 빙상" data-part="도입">
+  <p class="kicker">도입 · 해양 관측팀</p>
+  <h2>담수가 쏟아지면 깊은 바다의 흐름은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>겨울 그린란드 앞바다의 물은 차가워지고 짜져서 수 km 아래로 가라앉습니다. 그런데 그 옆의 빙상이 빠르게 녹고 있습니다.</p>
+      <table class="ledger mt">
+        <tr><td>표층 해류의 빠르기</td><td class="v">1초에 1~2 m</td></tr>
+        <tr><td>심층수가 한 바퀴 도는 시간</td><td class="v">약 1,000년</td></tr>
+        <tr><td>녹은 빙상의 물</td><td class="v">소금기 없는 담수</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>표층에 담수가 얹히면 심층 순환은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 물이 늘어나니 더 잘 가라앉는다</div>
+        <div class="opt">㉡ 잘 가라앉지 못해 순환이 느려진다</div>
+        <div class="opt">㉢ 아무 영향이 없다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>관측팀장이 먼저 예상부터 해 보자고 합니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>심층 순환</b><span>밀도 차이로 일어나는 깊은 바다의 흐름</span></div>
+    <div class="card"><b>북대서양 심층수</b><span>그린란드 부근에서 가라앉은 물</span></div>
+    <div class="card"><b>컨베이어 벨트</b><span>표층과 심층이 이어진 전 지구의 고리</span></div>
+    <div class="card"><b>조경 수역</b><span>난류와 한류가 만나는 경계</span></div>
+    <div class="card"><b>연안 용승</b><span>해안에서 찬 물이 올라오는 현상</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 가라앉는 원리, 지구를 도는 벨트, 그리고 우리 바다 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 가라앉는 원리 -->
+<section class="slide" id="s-sink" data-title="물을 가라앉히는 것" data-part="① 가라앉는 물">
+  <p class="kicker">① 가라앉는 물 · 겨울 그린란드 앞바다</p>
+  <h2>차갑고 짜진 물은 무거워져 가라앉는다</h2>
+  <div class="cols" style="grid-template-columns:700px 1fr;align-items:center">
+    <svg viewBox="0 0 700 480" width="700" height="480" aria-label="겨울 고위도 바다. 찬 바람이 표층을 식히고, 바닷물이 얼 때 빠져나온 염분 때문에 남은 물이 짜져 무거워진 물이 깊이 가라앉는다">
+      <defs>
+        <marker id="sk-v" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7048e8"/></marker>
+        <marker id="sk-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+        <linearGradient id="sk-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#1c4f86"/></linearGradient>
+      </defs>
+      <rect x="20" y="120" width="660" height="340" fill="url(#sk-sea)"/>
+      <g data-step="1"><g stroke="#1462d8" stroke-width="8" marker-end="url(#sk-b)"><line x1="60" y1="40" x2="240" y2="40"/><line x1="90" y1="80" x2="270" y2="80"/></g>
+        <text x="290" y="50" font-size="24" font-weight="900" fill="#1462d8">찬 바람이 표층을 식힌다</text></g>
+      <g data-step="2"><rect x="400" y="104" width="220" height="22" rx="6" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/>
+        <text x="510" y="94" font-size="22" font-weight="900" text-anchor="middle" fill="#161b28">해빙(바다 얼음)</text>
+        <g fill="#fff"><circle cx="430" cy="150" r="5"/><circle cx="470" cy="160" r="5"/><circle cx="510" cy="148" r="5"/><circle cx="550" cy="158" r="5"/></g>
+        <text x="490" y="196" font-size="21" font-weight="900" text-anchor="middle" fill="#fff">염분이 빠져나와 남은 물이 짜진다</text></g>
+      <g data-step="3"><path d="M250 150 C250 260 260 340 300 430" fill="none" stroke="#7048e8" stroke-width="16" marker-end="url(#sk-v)"/>
+        <text x="130" y="300" font-size="24" font-weight="900" text-anchor="middle" fill="#fff">밀도 ↑ → 침강</text></g>
+      <text x="680" y="474" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 모식도 · 깊이는 수 km</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">가라앉느냐 뜨느냐를 정하는 것: <b class="blank" data-n="1" data-step="1">밀도</b></p>
+      <p data-step="2">바닷물이 얼면(<b class="blank" data-n="2" data-step="2">결빙</b>) 남은 물의 염분이 높아진다</p>
+      <p data-step="3">수온·염분 변화에 따른 밀도 차이로 일어나는 심층 순환 = <b class="blank" data-n="3" data-step="3">열염 순환</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>그린란드 앞바다의 겨울입니다.</p>
+    <p data-at="1">물을 가라앉히는 것은 딱 하나, 빈칸 1번, 밀도입니다. 찬 바람이 표층을 식히면 물이 무거워집니다.</p>
+    <p data-at="2">게다가 바닷물이 얼 때 얼음에는 소금이 거의 들어가지 않습니다. 빈칸 2번, 결빙이 일어나면 빠져나온 염분 때문에 남은 물이 더 짜집니다.</p>
+    <p data-at="3">차갑고 짜진 물은 주변보다 무거워 수 km 아래로 가라앉습니다. 수온과 염분이 만든 밀도 차이로 도는 순환이라 빈칸 3번, 열염 순환이라고도 부릅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 담수가 얹히면 -->
+<section class="slide soft" id="s-fresh" data-title="담수가 얹히면" data-part="① 가라앉는 물">
+  <p class="kicker">① 가라앉는 물 · 단원 화면의 기준선 σt 27.8</p>
+  <h2>염분이 낮아지면 아무리 차가워도 못 가라앉는다</h2>
+  <svg class="graph" id="frSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="수온 0 ℃에서 염분 35.0 psu인 물은 σt 28.14로 기준선 27.8을 넘어 가라앉고, 염분 33.0 psu인 물은 σt 26.54로 기준선에 못 미친다"></svg>
+  <p class="center mt" data-step="2">담수 유입 → 염분 ↓ → 밀도 ↓ → 침강이 <b class="blank" data-n="4" data-step="2">약해진다</b> → 심층 순환이 느려질 수 있다</p>
+  <p class="small center" data-step="3">약 12,900년 전 영거 드라이아스 빙하기: 녹은 빙하의 담수로 침강이 약해져 북대서양 주변이 1,200년 동안 급히 추워졌다고 본다</p>
+  <aside class="script">
+    <p>단원 화면에서는 σt 27.8을 넘어야 심층까지 가라앉는다고 정했습니다. 같은 0 ℃ 물을 염분만 바꿔 견줍니다.</p>
+    <p data-at="1">염분 35.0 psu이면 σt 28.14로 기준선을 넘습니다. 그런데 담수가 얹혀 33.0 psu가 되면 σt 26.54, 기준선에 한참 못 미칩니다. 화면에서 2 ℃ 아래로 낮춰도 안 가라앉았죠.</p>
+    <p data-at="2">그래서 빈칸 4번, 침강이 약해지고 벨트 전체가 느려질 수 있습니다. 첫 추리의 답은 ㉡이에요.</p>
+    <p data-at="3">이런 일이 실제로 있었다고 보는 시기가 영거 드라이아스입니다. 표층 순환과 심층 순환은 이어져 있어 하나가 바뀌면 전체가 흔들립니다.</p>
+  </aside>
+</section>
+
+<!-- 6 대서양의 수괴 -->
+<section class="slide" id="s-atl" data-title="대서양의 수괴" data-part="② 지구를 도는 벨트">
+  <p class="kicker">② 지구를 도는 벨트 · 대서양을 남북으로 자르면</p>
+  <h2>깊은 바다에는 층층이 다른 물이 흐른다</h2>
+  <svg class="graph" viewBox="0 0 1400 420" width="1400" height="420" aria-label="대서양 남북 단면. 남극 중층수는 1,000 m 부근을 북쪽으로, 북대서양 심층수는 그린란드에서 가라앉아 남쪽으로, 남극 저층수는 가장 깊은 바닥을 북쪽으로 흐른다">
+    <defs>
+      <marker id="at-o" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+      <marker id="at-v" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7048e8"/></marker>
+      <marker id="at-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0b4a8f"/></marker>
+    </defs>
+    <rect x="100" y="40" width="1200" height="330" fill="#e7f5ff"/>
+    <path d="M100 370 L100 330 Q300 350 500 360 Q800 372 1100 355 Q1250 340 1300 300 L1300 370 Z" fill="#c9b48a"/>
+    <g font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="100" y="396">60°S</text><text x="400" y="396">30°S</text><text x="700" y="396">0°</text><text x="1000" y="396">30°N</text><text x="1300" y="396">60°N</text></g>
+    <g font-size="19" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="90" y="46">0</text><text x="90" y="150">2000</text><text x="90" y="260">4000 m</text></g>
+    <text x="130" y="30" font-size="21" font-weight="900" fill="#161b28">남극 쪽</text><text x="1290" y="30" font-size="21" font-weight="900" fill="#161b28" text-anchor="end">그린란드 쪽</text>
+    <g data-step="1"><path d="M150 60 Q250 90 400 92 L880 98" fill="none" stroke="#e8590c" stroke-width="13" marker-end="url(#at-o)"/>
+      <text x="560" y="130" font-size="22" font-weight="900" fill="#c2410c">남극 중층수 (1,000 m 부근, 20°N까지)</text></g>
+    <g data-step="2"><path d="M1260 60 C1250 150 1200 190 1080 200 L240 230" fill="none" stroke="#7048e8" stroke-width="16" marker-end="url(#at-v)"/>
+      <text x="700" y="195" font-size="23" font-weight="900" fill="#5f3dc4" text-anchor="middle">북대서양 심층수 (남쪽으로)</text></g>
+    <g data-step="3"><path d="M130 300 Q400 330 700 335 L1010 330" fill="none" stroke="#0b4a8f" stroke-width="16" marker-end="url(#at-b)"/>
+      <text x="560" y="318" font-size="23" font-weight="900" fill="#0b4a8f" text-anchor="middle">남극 저층수 (바닥을 따라 북쪽으로)</text></g>
+    <text x="1300" y="414" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 깊이를 크게 과장한 모식도</text>
+  </svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="2">그린란드 주변에서 가라앉아 남쪽으로: <b class="blank" data-n="5" data-step="2">북대서양 심층수</b></p>
+    <p data-step="3">남극 웨들해에서 가라앉아 가장 깊은 곳으로: <b class="blank" data-n="6" data-step="3">남극 저층수</b></p>
+  </div>
+  <p class="small center" data-step="4">밀도: 남극 저층수 &gt; 북대서양 심층수 &gt; 남극 중층수 · 밀도가 큰 물일수록 아래로 흐른다</p>
+  <aside class="script">
+    <p>대서양을 남극에서 그린란드까지 세로로 자른 단면입니다. 왼쪽이 남쪽입니다.</p>
+    <p data-at="1">위쪽 1,000 m 부근에는 남위 60° 부근에서 만들어진 남극 중층수가 북쪽으로 갑니다.</p>
+    <p data-at="2">그 아래로는 그린란드 주변에서 가라앉은 빈칸 5번, 북대서양 심층수가 남쪽으로 내려갑니다. 오늘 이야기의 주인공이에요.</p>
+    <p data-at="3">가장 깊은 바닥에는 남극 대륙 주변 웨들해에서 바닷물이 얼면서 만들어진 빈칸 6번, 남극 저층수가 북쪽으로 기어 올라갑니다.</p>
+    <p data-at="4">아래에 있는 물일수록 무겁습니다. 밀도가 다른 수괴는 이렇게 층을 이루고 잘 섞이지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 1,000년 벨트 -->
+<section class="slide soft" id="s-belt" data-title="1,000년을 도는 벨트" data-part="② 지구를 도는 벨트">
+  <p class="kicker">② 지구를 도는 벨트 · 걸리는 시간 = 길이 ÷ 유속</p>
+  <h2>같은 고리인데 심층은 아주 느리다</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;align-items:center">
+    <div>
+      <p class="eq" data-step="1">표층 해류 1.5 m/s<br>40,000,000 m ÷ 1.5 m/s ≈ 2.7 × 10⁷ s ≈ 약 10개월</p>
+      <p class="eq mt" data-step="2">한 바퀴 약 1,000년이면<br>40,000,000 m ÷ (3.2 × 10¹⁰ s) ≈ 0.13 cm/s</p>
+    </div>
+    <div class="lines">
+      <p data-step="3">표층 순환과 심층 순환이 이어진 전 지구의 고리: <b class="blank" data-n="7" data-step="3">해양 컨베이어 벨트</b></p>
+      <p data-step="3">한 바퀴 도는 데 약 <b class="blank" data-n="8" data-step="3">1,000</b>년 <span class="small">(교과서: 1000년~1500년)</span></p>
+      <p class="small" data-step="4">고위도에서 가라앉은 만큼 저위도에서 천천히 올라오고, 표층 해류가 열을 고위도로 나른다</p>
+    </div>
+  </div>
+  <p class="small center mt" data-step="4">⚠ 벨트 길이 4만 km는 하나의 관으로 본 어림 · 실제 심층류는 구간마다 빠르기가 크게 다르다</p>
+  <aside class="script">
+    <p>단원 화면에서는 벨트 길이를 어림잡아 4만 km로 두었습니다. 걸리는 시간은 길이 나누기 유속, 그뿐이에요.</p>
+    <p data-at="1">표층 해류 빠르기 초속 1.5 m를 넣으면 약 2,700만 초, 열 달 남짓입니다.</p>
+    <p data-at="2">그런데 실제로 한 바퀴에 약 1,000년이 걸린다고 보니, 평균 빠르기는 초속 0.13 cm밖에 되지 않습니다. 개미보다 훨씬 느리죠.</p>
+    <p data-at="3">표층과 심층이 이어진 이 고리를 브뢰커는 빈칸 7번, 해양 컨베이어 벨트라고 불렀습니다. 한 바퀴 약 빈칸 8번, 1,000년. 교과서는 1000년에서 1500년이라고 합니다.</p>
+    <p data-at="4">벨트라는 말 때문에 어디서나 같은 빠르기로 돈다고 생각하면 안 됩니다. 표층은 빠르고 심층은 아주 느립니다.</p>
+  </aside>
+</section>
+
+<!-- 8 우리나라 주변 해류 -->
+<section class="slide" id="s-kor" data-title="우리나라 주변 해류" data-part="③ 우리 바다">
+  <p class="kicker">③ 우리 바다 · 난류와 한류</p>
+  <h2>우리 바다에는 남쪽의 난류와 북쪽의 한류가 흐른다</h2>
+  <div class="cols" style="grid-template-columns:620px 1fr;align-items:center">
+    <svg id="korSvg" viewBox="0 0 620 520" width="620" height="520" aria-label="한반도 주변 해류. 쿠로시오 해류에서 대마 난류가 갈라져 동한 난류와 황해 난류로 이어지고, 동해 북쪽에서는 연해주 한류와 북한 한류가 내려온다"></svg>
+    <div class="lines">
+      <p data-step="1">우리나라 주변 난류의 근원: <b class="blank" data-n="9" data-step="1">쿠로시오 해류</b> (고온 고염)</p>
+      <p data-step="2">대마 난류 → 동해안을 따라 북상하는 동한 난류 · 황해로 드는 황해 난류</p>
+      <p data-step="3">동해 북부에서 내려오는 한류: 연해주 한류 → <b class="blank" data-n="10" data-step="3">북한 한류</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>전 지구 이야기를 우리 바다로 가져옵니다.</p>
+    <p data-at="1">우리 바다 난류의 뿌리는 빈칸 9번, 쿠로시오 해류입니다. 저위도에서 올라와 따뜻하고 짭니다.</p>
+    <p data-at="2">쿠로시오에서 갈라진 대마 난류가 남해를 지나 동해안을 따라 동한 난류로 북상하고, 일부는 황해로 들어갑니다.</p>
+    <p data-at="3">동해 북쪽에서는 연해주 한류가 내려와 북한 동쪽 해안을 따라 빈칸 10번, 북한 한류로 흐릅니다. 수온이 낮고 산소가 많은 물이에요.</p>
+  </aside>
+</section>
+
+<!-- 9 조경 수역 -->
+<section class="slide soft" id="s-front" data-title="조경 수역" data-part="③ 우리 바다">
+  <p class="kicker">③ 우리 바다 · 난류와 한류의 힘겨루기</p>
+  <h2>두 해류가 만나는 경계는 계절마다 움직인다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="동해에서 동한 난류와 북한 한류가 만나는 경계. 난류가 강한 여름에는 북위 39° 이북으로 올라가고, 한류가 강한 겨울에는 북위 37.5° 이남으로 내려온다">
+    <defs>
+      <marker id="fr-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+      <marker id="fr-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+    </defs>
+    <g transform="translate(60 0)">
+      <rect x="0" y="20" width="560" height="290" rx="16" fill="#e7f5ff"/>
+      <rect x="0" y="20" width="90" height="290" fill="#b2c99a"/>
+      <text x="280" y="52" font-size="24" font-weight="900" text-anchor="middle">여름 (난류 강함)</text>
+      <path d="M150 300 L150 110" stroke="#e8590c" stroke-width="14" marker-end="url(#fr-r)"/>
+      <path d="M170 30 L170 80" stroke="#1462d8" stroke-width="9" marker-end="url(#fr-b)"/>
+      <line x1="100" y1="96" x2="540" y2="96" stroke="#7048e8" stroke-width="5" stroke-dasharray="14 8"/>
+      <text x="380" y="88" font-size="21" font-weight="900" fill="#7048e8">북위 39° 이북</text>
+    </g>
+    <g data-step="1"><g transform="translate(780 0)">
+      <rect x="0" y="20" width="560" height="290" rx="16" fill="#e7f5ff"/>
+      <rect x="0" y="20" width="90" height="290" fill="#b2c99a"/>
+      <text x="280" y="52" font-size="24" font-weight="900" text-anchor="middle">겨울 (한류 강함)</text>
+      <path d="M150 300 L150 230" stroke="#e8590c" stroke-width="9" marker-end="url(#fr-r)"/>
+      <path d="M170 70 L170 200" stroke="#1462d8" stroke-width="14" marker-end="url(#fr-b)"/>
+      <line x1="100" y1="216" x2="540" y2="216" stroke="#7048e8" stroke-width="5" stroke-dasharray="14 8"/>
+      <text x="380" y="208" font-size="21" font-weight="900" fill="#7048e8">북위 37.5° 이남</text>
+    </g></g>
+    <text x="1395" y="326" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 실제 경계는 굽이친 모양이며 해마다 달라진다</text>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <p>난류와 한류가 만나는 경계: <b class="blank" data-n="11" data-step="2">조경 수역</b> · 영양염과 플랑크톤이 많아 좋은 어장</p>
+    <p data-step="3">난류가 강한 여름에는 <b class="blank" data-n="12" data-step="3">북상</b>, 한류가 강한 겨울에는 남하</p>
+  </div>
+  <aside class="script">
+    <p>동해에서 동한 난류와 북한 한류가 부딪치는 곳입니다. 왼쪽이 우리나라 동해안이에요.</p>
+    <p data-at="1">단원 화면 미션처럼, 난류가 강한 여름에는 경계가 북위 39° 이북까지, 한류가 강한 겨울에는 북위 37.5° 이남까지 움직입니다.</p>
+    <p data-at="2">이 경계가 빈칸 11번, 조경 수역입니다. 찬물과 따뜻한 물의 물고기가 함께 모이고 영양염이 많아 좋은 어장이 섭니다.</p>
+    <p data-at="3">경계는 해저 지형으로 정해진 것이 아니라 두 해류의 힘겨루기로 정해집니다. 여름에는 빈칸 12번, 북상, 겨울에는 남하합니다.</p>
+  </aside>
+</section>
+
+<!-- 10 연안 용승 -->
+<section class="slide" id="s-up" data-title="여름 동해안의 냉수대" data-part="③ 우리 바다">
+  <p class="kicker">③ 우리 바다 · 한여름에 바닷물이 차가워진다</p>
+  <h2>남풍이 표층수를 밀어내면 찬 물이 올라온다</h2>
+  <svg class="graph" viewBox="0 0 1400 400" width="1400" height="400" aria-label="왼쪽: 위에서 본 동해안. 바람이 북쪽으로 불면 에크만 수송은 오른쪽인 동쪽 먼바다로 일어난다. 오른쪽: 단면. 표층수가 먼바다로 빠져나가고 해안 쪽에서 아래의 찬 물이 올라온다">
+    <defs>
+      <marker id="up-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e0a800"/></marker>
+      <marker id="up-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      <marker id="up-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+      <linearGradient id="up-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd8a8"/><stop offset=".35" stop-color="#a5d8ff"/><stop offset="1" stop-color="#1c4f86"/></linearGradient>
+    </defs>
+    <text x="250" y="30" font-size="23" font-weight="900" text-anchor="middle">위에서 본 모습</text>
+    <rect x="40" y="50" width="420" height="320" rx="14" fill="#e7f5ff"/>
+    <path d="M40 50 L160 50 L150 150 L170 260 L150 370 L40 370 Z" fill="#b2c99a"/>
+    <text x="90" y="215" font-size="22" font-weight="900" fill="#2b5a1f" text-anchor="middle">해안</text>
+    <g data-step="1"><line x1="250" y1="330" x2="250" y2="110" stroke="#e0a800" stroke-width="11" marker-end="url(#up-y)"/><text x="268" y="120" font-size="21" font-weight="900" fill="#a07800">남풍</text></g>
+    <g data-step="2"><line x1="250" y1="230" x2="420" y2="230" stroke="#d9302c" stroke-width="11" marker-end="url(#up-r)"/><text x="335" y="270" font-size="20" font-weight="900" fill="#d9302c" text-anchor="middle">수송: 오른쪽 90°</text></g>
+    <text x="925" y="30" font-size="23" font-weight="900" text-anchor="middle">단면 (해안은 왼쪽)</text>
+    <rect x="560" y="50" width="760" height="320" fill="url(#up-sea)"/>
+    <path d="M560 50 L640 50 L700 370 L560 370 Z" fill="#b2c99a"/>
+    <g data-step="2" stroke="#d9302c" stroke-width="9" marker-end="url(#up-r)"><line x1="760" y1="80" x2="940" y2="80"/><line x1="1000" y1="80" x2="1180" y2="80"/></g>
+    <g data-step="3"><path d="M1020 330 C820 320 740 260 730 110" fill="none" stroke="#1462d8" stroke-width="13" marker-end="url(#up-b)"/>
+      <text x="930" y="300" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">찬 물 · 영양염</text>
+      <text x="760" y="140" font-size="21" font-weight="900" fill="#0b4a8f">냉수대</text></g>
+    <text x="1320" y="392" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 깊이와 흐름을 과장한 모식도</text>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="2">에크만 수송이 표층수를 <b class="blank" data-n="13" data-step="2">먼바다</b> 쪽으로 밀어낸다</p>
+    <p data-step="3">그 자리를 아래의 찬 물이 채운다: <b class="blank" data-n="14" data-step="3">연안 용승</b> (영양염 → 좋은 어장)</p>
+  </div>
+  <aside class="script">
+    <p>한여름 강원도 동해안의 바닷물이 갑자기 차가워질 때가 있습니다. 범인은 며칠씩 이어지는 남풍입니다.</p>
+    <p data-at="1">해안은 서쪽, 바다는 동쪽. 바람은 남쪽에서 북쪽으로 붑니다.</p>
+    <p data-at="2">지난 시간 배운 에크만 수송, 북반구에서 바람의 오른쪽 90°였죠. 북쪽의 오른쪽은 동쪽이니, 표층수가 빈칸 13번, 먼바다 쪽으로 빠져나갑니다.</p>
+    <p data-at="3">빈자리를 아래의 찬 물이 올라와 채웁니다. 빈칸 14번, 연안 용승입니다. 찬 물은 영양염을 함께 실어 와 어장을 만들지만, 갑작스러운 냉수대는 양식장에 피해를 주기도 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide soft" id="s-check1" data-title="확인 · 북풍이 불면" data-part="③ 우리 바다">
+  <p class="kicker">확인</p>
+  <h2>동해안(해안은 서쪽)에 북풍이 며칠 이어지면?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 표층수가 먼바다로 빠져나가 용승이 일어난다</div>
+    <div class="opt right" data-step="1">② 표층수가 해안 쪽으로 모여 침강이 일어난다</div>
+    <div class="opt wrong" data-step="1">③ 표층수가 바람을 따라 남쪽으로만 흘러 아무 일도 없다</div>
+    <div class="opt wrong" data-step="1">④ 바람이 해안과 나란하니 수송이 일어나지 않는다</div>
+  </div>
+  <p class="why mt" data-step="2">남쪽으로 부는 바람의 오른쪽 90°는 서쪽, 곧 해안 쪽입니다. 표층수가 해안에 쌓이면 가라앉는 침강이 일어나고, 연안 수온은 오히려 높아지기 쉽습니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다. 바람 방향에 오른쪽 90°를 그려 보게 합니다.</p>
+    <p data-at="1">정답은 ②. 바람 방향만 반대로 바꿨는데 결과가 뒤집혔습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>가라앉히는 것은 밀도, 우리 바다에도 같은 원리</h2>
+  <ul class="sumlist" style="max-width:1400px">
+    <li data-k="1" data-step="1">차갑고 짜진(결빙) 물이 무거워져 가라앉는다 → <b>심층 순환(열염 순환)</b>. 담수가 얹히면 약해진다</li>
+    <li data-k="2" data-step="2">대서양: 위에서부터 남극 중층수 · <b>북대서양 심층수</b> · <b>남극 저층수</b></li>
+    <li data-k="3" data-step="3">표층과 심층이 이어진 <b>해양 컨베이어 벨트</b>, 한 바퀴 약 1,000년 · 심층은 아주 느리다</li>
+    <li data-k="4" data-step="4">쿠로시오 → 동한 난류와 북한 한류가 만나는 <b>조경 수역</b> · 남풍이 불면 동해안 <b>연안 용승</b></li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 대서양에서 가장 깊은 바닥을 따라 흐르는 수괴는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 북대서양 심층수</div>
+        <div class="opt right" data-step="1">㉡ 남극 저층수</div>
+        <div class="opt wrong" data-step="1">㉢ 남극 중층수</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 동한 난류가 평소보다 강해지면 조경 수역은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 남쪽으로 내려간다</div>
+        <div class="opt wrong" data-step="2">㉡ 해저 지형으로 정해져 그대로다</div>
+        <div class="opt right" data-step="2">㉢ 북쪽으로 올라간다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 가장 무거운 남극 저층수가 바닥을 따라 흐릅니다.</p>
+    <p data-at="2">2번은 ㉢. 경계는 두 해류의 힘겨루기로 정해집니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「1,000년을 도는 물」</h2>
+  <div class="cols">
+    <div class="card"><h3>관측팀이 되어 보세요</h3><p>σt 27.8 넘겨 가라앉히기, 담수가 얹힌 물 시험하기, 벨트 한 바퀴 시간 구하기, 조경 수역 옮기기, 연안 용승과 침강 일으키기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 기압과 날씨</h3><p>바다에서 본 밀도와 전향력은 대기에서도 그대로 나옵니다. 일기도 세 장으로 모레 날씨를 맞혀 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 장면 5: 같은 0 ℃ 물, 염분만 다를 때의 σt (단원 화면과 같은 상태 방정식) */
+    function sig(T, S) { return 28.14 - 0.0735 * T - 0.00469 * T * T + (0.802 - 0.002 * T) * (S - 35); }
+    var X0 = 300, X1 = 1300;
+    function X(s) { return X0 + (s - 25) / 4 * (X1 - X0); }
+    var h = "";
+    [25, 26, 27, 28, 29].forEach(function (s) { h += "<line x1='" + X(s) + "' y1='40' x2='" + X(s) + "' y2='270' stroke='#dee2e6' stroke-width='2'/><text x='" + X(s) + "' y='300' font-size='19' font-weight='800' text-anchor='middle' fill='#5f6b80'>" + s + "</text>"; });
+    h += "<text x='" + X1 + "' y='326' font-size='19' font-weight='800' text-anchor='end' fill='#5f6b80'>밀도 σt</text>";
+    var rows = [["0 ℃ · 35.0 psu", 0, 35, "#7048e8", 80, 1], ["0 ℃ · 33.0 psu (담수)", 0, 33, "#74c0fc", 180, 1]];
+    rows.forEach(function (r) {
+      var v = sig(r[1], r[2]);
+      h += "<g data-step='" + r[5] + "'><text x='" + (X0 - 16) + "' y='" + (r[4] + 34) + "' font-size='24' font-weight='900' text-anchor='end'>" + r[0] + "</text>";
+      h += "<rect x='" + X0 + "' y='" + r[4] + "' width='" + (X(v) - X0) + "' height='50' rx='10' fill='" + r[3] + "'/>";
+      h += "<text x='" + (X(v) + 14) + "' y='" + (r[4] + 34) + "' font-size='24' font-weight='900'>σt " + v.toFixed(2) + (v >= 27.8 ? " · 가라앉는다" : " · 떠 있다") + "</text></g>";
+    });
+    h += "<line x1='" + X(27.8) + "' y1='30' x2='" + X(27.8) + "' y2='270' stroke='#d9302c' stroke-width='5' stroke-dasharray='12 8'/>";
+    h += "<text x='" + X(27.8) + "' y='24' font-size='21' font-weight='900' text-anchor='middle' fill='#d9302c'>심층까지 가라앉는 기준 σt 27.8</text>";
+    document.getElementById("frSvg").innerHTML = h;
+
+    /* 장면 8: 한반도 주변 해류 (모식 지도: 경도 120~140°E, 위도 30~45°N) */
+    function P(lon, lat) { return [20 + (lon - 120) * 29, 20 + (45 - lat) * 32]; }
+    function poly(a) { return a.map(function (q, i) { var p = P(q[0], q[1]); return (i ? "L" : "M") + p[0].toFixed(0) + " " + p[1].toFixed(0); }).join(" ") + " Z"; }
+    function line(a) { return a.map(function (q, i) { var p = P(q[0], q[1]); return (i ? "L" : "M") + p[0].toFixed(0) + " " + p[1].toFixed(0); }).join(" "); }
+    var land = [[120, 45], [136.5, 45], [133.5, 43.2], [131.5, 42.8], [130.6, 42.3], [129.7, 40.8], [128.4, 40.0], [127.5, 39.4], [128.3, 38.6], [128.6, 38.0], [129.4, 37.0], [129.5, 36.0], [129.3, 35.3], [128.6, 34.9], [127.5, 34.6], [126.3, 34.4], [126.5, 35.0], [126.4, 36.0], [126.6, 37.0], [126.1, 37.7], [125.1, 38.6], [124.3, 39.9], [122.3, 40.5], [121.2, 39.0], [121.6, 40.8], [120, 40.2], [120, 37.5], [122.5, 37.4], [120.3, 36.0], [120, 35.4]];
+    var china = [[120, 35.4], [120.8, 32.5], [121.9, 31.0], [121.5, 30], [120, 30]];
+    var japan = [[140, 45], [140, 41.5], [139.8, 39.5], [139.4, 38.4], [138.5, 37.8], [137.2, 36.9], [136.0, 36.3], [135.0, 35.7], [133.0, 35.5], [131.5, 34.6], [130.9, 34.0], [129.8, 33.3], [130.2, 31.3], [131.0, 31.4], [131.8, 32.8], [133.0, 33.3], [135.0, 33.5], [136.8, 34.2], [139.0, 34.9], [140, 35.0], [140, 45]];
+    var s = "<defs><marker id='kr-r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3' markerHeight='3' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#e8590c'/></marker>" +
+      "<marker id='kr-b' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='3' markerHeight='3' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#1462d8'/></marker></defs>";
+    s += "<rect x='20' y='20' width='580' height='480' fill='#e7f5ff'/>";
+    s += "<path d='" + poly(land) + "' fill='#d8e2c8' stroke='#8a9a6e' stroke-width='2'/><path d='" + poly(china) + "' fill='#d8e2c8' stroke='#8a9a6e' stroke-width='2'/><path d='" + poly(japan) + "' fill='#d8e2c8' stroke='#8a9a6e' stroke-width='2'/>";
+    var tx = function (lon, lat, t, c, a) { var p = P(lon, lat); return "<text x='" + p[0] + "' y='" + p[1] + "' font-size='19' font-weight='900' fill='" + c + "' text-anchor='" + (a || "start") + "'>" + t + "</text>"; };
+    s += tx(127.6, 37.2, "한반도", "#4a5a35", "middle") + tx(131.5, 39.6, "동해", "#5f6b80", "middle") + tx(123.2, 36.4, "황해", "#5f6b80", "middle");
+    s += "<g data-step='1'><path d='" + line([[123.5, 30.2], [127.5, 30.4], [131, 31.0], [134, 32.6], [138.5, 34.0]]) + "' fill='none' stroke='#e8590c' stroke-width='11' marker-end='url(#kr-r)'/>" + tx(133.5, 31.4, "쿠로시오", "#c2410c", "middle") + "</g>";
+    s += "<g data-step='2' fill='none' stroke='#e8590c' stroke-width='7' marker-end='url(#kr-r)'><path d='" + line([[128.0, 30.8], [128.6, 32.6], [129.2, 34.1]]) + "'/>" +
+      "<path d='" + line([[129.7, 35.4], [130.0, 36.6], [130.1, 37.6], [131.4, 38.2]]) + "'/><path d='" + line([[126.0, 32.4], [124.9, 34.4], [124.4, 36.6]]) + "' stroke-dasharray='12 8'/></g>";
+    s += "<g data-step='2'>" + tx(127.9, 33.2, "대마 난류", "#c2410c", "end") + tx(130.4, 36.6, "동한 난류", "#c2410c") + tx(124.2, 33.6, "황해 난류", "#c2410c", "end") + "</g>";
+    s += "<g data-step='3' fill='none' stroke='#1462d8' stroke-width='8' marker-end='url(#kr-b)'><path d='" + line([[135.0, 44.0], [133.0, 43.0], [131.4, 42.2]]) + "'/><path d='" + line([[130.6, 41.6], [129.6, 40.2], [129.2, 39.0], [129.2, 38.3]]) + "'/></g>";
+    s += "<g data-step='3'>" + tx(134.8, 43.0, "연해주 한류", "#1462d8") + tx(130.2, 40.2, "북한 한류", "#1462d8") + "</g>";
+    s += "<text x='598' y='514' font-size='16' fill='#5f6b80' text-anchor='end'>⚠ 해안선과 해류 길을 단순화한 모식 지도</text>";
+    document.getElementById("korSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

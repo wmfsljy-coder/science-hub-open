@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 상대연령과 퇴적구조 (지구과학 Ⅱ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+  .s5-fall { transform: translateY(0); transition: transform 2.2s cubic-bezier(.4,.1,.6,1), opacity .35s; }
+  .s5-fall.on { transform: translateY(var(--dy)); }
+  .s5-fall.slow { transition-duration: 4.2s; }
+  @media (prefers-reduced-motion: reduce) { .s5-fall, .s5-fall.slow { transition: opacity .2s; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cliffCover" viewBox="0 0 900 440" aria-label="도로 공사로 드러난 절벽 단면. 아래쪽 지층은 비스듬히 기울어 있고, 그 위를 거의 수평인 지층이 덮으며, 흰 암맥이 전체를 가로지른다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구과학 · Ⅱ-1 지구의 역사 · 01</p>
+    <h1>상대연령과 퇴적구조</h1>
+    <p class="sub" data-step="1">글자 없는 절벽에서 사건의 순서를 읽을 수 있을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 절벽 하나에 적힌 사건의 순서를 읽는 방법을 배웁니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문은 마지막 장면에서 이 절벽의 순서를 직접 맞추며 답합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="공사장에 드러난 절벽" data-part="도입">
+  <p class="kicker">도입 · 국도 확장 공사 현장</p>
+  <h2>맨 아래 지층이 가장 먼저 쌓였다고 말해도 될까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>산비탈을 깎아 내자 높이 30 m가 넘는 지층 단면이 드러났습니다. 조사가 끝나야 공사를 다시 할 수 있습니다.</p>
+      <table class="ledger mt">
+        <tr><td>아래쪽</td><td class="v">비스듬히 기운 지층 세 장</td></tr>
+        <tr><td>위쪽</td><td class="v">거의 수평인 지층 두 장</td></tr>
+        <tr><td>둘 사이</td><td class="v">울퉁불퉁한 경계면</td></tr>
+        <tr><td>전체를 가로질러</td><td class="v">흰 암맥 하나</td></tr>
+        <tr><td>셰일층의 화석</td><td class="v">고사리뿐</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>맨 아래 사암층이 가장 먼저 쌓였을까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 그렇다. 아래 지층이 먼저라는 데에는 예외가 없다</div>
+        <div class="opt">㉡ 아니다. 지층이 뒤집혔을 수 있으니 위아래부터 확인해야 한다</div>
+        <div class="opt">㉢ 아니다. 절대연령을 재기 전에는 아무것도 말할 수 없다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지질 조사관은 시료를 실험실에 보내지 않고도 오늘 안에 순서를 정리할 수 있다고 했습니다. 다만 이 절벽에 함정이 하나 있다고 했지요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다. 마지막 장면에서 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>상대연령</b><span>무엇이 먼저이고 무엇이 나중인지</span></div>
+    <div class="card"><b>지층 누중</b><span>아래가 먼저, 위가 나중</span></div>
+    <div class="card"><b>퇴적구조</b><span>쌓이던 순간이 굳은 흔적, 위아래를 알려 준다</span></div>
+    <div class="card"><b>부정합</b><span>두 지층 사이에 통째로 빠진 시간</span></div>
+    <div class="card"><b>관입</b><span>마그마가 지층을 뚫고 들어간 일</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~16번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 법칙 → 위아래 확인 → 빠진 시간 → 뚫고 들어간 암석, 이 순서로 갑니다.</p></aside>
+</section>
+
+<!-- 4 수평 퇴적 · 지층 누중 -->
+<section class="slide" id="s-law" data-title="아래가 먼저, 단 뒤집히지 않았다면" data-part="① 순서의 법칙">
+  <p class="kicker">① 순서의 법칙 · 퇴적물은 어떻게 쌓이나</p>
+  <h2>수평으로, 아래부터 차곡차곡 쌓인다</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="왼쪽은 물속에서 수평으로 아래부터 쌓인 지층, 가운데는 지각 변동으로 기울어진 지층, 오른쪽은 뒤집혀 위아래 순서가 거꾸로 된 지층">
+    <defs>
+      <marker id="lw-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+    </defs>
+    <rect x="20" y="10" width="560" height="340" rx="20" fill="#e7f5ff"/>
+    <text x="300" y="46" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">물속에서 쌓일 때</text>
+    <rect x="60" y="70" width="480" height="80" fill="#a5d8ff" opacity=".7"/>
+    <g data-step="1">
+      <rect x="60" y="270" width="480" height="50" fill="#bf9a5e"/>
+      <rect x="60" y="225" width="480" height="45" fill="#6c6f7a"/>
+      <rect x="60" y="185" width="480" height="40" fill="#e2dccb"/>
+      <rect x="60" y="150" width="480" height="35" fill="#a8714f"/>
+    </g>
+    <g data-step="3" font-size="21" font-weight="900" fill="#fff">
+      <text x="80" y="303">① 먼저</text><text x="80" y="255">②</text><text x="80" y="212" fill="#161b28">③</text><text x="80" y="174">④ 나중</text>
+      <line x1="500" y1="305" x2="500" y2="165" stroke="#d9302c" stroke-width="8" marker-end="url(#lw-a)"/>
+    </g>
+    <g data-step="2">
+      <rect x="610" y="10" width="370" height="340" rx="20" fill="#f2f5f9"/>
+      <text x="795" y="46" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">기울어진 지층</text>
+      <g transform="rotate(-22 795 190)">
+        <rect x="660" y="250" width="270" height="40" fill="#bf9a5e"/><rect x="660" y="215" width="270" height="35" fill="#6c6f7a"/>
+        <rect x="660" y="185" width="270" height="30" fill="#e2dccb"/><rect x="660" y="157" width="270" height="28" fill="#a8714f"/>
+      </g>
+      <text x="795" y="80" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">쌓인 뒤에 지각 변동</text>
+    </g>
+    <g data-step="4">
+      <rect x="1010" y="10" width="370" height="340" rx="20" fill="#fff4e6"/>
+      <text x="1195" y="46" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">뒤집힌 지층</text>
+      <rect x="1060" y="80" width="270" height="50" fill="#bf9a5e"/><rect x="1060" y="130" width="270" height="45" fill="#6c6f7a"/>
+      <rect x="1060" y="175" width="270" height="40" fill="#e2dccb"/><rect x="1060" y="215" width="270" height="35" fill="#a8714f"/>
+      <g font-size="21" font-weight="900" fill="#fff"><text x="1075" y="113">① 먼저</text><text x="1075" y="160">②</text><text x="1075" y="202" fill="#161b28">③</text><text x="1075" y="240">④ 나중</text></g>
+      <text x="1195" y="290" font-size="21" font-weight="900" fill="#c2410c" text-anchor="middle">맨 아래가 가장 젊다</text>
+      <text x="1195" y="320" font-size="19" font-weight="800" fill="#5f6b80" text-anchor="middle">⚠ 접혀 뒤집힌 한쪽만 그림</text>
+    </g>
+  </svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">사건의 순서만 상대적으로 나타낸 나이 → <b class="blank" data-n="1" data-step="1">상대연령</b> &nbsp;<span class="small">(햇수로 나타낸 나이는 절대연령)</span></p>
+    <p data-step="2">처음에 수평으로 쌓인다 → <b class="blank" data-n="2" data-step="2">수평 퇴적</b>의 법칙 &nbsp;·&nbsp; <span data-step="3">아래가 먼저 → <b class="blank" data-n="3" data-step="3">지층 누중</b>의 법칙</span></p>
+    <p data-step="4">단, 지층이 뒤집히지 않았을 때만 → 뒤집힌 것을 지층의 <b class="blank" data-n="4" data-step="4">역전</b>이라 한다</p>
+  </div>
+  <aside class="script">
+    <p>순서를 읽으려면 먼저 퇴적물이 어떻게 쌓이는지부터 알아야 합니다. 왼쪽은 호수나 바다의 물속입니다.</p>
+    <p data-at="1">우리가 오늘 구하려는 것은 몇 년 전인지가 아니라 무엇이 먼저인지입니다. 이런 순서의 나이를 빈칸 1번, 상대연령이라고 합니다. 퇴적물은 중력 때문에 바닥에 고르게, 수평으로 쌓여요.</p>
+    <p data-at="2">그래서 퇴적물은 처음에 수평으로 쌓인다는 빈칸 2번, 수평 퇴적의 법칙이 나옵니다. 가운데처럼 기울어진 지층을 보면, 쌓인 뒤에 지각 변동을 겪었다고 읽습니다.</p>
+    <p data-at="3">벽돌을 아래부터 쌓듯 아래 지층이 먼저, 위 지층이 나중입니다. 빈칸 3번, 지층 누중의 법칙이에요.</p>
+    <p data-at="4">그런데 단서가 붙습니다. 지층이 접혀 뒤집히면 맨 아래가 오히려 가장 젊어요. 이것이 빈칸 4번, 지층의 역전입니다. 그래서 조사관은 먼저 어느 쪽이 위였는지부터 증명해야 한다고 했지요.</p>
+  </aside>
+</section>
+
+<!-- 5 가라앉는 속도와 점이층리 -->
+<section class="slide" id="s-fall" data-title="굵은 알갱이가 먼저 가라앉는다" data-part="② 퇴적구조">
+  <p class="kicker">② 퇴적구조 · 위아래를 알려 주는 흔적</p>
+  <h2>굵은 알갱이가 먼저, 고운 알갱이는 나중에 가라앉는다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 520" width="560" height="520" aria-label="물기둥 속에서 굵은 알갱이는 빨리 바닥에 닿고 고운 알갱이는 천천히 내려와, 바닥에 아래는 굵고 위는 고운 층이 생긴다">
+      <defs><linearGradient id="fl-w" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d0ebff"/><stop offset="1" stop-color="#4dabf7"/></linearGradient></defs>
+      <rect x="60" y="30" width="300" height="440" rx="10" fill="url(#fl-w)"/>
+      <rect x="60" y="430" width="300" height="40" fill="#cdb38a"/>
+      <text x="210" y="22" font-size="21" font-weight="900" fill="#161b28" text-anchor="middle">한 번의 흐름이 지나간 뒤</text>
+      <g class="s5-fall" data-step="1" style="--dy:330px" fill="#7a5a32">
+        <circle cx="110" cy="80" r="15"/><circle cx="190" cy="70" r="14"/><circle cx="270" cy="85" r="15"/><circle cx="320" cy="75" r="13"/>
+      </g>
+      <g class="s5-fall slow" data-step="1" style="--dy:300px" fill="#a07c48">
+        <circle cx="140" cy="100" r="8"/><circle cx="230" cy="95" r="8"/><circle cx="300" cy="105" r="7"/><circle cx="90" cy="110" r="7"/>
+      </g>
+      <g data-step="2">
+        <rect x="60" y="395" width="300" height="35" fill="#8a6a40"/>
+        <rect x="60" y="370" width="300" height="25" fill="#b39468"/>
+        <rect x="60" y="355" width="300" height="15" fill="#d8c3a0"/>
+        <text x="372" y="420" font-size="20" font-weight="900" fill="#161b28">굵다</text>
+        <text x="372" y="366" font-size="20" font-weight="900" fill="#161b28">곱다</text>
+        <text x="372" y="395" font-size="19" font-weight="800" fill="#5f6b80">↑ 위로 갈수록</text>
+      </g>
+      <text x="550" y="512" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 알갱이 크기는 크게 과장</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">고운 알갱이일수록 천천히 가라앉는다: 속도는 지름의 <b class="blank" data-n="5" data-step="1">제곱</b>에 비례</p>
+      <p class="small" data-step="1">지름이 1/10이면 속도는 1/100 → 같은 깊이까지 걸리는 시간은 100배</p>
+      <p data-step="2" class="mt">아래는 굵고 위로 갈수록 고운 층 → <b class="blank" data-n="6" data-step="2">점이층리</b></p>
+      <p data-step="3">굵은 쪽이 아래, 고운 쪽이 위 → 지층의 <b>위아래</b>를 알려 준다</p>
+      <p class="small" data-step="3">수심이 비교적 깊은 곳에서 흙탕물 흐름(저탁류)이 가라앉을 때 잘 생긴다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>퇴적구조는 퇴적물이 쌓이던 순간의 환경이 굳어 버린 흔적입니다. 단원 화면의 첫 미션처럼, 알갱이가 가라앉는 속도부터 봅시다.</p>
+    <p data-at="1">굵은 알갱이는 빨리, 고운 알갱이는 천천히 내려옵니다. 고운 입자의 속도는 지름의 빈칸 5번, 제곱에 비례해요. 지름이 10분의 1이면 속도는 100분의 1입니다.</p>
+    <p data-at="2">그래서 한 번의 흐름이 지나가면 아래는 굵고 위는 고운 층이 남습니다. 빈칸 6번, 점이층리입니다.</p>
+    <p data-at="3">이 무늬는 위아래를 알려 주는 자예요. 굵은 쪽이 원래 아래였습니다. 만약 절벽에서 고운 쪽이 아래에 있다면? 뒤집힌 겁니다.</p>
+  </aside>
+</section>
+
+<!-- 6 네 가지 퇴적구조 -->
+<section class="slide soft" id="s-four" data-title="네 가지 퇴적구조" data-part="② 퇴적구조">
+  <p class="kicker">② 퇴적구조 · 모양을 보면 위가 보인다</p>
+  <h2>구조마다 '원래 위쪽'을 가리키는 표시가 있다</h2>
+  <svg class="graph" viewBox="0 0 1400 380" width="1400" height="380" aria-label="점이층리, 사층리, 연흔, 건열 네 가지 퇴적구조의 단면. 각각 원래 위쪽이 어느 쪽인지 표시되어 있다">
+    <defs><clipPath id="fo-c1"><rect x="380" y="90" width="300" height="200"/></clipPath></defs>
+    <!-- 점이층리 -->
+    <g>
+      <rect x="20" y="20" width="330" height="350" rx="18" fill="#fff"/>
+      <text x="185" y="62" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">점이층리</text>
+      <rect x="40" y="230" width="290" height="60" fill="#8a6a40"/><rect x="40" y="180" width="290" height="50" fill="#b39468"/><rect x="40" y="120" width="290" height="60" fill="#d8c3a0"/>
+      <g fill="#5c4424"><circle cx="70" cy="262" r="9"/><circle cx="120" cy="268" r="10"/><circle cx="180" cy="258" r="9"/><circle cx="240" cy="266" r="10"/><circle cx="300" cy="260" r="9"/></g>
+      <g fill="#7a5a32"><circle cx="90" cy="205" r="5"/><circle cx="150" cy="208" r="5"/><circle cx="210" cy="203" r="5"/><circle cx="270" cy="207" r="5"/></g>
+      <text x="185" y="98" font-size="20" font-weight="900" fill="#1462d8" text-anchor="middle">위 ↑ 고운 쪽</text>
+      <text x="185" y="322" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">깊은 물 · 저탁류</text>
+    </g>
+    <!-- 사층리 -->
+    <g data-step="1">
+      <rect x="365" y="20" width="330" height="350" rx="18" fill="#fff"/>
+      <text x="530" y="62" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">사층리</text>
+      <rect x="380" y="90" width="300" height="200" fill="#e2c48c"/>
+      <line x1="380" y1="190" x2="680" y2="190" stroke="#7a5a32" stroke-width="3"/>
+      <g fill="none" stroke="#8c6a3c" stroke-width="3" clip-path="url(#fo-c1)">
+        <path d="M400 92 Q440 160 500 188"/><path d="M450 92 Q490 160 550 188"/><path d="M500 92 Q540 160 600 188"/><path d="M550 92 Q590 160 650 188"/>
+        <path d="M400 192 Q440 260 500 288"/><path d="M460 192 Q500 260 560 288"/><path d="M520 192 Q560 260 620 288"/>
+      </g>
+      <text x="530" y="314" font-size="20" font-weight="900" fill="#1462d8" text-anchor="middle">잘린 쪽이 위, 둥근 쪽이 아래</text>
+      <text x="530" y="346" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">얕은 물·사막 · 흐름 방향</text>
+    </g>
+    <!-- 연흔 -->
+    <g data-step="2">
+      <rect x="710" y="20" width="330" height="350" rx="18" fill="#fff"/>
+      <text x="875" y="62" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">연흔</text>
+      <path d="M725 200 L755 160 L785 200 L815 160 L845 200 L875 160 L905 200 L935 160 L965 200 L995 160 L1025 200 L1025 290 L725 290 Z" fill="#d6b77f"/>
+      <path d="M725 200 L755 160 L785 200 L815 160 L845 200 L875 160 L905 200 L935 160 L965 200 L995 160 L1025 200" fill="none" stroke="#7a5a32" stroke-width="3"/>
+      <rect x="725" y="100" width="300" height="60" fill="#a5d8ff" opacity=".6"/>
+      <text x="875" y="140" font-size="20" font-weight="900" fill="#1462d8" text-anchor="middle">위 ↑ 뾰족한 마루</text>
+      <text x="875" y="322" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">얕은 물밑의 물결 자국</text>
+    </g>
+    <!-- 건열 -->
+    <g data-step="3">
+      <rect x="1055" y="20" width="330" height="350" rx="18" fill="#fff"/>
+      <text x="1220" y="62" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">건열</text>
+      <rect x="1070" y="150" width="300" height="140" fill="#9a949c"/>
+      <g fill="#e2c48c"><path d="M1100 150 L1130 150 L1115 230 Z"/><path d="M1175 150 L1205 150 L1190 230 Z"/><path d="M1250 150 L1280 150 L1265 230 Z"/><path d="M1320 150 L1350 150 L1335 230 Z"/></g>
+      <rect x="1070" y="110" width="300" height="40" fill="#e2c48c"/>
+      <text x="1220" y="100" font-size="20" font-weight="900" fill="#1462d8" text-anchor="middle">위 ↑ 쐐기의 넓은 쪽</text>
+      <text x="1220" y="322" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">진흙이 공기 중에 말라 갈라짐</text>
+    </g>
+  </svg>
+  <div class="cols c3" style="margin-top:6px;gap:24px">
+    <p data-step="1">위에서 잘린 엽리 → <b class="blank" data-n="7" data-step="1">사층리</b></p>
+    <p data-step="2">물결 모양 자국 → <b class="blank" data-n="8" data-step="2">연흔</b></p>
+    <p data-step="3">쐐기가 아래로 뾰족 → <b class="blank" data-n="9" data-step="3">건열</b></p>
+  </div>
+  <aside class="script">
+    <p>방금 본 점이층리를 포함해 네 가지 퇴적구조를 봅니다. 파란 글씨가 원래 위쪽을 알아보는 표시입니다.</p>
+    <p data-at="1">물이나 바람이 한쪽으로 흐르면 비탈면에 모래가 비스듬히 쌓입니다. 다음 흐름이 윗부분을 깎아 내서 위쪽은 잘리고 아래쪽은 둥글게 눕지요. 빈칸 7번, 사층리입니다. 흐름의 방향도 알려 줍니다.</p>
+    <p data-at="2">얕은 물밑에서 물결이 남긴 자국이 빈칸 8번, 연흔이에요. 대칭인 연흔은 뾰족한 마루가 위를 향합니다.</p>
+    <p data-at="3">물 밑 진흙이 공기 중에 드러나 마르면 갈라집니다. 위가 넓고 아래로 뾰족한 쐐기, 빈칸 9번, 건열이에요. 건열이 있으면 그곳이 한때 말랐다는 뜻입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 절벽의 함정 -->
+<section class="slide" id="s-trap" data-title="절벽의 함정 · 뒤집힌 무리" data-part="② 퇴적구조">
+  <p class="kicker">② 퇴적구조 · 우리 절벽에 적용하면</p>
+  <h2>아래 무리의 사층리는 그림의 아래쪽에서 잘려 있다</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="cliffTrap" viewBox="0 0 900 440" width="900" height="440" aria-label="절벽 단면. 아래 무리 사암층의 사층리가 그림 아래쪽에서 잘려 있고, 위 무리 이암층의 건열은 위가 넓다"></svg>
+    <div class="lines">
+      <p data-step="1"><b>아래 무리 · 사암의 사층리</b><br>잘린 쪽이 그림의 <b>아래</b> → 아래 무리는 <b>뒤집혀</b> 있다</p>
+      <p data-step="2"><b>위 무리 · 이암의 건열</b><br>쐐기의 넓은 쪽이 그림의 <b>위</b> → 위 무리는 바로 놓여 있다</p>
+      <p data-step="3" class="small">맨 아래 사암은 아래 무리에서 가장 <b>나중</b>에 쌓인 지층</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이제 진짜 절벽입니다. 아래 무리 세 장은 기울어 있고, 그 위를 거의 수평인 두 장이 덮고 있습니다.</p>
+    <p data-at="1">아래 무리 사암의 사층리를 보세요. 엽리가 그림의 아래쪽에서 잘리고 위쪽에서 둥글게 눕습니다. 잘린 쪽이 원래 위였으니, 이 무리는 뒤집혀 있는 겁니다.</p>
+    <p data-at="2">위 무리 이암의 건열은 위가 넓고 아래로 뾰족합니다. 이쪽은 뒤집히지 않았어요.</p>
+    <p data-at="3">그러니 첫 추리의 답이 보이지요. 맨 아래 사암은 가장 먼저가 아니라, 아래 무리에서 가장 나중에 쌓인 지층입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 부정합의 형성 -->
+<section class="slide" id="s-unc" data-title="빠진 시간 · 부정합" data-part="③ 부정합과 관입">
+  <p class="kicker">③ 부정합과 관입 · 울퉁불퉁한 경계면</p>
+  <h2>쌓임 → 솟아 깎임 → 가라앉아 다시 쌓임</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="부정합이 생기는 네 단계. 물속에서 쌓이고, 솟아올라 깎이고, 다시 가라앉아, 그 위에 새 지층이 쌓인다">
+    <defs><marker id="un-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5f6b80"/></marker></defs>
+    <g font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">
+      <text x="170" y="36">① 물속에서 쌓임</text>
+      <text x="520" y="36" data-step="1">② 솟아올라 깎임</text>
+      <text x="870" y="36" data-step="2">③ 다시 가라앉음</text>
+      <text x="1220" y="36" data-step="3">④ 새 지층이 쌓임</text>
+    </g>
+    <!-- ① -->
+    <rect x="30" y="60" width="280" height="80" fill="#a5d8ff" opacity=".7"/>
+    <rect x="30" y="140" width="280" height="40" fill="#a8714f"/><rect x="30" y="180" width="280" height="40" fill="#e2dccb"/><rect x="30" y="220" width="280" height="40" fill="#6c6f7a"/><rect x="30" y="260" width="280" height="40" fill="#bf9a5e"/>
+    <!-- ② -->
+    <g data-step="1">
+      <line x1="320" y1="180" x2="370" y2="180" stroke="#5f6b80" stroke-width="5" marker-end="url(#un-a)"/>
+      <path d="M380 150 Q420 135 450 150 T520 148 T590 152 T660 146 L660 300 L380 300 Z" fill="#6c6f7a"/>
+      <path d="M380 230 L660 230 L660 300 L380 300 Z" fill="#bf9a5e"/><path d="M380 190 L660 190 L660 230 L380 230 Z" fill="#6c6f7a"/>
+      <path d="M380 150 Q420 135 450 150 T520 148 T590 152 T660 146 L660 190 L380 190 Z" fill="#e2dccb"/>
+      <g fill="#4dabf7"><circle cx="420" cy="98" r="3"/><circle cx="470" cy="80" r="3"/><circle cx="530" cy="95" r="3"/><circle cx="600" cy="85" r="3"/></g>
+      <text x="520" y="122" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">빗물·바람에 깎인다</text>
+    </g>
+    <!-- ③ -->
+    <g data-step="2">
+      <line x1="670" y1="180" x2="720" y2="180" stroke="#5f6b80" stroke-width="5" marker-end="url(#un-a)"/>
+      <rect x="730" y="60" width="280" height="125" fill="#cfe8fb"/>
+      <path d="M730 170 Q770 155 800 170 T870 168 T940 172 T1010 166 L1010 300 L730 300 Z" fill="#e2dccb"/>
+      <path d="M730 230 L1010 230 L1010 300 L730 300 Z" fill="#bf9a5e"/><path d="M730 205 L1010 205 L1010 230 L730 230 Z" fill="#6c6f7a"/>
+    </g>
+    <!-- ④ -->
+    <g data-step="3">
+      <line x1="1020" y1="180" x2="1070" y2="180" stroke="#5f6b80" stroke-width="5" marker-end="url(#un-a)"/>
+      <rect x="1080" y="60" width="280" height="40" fill="#a5d8ff" opacity=".7"/>
+      <rect x="1080" y="100" width="280" height="40" fill="#9a949c"/>
+      <rect x="1080" y="140" width="280" height="45" fill="#b59a78"/>
+      <g fill="#7a6247"><circle cx="1110" cy="157" r="6"/><circle cx="1160" cy="152" r="5"/><circle cx="1210" cy="158" r="6"/><circle cx="1260" cy="153" r="5"/><circle cx="1320" cy="156" r="6"/></g>
+      <path d="M1080 170 Q1120 155 1150 170 T1220 168 T1290 172 T1360 166 L1360 300 L1080 300 Z" fill="#e2dccb"/>
+      <path d="M1080 230 L1360 230 L1360 300 L1080 300 Z" fill="#bf9a5e"/><path d="M1080 205 L1360 205 L1360 230 L1080 230 Z" fill="#6c6f7a"/>
+      <path d="M1080 170 Q1120 155 1150 170 T1220 168 T1290 172 T1360 166" fill="none" stroke="#d9302c" stroke-width="5"/>
+      <text x="1220" y="330" font-size="21" font-weight="900" fill="#d9302c" text-anchor="middle">빨간 선 = 침식면</text>
+    </g>
+    <text x="1395" y="356" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 두께와 자갈 크기는 실제 비율이 아님</text>
+  </svg>
+  <div class="cols" style="margin-top:8px">
+    <p data-step="3">사이에 긴 시간이 빠진 관계 → <b class="blank" data-n="10" data-step="3">부정합</b></p>
+    <p data-step="4">침식면 바로 위의 자갈층 → <b class="blank" data-n="11" data-step="4">기저 역암</b></p>
+  </div>
+  <aside class="script">
+    <p>공사 감독이 물었던 울퉁불퉁한 선입니다. 조사관은 저건 없어진 시간이라고 했지요. 처음에는 물속에서 차곡차곡 쌓입니다.</p>
+    <p data-at="1">땅이 솟아 물 밖으로 나오면 더 쌓이지 않고 오히려 깎입니다.</p>
+    <p data-at="2">다시 가라앉아 물에 잠기면,</p>
+    <p data-at="3">그 위에 새 지층이 쌓입니다. 아래와 위 지층 사이에는 솟고 깎이고 가라앉는 긴 시간이 통째로 빠져 있어요. 이 관계가 빈칸 10번, 부정합입니다.</p>
+    <p data-at="4">깎인 부스러기 가운데 자갈이 침식면 바로 위에 먼저 쌓입니다. 빈칸 11번, 기저 역암이에요. 우리 절벽의 역암층이 바로 이것입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 세 가지 부정합 -->
+<section class="slide soft" id="s-three" data-title="부정합의 세 종류" data-part="③ 부정합과 관입">
+  <p class="kicker">③ 부정합과 관입 · 기울기와 깎인 깊이에 따라</p>
+  <h2>깎인 모양으로 부정합 세 가지를 가른다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="평행 부정합은 위아래 지층이 나란하고, 경사 부정합은 아래 지층이 기울어 있으며, 난정합은 침식면 아래가 화강암이다">
+    <defs><clipPath id="th-c2"><path d="M490 150 Q540 138 580 150 T670 148 T760 152 T850 146 L850 300 L490 300 Z"/></clipPath></defs>
+    <g data-step="1">
+      <rect x="20" y="10" width="420" height="310" rx="18" fill="#fff"/>
+      <text x="230" y="46" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">평행 부정합</text>
+      <rect x="50" y="70" width="360" height="40" fill="#9a949c"/><rect x="50" y="110" width="360" height="65" fill="#b59a78"/>
+      <path d="M50 150 Q100 138 140 150 T230 148 T320 152 T410 146 L410 300 L50 300 Z" fill="#e2dccb"/>
+      <rect x="50" y="200" width="360" height="45" fill="#6c6f7a"/><rect x="50" y="245" width="360" height="55" fill="#bf9a5e"/>
+      <path d="M50 150 Q100 138 140 150 T230 148 T320 152 T410 146" fill="none" stroke="#d9302c" stroke-width="5"/>
+    </g>
+    <g data-step="2">
+      <rect x="460" y="10" width="420" height="310" rx="18" fill="#fff"/>
+      <text x="670" y="46" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">경사 부정합</text>
+      <rect x="490" y="70" width="360" height="40" fill="#9a949c"/><rect x="490" y="110" width="360" height="65" fill="#b59a78"/>
+      <g clip-path="url(#th-c2)">
+        <polygon points="490,150 850,60 850,150 490,240" fill="#e2dccb"/><polygon points="490,240 850,150 850,220 490,310" fill="#6c6f7a"/><polygon points="490,310 850,220 850,320 490,320" fill="#bf9a5e"/>
+      </g>
+      <path d="M490 150 Q540 138 580 150 T670 148 T760 152 T850 146" fill="none" stroke="#d9302c" stroke-width="5"/>
+    </g>
+    <g data-step="3">
+      <rect x="900" y="10" width="480" height="310" rx="18" fill="#fff"/>
+      <text x="1140" y="46" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">난정합</text>
+      <rect x="930" y="70" width="420" height="40" fill="#9a949c"/><rect x="930" y="110" width="420" height="65" fill="#b59a78"/>
+      <path d="M930 150 Q980 138 1020 150 T1110 148 T1200 152 T1290 146 T1350 150 L1350 300 L930 300 Z" fill="#f1d7d7"/>
+      <g fill="#c98f8f"><circle cx="980" cy="200" r="5"/><circle cx="1050" cy="240" r="5"/><circle cx="1120" cy="190" r="5"/><circle cx="1190" cy="260" r="5"/><circle cx="1260" cy="210" r="5"/><circle cx="1320" cy="250" r="5"/><circle cx="1000" cy="275" r="4"/><circle cx="1150" cy="230" r="4"/></g>
+      <text x="1140" y="236" font-size="22" font-weight="900" fill="#8b3a3a" text-anchor="middle">화강암 기반암</text>
+      <path d="M930 150 Q980 138 1020 150 T1110 148 T1200 152 T1290 146 T1350 150" fill="none" stroke="#d9302c" stroke-width="5"/>
+    </g>
+  </svg>
+  <div class="cols c3" style="margin-top:6px;gap:24px">
+    <p data-step="1">기울지 않고 깎임 → 나란함</p>
+    <p data-step="2">기울어진 뒤 깎임 → <b class="blank" data-n="12" data-step="2">경사 부정합</b></p>
+    <p data-step="3">심성암·변성암까지 깎임 → <b class="blank" data-n="13" data-step="3">난정합</b></p>
+  </div>
+  <p class="small" data-step="3">단원 화면 값: 침식 속도 1년에 0.01 mm → 아래 지층 200 m를 다 깎아 화강암이 드러나려면 200 m ÷ 0.01 mm/년 = <b>2,000만 년</b></p>
+  <aside class="script">
+    <p>단원 화면에서 기울기와 깎인 기간을 바꿔 만든 세 가지 부정합입니다.</p>
+    <p data-at="1">기울지 않은 채 솟았다가 깎이고 다시 쌓이면 위아래가 나란합니다. 평행 부정합이에요. 침식면이 없으면 그냥 이어 쌓인 것처럼 보여 찾기가 어렵습니다.</p>
+    <p data-at="2">아래 지층이 먼저 기울어진 뒤 깎이면 위아래가 비스듬히 만납니다. 빈칸 12번, 경사 부정합. 우리 절벽이 바로 이 경우예요.</p>
+    <p data-at="3">침식이 퇴적층을 모두 걷어 내고 화강암 같은 심성암이나 변성암까지 닿으면 빈칸 13번, 난정합입니다. 단원 화면의 침식 속도로 계산하면 200 m를 다 깎는 데 2,000만 년이 걸립니다.</p>
+  </aside>
+</section>
+
+<!-- 10 관입과 포획암 -->
+<section class="slide" id="s-dike" data-title="자른 쪽이 나중 · 관입" data-part="③ 부정합과 관입">
+  <p class="kicker">③ 부정합과 관입 · 흰 암맥</p>
+  <h2>자른 쪽이 나중, 남의 조각을 품은 쪽도 나중</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 500" width="560" height="500" aria-label="수평 지층을 마그마가 뚫고 올라와 굳은 암맥. 암맥 둘레가 구워져 있고, 암맥 속에 석회암 조각이 박혀 있다">
+      <rect x="20" y="20" width="520" height="80" fill="#9a949c"/><rect x="20" y="100" width="520" height="90" fill="#e2dccb"/>
+      <rect x="20" y="190" width="520" height="90" fill="#6c6f7a"/><rect x="20" y="280" width="520" height="100" fill="#bf9a5e"/>
+      <rect x="20" y="380" width="520" height="90" fill="#a8714f"/>
+      <g font-size="20" font-weight="800" fill="#161b28"><text x="34" y="150">석회암</text><text x="34" y="242" fill="#fff">셰일</text><text x="34" y="334">사암</text></g>
+      <g data-step="1">
+        <path d="M250 470 L235 20 L325 20 L320 470 Z" fill="#c92a2a" opacity=".22"/>
+        <path d="M262 470 L250 20 L305 20 L302 470 Z" fill="#f8f0ec" stroke="#8b3a3a" stroke-width="3"/>
+        <text x="277" y="60" font-size="21" font-weight="900" fill="#8b3a3a" text-anchor="middle">암맥</text>
+      </g>
+      <g data-step="2">
+        <polygon points="266,250 296,244 300,272 270,280" fill="#e2dccb" stroke="#5f6b80" stroke-width="2"/>
+        <line x1="300" y1="262" x2="370" y2="300" stroke="#161b28" stroke-width="2.5"/>
+        <rect x="372" y="290" width="150" height="34" rx="8" fill="#fff"/>
+        <text x="447" y="314" font-size="20" font-weight="900" fill="#161b28" text-anchor="middle">석회암 조각</text>
+      </g>
+      <g data-step="3">
+        <text x="420" y="208" font-size="19" font-weight="900" fill="#fff" text-anchor="middle">구워진 둘레</text>
+        <line x1="360" y1="214" x2="318" y2="226" stroke="#fff" stroke-width="2.5"/>
+      </g>
+      <text x="540" y="494" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 단순화한 모식도</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">마그마가 지층의 틈을 뚫고 들어감 → <b class="blank" data-n="14" data-step="1">관입</b><br><span class="small">관입한 암석은 관입당한 지층보다 나중에 생겼다</span></p>
+      <p data-step="2">마그마가 떼어 삼킨 둘레 암석 조각 → <b class="blank" data-n="15" data-step="2">포획암</b><br><span class="small">조각이 된 석회암이 먼저, 품은 암맥이 나중</span></p>
+      <p data-step="3">마그마의 열에 구워진 쪽이 먼저 있던 암석</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>절벽 전체를 가로지르는 흰 암맥을 봅시다.</p>
+    <p data-at="1">지하의 마그마가 지층의 약한 틈을 뚫고 들어가 굳은 것입니다. 이것을 빈칸 14번, 관입이라고 해요. 자른 쪽은 잘린 쪽보다 나중입니다. 이미 있던 지층이어야 자를 수 있으니까요.</p>
+    <p data-at="2">암맥 속에 석회암 조각이 박혀 있습니다. 마그마가 올라오며 둘레 암석을 떼어 삼킨 것으로, 빈칸 15번, 포획암이에요. 남의 조각을 품은 쪽이 나중입니다.</p>
+    <p data-at="3">마그마와 닿은 둘레는 열에 구워져 성질이 바뀝니다. 구워진 흔적도 지층이 먼저 있었다는 증거가 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 11 화석의 순서 -->
+<section class="slide soft" id="s-fossil" data-title="고사리 화석도 쓸 수 있을까" data-part="③ 부정합과 관입">
+  <p class="kicker">③ 부정합과 관입 · 화석으로 순서 확인하기</p>
+  <h2>지층마다 나오는 화석의 종류가 다르다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 470" width="560" height="470" aria-label="아래 지층에서 위 지층으로 갈수록 서로 다른 화석이 차례로 나온다. 고사리 같은 식물 화석도 시대마다 종류가 다르다">
+      <rect x="40" y="20" width="300" height="140" fill="#e9dcc0"/><rect x="40" y="160" width="300" height="140" fill="#d6c5a5"/><rect x="40" y="300" width="300" height="140" fill="#c2ad89"/>
+      <g fill="none" stroke="#5c4a2c" stroke-width="3">
+        <path d="M120 400 q20 -40 0 -80"/><path d="M120 390 l-18 -8 M120 370 l-18 -8 M120 350 l-18 -8 M120 390 l18 -8 M120 370 l18 -8 M120 350 l18 -8"/>
+        <circle cx="250" cy="370" r="22"/><path d="M250 370 m-14 0 a14 14 0 1 1 28 0"/>
+      </g>
+      <g fill="none" stroke="#5c4a2c" stroke-width="3">
+        <path d="M110 260 q10 -50 40 -70"/><path d="M118 245 l-16 -4 M126 228 l-14 -6 M136 212 l-12 -8 M118 245 l14 -10 M126 228 l14 -12"/>
+        <path d="M230 240 q30 -30 60 0 q-30 30 -60 0"/>
+      </g>
+      <g fill="none" stroke="#5c4a2c" stroke-width="3">
+        <path d="M100 110 q30 -30 60 0 t60 0"/><path d="M250 80 l20 40 l-40 0 z"/>
+      </g>
+      <g font-size="20" font-weight="900" fill="#161b28">
+        <text x="352" y="96">③ 가장 나중</text><text x="352" y="236">②</text><text x="352" y="376">① 가장 먼저</text>
+      </g>
+      <text x="540" y="462" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 화석 모양은 단순화한 그림</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">쌓인 시기에 따라 지층 속 화석의 종류가 다르다 → <b class="blank" data-n="16" data-step="1">동물군천이</b>의 법칙</p>
+      <p data-step="2">식물도 시대에 따라 진화하며 바뀐다 → 고사리 화석으로도 순서를 따질 수 있다</p>
+      <p class="small" data-step="2">그래서 생물 전체로 넓혀 ‘생물군 천이’라고 부르기도 한다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>공사 감독의 마지막 의문입니다. 셰일층에서는 고사리 화석만 나왔어요.</p>
+    <p data-at="1">생물은 멸종하고 새로 나타나며 진화하므로, 먼저 쌓인 지층과 나중 쌓인 지층에서 나오는 화석이 다릅니다. 빈칸 16번, 동물군천이의 법칙이에요.</p>
+    <p data-at="2">이름에 동물이 들어 있어 식물 화석은 못 쓴다고 오해하기 쉽습니다. 식물도 시대에 따라 바뀌어 왔으니 고사리 화석도 훌륭한 단서입니다. 오개념 지도에서 짚는 대목이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 사건 해결 -->
+<section class="slide" id="s-solve" data-title="절벽의 순서" data-part="정리">
+  <p class="kicker">사건 해결 · 절벽에 적힌 순서</p>
+  <h2>잘린 쪽이 먼저, 자른 쪽이 나중</h2>
+  <div class="cols w64" style="align-items:center">
+    <svg id="cliffSolve" viewBox="0 0 900 440" width="900" height="440" aria-label="절벽 단면에 사건이 일어난 순서 번호를 붙였다"></svg>
+    <div class="lines" style="font-size:27px">
+      <p data-step="1" style="font-size:27px">① ㉮ 석회암 → ㉯ 셰일 → ㉰ 사암이 수평으로 쌓임</p>
+      <p data-step="1" style="font-size:27px">② 기울어지고 뒤집힘</p>
+      <p data-step="2" style="font-size:27px">③ 솟아올라 깎임</p>
+      <p data-step="2" style="font-size:27px">④ 가라앉아 ㉱ 역암 · ㉲ 이암이 쌓임</p>
+      <p data-step="3" style="font-size:27px">⑤ 마그마가 전체를 뚫고 ㉳ 암맥이 됨</p>
+      <p data-step="3" style="font-size:27px">⑥ 다시 솟아 깎여 절벽이 드러남</p>
+    </div>
+  </div>
+  <p class="big center" data-step="4" style="font-size:36px;margin-top:6px">첫 추리 ㉡ · 사층리로 뒤집힌 것을 먼저 확인해야 했다</p>
+  <aside class="script">
+    <p>처음 질문으로 돌아갑니다. 이 절벽에서 무슨 일이 먼저 있었을까요?</p>
+    <p data-at="1">아래 무리는 석회암, 셰일, 사암 순서로 수평으로 쌓였습니다. 수평 퇴적의 법칙으로 보면 지금 기울어 있으니 나중에 지각 변동을 겪었고, 사층리로 보면 뒤집혔습니다.</p>
+    <p data-at="2">솟아올라 깎이고 다시 가라앉아 역암과 이암이 쌓였습니다. 경사 부정합이지요.</p>
+    <p data-at="3">암맥은 위 무리까지 전부 자르니 가장 젊습니다. 관입의 법칙이에요. 마지막으로 다시 솟아 깎이며 절벽이 드러났습니다.</p>
+    <p data-at="4">첫 추리 ㉡이 정답이었습니다. 지층 누중의 법칙은 역전되지 않았을 때만 쓸 수 있어요. 실제 절벽에서는 퇴적구조 하나가 아니라 여러 증거를 함께 맞춰 본다는 점도 과학자의 눈으로 덧붙여 주세요.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 가장 나중은?" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>암맥이 셰일층과 역암층을 자르고 석회암 조각을 품었다. 가장 나중은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 석회암 (조각이 박혀 있으니 가장 새것)</div>
+    <div class="opt wrong" data-step="1">② 셰일</div>
+    <div class="opt wrong" data-step="1">③ 역암</div>
+    <div class="opt right" data-step="1">④ 암맥</div>
+  </div>
+  <p class="why mt" data-step="2">자른 쪽이 나중이고, 남의 조각을 품은 쪽도 나중입니다. 석회암 조각은 암맥보다 먼저 있던 암석에서 떨어져 나온 것입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ④. ①을 고른 학생에게는 포획암이 어디서 왔는지 다시 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>법칙 → 위아래 확인 → 빠진 시간 → 자른 것</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">퇴적물은 수평으로, 아래부터 쌓인다(<b>수평 퇴적</b>·<b>지층 누중</b>). 단, 지층이 <b>역전</b>되지 않았을 때만</li>
+    <li data-k="2" data-step="2"><b>퇴적구조</b>(점이층리·사층리·연흔·건열)로 원래 위쪽과 쌓이던 환경을 읽는다</li>
+    <li data-k="3" data-step="3">솟아 깎였다 다시 쌓인 경계는 <b>부정합</b>: 평행 · 경사 · 난정합, 침식면 위에 기저 역암</li>
+    <li data-k="4" data-step="4"><b>관입</b>한 암석과 포획암을 품은 암석이 나중, 화석의 종류로도 순서를 확인한다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 점이층리가 있는 지층에서 그림의 위쪽이 굵고 아래쪽이 곱다. 옳은 판단은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 바로 놓인 지층이다</div>
+        <div class="opt right" data-step="1">㉡ 뒤집힌 지층이다</div>
+        <div class="opt wrong" data-step="1">㉢ 점이층리로는 위아래를 알 수 없다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 위아래 지층이 나란하지만 그 사이에 자갈이 박힌 울퉁불퉁한 면이 있다. 이것은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 평행 부정합</div>
+        <div class="opt wrong" data-step="2">㉡ 경사 부정합</div>
+        <div class="opt wrong" data-step="2">㉢ 난정합</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 굵은 알갱이가 먼저 가라앉아 원래는 아래쪽이 굵어야 합니다.</p>
+    <p data-at="2">2번은 ㉠. 위아래가 나란하고 기반암이 아니니 평행 부정합, 자갈은 기저 역암입니다.</p>
+  </aside>
+</section>
+
+<!-- 16 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「절벽에 적힌 순서」</h2>
+  <div class="cols">
+    <div class="card"><h3>절벽을 직접 읽어 보세요</h3><p>하루가 넘게 가라앉는 알갱이 만들기, 뒤집힌 지층의 위쪽 판정, 세 가지 부정합 만들기, 절벽 여덟 곳의 증거 확인과 사건 순서 맞추기가 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 절대연령과 지층 대비</h3><p>순서는 알았습니다. 그런데 몇 년 전일까요? 반감기가 5,730년인 ¹⁴C로 7,000만 년 된 응회암의 나이를 잴 수 있을까요?</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다. 지층 순서 퍼즐 게임도 함께 권합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 절벽 단면(900×440): 아래 무리 = 기울고 뒤집힌 ㉮ 석회암·㉯ 셰일·㉰ 사암, 경사 부정합, 위 무리 = ㉱ 역암·㉲ 이암(건열), ㉳ 암맥과 포획암.
+     p = id 앞붙이(장면마다 다르게), mode = "cover" | "trap" | "solve" */
+  function cliff(p, mode) {
+    var dark = mode === "cover", s = "";
+    var U = "M0 210 Q60 196 120 210 T240 210 T360 210 T480 210 T600 210 T720 210 T840 210 T900 206";
+    s += "<defs><clipPath id='" + p + "-lo'><path d='" + U + " L900 440 L0 440 Z'/></clipPath>";
+    s += "<clipPath id='" + p + "-sd'><polygon points='0,420 900,303 900,383 0,500'/></clipPath></defs>";
+    s += "<rect x='0' y='0' width='900' height='440' fill='" + (dark ? "#0f1626" : "#eef5fb") + "'/>";
+    s += "<rect x='0' y='60' width='900' height='100' fill='#9a949c'/><rect x='0' y='160' width='900' height='70' fill='#b59a78'/>";
+    s += "<g clip-path='url(#" + p + "-lo)'>";
+    s += "<polygon points='0,200 900,83 900,213 0,330' fill='#e2dccb'/>";
+    s += "<polygon points='0,330 900,213 900,303 0,420' fill='#6c6f7a'/>";
+    s += "<polygon points='0,420 900,303 900,460 0,460' fill='#e2c48c'/>";
+    /* 뒤집힌 사층리: 그림의 위쪽(원래 아래)에서 둥글게 눕고, 그림의 아래쪽(원래 위)에서 잘린다 */
+    s += "<g clip-path='url(#" + p + "-sd)' fill='none' stroke='#8c6a3c' stroke-width='3'>";
+    [600, 660, 720, 780, 840].forEach(function (x) {
+      var yt = 420 - 0.13 * x, yi = 500 - 0.13 * (x + 50);
+      s += "<path d='M" + x + " " + (yt + 2).toFixed(0) + " Q" + (x + 35) + " " + (yt + 8).toFixed(0) + " " + (x + 50) + " " + (yi + 6).toFixed(0) + "'/>";
+    });
+    s += "</g>";
+    s += "<line x1='0' y1='500' x2='900' y2='383' stroke='#8c6a3c' stroke-width='2.5'/>";
+    /* 셰일 속 고사리 */
+    s += "<g fill='none' stroke='#2b2f38' stroke-width='2.5'>";
+    [[150, 345], [300, 318], [610, 290]].forEach(function (f) {
+      s += "<path d='M" + f[0] + " " + f[1] + " q14 -14 30 -18 M" + (f[0] + 8) + " " + (f[1] - 6) + " l-6 -8 M" + (f[0] + 16) + " " + (f[1] - 11) + " l-4 -9 M" + (f[0] + 8) + " " + (f[1] - 6) + " l8 3 M" + (f[0] + 16) + " " + (f[1] - 11) + " l8 2'/>";
+    });
+    s += "</g></g>";
+    /* 위 무리 */
+    s += "<g fill='#7a6247'>";
+    for (var i = 0; i < 18; i++) s += "<circle cx='" + (25 + i * 50) + "' cy='" + (183 + (i % 3) * 6) + "' r='" + (5 + (i % 2) * 2) + "'/>";
+    s += "</g>";
+    s += "<path d='" + U + "' fill='none' stroke='" + (dark ? "#ffb36b" : "#d9302c") + "' stroke-width='4'/>";
+    s += "<rect x='0' y='38' width='900' height='22' fill='#6f8a4a'/>";
+    s += "<g fill='#e2c48c'>";
+    [80, 200, 330, 640, 760].forEach(function (x) { s += "<path d='M" + x + " 60 L" + (x + 26) + " 60 L" + (x + 13) + " 118 Z'/>"; });
+    s += "</g>";
+    /* 암맥과 포획암 */
+    s += "<path d='M470 440 L455 40 L515 40 L522 440 Z' fill='#f8f0ec' stroke='#8b3a3a' stroke-width='3'/>";
+    s += "<polygon points='474,292 500,286 504,312 478,318' fill='#e2dccb' stroke='#5f6b80' stroke-width='2'/>";
+    if (dark) {
+      s += "<text x='890' y='24' fill='#7b8598' font-size='17' text-anchor='end'>⚠ 두께·기울기는 보기 쉽게 과장</text>";
+      return s;
+    }
+    var lab = function (x, y, t, c, st) {
+      return "<g" + (st ? " data-step='" + st + "'" : "") + "><rect x='" + (x - 6) + "' y='" + (y - 22) + "' width='" + (t.length * 20 + 12) + "' height='30' rx='8' fill='rgba(255,255,255,.88)'/>" +
+        "<text x='" + x + "' y='" + y + "' font-size='19' font-weight='900' fill='" + (c || "#161b28") + "'>" + t + "</text></g>";
+    };
+    s += lab(20, 262, "㉮ 석회암") + lab(20, 382, "㉯ 셰일 · 고사리") + lab(700, 418, "㉰ 사암") + lab(20, 190, "㉱ 역암") + lab(600, 140, "㉲ 이암 · 건열") + lab(536, 92, "㉳ 암맥") + "<line x1='400' y1='292' x2='476' y2='302' stroke='#fff' stroke-width='3'/>" + lab(320, 300, "포획암");
+    if (mode === "trap") {
+      s += "<g data-step='1'><ellipse cx='740' cy='365' rx='150' ry='48' fill='none' stroke='#1462d8' stroke-width='5'/>" +
+        "<text x='610' y='336' font-size='20' font-weight='900' fill='#fff'>잘린 쪽이 아래</text></g>";
+      s += "<g data-step='2'><ellipse cx='215' cy='88' rx='175' ry='38' fill='none' stroke='#2f9e44' stroke-width='5'/>" +
+        "<text x='215' y='150' font-size='20' font-weight='900' fill='#fff' text-anchor='middle'>넓은 쪽이 위</text></g>";
+      s += "<g data-step='3'><text x='880' y='262' font-size='20' font-weight='900' fill='#c2410c' text-anchor='end'>아래 무리 · 뒤집힘</text></g>";
+    }
+    if (mode === "solve") {
+      var badge = function (x, y, n, st) { return "<g data-step='" + st + "'><circle cx='" + x + "' cy='" + y + "' r='20' fill='#161b28'/><text x='" + x + "' y='" + (y + 8) + "' font-size='22' font-weight='900' fill='#fff' text-anchor='middle'>" + n + "</text></g>"; };
+      s += badge(250, 320, "①", 1) + badge(380, 360, "②", 1) + badge(700, 230, "③", 2) + badge(420, 112, "④", 2) + badge(488, 400, "⑤", 3) + badge(860, 50, "⑥", 3);
+    }
+    return s;
+  }
+  document.getElementById("cliffCover").innerHTML = cliff("cvx", "cover");
+  document.getElementById("cliffTrap").innerHTML = cliff("trp", "trap");
+  document.getElementById("cliffSolve").innerHTML = cliff("slv", "solve");
+</script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 변광성 (행성우주과학 Ⅱ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  #s-check1 .opt { font-size: 28px; padding: 12px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 250px; }
+  .three .ic { font-size: 60px; }
+  .three b.nm { display: block; font-size: 36px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="밝기가 오르내리는 별과 그 광도 곡선">
+      <path d="M720 380 L780 220 L900 360 L960 200 L1080 350 L1140 190 L1260 340 L1320 180 L1440 330" fill="none" stroke="#ffa94d" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="1320" cy="110" r="38" fill="#ff922b" opacity=".9"/>
+      <circle cx="1320" cy="110" r="62" fill="none" stroke="#ffc078" stroke-width="3" stroke-dasharray="8 8"/>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 별의 크기 변화와 곡선 모양은 단순화했습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅱ 태양과 별의 관측 · 04</p>
+    <h1>변광성</h1>
+    <p class="sub" data-step="1">밝기가 변하는 까닭은 모두 같을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 밝기가 변하는 별, 변광성을 봅니다. 우리가 가진 것은 시간에 따른 밝기 기록뿐인데, 그 모양으로 무슨 일이 일어났는지 알아냅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문에는 곡선 모양으로 답합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="사라졌다 나타나는 별" data-part="도입">
+  <p class="kicker">도입 · 1596년, 파브리치우스</p>
+  <h2>고래자리의 별은 왜 사라졌다 다시 나타날까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>고래자리에서 밝은 별 하나를 기록했는데, 몇 달 뒤 사라졌다가 다시 몇 달 뒤 같은 자리에 나타났습니다. 사람들은 이 별을 ‘놀라운 것’, 미라라고 불렀습니다.</p>
+      <table class="ledger mt">
+        <tr><td>미라</td><td class="v">몇 달마다 되풀이</td></tr>
+        <tr><td>1572년 티코의 새 별</td><td class="v">갑자기 나타나 1년 반 뒤 사라짐</td></tr>
+        <tr><td>가진 자료</td><td class="v">시간에 따른 밝기뿐</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>밝기가 변하는 까닭은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 모두 별이 부풀었다 줄어들기 때문</div>
+        <div class="opt">㉡ 까닭이 여러 가지이고, 밝기 변화의 모양이 다르다</div>
+        <div class="opt">㉢ 모두 지구 대기 때문이다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>미라와 티코의 새 별, 두 기록의 차이가 단서입니다. 하나는 되풀이하고 하나는 한 번뿐이죠.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>광도 곡선</b><span>시간에 따른 밝기 그래프</span></div>
+    <div class="card"><b>맥동 변광성</b><span>부풀었다 줄어들며 변한다</span></div>
+    <div class="card"><b>폭발 변광성</b><span>갑자기 확 밝아진다</span></div>
+    <div class="card"><b>초신성</b><span>별 자체가 끝나는 폭발</span></div>
+    <div class="card"><b>표준 촛불</b><span>최대 밝기가 정해진 천체</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 광도 곡선 -->
+<section class="slide" id="s-lc" data-title="광도 곡선" data-part="① 광도 곡선">
+  <p class="kicker">① 광도 곡선 · 밝기 기록을 그래프로</p>
+  <h2>곡선의 모양이 원인을 알려 준다</h2>
+  <svg class="graph" id="lcSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="시간에 따라 밝기가 오르내리는 광도 곡선. 가로축은 시간, 세로축은 위로 갈수록 밝다"></svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">시간에 따른 밝기(등급) 변화를 그린 그래프 → <b class="blank" data-n="1" data-step="1">광도 곡선</b></p>
+    <p data-step="2" class="small">읽을 것: 되풀이하는가 · 주기 · 밝기 변화의 폭 · 오를 때와 내릴 때의 모양</p>
+    <p data-step="3" class="small">참고: 짝별에 가려 겉보기 밝기만 줄어드는 식변광성은 어두워진 곳을 중심으로 대칭인 골이 생긴다</p>
+  </div>
+  <aside class="script">
+    <p>변광성 관측 동아리가 가진 건 날마다 잰 밝기뿐입니다. 이것을 시간 순서로 이으면 그래프가 됩니다.</p>
+    <p data-at="1">이 그래프가 빈칸 1번, 광도 곡선입니다. 세로축은 등급이라 위로 갈수록 밝아요.</p>
+    <p data-at="2">곡선에서 읽을 것은 네 가지. 되풀이하는지, 주기, 변화 폭, 오르내리는 모양입니다.</p>
+    <p data-at="3">별 자체는 그대로인데 짝별에 가려 어두워지는 식변광성도 있습니다. 골이 좌우 대칭이에요. 오늘은 별 자체의 밝기가 변하는 두 무리를 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 맥동 변광성 -->
+<section class="slide" id="s-puls" data-title="맥동 변광성" data-part="② 맥동 변광성">
+  <p class="kicker">② 맥동 변광성 · 별의 심장 박동</p>
+  <h2>별이 스스로 부풀었다 줄어들기를 되풀이한다</h2>
+  <svg class="graph" id="puSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="부풀었다 줄어드는 별과, 빨리 밝아졌다 천천히 어두워지기를 되풀이하는 광도 곡선"></svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">규칙적으로 오르내리기를 되풀이 → <b class="blank" data-n="2" data-step="1">맥동 변광성</b></p>
+    <p data-step="2">별의 크기와 <b class="blank" data-n="3" data-step="2">표면 온도</b>가 바뀌어 광도가 바뀐다 · 빨리 밝아지고 천천히 어두워진다</p>
+  </div>
+  <aside class="script">
+    <p>첫 번째 무리입니다. 왼쪽 별을 보세요. 점선은 부풀었을 때의 크기예요.</p>
+    <p data-at="1">별이 부풀었다 줄어들기를 규칙적으로 되풀이하면 광도 곡선도 일정한 주기로 오르내립니다. 빈칸 2번, 맥동 변광성입니다.</p>
+    <p data-at="2">크기와 함께 빈칸 3번, 표면 온도가 바뀌어 광도가 바뀝니다. 곡선은 대칭이 아니에요. 빨리 밝아지고 천천히 어두워집니다. 식변광성과 구별하는 단서입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 맥동 세 무리 -->
+<section class="slide soft" id="s-three" data-title="맥동 변광성 세 무리" data-part="② 맥동 변광성">
+  <p class="kicker">② 맥동 변광성 · 주기로 나누기</p>
+  <h2>주기가 짧은 것부터 긴 것까지</h2>
+  <table class="ledger">
+    <tr><th>무리</th><th>변광 주기</th><th>변광 폭</th><th>별</th></tr>
+    <tr><td>거문고자리 RR형</td><td>하루가 안 된다</td><td>1등급 안팎</td><td>늙은 별(구상 성단에 많다)</td></tr>
+    <tr data-step="1"><td><b class="blank" data-n="4" data-step="1">세페이드</b></td><td>며칠~몇십 일</td><td>1등급 안팎</td><td>밝은 노란 거성</td></tr>
+    <tr data-step="2"><td><b class="blank" data-n="5" data-step="2">미라형</b></td><td>100일이 넘는다</td><td>몇 등급 (수백 배)</td><td>붉은 거성</td></tr>
+  </table>
+  <div class="card yel mt2" data-step="3">
+    <p>세페이드는 주기가 길수록 실제로 더 밝다 → <b class="blank" data-n="6" data-step="3">주기-광도 관계</b></p>
+    <p class="small">예: 주기 10일 → 절대 등급 약 −4.2. 주기만 재면 절대 등급을 알아 거리를 잴 수 있다 (은하와 우주 단원)</p>
+  </div>
+  <aside class="script">
+    <p>주기를 바꿔 가며 맥동변광성을 만들면 세 무리가 나옵니다. 하루가 안 되는 거문고자리 RR형부터요.</p>
+    <p data-at="1">며칠에서 몇십 일이면 빈칸 4번, 세페이드입니다.</p>
+    <p data-at="2">100일이 넘으면 빈칸 5번, 미라형. 도입의 미라가 여기 속합니다. 붉은 거성이고 변광 폭이 몇 등급이나 돼서 맨눈에서 사라졌다 나타난 거예요.</p>
+    <p data-at="3">세페이드에는 특별한 성질이 있습니다. 주기가 길수록 실제로 밝아요. 빈칸 6번, 주기-광도 관계. 다음 단원에서 우리은하의 크기를 재는 자가 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 7 폭발 변광성 -->
+<section class="slide" id="s-burst" data-title="폭발 변광성" data-part="③ 폭발 변광성과 표준 촛불">
+  <p class="kicker">③ 폭발 변광성 · 한 번 치솟고 서서히</p>
+  <h2>갑자기 확 밝아졌다가 천천히 어두워진다</h2>
+  <svg class="graph" id="buSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="갑자기 치솟았다가 천천히 어두워지고 되풀이하지 않는 광도 곡선"></svg>
+  <div class="cols" style="margin-top:6px">
+    <p data-step="1">한 번 치솟고 서서히, 되풀이하지 않거나 아주 드물게 → <b class="blank" data-n="7" data-step="1">폭발 변광성</b></p>
+    <div data-step="2">
+      <p class="small">5등급 = 100배이므로</p>
+      <p>신성: 약 <b class="blank" data-n="8" data-step="2">10</b>등급 밝아짐 (1만 배)</p>
+      <p>초신성: 약 <b class="blank" data-n="9" data-step="3">20</b>등급 밝아짐 (1억 배)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 번째 무리입니다. 곡선 모양이 전혀 다르죠.</p>
+    <p data-at="1">갑자기 치솟았다가 천천히 사그라들고, 되풀이하지 않거나 아주 드물게만 되풀이합니다. 빈칸 7번, 폭발 변광성. 티코의 새 별이 이쪽입니다.</p>
+    <p data-at="2">얼마나 밝아질까요? 5등급이 100배니까 10등급이면 100 곱하기 100, 1만 배. 신성이 빈칸 8번, 약 10등급 밝아집니다.</p>
+    <p data-at="3">초신성은 빈칸 9번, 약 20등급. 100을 네 번 곱한 1억 배입니다. 은하 하나만큼 밝아지기도 해요.</p>
+  </aside>
+</section>
+
+<!-- 8 신성과 초신성 -->
+<section class="slide soft" id="s-nova" data-title="신성과 초신성" data-part="③ 폭발 변광성과 표준 촛불">
+  <p class="kicker">③ 폭발 변광성 · 살아남는 폭발과 끝나는 폭발</p>
+  <h2>신성은 표면의 폭발, 초신성은 별의 마지막</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <h3>신성</h3>
+      <p>쌍성에서 <b class="blank" data-n="10" data-step="1">백색왜성</b>의 표면에 쌓인 물질이 폭발</p>
+      <p class="small mt">별은 살아남아 다시 일어날 수 있다</p>
+    </div>
+    <div class="card red" data-step="2">
+      <h3>초신성</h3>
+      <p>별 자체가 끝나는 사건</p>
+      <p class="small mt">· 무거운 별의 중심핵이 무너지며 폭발<br>· Ia형: 백색왜성이 한계 질량을 넘는 순간 통째로 폭발</p>
+    </div>
+  </div>
+  <p class="small mt2" data-step="3">초신성은 무거운 원소를 우주로 흩뿌리고, 그 잔해는 다음 세대 별의 재료가 된다.</p>
+  <aside class="script">
+    <p>폭발 변광성도 둘로 나뉩니다.</p>
+    <p data-at="1">신성은 짝별에서 물질을 받아 표면에 쌓은 빈칸 10번, 백색왜성이 표면에서 폭발하는 것입니다. 별은 살아남아요.</p>
+    <p data-at="2">초신성은 별 자체가 끝납니다. 무거운 별의 중심핵이 무너지는 경우도 있고, Ia형처럼 백색왜성이 한계 질량을 넘는 순간 통째로 터지는 경우도 있습니다.</p>
+    <p data-at="3">초신성이 흩뿌린 원소는 다음 세대 별과 행성의 재료가 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 9 표준 촛불 -->
+<section class="slide" id="s-candle" data-title="표준 촛불 Ia형 초신성" data-part="③ 폭발 변광성과 표준 촛불">
+  <p class="kicker">③ 표준 촛불 · 밝기가 정해진 등불</p>
+  <h2>Ia형 초신성은 최대 밝기가 거의 늘 같다</h2>
+  <div class="cols">
+    <div class="card">
+      <p data-step="1">한계 질량에서 터져 최대 절대 등급이 약 <b class="blank" data-n="11" data-step="1">−19.3</b></p>
+      <p data-step="2">어둡게 보이면 그만큼 멀다 → <b class="blank" data-n="12" data-step="2">표준 촛불</b></p>
+      <p class="small mt" data-step="2">세페이드(절대 등급 약 −2~−6)보다 훨씬 밝아 훨씬 먼 은하까지 잰다</p>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>은하 가: 최대 겉보기 등급 13.95</h3>
+      <p class="eq">m − M = 13.95 − (−19.3) = 33.25</p>
+      <p class="eq">d = 10<sup>(33.25 + 5) ÷ 5</sup> pc</p>
+      <p class="eq">≈ <b class="blank" data-n="13" data-step="3">45</b> Mpc</p>
+      <p class="small">은하 나(19.50)는 약 575 Mpc</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>Ia형 초신성은 특별합니다. 백색왜성이 한계 질량을 넘는 순간 터지기 때문에 매번 거의 같은 밝기로 터져요.</p>
+    <p data-at="1">최대 절대 등급이 빈칸 11번, 약 −19.3입니다.</p>
+    <p data-at="2">밝기가 정해진 등불이니 어둡게 보이면 그만큼 멀다는 뜻이죠. 빈칸 12번, 표준 촛불입니다. 세페이드보다 훨씬 밝아서 훨씬 먼 은하까지 잴 수 있어요.</p>
+    <p data-at="3">은하 가의 초신성은 13.95등급. 거리 지수 33.25를 넣으면 빈칸 13번, 약 45 Mpc입니다. 실제로는 티끌과 우주 팽창 보정도 하지만 이 화면에서는 넣지 않았습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 사건 해결 -->
+<section class="slide soft" id="s-solve" data-title="밝기 변화가 우주의 자로" data-part="③ 폭발 변광성과 표준 촛불">
+  <p class="kicker">사건 해결 · 곡선 모양이 원인을 말한다</p>
+  <h2>밝기의 변화가 우주의 자가 되었다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">💓</div><b class="nm">되풀이</b><p>규칙적으로 오르내림<br>→ 맥동 변광성 (미라)</p></div>
+    <div class="card" data-step="2"><div class="ic">💥</div><b class="nm">한 번</b><p>치솟았다 서서히<br>→ 폭발 변광성 (티코의 새 별)</p></div>
+    <div class="card" data-step="3"><div class="ic">📏</div><b class="nm">자</b><p>세페이드·Ia형 초신성<br>→ 먼 은하까지의 거리</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">첫 추리의 답은 <span class="c-blue">㉡ 까닭이 여러 가지</span>였다</p>
+  <aside class="script">
+    <p>처음 질문으로 돌아갑니다.</p>
+    <p data-at="1">규칙적으로 오르내리면 별이 스스로 맥동하는 것입니다.</p>
+    <p data-at="2">한 번 치솟았다 서서히 사그라들면 폭발입니다.</p>
+    <p data-at="3">그리고 밝기가 정해진 별들은 거리를 재는 자가 되었습니다. 1998년 이 자로 먼 은하를 재던 천문학자들은 우주의 팽창이 빨라지고 있다는 사실을 발견했어요.</p>
+    <p data-at="4">첫 추리는 ㉡입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 광도 곡선 고르기" data-part="③ 폭발 변광성과 표준 촛불">
+  <p class="kicker">확인</p>
+  <h2>폭발 변광성의 광도 곡선은?</h2>
+  <svg class="graph" id="ckSvg" viewBox="0 0 1400 230" width="1400" height="230" aria-label="세 광도 곡선. (가) 비대칭으로 되풀이, (나) 한 번 치솟고 서서히 어두워짐, (다) 대칭인 골이 되풀이"></svg>
+  <div class="opts" style="max-width:1150px;grid-template-columns:repeat(4,1fr);margin-top:4px">
+    <div class="opt wrong" data-step="1">① (가)</div>
+    <div class="opt right" data-step="1">② (나)</div>
+    <div class="opt wrong" data-step="1">③ (다)</div>
+    <div class="opt wrong" data-step="1">④ 셋 모두</div>
+  </div>
+  <p class="why mt" data-step="2">(나)는 한 번 치솟고 서서히 어두워져 폭발 변광성입니다. (가)는 비대칭으로 되풀이하는 맥동 변광성, (다)는 대칭인 골이 되풀이되는 식변광성입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. (다)를 고른 학생에게는 골이 대칭이고 되풀이된다는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>곡선의 모양이 원인을, 최대 밝기가 거리를 알려 준다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>광도 곡선</b>: 시간에 따른 밝기. 되풀이·주기·폭·모양을 읽는다</li>
+    <li data-k="2" data-step="2"><b>맥동 변광성</b>: 크기·표면 온도가 바뀌며 규칙적으로 (RR형 &lt; 세페이드 &lt; 미라형 순으로 주기가 길다)</li>
+    <li data-k="3" data-step="3"><b>폭발 변광성</b>: 한 번 치솟고 서서히. 신성 약 1만 배, 초신성 약 1억 배</li>
+    <li data-k="4" data-step="4">Ia형 초신성은 최대 절대 등급 약 −19.3 → <b>표준 촛불</b>로 먼 은하의 거리</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 어떤 별이 100배 밝아졌다. 등급은 어떻게 바뀌었을까?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 5등급 작아졌다</div>
+        <div class="opt wrong" data-step="1">㉡ 5등급 커졌다</div>
+        <div class="opt wrong" data-step="1">㉢ 100등급 작아졌다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 일정한 주기로 밝기가 오르내리기를 되풀이하는 별은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 신성</div>
+        <div class="opt right" data-step="2">㉡ 세페이드</div>
+        <div class="opt wrong" data-step="2">㉢ Ia형 초신성</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 밝아지면 등급 숫자는 작아집니다.</p>
+    <p data-at="2">2번은 ㉡. 신성과 초신성은 폭발 변광성입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「심장이 뛰는 별」</h2>
+  <div class="cols">
+    <div class="card"><h3>별의 심장 박동을 직접 만들어 보세요</h3><p>맥동변광성 세 무리 만들기, 신성·초신성 수준의 등급 차 찾기, 관측 기록 나누기, 두 은하까지의 거리 재기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 수준별 문제와 응용 실험실</h3><p>네 이야기(태양·거리·운동과 질량·변광성)를 문제와 처음 보는 상황에 적용해 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 광도 곡선 그림들(모양만 단순화). 세로는 위로 갈수록 밝다 */
+  function lcAxes(x0, y0, w, h, xl) {
+    var s = "<line x1='" + x0 + "' y1='" + (y0 + h) + "' x2='" + (x0 + w) + "' y2='" + (y0 + h) + "' stroke='#161b28' stroke-width='3'/>";
+    s += "<line x1='" + x0 + "' y1='" + y0 + "' x2='" + x0 + "' y2='" + (y0 + h) + "' stroke='#161b28' stroke-width='3'/>";
+    s += "<text x='" + (x0 + 10) + "' y='" + (y0 + 4) + "' font-size='19' font-weight='800' fill='#5f6b80'>밝다 ↑</text>";
+    s += "<text x='" + (x0 + w) + "' y='" + (y0 + h + 26) + "' font-size='19' font-weight='800' fill='#5f6b80' text-anchor='end'>" + (xl || "시간 →") + "</text>";
+    return s;
+  }
+  function saw(x0, y0, w, h, n, rise) {   /* 빨리 밝아지고 천천히 어두워지는 되풀이 */
+    var d = "", per = w / n, k, t;
+    for (k = 0; k <= 200; k++) { t = k / 200 * n; var ph = t % 1, v = ph < rise ? ph / rise : 1 - (ph - rise) / (1 - rise); d += (k ? " L" : "M") + (x0 + t * per).toFixed(1) + " " + (y0 + h - v * h).toFixed(1); }
+    return d;
+  }
+  function burst(x0, y0, w, h, t0) {
+    var d = "M" + x0 + " " + (y0 + h), k, t;
+    for (k = 0; k <= 200; k++) { t = k / 200; var v = t < t0 ? 0.02 : (t < t0 + 0.04 ? (t - t0) / 0.04 : Math.exp(-(t - t0 - 0.04) * 5)); d += " L" + (x0 + t * w).toFixed(1) + " " + (y0 + h - Math.max(0.02, v) * h).toFixed(1); }
+    return d;
+  }
+  function eclipse(x0, y0, w, h, n) {
+    var d = "", k, t;
+    for (k = 0; k <= 300; k++) { t = k / 300 * n; var ph = t % 1, v = 1 - 0.7 * Math.exp(-Math.pow((ph - 0.5) / 0.06, 2)); d += (k ? " L" : "M") + (x0 + t * w / n).toFixed(1) + " " + (y0 + h - v * h * 0.9).toFixed(1); }
+    return d;
+  }
+  (function () {
+    var s = lcAxes(120, 40, 1220, 240);
+    s += "<path data-step='1' d='" + saw(130, 70, 1200, 190, 3, 0.3) + "' fill='none' stroke='#1462d8' stroke-width='6'/>";
+    s += "<g data-step='2'><line x1='" + (130 + 0.3 * 400) + "' y1='60' x2='" + (130 + 1.3 * 400) + "' y2='60' stroke='#d9302c' stroke-width='4'/>";
+    s += "<text x='" + (130 + 0.8 * 400) + "' y='52' font-size='21' font-weight='900' fill='#d9302c' text-anchor='middle'>주기</text></g>";
+    document.getElementById("lcSvg").innerHTML = s;
+  })();
+  (function () {
+    var s = "<circle cx='170' cy='160' r='70' fill='#ffc078'/><circle cx='170' cy='160' r='100' fill='none' stroke='#e8590c' stroke-width='3' stroke-dasharray='8 6'/>";
+    s += "<text x='170' y='300' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='middle'>점선: 부풀었을 때</text>";
+    s += lcAxes(340, 40, 1020, 240);
+    s += "<path data-step='1' d='" + saw(350, 70, 1000, 190, 3, 0.25) + "' fill='none' stroke='#e8590c' stroke-width='6'/>";
+    s += "<g data-step='2'><text x='392' y='215' font-size='21' font-weight='900' fill='#161b28'>빨리 ↑</text>";
+    s += "<text x='560' y='130' font-size='21' font-weight='900' fill='#161b28'>천천히 ↓</text></g>";
+    s += "<text x='1395' y='324' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 크기 변화와 곡선 모양은 단순화</text>";
+    document.getElementById("puSvg").innerHTML = s;
+  })();
+  (function () {
+    var s = lcAxes(120, 30, 1220, 230);
+    s += "<path data-step='1' d='" + burst(130, 50, 1200, 200, 0.2) + "' fill='none' stroke='#d9302c' stroke-width='6'/>";
+    s += "<g data-step='1'><text x='" + (130 + 0.27 * 1200) + "' y='62' font-size='21' font-weight='900' fill='#d9302c'>갑자기 치솟는다</text>";
+    s += "<text x='" + (130 + 0.55 * 1200) + "' y='190' font-size='21' font-weight='900' fill='#161b28'>천천히 어두워진다 · 되풀이하지 않는다</text></g>";
+    document.getElementById("buSvg").innerHTML = s;
+  })();
+  (function () {
+    var s = "", W = 420, xs = [20, 490, 960], lab = ["(가)", "(나)", "(다)"];
+    xs.forEach(function (x, i) {
+      s += "<rect x='" + x + "' y='0' width='" + W + "' height='210' rx='14' fill='#f2f5f9'/>";
+      s += "<text x='" + (x + 18) + "' y='34' font-size='24' font-weight='900' fill='#161b28'>" + lab[i] + "</text>";
+      var d = i === 0 ? saw(x + 30, 50, W - 60, 130, 3, 0.25) : (i === 1 ? burst(x + 30, 50, W - 60, 130, 0.15) : eclipse(x + 30, 50, W - 60, 130, 3));
+      s += "<path d='" + d + "' fill='none' stroke='#1462d8' stroke-width='5'/>";
+      s += "<text x='" + (x + W - 16) + "' y='200' font-size='18' font-weight='800' fill='#5f6b80' text-anchor='end'>시간 →</text>";
+    });
+    document.getElementById("ckSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>

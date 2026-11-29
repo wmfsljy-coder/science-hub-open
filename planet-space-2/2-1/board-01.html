@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 태양 관측 (행성우주과학 Ⅱ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 270px; }
+  .three .ic { font-size: 64px; }
+  .three b.nm { display: block; font-size: 38px; margin: 8px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .lay3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 10px; }
+  .lay3 .card { padding: 24px 26px; }
+  .lay3 h3 { font-size: 32px; margin: 0 0 6px; }
+  .lay3 .t { font-size: 24px; color: var(--mute); margin: 0 0 10px; }
+  .lay3 ul { margin: 0; padding-left: 26px; font-size: 27px; line-height: 1.6; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="흑점이 있는 태양 원반과 바깥으로 퍼진 코로나">
+      <defs>
+        <radialGradient id="cv1-sun" cx="45%" cy="42%" r="60%"><stop offset="0" stop-color="#fff3bf"/><stop offset=".55" stop-color="#ffb02e"/><stop offset="1" stop-color="#d9480f"/></radialGradient>
+        <radialGradient id="cv1-cor" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#b197fc" stop-opacity=".55"/><stop offset="1" stop-color="#b197fc" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="1120" cy="260" r="330" fill="url(#cv1-cor)"/>
+      <circle cx="1120" cy="260" r="190" fill="url(#cv1-sun)"/>
+      <ellipse cx="1060" cy="220" rx="16" ry="14" fill="#3b1d0b"/>
+      <ellipse cx="1090" cy="232" rx="9" ry="8" fill="#3b1d0b"/>
+      <ellipse cx="1290" cy="300" rx="5" ry="13" fill="#3b1d0b"/>
+      <path d="M1300 110 q40 -60 70 -10" fill="none" stroke="#ff6b6b" stroke-width="10" stroke-linecap="round"/>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 흑점과 홍염의 크기는 크게 과장했습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅱ 태양과 별의 관측 · 01</p>
+    <h1>태양 관측</h1>
+    <p class="sub" data-step="1">태양 위의 검은 얼룩, 그 정체는 무엇일까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 태양의 표면과 대기를 봅니다. 흑점이 어디에 있는지, 그리고 왜 태양을 여러 파장으로 찍는지가 오늘의 두 질문입니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문에는 수업 중간에 답이 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="1612년의 다툼" data-part="도입">
+  <p class="kicker">도입 · 1612년, 갈릴레이와 샤이너</p>
+  <h2>태양 위의 검은 얼룩은 어디에 있을까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>갈릴레이는 종이에 비친 태양을 날마다 옮겨 그렸습니다. 샤이너 신부는 “태양 앞을 지나가는 작은 천체의 그림자”라고 했습니다.</p>
+      <table class="ledger mt">
+        <tr><td>원반을 가로지르는 데</td><td class="v">약 2주</td></tr>
+        <tr><td>원반 가운데에서</td><td class="v">둥글다</td></tr>
+        <tr><td>가장자리에서</td><td class="v">가늘고 길쭉하다</td></tr>
+        <tr><td>사라진 뒤 반대쪽에서</td><td class="v">약 2주 뒤 다시</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>얼룩의 정체는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 태양 앞을 지나가는 작은 천체의 그림자</div>
+        <div class="opt">㉡ 태양 표면에 붙어 있는 무늬</div>
+        <div class="opt">㉢ 망원경 렌즈에 묻은 얼룩</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 표의 사실 하나를 근거로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>표의 네 가지 관측 사실이 모두 단서입니다. 특히 모양이 어디에서 바뀌는지 눈여겨보게 합니다.</p>
+    <p data-at="1">손을 들게 하고 근거를 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>광구</b><span>우리가 보는 태양의 표면</span></div>
+    <div class="card"><b>흑점</b><span>광구에서 검게 보이는 곳</span></div>
+    <div class="card"><b>차등 자전</b><span>위도마다 다른 자전 빠르기</span></div>
+    <div class="card"><b>채층</b><span>광구 바로 위의 붉은 대기</span></div>
+    <div class="card"><b>코로나</b><span>가장 바깥의 아주 뜨거운 대기</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 흑점은 표면에 -->
+<section class="slide" id="s-edge" data-title="가장자리에서 납작한 까닭" data-part="① 흑점과 자전">
+  <p class="kicker">① 흑점과 태양의 자전 · 얼룩의 자리</p>
+  <h2>가장자리에서 납작해지는 것은 구면 위에 있기 때문</h2>
+  <svg class="graph" viewBox="0 0 1400 380" width="1400" height="380" aria-label="태양 원반 위를 가로지르는 흑점. 가운데에서는 둥글고 가장자리로 갈수록 가로로 납작해진다">
+    <defs>
+      <radialGradient id="ed-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe8a3"/><stop offset=".8" stop-color="#ffb02e"/><stop offset="1" stop-color="#e8590c"/></radialGradient>
+      <marker id="ed-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker>
+    </defs>
+    <circle cx="420" cy="190" r="170" fill="url(#ed-sun)"/>
+    <line x1="250" y1="190" x2="590" y2="190" stroke="#c2410c" stroke-width="2" stroke-dasharray="8 6"/>
+    <g fill="#3b1d0b">
+      <ellipse cx="420" cy="190" rx="20" ry="20"/>
+      <ellipse cx="510" cy="190" rx="16" ry="20" data-step="1"/>
+      <ellipse cx="565" cy="190" rx="8" ry="20" data-step="1"/>
+      <ellipse cx="585" cy="190" rx="3" ry="20" data-step="1"/>
+    </g>
+    <path d="M430 140 Q500 120 570 140" fill="none" stroke="#161b28" stroke-width="5" marker-end="url(#ed-a)"/>
+    <text x="500" y="112" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">날마다 이동</text>
+    <g data-step="1">
+      <text x="420" y="246" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">둥글다</text>
+      <text x="575" y="246" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">납작</text>
+    </g>
+    <g data-step="2">
+      <rect x="760" y="40" width="620" height="300" rx="20" fill="#f2f5f9"/>
+      <text x="785" y="80" font-size="25" font-weight="900" fill="#161b28">옆에서 보면</text>
+      <path d="M840 300 A230 230 0 0 1 1300 300" fill="#ffd8a8" stroke="#e8590c" stroke-width="4"/>
+      <rect x="1055" y="64" width="30" height="10" rx="3" fill="#3b1d0b"/>
+      <g transform="rotate(62 1273 190)"><rect x="1258" y="185" width="30" height="10" rx="3" fill="#3b1d0b"/></g>
+      <line x1="1070" y1="60" x2="1070" y2="20" stroke="#5f6b80" stroke-width="3" stroke-dasharray="6 5"/>
+      <text x="1110" y="140" font-size="21" font-weight="900" fill="#161b28">정면: 제 모양</text>
+      <text x="1200" y="300" font-size="21" font-weight="900" fill="#161b28">비스듬히: 납작</text>
+      <text x="1070" y="330" font-size="20" fill="#5f6b80" text-anchor="middle">↑ 지구에서 보는 방향</text>
+    </g>
+    <text x="1395" y="374" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 흑점 크기는 과장</text>
+  </svg>
+  <div class="lines" style="margin-top:8px">
+    <p data-step="2">태양 앞을 지나는 천체라면 납작해질 까닭이 없다 → 얼룩은 표면(광구)에 붙어 있다</p>
+    <p data-step="3">광구에서 주위보다 약 2,000 K 낮아 검게 보이는 곳: <b class="blank" data-n="1" data-step="3">흑점</b></p>
+    <p data-step="4">강한 <b class="blank" data-n="2" data-step="4">자기장</b>이 아래쪽 대류를 막아 뜨거운 기체가 덜 올라온다</p>
+  </div>
+  <aside class="script">
+    <p>종이에 비친 태양을 날마다 그리면 얼룩이 이렇게 옮겨 갑니다.</p>
+    <p data-at="1">가운데에서는 둥근데, 가장자리로 갈수록 가로로 납작해집니다.</p>
+    <p data-at="2">공 표면에 붙은 동전을 비스듬히 보면 납작해 보이죠. 태양 앞을 떠다니는 천체라면 이럴 까닭이 없습니다. 얼룩은 표면에 붙어 있어요.</p>
+    <p data-at="3">이 얼룩이 빈칸 1번, 흑점입니다. 주위보다 2,000 K쯤 낮아서 상대적으로 검게 보입니다. 실제로 꺼진 것은 아니에요.</p>
+    <p data-at="4">온도가 낮은 까닭은 빈칸 2번, 강한 자기장이 아래쪽 대류를 막기 때문입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 차등 자전 -->
+<section class="slide" id="s-rot" data-title="위도마다 다른 자전" data-part="① 흑점과 자전">
+  <p class="kicker">① 흑점과 태양의 자전 · 흑점을 쫓아 재다</p>
+  <h2>적도가 가장 빨리 돈다</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 560 470" width="560" height="470" aria-label="태양의 적도와 위도 35도 선. 적도의 흑점이 더 빨리 한 바퀴 돈다">
+      <defs><radialGradient id="rt-sun" cx="45%" cy="42%" r="60%"><stop offset="0" stop-color="#fff3bf"/><stop offset=".7" stop-color="#ffb02e"/><stop offset="1" stop-color="#e8590c"/></radialGradient>
+        <marker id="rt-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+      <circle cx="280" cy="235" r="200" fill="url(#rt-sun)"/>
+      <ellipse cx="280" cy="235" rx="200" ry="34" fill="none" stroke="#7a2e0e" stroke-width="3"/>
+      <ellipse cx="280" cy="120" rx="164" ry="28" fill="none" stroke="#7a2e0e" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="280" y="290" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">적도</text>
+      <text x="280" y="170" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">위도 35°</text>
+      <g data-step="1"><path d="M200 266 Q280 282 380 262" fill="none" stroke="#161b28" stroke-width="6" marker-end="url(#rt-a)"/></g>
+      <g data-step="1"><path d="M230 146 Q280 154 330 144" fill="none" stroke="#161b28" stroke-width="5" marker-end="url(#rt-a)"/></g>
+      <text x="280" y="462" font-size="20" fill="#5f6b80" text-anchor="middle">흑점은 동쪽 → 서쪽으로 이동</text>
+    </svg>
+    <div>
+      <table class="ledger" data-step="1">
+        <tr><th>흑점의 위도</th><th style="text-align:right">한 바퀴 도는 데</th></tr>
+        <tr><td>적도 근처</td><td class="v">약 <b class="blank" data-n="3" data-step="2">25</b>일</td></tr>
+        <tr><td>위도 35° 부근</td><td class="v">약 27.2일</td></tr>
+      </table>
+      <div class="lines mt">
+        <p data-step="3">위도마다 자전 빠르기가 다르다 → <b class="blank" data-n="4" data-step="3">차등 자전</b></p>
+        <p data-step="4">단단한 공이라면 불가능 → 태양 표면은 <b class="blank" data-n="5" data-step="4">기체</b></p>
+        <p class="small" data-step="4">지구도 같은 방향으로 공전하므로, 지구에서 쫓아 잰 주기는 이보다 이틀쯤 길다(적도 약 27일).</p>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>갈릴레이의 제안대로 흑점 하나를 쫓아 한 바퀴 도는 날수를 잽니다. 위도를 바꿔 가며요.</p>
+    <p data-at="1">적도 근처 흑점과 위도 35° 부근 흑점의 기록입니다.</p>
+    <p data-at="2">적도는 빈칸 3번, 약 25일. 35° 부근은 약 27.2일로 더 오래 걸립니다.</p>
+    <p data-at="3">위도마다 도는 빠르기가 다른 것, 빈칸 4번 차등 자전입니다.</p>
+    <p data-at="4">팽이나 공처럼 단단한 것은 모든 부분이 같은 날수로 돌아야 합니다. 그러니 태양 표면은 빈칸 5번, 기체예요. 이 화면의 날수는 우주에서 본 실제 자전 주기이고, 지구에서 재면 이틀쯤 더 깁니다.</p>
+  </aside>
+</section>
+
+<!-- 6 광구 -->
+<section class="slide soft" id="s-photo" data-title="광구와 쌀알 무늬" data-part="① 흑점과 자전">
+  <p class="kicker">① 흑점과 태양의 자전 · 우리가 보는 표면</p>
+  <h2>광구: 태양 빛의 대부분이 나오는 층</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="광구 아래 대류: 가운데에서 뜨거운 기체가 올라와 밝고, 가장자리에서 식은 기체가 내려가 어둡다">
+    <defs><marker id="ph-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+      <marker id="ph-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker></defs>
+    <rect x="60" y="80" width="1280" height="200" rx="14" fill="#ffd8a8"/>
+    <g data-step="1">
+      <rect x="60" y="60" width="1280" height="34" rx="8" fill="#ffb02e"/>
+      <g fill="#ffe066"><rect x="90" y="62" width="220" height="30" rx="12"/><rect x="390" y="62" width="220" height="30" rx="12"/><rect x="690" y="62" width="220" height="30" rx="12"/><rect x="990" y="62" width="220" height="30" rx="12"/></g>
+      <text x="700" y="40" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">밝은 가운데 · 어두운 테두리 = 쌀알 무늬 (한 알 약 1,000 km)</text>
+    </g>
+    <g data-step="2" stroke-width="6" fill="none">
+      <path d="M200 260 L200 120" stroke="#d9302c" marker-end="url(#ph-r)"/>
+      <path d="M500 260 L500 120" stroke="#d9302c" marker-end="url(#ph-r)"/>
+      <path d="M800 260 L800 120" stroke="#d9302c" marker-end="url(#ph-r)"/>
+      <path d="M1100 260 L1100 120" stroke="#d9302c" marker-end="url(#ph-r)"/>
+      <path d="M350 120 L350 260" stroke="#1462d8" marker-end="url(#ph-b)"/>
+      <path d="M650 120 L650 260" stroke="#1462d8" marker-end="url(#ph-b)"/>
+      <path d="M950 120 L950 260" stroke="#1462d8" marker-end="url(#ph-b)"/>
+      <text x="215" y="210" font-size="21" font-weight="900" fill="#d9302c" stroke="none">뜨거운 기체 상승</text>
+      <text x="665" y="210" font-size="21" font-weight="900" fill="#1462d8" stroke="none">식은 기체 하강</text>
+    </g>
+    <text x="1395" y="322" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 두께와 무늬 크기는 보기 좋게 바꿈</text>
+  </svg>
+  <div class="cols" style="margin-top:10px">
+    <p data-step="1">광구의 온도 약 <b class="blank" data-n="6" data-step="1">5,800</b> K, 주로 가시광을 낸다</p>
+    <p data-step="2">광구 아래 대류가 만든 무늬 → <b class="blank" data-n="7" data-step="2">쌀알 무늬</b>, 몇 분 만에 바뀐다</p>
+  </div>
+  <aside class="script">
+    <p>망원경으로 보이는 태양의 둥근 면이 광구입니다. 태양 빛의 대부분이 여기서 나옵니다.</p>
+    <p data-at="1">광구의 온도는 빈칸 6번, 약 5,800 K. 이 온도에서는 가시광을 가장 세게 냅니다.</p>
+    <p data-at="2">광구를 확대하면 쌀알을 뿌린 듯한 무늬가 있어요. 아래에서 뜨거운 기체가 올라오는 가운데는 밝고, 식어서 내려가는 테두리는 어둡습니다. 빈칸 7번, 쌀알 무늬. 끓는 된장국 표면을 떠올리면 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 7 온도와 파장 -->
+<section class="slide" id="s-wien" data-title="온도와 최대 복사 파장" data-part="② 온도와 파장">
+  <p class="kicker">② 온도와 파장 · 빈의 변위 법칙</p>
+  <h2>뜨거울수록 가장 세게 내는 빛의 파장이 짧다</h2>
+  <svg class="graph" id="wienSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="온도가 5,800 K, 1만 K인 흑체의 복사 곡선. 온도가 높을수록 봉우리가 짧은 파장 쪽으로 옮겨 간다"></svg>
+  <div class="cols" style="margin-top:4px">
+    <p data-step="2">온도가 높을수록 최대 복사 파장이 <b class="blank" data-n="8" data-step="2">짧아진다</b> (빈의 변위 법칙)</p>
+    <p data-step="3" class="small">최대 복사 파장 ≈ 2,900,000 ÷ 온도(K) nm<br>광구 5,800 K → 약 500 nm(가시광) · 1만 K → 약 290 nm(자외선) · 100만 K → 약 3 nm(X선)</p>
+  </div>
+  <aside class="script">
+    <p>현대의 관측자는 왜 태양을 여러 파장으로 찍을까요? 온도가 답입니다. 가로축은 파장, 세로축은 가장 센 곳을 1로 맞춘 세기예요.</p>
+    <p data-at="1">광구, 5,800 K의 곡선입니다. 봉우리가 가시광 띠 안, 약 500 nm에 있죠.</p>
+    <p data-at="2">1만 K로 올리면 봉우리가 왼쪽, 자외선 쪽으로 옮겨 갑니다. 빈칸 8번, 온도가 높을수록 최대 복사 파장이 짧아집니다. 빈의 변위 법칙이에요.</p>
+    <p data-at="3">계산해 보면 1만 K는 약 290 nm로 자외선, 100만 K는 약 3 nm로 X선입니다. 이제 층마다 어떤 파장으로 봐야 할지 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 태양의 대기 -->
+<section class="slide" id="s-layer" data-title="채층과 코로나" data-part="② 온도와 파장">
+  <p class="kicker">② 온도와 파장 · 광구 위의 대기</p>
+  <h2>층마다 온도가 달라 보는 파장도 다르다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="광구 위에 얇은 채층, 그 바깥에 넓게 퍼진 코로나. 각 층의 온도와 잘 보이는 파장">
+    <rect x="0" y="230" width="1400" height="90" fill="#ffb02e"/>
+    <text x="30" y="285" font-size="26" font-weight="900" fill="#161b28">광구 · 약 5,800 K · 가시광</text>
+    <g data-step="1">
+      <rect x="0" y="196" width="1400" height="34" fill="#ff6b6b"/>
+      <text x="30" y="222" font-size="23" font-weight="900" fill="#fff">채층 · 약 1만 K · Hα(수소의 붉은 선)·자외선</text>
+      <path d="M980 196 Q1010 100 1060 196" fill="none" stroke="#e03131" stroke-width="12" stroke-linecap="round"/>
+      <text x="1075" y="150" font-size="21" font-weight="900" fill="#c92a2a">홍염</text>
+    </g>
+    <g data-step="2">
+      <rect x="0" y="20" width="1400" height="176" fill="#e5dbff" opacity=".9"/>
+      <text x="30" y="70" font-size="26" font-weight="900" fill="#5f3dc4">코로나 · 약 100만 K · X선</text>
+      <text x="30" y="110" font-size="21" font-weight="800" fill="#5f3dc4">채층 위로 수백만 km까지 퍼진다</text>
+      <path d="M980 196 Q1010 100 1060 196" fill="none" stroke="#e03131" stroke-width="12" stroke-linecap="round"/>
+      <text x="1075" y="150" font-size="21" font-weight="900" fill="#c92a2a">홍염</text>
+    </g>
+    <text x="1395" y="16" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 층 두께는 비율이 아님</text>
+  </svg>
+  <div class="lines" style="margin-top:10px">
+    <p data-step="1">광구 바로 위의 얇고 붉은 대기: <b class="blank" data-n="9" data-step="1">채층</b> → 수소의 붉은 선(Hα) 필터로 광구 빛을 걸러 본다</p>
+    <p data-step="2">가장 바깥의 진주빛 대기: <b class="blank" data-n="10" data-step="2">코로나</b> → 약 100만 K라 <b class="blank" data-n="11" data-step="3">X선</b>으로 빛난다</p>
+    <p class="small" data-step="3">대기는 광구보다 어두워 개기 일식 때나 광구를 가리는 장비로 본다</p>
+  </div>
+  <aside class="script">
+    <p>광구 위에도 대기가 있습니다. 광구보다 훨씬 어두워서 평소에는 안 보이고 개기 일식 때 드러나요.</p>
+    <p data-at="1">광구 바로 위의 얇고 붉은 층이 빈칸 9번, 채층입니다. 수소가 내는 붉은 선 하나만 통과시키는 필터를 끼우면 광구 빛이 걸러지고 채층이 보입니다.</p>
+    <p data-at="2">그 바깥에 넓게 퍼진 층이 빈칸 10번, 코로나. 바깥으로 갈수록 오히려 더 뜨거워집니다. 바깥이 식는다고 생각하기 쉬운데 반대예요.</p>
+    <p data-at="3">코로나는 100만 K 가까이 되니 빈칸 11번, X선으로 빛납니다. 앞 장면의 계산과 그대로 맞지요.</p>
+  </aside>
+</section>
+
+<!-- 9 층마다 다른 현상 -->
+<section class="slide soft" id="s-sort" data-title="층마다 다른 현상" data-part="③ 층마다 다른 현상">
+  <p class="kicker">③ 층마다 다른 현상 · 관측 현상 나누기</p>
+  <h2>파장을 바꾸면 보이는 현상도 바뀐다</h2>
+  <div class="lay3">
+    <div class="card" style="border-top:10px solid #f59f00"><h3>광구</h3><p class="t">약 5,800 K · 가시광</p>
+      <ul><li>쌀알 무늬</li><li>흑점</li><li>백반(흑점 둘레의 밝은 곳)</li></ul></div>
+    <div class="card" style="border-top:10px solid #e03131" data-step="1"><h3>채층</h3><p class="t">약 1만 K · Hα·자외선</p>
+      <ul><li><b class="blank" data-n="12" data-step="1">홍염</b>: 자기장을 따라 솟는 고리·기둥</li><li><b class="blank" data-n="13" data-step="2">플레어</b>: 흑점 부근의 폭발</li><li>스피큘: 작은 불기둥</li></ul></div>
+    <div class="card" style="border-top:10px solid #7048e8" data-step="3"><h3>코로나</h3><p class="t">약 100만 K · X선</p>
+      <ul><li>코로나 홀: X선이 약해 어두운 곳</li><li>코로나 질량 방출: 물질 덩어리가 우주로</li></ul></div>
+  </div>
+  <p class="small mt" data-step="4">흑점 수는 약 11년 주기로 늘고 준다. 흑점이 많은 극대기에 플레어·홍염·코로나 질량 방출이 잦다.</p>
+  <aside class="script">
+    <p>단원 화면 미션에서 나눈 관측 현상 여덟 가지를 층별로 정리합니다. 광구에는 쌀알 무늬, 흑점, 백반.</p>
+    <p data-at="1">채층의 기체가 자기장을 따라 고리나 기둥처럼 솟는 것, 빈칸 12번 홍염입니다.</p>
+    <p data-at="2">흑점 부근에서 짧은 시간에 엄청난 에너지가 터져 나오는 것, 빈칸 13번 플레어. 이때 X선과 자외선이 강하게 나옵니다.</p>
+    <p data-at="3">코로나에는 X선 사진에서 어둡게 뚫려 보이는 코로나 홀, 물질 덩어리가 통째로 날아가는 코로나 질량 방출이 있습니다. 교과서에서는 코로나 구멍, 코로나 물질 분출이라고도 해요.</p>
+    <p data-at="4">이런 활동은 흑점이 많을 때 잦습니다. 흑점 수는 약 11년 주기로 바뀝니다.</p>
+  </aside>
+</section>
+
+<!-- 10 사건 해결 -->
+<section class="slide" id="s-solve" data-title="얼룩의 정체" data-part="③ 층마다 다른 현상">
+  <p class="kicker">사건 해결 · 샤이너 신부에게 보내는 답</p>
+  <h2>얼룩은 태양 표면에 붙어 있었다</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🔭</div><b class="nm">자리</b><p>가장자리에서 납작<br>→ 구면 위, 광구에 있다</p></div>
+    <div class="card" data-step="2"><div class="ic">🌀</div><b class="nm">자전</b><p>적도 25일, 35° 27.2일<br>→ 차등 자전, 태양은 기체</p></div>
+    <div class="card" data-step="3"><div class="ic">🌈</div><b class="nm">파장</b><p>가시광은 광구, Hα는 채층<br>X선은 코로나</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">첫 추리의 답은 <span class="c-blue">㉡ 태양 표면의 무늬</span>였다</p>
+  <aside class="script">
+    <p>처음 질문으로 돌아갑니다.</p>
+    <p data-at="1">가장자리에서 납작해지니 표면에 있습니다.</p>
+    <p data-at="2">위도마다 도는 날수가 다르니 태양은 기체입니다.</p>
+    <p data-at="3">그리고 태양은 하나의 얼굴이 아니었어요. 파장마다 다른 층이 보입니다.</p>
+    <p data-at="4">첫 추리는 ㉡이었습니다. ㉠을 고른 학생에게 왜 생각이 바뀌었는지 한 문장으로 말하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · X선 사진" data-part="③ 층마다 다른 현상">
+  <p class="kicker">확인</p>
+  <h2>X선으로 찍은 태양 사진에서 가장 잘 보이는 것은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 쌀알 무늬</div>
+    <div class="opt wrong" data-step="1">② 흑점의 둥근 모양</div>
+    <div class="opt right" data-step="1">③ 코로나 홀과 고리 모양 구조</div>
+    <div class="opt wrong" data-step="1">④ 광구의 백반</div>
+  </div>
+  <p class="why mt" data-step="2">X선은 100만 K 가까운 코로나가 내는 빛입니다. 쌀알 무늬·흑점·백반은 약 5,800 K인 광구의 현상이라 가시광으로 봅니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ③. 흑점을 고른 학생에게는 온도와 파장의 관계를 다시 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>태양은 파장마다 다른 얼굴을 보여 준다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>흑점</b>은 광구에서 주위보다 온도가 낮은 곳(강한 자기장). 가장자리에서 납작 → 표면에 있다</li>
+    <li data-k="2" data-step="2">적도가 빨리 도는 <b>차등 자전</b>(적도 약 25일) → 태양 표면은 기체</li>
+    <li data-k="3" data-step="3">뜨거울수록 최대 복사 파장이 짧다: 광구 5,800 K 가시광 · 채층 1만 K Hα·자외선 · 코로나 100만 K X선</li>
+    <li data-k="4" data-step="4">광구: 쌀알 무늬·흑점 / 채층: 홍염·플레어 / 코로나: 코로나 홀·코로나 질량 방출</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 적도의 흑점은 약 25일, 위도 35°의 흑점은 약 27일 만에 한 바퀴 돈다. 이것으로 알 수 있는 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 태양은 단단한 고체이다</div>
+        <div class="opt right" data-step="1">㉡ 태양의 표면은 기체이다</div>
+        <div class="opt wrong" data-step="1">㉢ 흑점은 태양 앞을 지나는 천체이다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 광구보다 뜨거운 채층과 코로나를 잘 보려면 어떤 빛으로 관측할까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 가시광보다 파장이 긴 적외선</div>
+        <div class="opt right" data-step="2">㉡ 가시광보다 파장이 짧은 자외선·X선</div>
+        <div class="opt wrong" data-step="2">㉢ 어느 파장으로 보든 똑같다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 단단한 공은 모든 위도가 같은 날수로 돕니다.</p>
+    <p data-at="2">2번은 ㉡. 온도가 높을수록 최대 복사 파장이 짧습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「망원경에 비친 얼룩」</h2>
+  <div class="cols">
+    <div class="card"><h3>흑점을 직접 쫓아 보세요</h3><p>위도를 바꿔 자전 주기 재기, 세 층의 온도로 알맞은 파장 찾기, 관측 현상 여덟 가지를 층별로 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 별까지의 거리</h3><p>1초각도 안 되는 각도를 8년 동안 잰 베셀. 연주 시차와 밝기, 두 가지 자로 별까지의 거리를 잽니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 흑체 복사 곡선(가장 센 곳을 1로 맞춤). 가로 100~1,500 nm → 120~1340, 세로 0~1 → 340~50 */
+  (function () {
+    var svg = document.getElementById("wienSvg"), X0 = 120, X1 = 1340, Y0 = 50, Y1 = 340, L0 = 100, L1 = 1500;
+    function X(l) { return X0 + (l - L0) / (L1 - L0) * (X1 - X0); }
+    function Y(v) { return Y1 - v * (Y1 - Y0); }
+    function rel(l, T) { var lm = 2.898e6 / T, u = lm / l; return Math.pow(u, 5) / (Math.exp(4.965 * u) - 1) * (Math.exp(4.965) - 1); }
+    function path(T) { var d = "", l; for (l = L0; l <= L1; l += 5) d += (l === L0 ? "M" : " L") + X(l).toFixed(1) + " " + Y(rel(l, T)).toFixed(1); return d; }
+    var s = "<rect x='" + X(380) + "' y='" + Y0 + "' width='" + (X(750) - X(380)) + "' height='" + (Y1 - Y0) + "' fill='#fff3bf'/>";
+    s += "<text x='" + X(565) + "' y='" + (Y1 - 14) + "' font-size='21' font-weight='900' fill='#c2410c' text-anchor='middle'>가시광</text>";
+    s += "<text x='" + X(215) + "' y='" + (Y1 - 14) + "' font-size='21' font-weight='900' fill='#5f3dc4' text-anchor='middle'>← 자외선</text>";
+    s += "<text x='" + X(1100) + "' y='" + (Y1 - 14) + "' font-size='21' font-weight='900' fill='#c92a2a' text-anchor='middle'>적외선 →</text>";
+    s += "<line x1='" + X0 + "' y1='" + Y1 + "' x2='" + X1 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    s += "<line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X0 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    s += "<g data-step='1'><path d='" + path(5800) + "' fill='none' stroke='#f08c00' stroke-width='6'/>";
+    s += "<line x1='" + X(500) + "' y1='" + Y(1) + "' x2='" + X(500) + "' y2='" + Y1 + "' stroke='#f08c00' stroke-width='3' stroke-dasharray='8 6'/>";
+    s += "<text x='900' y='110' font-size='23' font-weight='900' fill='#c2410c'>━ 광구 5,800 K · 약 500 nm</text></g>";
+    s += "<g data-step='2'><path d='" + path(10000) + "' fill='none' stroke='#7048e8' stroke-width='6'/>";
+    s += "<line x1='" + X(290) + "' y1='" + Y(1) + "' x2='" + X(290) + "' y2='" + Y1 + "' stroke='#7048e8' stroke-width='3' stroke-dasharray='8 6'/>";
+    s += "<text x='900' y='150' font-size='23' font-weight='900' fill='#5f3dc4'>━ 채층 1만 K · 약 290 nm</text></g>";
+    [200, 500, 1000, 1500].forEach(function (v) { s += "<text x='" + X(v) + "' y='" + (Y1 + 30) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='middle'>" + v.toLocaleString() + "</text>"; });
+    s += "<text x='" + X1 + "' y='" + (Y1 + 56) + "' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>파장 (nm)</text>";
+    s += "<text x='" + (X0 - 12) + "' y='" + (Y0 + 8) + "' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>1</text>";
+    s += "<text x='" + (X0 - 12) + "' y='" + (Y1 + 8) + "' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>0</text>";
+    s += "<text x='" + X1 + "' y='" + (Y0 - 18) + "' font-size='18' fill='#5f6b80' text-anchor='end'>⚠ 곡선마다 가장 센 곳을 1로 맞춘 흑체 모형</text>";
+    svg.innerHTML = s;
+  })();
+</script>
+</body>
+</html>

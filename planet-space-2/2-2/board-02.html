@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 성간 티끌 (행성우주과학 Ⅲ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  .eq { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 4px; }
+  .neb3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .neb3 .card { padding: 20px 24px; }
+  .neb3 h3 { font-size: 34px; margin: 6px 0; }
+  .neb3 p { font-size: 25px; margin: 0 0 4px; }
+  .neb3 svg { display: block; margin: 0 auto; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="갈색 티끌 구름을 지나며 어둡고 붉어지는 별빛">
+      <defs><radialGradient id="cv22-d" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8d6e63" stop-opacity=".85"/><stop offset="1" stop-color="#8d6e63" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="1500" cy="250" r="26" fill="#d0ebff"/>
+      <ellipse cx="1130" cy="250" rx="190" ry="160" fill="url(#cv22-d)"/>
+      <line x1="1470" y1="250" x2="1320" y2="250" stroke="#d0ebff" stroke-width="10"/>
+      <line x1="940" y1="250" x2="760" y2="250" stroke="#ff8787" stroke-width="5" opacity=".8"/>
+      <circle cx="730" cy="250" r="12" fill="#ffa8a8"/>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 티끌의 짙기와 거리는 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">행성우주과학 · Ⅲ 은하와 우주 · 02</p>
+    <h1>성간 티끌</h1>
+    <p class="sub" data-step="1">먼 성단일수록 몸집이 커진다?</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 별과 별 사이를 채운 성간 티끌이 별빛을 어떻게 바꾸는지, 그리고 그것이 거리 측정에 어떤 영향을 주는지 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">1930년 트럼플러가 얻은 말도 안 되는 결과에서 시작합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="어긋난 두 자" data-part="도입">
+  <p class="kicker">도입 · 1930년, 릭 천문대의 트럼플러</p>
+  <h2>먼 성단일수록 몸집이 커지는 까닭은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>산개 성단 100여 개의 거리를 밝기로 구하고, 겉보기 각지름을 곱해 실제 지름을 냈습니다.</p>
+      <table class="ledger mt">
+        <tr><td>성단의 실제 지름</td><td class="v">대개 서로 비슷하다</td></tr>
+        <tr><td>밝기로 구한 거리를 쓰면</td><td class="v">먼 성단일수록 커진다</td></tr>
+        <tr><td>각지름 측정</td><td class="v">단순해서 틀릴 여지가 적다</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>무엇이 문제였을까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 먼 곳에는 정말 큰 성단만 있다</div>
+        <div class="opt">㉡ 별빛이 오는 길에 깎여 거리가 실제보다 멀게 계산됐다</div>
+        <div class="opt">㉢ 먼 성단의 각지름을 잘못 쟀다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 자 가운데 하나가 틀렸다는 뜻입니다. 어느 쪽을 의심해야 할까요?</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>성간 티끌</b><span>별 사이의 작은 고체 알갱이</span></div>
+    <div class="card"><b>성간 소광</b><span>별빛이 오는 길에 깎이는 것</span></div>
+    <div class="card"><b>성간 적색화</b><span>파란빛이 더 깎여 붉어짐</span></div>
+    <div class="card"><b>색초과</b><span>관측 색 − 원래 색</span></div>
+    <div class="card"><b>성운</b><span>방출·반사·암흑</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 트럼플러의 그래프 -->
+<section class="slide" id="s-trump" data-title="부풀려진 지름" data-part="① 성간 소광">
+  <p class="kicker">① 성간 소광 · 트럼플러의 자료</p>
+  <h2>멀수록 지름이 부풀려진다</h2>
+  <svg class="graph" id="trSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="밝기로 구한 거리가 멀수록 계산된 성단 지름이 커진다. 소광을 보정하면 모두 약 4 pc로 같아진다"></svg>
+  <div class="lines" style="margin-top:4px">
+    <p data-step="2">별빛이 오는 길에 깎여 어두워지면 거리가 실제보다 <b class="blank" data-n="1" data-step="2">멀게</b> 계산된다 → 멀수록 오차가 커진다</p>
+  </div>
+  <aside class="script">
+    <p>가로축은 밝기로 구한 거리, 세로축은 그 거리로 계산한 성단의 지름입니다.</p>
+    <p data-at="1">주황 점들. 멀수록 지름이 커집니다. 우주가 먼 곳에만 큰 성단을 만들어 둘 리는 없죠.</p>
+    <p data-at="2">별빛이 오는 길에 조금씩 깎이면 별이 어둡게 보이고, 우리는 그 별을 빈칸 1번, 실제보다 멀게 계산합니다. 멀수록 더 많이 깎이니 오차도 커져요. 이것을 보정하면 초록 점처럼 지름이 모두 비슷해집니다.</p>
+  </aside>
+</section>
+
+<!-- 5 성간 소광 -->
+<section class="slide soft" id="s-ext" data-title="성간 소광과 소광량" data-part="① 성간 소광">
+  <p class="kicker">① 성간 소광 · 거리 지수 고치기</p>
+  <h2>깎인 만큼 등급을 빼고 거리를 구한다</h2>
+  <p class="formula" data-step="1">m − M = 5 log d − 5 + A &nbsp;<span class="small">(A: 소광량, 등급)</span></p>
+  <div class="cols mt">
+    <div class="card">
+      <p data-step="1">별빛이 오는 길에 어두워지는 현상 → <b class="blank" data-n="2" data-step="1">성간 소광</b></p>
+      <p data-step="2">트럼플러: 1 kpc를 지날 때마다 약 <b class="blank" data-n="3" data-step="2">0.7</b> 등급씩 깎인다</p>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>M = 0, m = 11, A = 1인 별</h3>
+      <p class="eq">보정하면: 5 log d − 5 = 10 → 1,000 pc</p>
+      <p class="eq">보정 안 하면: 11 → 약 1,600 pc</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>트럼플러는 1 kpc마다 몇 등급씩 깎이는지 넣어 보며 네 성단의 지름이 같아지는 값을 찾았습니다.</p>
+    <p data-at="1">별빛이 오는 길에 어두워지는 현상을 빈칸 2번, 성간 소광이라 하고, 어두워진 양을 소광량 A라고 합니다. 거리 지수 식에 A를 더해 줍니다.</p>
+    <p data-at="2">트럼플러가 얻은 값은 빈칸 3번, 1 kpc마다 약 0.7등급입니다.</p>
+    <p data-at="3">예를 들어 볼까요. 소광량 1등급을 빼면 1,000 pc인데, 모르고 계산하면 1,600 pc쯤으로 멀게 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 6 성간 티끌 -->
+<section class="slide" id="s-dust" data-title="범인은 성간 티끌" data-part="① 성간 소광">
+  <p class="kicker">① 성간 소광 · 별과 별 사이를 채운 것</p>
+  <h2>질량은 아주 적어도 별빛을 크게 가린다</h2>
+  <svg class="graph" viewBox="0 0 1400 280" width="1400" height="280" aria-label="성간 물질의 대부분은 기체이고 성간 티끌은 질량의 약 1 퍼센트. 티끌 알갱이는 흑연·규산염 심에 얼음층이 덮인 작은 고체">
+    <rect x="60" y="60" width="760" height="70" rx="12" fill="#d0ebff"/>
+    <text x="440" y="106" font-size="26" font-weight="900" fill="#1864ab" text-anchor="middle">성간 기체 (대부분 수소·헬륨)</text>
+    <g data-step="1"><rect x="820" y="60" width="40" height="70" rx="8" fill="#8d6e63"/>
+      <text x="880" y="106" font-size="26" font-weight="900" fill="#5d4037">← 성간 티끌</text></g>
+    <text x="60" y="44" font-size="22" font-weight="800" fill="#5f6b80">성간 물질의 질량</text>
+    <g data-step="2">
+      <circle cx="1200" cy="160" r="80" fill="#d7ccc8" stroke="#8d6e63" stroke-width="4"/>
+      <circle cx="1200" cy="160" r="46" fill="#5d4037"/>
+      <text x="1200" y="168" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">흑연·규산염</text>
+      <text x="1200" y="270" font-size="21" font-weight="900" fill="#5d4037" text-anchor="middle">얼음층 · 크기 약 1 μm 이하</text>
+    </g>
+    <text x="1395" y="22" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 막대 길이는 대략의 비율, 알갱이는 크게 확대</text>
+  </svg>
+  <div class="lines mt">
+    <p data-step="1">성간 물질 = 성간 기체 + 성간 티끌. 티끌은 질량의 약 <b class="blank" data-n="4" data-step="1">1</b> %뿐</p>
+    <p data-step="2">빛을 흡수하거나 산란시켜 우리에게 오는 별빛을 줄인다</p>
+  </div>
+  <aside class="script">
+    <p>별과 별 사이는 텅 빈 곳이 아닙니다. 기체와 티끌, 성간 물질이 있어요. 대부분은 수소와 헬륨 기체입니다.</p>
+    <p data-at="1">티끌은 성간 물질 질량의 빈칸 4번, 약 1 %뿐입니다.</p>
+    <p data-at="2">하지만 크기가 1 μm 안팎의 아주 작은 고체 알갱이라서, 별빛을 흡수하거나 산란시켜 크게 가립니다. 미세 먼지 낀 날 먼 산이 흐려지는 것과 비슷해요.</p>
+  </aside>
+</section>
+
+<!-- 7 성간 적색화 -->
+<section class="slide soft" id="s-redden" data-title="파란빛이 더 깎인다" data-part="② 성간 적색화">
+  <p class="kicker">② 성간 적색화 · 파장마다 다르게 깎인다</p>
+  <h2>어두워질 뿐 아니라 붉어진다</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="별빛이 티끌 구름을 지나면서 파란빛은 많이 흩어지고 붉은빛은 대부분 통과해 관측자에게 붉게 보인다">
+    <defs>
+      <radialGradient id="rd-c" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8d6e63" stop-opacity=".8"/><stop offset="1" stop-color="#8d6e63" stop-opacity="0"/></radialGradient>
+      <marker id="rd-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1c7ed6"/></marker>
+      <marker id="rd-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+    </defs>
+    <circle cx="90" cy="150" r="36" fill="#e7f5ff" stroke="#74c0fc" stroke-width="4"/><text x="90" y="222" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">별</text>
+    <ellipse cx="700" cy="150" rx="200" ry="130" fill="url(#rd-c)"/>
+    <text x="700" y="290" font-size="22" font-weight="900" fill="#5d4037" text-anchor="middle">티끌 구름</text>
+    <line x1="140" y1="130" x2="560" y2="130" stroke="#1c7ed6" stroke-width="8"/>
+    <line x1="140" y1="170" x2="560" y2="170" stroke="#e03131" stroke-width="8"/>
+    <g data-step="1">
+      <line x1="620" y1="130" x2="700" y2="40" stroke="#1c7ed6" stroke-width="6" marker-end="url(#rd-b)"/>
+      <line x1="660" y1="130" x2="760" y2="30" stroke="#1c7ed6" stroke-width="6" marker-end="url(#rd-b)"/>
+      <line x1="840" y1="130" x2="1100" y2="130" stroke="#1c7ed6" stroke-width="3" marker-end="url(#rd-b)"/>
+      <line x1="560" y1="170" x2="1140" y2="170" stroke="#e03131" stroke-width="7" marker-end="url(#rd-r)"/>
+      <text x="730" y="20" font-size="21" font-weight="900" fill="#1c7ed6">파란빛: 많이 흩어진다</text>
+      <text x="900" y="205" font-size="21" font-weight="900" fill="#c92a2a">붉은빛: 대부분 통과</text>
+    </g>
+    <g data-step="2"><circle cx="1240" cy="150" r="26" fill="#1c7ed6"/><text x="1240" y="215" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">관측자</text>
+      <text x="1240" y="100" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">더 붉게 보인다</text></g>
+    <text x="1395" y="294" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 구름 크기·거리는 그림</text>
+  </svg>
+  <div class="lines" style="margin-top:6px">
+    <p data-step="1">파장이 <b class="blank" data-n="5" data-step="1">짧을수록</b> 많이 흡수·산란된다</p>
+    <p data-step="2">그래서 티끌을 지난 별빛은 원래보다 붉게 보인다 → <b class="blank" data-n="6" data-step="2">성간 적색화</b></p>
+    <p data-step="3">티끌 너머를 보려면 파장이 긴 <b class="blank" data-n="7" data-step="3">적외선</b>이나 전파로 본다</p>
+  </div>
+  <aside class="script">
+    <p>분광 관측 담당이 결정적인 증거를 내놓았습니다. 깎이는 정도가 파장마다 다르다는 것.</p>
+    <p data-at="1">티끌 알갱이보다 짧은 파란빛은 많이 흡수되고 흩어지고, 긴 붉은빛은 대부분 빠져나옵니다. 빈칸 5번, 파장이 짧을수록 많이 깎여요.</p>
+    <p data-at="2">그래서 별빛은 어두워질 뿐 아니라 붉어집니다. 빈칸 6번, 성간 적색화입니다. 노을이 붉은 것과 원리가 비슷합니다.</p>
+    <p data-at="3">거꾸로 말하면, 두꺼운 티끌 너머의 별은 빈칸 7번, 파장이 긴 적외선으로 봐야 잘 보입니다. 자외선이 더 세니까 잘 뚫을 것 같지만 반대예요.</p>
+  </aside>
+</section>
+
+<!-- 8 색초과 -->
+<section class="slide" id="s-ce" data-title="색초과로 소광량 구하기" data-part="② 성간 적색화">
+  <p class="kicker">② 성간 적색화 · 붉어진 만큼이 단서</p>
+  <h2>얼마나 붉어졌는지 재면 얼마나 깎였는지 안다</h2>
+  <p class="formula" data-step="1">E(B−V) = (관측된 색) − (원래 색)</p>
+  <div class="cols mt">
+    <div class="card">
+      <p data-step="1">스펙트럼형으로 아는 원래 색과 관측된 색의 차이 → <b class="blank" data-n="8" data-step="1">색초과</b></p>
+      <p data-step="2">소광량 A<sub>V</sub> ≈ <b class="blank" data-n="9" data-step="2">3.1</b> × E(B−V)</p>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>별 가 (B0형 주계열)</h3>
+      <p class="eq">원래 −0.30, 관측 0.40 → E = 0.70</p>
+      <p class="eq">A<sub>V</sub> ≈ 3.1 × 0.70 ≈ <b class="blank" data-n="10" data-step="3">2.2</b> 등급</p>
+      <p class="small">보정 안 하면 약 2.7배 멀게 잰다 (별 나 A0형: E = 0.35 → 약 1.6배)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>붉어진 정도를 재면 깎인 양을 알 수 있습니다.</p>
+    <p data-at="1">스펙트럼형으로 알아낸 원래 색과 실제로 관측된 색의 차이가 빈칸 8번, 색초과입니다.</p>
+    <p data-at="2">관측해 보면 소광량은 색초과의 빈칸 9번, 약 3.1배입니다.</p>
+    <p data-at="3">단원 화면의 별 가는 원래 −0.30이어야 할 색이 0.40으로 보입니다. 색초과 0.70, 소광량은 빈칸 10번, 약 2.2등급. 이걸 모르면 거리를 약 2.7배나 멀게 잽니다.</p>
+  </aside>
+</section>
+
+<!-- 9 세 성운 -->
+<section class="slide soft" id="s-neb" data-title="세 가지 성운" data-part="③ 세 가지 성운">
+  <p class="kicker">③ 세 가지 성운 · 같은 성간 물질, 다른 모습</p>
+  <h2>곁에 있는 별과 보는 방향이 모습을 정한다</h2>
+  <div class="neb3">
+    <div class="card" data-step="1">
+      <svg viewBox="0 0 300 150" width="300" height="150" aria-label="뜨거운 별 둘레에서 붉게 빛나는 성운"><rect width="300" height="150" rx="12" fill="#0f1424"/><ellipse cx="150" cy="75" rx="110" ry="58" fill="#ff6b6b" opacity=".6"/><circle cx="150" cy="75" r="12" fill="#d0ebff"/></svg>
+      <h3><b class="blank" data-n="11" data-step="1">방출성운</b></h3>
+      <p>뜨거운 O·B형 별의 자외선이 수소를 이온화 → 스스로 붉게(Hα) 빛난다</p>
+      <p class="small">예: 오리온 대성운</p>
+    </div>
+    <div class="card" data-step="2">
+      <svg viewBox="0 0 300 150" width="300" height="150" aria-label="별빛을 산란시켜 푸르스름하게 비치는 성운"><rect width="300" height="150" rx="12" fill="#0f1424"/><ellipse cx="150" cy="75" rx="110" ry="58" fill="#74c0fc" opacity=".5"/><circle cx="150" cy="75" r="9" fill="#fff"/></svg>
+      <h3><b class="blank" data-n="12" data-step="2">반사성운</b></h3>
+      <p>티끌이 곁의 별빛을 산란 → 푸르스름하게 비친다, 스펙트럼은 별과 같다</p>
+      <p class="small">예: 플레이아데스 둘레</p>
+    </div>
+    <div class="card" data-step="3">
+      <svg viewBox="0 0 300 150" width="300" height="150" aria-label="뒤쪽 별빛을 가려 검은 실루엣으로 보이는 성운"><rect width="300" height="150" rx="12" fill="#c92a2a" opacity=".55"/><g fill="#fff"><circle cx="30" cy="30" r="2"/><circle cx="270" cy="40" r="2"/><circle cx="240" cy="120" r="2"/><circle cx="50" cy="118" r="2"/></g><path d="M120 150 L130 80 Q140 40 175 50 Q200 60 185 85 Q170 100 180 150 Z" fill="#111"/></svg>
+      <h3><b class="blank" data-n="13" data-step="3">암흑성운</b></h3>
+      <p>빽빽한 티끌이 뒤쪽의 별빛을 가려 검은 실루엣으로 보인다</p>
+      <p class="small">예: 말머리성운</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>빛을 깎는 티끌은 눈에 보이기도 합니다. 성운이에요. 같은 성간 물질인데 곁의 별이 얼마나 뜨거운지에 따라 다르게 보입니다.</p>
+    <p data-at="1">곁에 아주 뜨거운 O형이나 B형 별이 있으면 자외선이 수소를 이온화하고, 수소가 붉은빛을 냅니다. 스스로 빛나는 빈칸 11번, 방출성운. 스펙트럼에 밝은 방출선이 보여요.</p>
+    <p data-at="2">별이 덜 뜨거우면 티끌이 별빛을 흩뜨려 푸르스름하게 비춥니다. 빈칸 12번, 반사성운. 되비친 빛이라 스펙트럼이 별과 똑같습니다.</p>
+    <p data-at="3">빽빽한 티끌이 뒤쪽 빛을 가리면 검은 그림자, 빈칸 13번 암흑성운입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 사건 해결 -->
+<section class="slide" id="s-solve" data-title="섀플리의 은하가 컸던 까닭" data-part="③ 세 가지 성운">
+  <p class="kicker">사건 해결 · 별과 별 사이는 텅 빈 곳이 아니었다</p>
+  <h2>소광을 몰라 은하를 세 배 크게 보았다</h2>
+  <div class="cols">
+    <div class="card">
+      <table class="ledger">
+        <tr><td>섀플리의 은하 지름(1918)</td><td class="v">약 30만 광년</td></tr>
+        <tr><td>오늘날 값</td><td class="v">약 10만 광년</td></tr>
+      </table>
+      <p class="mt" data-step="1">성단들의 거리를 소광 보정 없이 재서 지나치게 멀게 잡았다</p>
+    </div>
+    <div class="card blue" data-step="2">
+      <h3>소광은 방향마다 다르다</h3>
+      <p><b class="blank" data-n="14" data-step="2">은하면</b> 방향: 1 kpc마다 1등급 안팎</p>
+      <p>은하면에 수직인 방향: 거의 없다</p>
+    </div>
+  </div>
+  <p class="big center mt2" data-step="3">첫 추리의 답은 <span class="c-blue">㉡ 별빛이 오는 길에 깎였다</span></p>
+  <aside class="script">
+    <p>이것이 앞 이야기의 수수께끼도 풀어 줍니다. 섀플리의 은하는 실제보다 세 배나 컸죠.</p>
+    <p data-at="1">성간 소광을 몰라 성단들의 거리를 지나치게 멀게 잡았기 때문입니다.</p>
+    <p data-at="2">소광은 보는 방향마다 다릅니다. 티끌이 모인 빈칸 14번, 은하면 방향은 1 kpc마다 1등급 안팎이 깎이고, 은하면에 수직인 방향은 거의 없습니다.</p>
+    <p data-at="3">첫 추리는 ㉡이었습니다. 티끌은 방해꾼이기도 하지만 별이 태어나는 재료이기도 해요.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide soft" id="s-check1" data-title="확인 · 소광과 거리" data-part="③ 세 가지 성운">
+  <p class="kicker">확인</p>
+  <h2>성간 소광을 보정하지 않고 구한 별까지의 거리는?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 실제보다 가깝게 나온다</div>
+    <div class="opt right" data-step="1">② 실제보다 멀게 나온다</div>
+    <div class="opt wrong" data-step="1">③ 실제와 같다</div>
+    <div class="opt wrong" data-step="1">④ 가까운 별은 멀게, 먼 별은 가깝게 나온다</div>
+  </div>
+  <p class="why mt" data-step="2">소광으로 별이 더 어둡게(겉보기 등급이 크게) 보이므로 거리 지수가 커져 실제보다 멀게 계산됩니다. 먼 별일수록 더 많이 깎여 오차도 커집니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①을 고른 학생에게는 어두워지면 멀어 보인다는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>별빛은 오는 길에 어두워지고 붉어진다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>성간 소광</b>: m − M = 5 log d − 5 + A. 보정하지 않으면 실제보다 멀게 잰다</li>
+    <li data-k="2" data-step="2">범인은 성간 물질 질량의 약 1 %인 <b>성간 티끌</b> (트럼플러: 1 kpc마다 약 0.7등급)</li>
+    <li data-k="3" data-step="3">파장이 짧을수록 많이 깎여 <b>성간 적색화</b>, 색초과 × 3.1 ≈ 소광량, 티끌 너머는 적외선</li>
+    <li data-k="4" data-step="4">방출성운(뜨거운 별, 붉게) · 반사성운(별빛 산란, 푸르게) · 암흑성운(뒤쪽을 가림)</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 원래 색지수 0.00인 A0형 별이 0.35로 관측되었다. 색초과는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 0.35</div>
+        <div class="opt wrong" data-step="1">㉡ −0.35</div>
+        <div class="opt wrong" data-step="1">㉢ 1.09</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 곁의 별빛을 흩뜨려 푸르스름하게 비치고, 스펙트럼이 그 별과 같은 성운은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 방출성운</div>
+        <div class="opt right" data-step="2">㉡ 반사성운</div>
+        <div class="opt wrong" data-step="2">㉢ 암흑성운</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 관측된 색에서 원래 색을 뺍니다. 1.09는 소광량(3.1 × 0.35)입니다.</p>
+    <p data-at="2">2번은 ㉡.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「사라진 빛」</h2>
+  <div class="cols">
+    <div class="card"><h3>깎인 빛을 직접 되살려 보세요</h3><p>네 성단의 지름이 같아지는 소광량 찾기, 두 별의 색초과와 참거리 구하기, 별의 온도를 바꿔 성운 만들기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 은하의 질량과 암흑 물질</h3><p>은하 바깥쪽 별들은 왜 느려지지 않을까? 회전 속도로 보이지 않는 물질의 무게를 답니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 트럼플러 그래프(단원 화면 모형: 실제 지름 4.0 pc, 소광 0.7등급/kpc). 가로 0~6 kpc → 140~1340, 세로 0~10 pc → 320~30 */
+  (function () {
+    var X0 = 140, X1 = 1340, Y0 = 30, Y1 = 320;
+    function X(d) { return X0 + d / 6 * (X1 - X0); } function Y(D) { return Y1 - D / 10 * (Y1 - Y0); }
+    var s = "<line x1='" + X0 + "' y1='" + Y1 + "' x2='" + X1 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/><line x1='" + X0 + "' y1='" + Y0 + "' x2='" + X0 + "' y2='" + Y1 + "' stroke='#161b28' stroke-width='3'/>";
+    [0, 2, 4, 6].forEach(function (d) { s += "<text x='" + X(d) + "' y='" + (Y1 + 30) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='middle'>" + d + "</text>"; });
+    [0, 4, 8].forEach(function (D) { s += "<text x='" + (X0 - 12) + "' y='" + (Y(D) + 7) + "' font-size='21' font-weight='800' fill='#161b28' text-anchor='end'>" + D + "</text>"; });
+    s += "<text x='" + X1 + "' y='" + (Y1 - 14) + "' font-size='20' font-weight='800' fill='#5f6b80' text-anchor='end'>밝기로 구한 거리 (kpc) →</text>";
+    s += "<text x='" + (X0 + 12) + "' y='" + (Y0 + 4) + "' font-size='20' font-weight='800' fill='#5f6b80'>계산된 성단 지름 (pc)</text>";
+    var T = [0.5, 1.0, 1.7, 2.4], up = "", fix = "";
+    T.forEach(function (d) {
+      var f = Math.pow(10, 0.7 * d / 5), dp = d * f, D = 4 * f;
+      up += "<circle cx='" + X(dp).toFixed(1) + "' cy='" + Y(D).toFixed(1) + "' r='13' fill='#f08c00'/>";
+      fix += "<circle cx='" + X(d).toFixed(1) + "' cy='" + Y(4).toFixed(1) + "' r='13' fill='#2f9e44'/>";
+    });
+    s += "<g data-step='1'>" + up + "<text x='" + X(5.2) + "' y='" + (Y(8.67) - 22) + "' font-size='22' font-weight='900' fill='#e8590c' text-anchor='middle'>보정 전</text></g>";
+    s += "<g data-step='2'><line x1='" + X0 + "' y1='" + Y(4) + "' x2='" + X1 + "' y2='" + Y(4) + "' stroke='#2f9e44' stroke-width='3' stroke-dasharray='10 8'/>" + fix + "<text x='" + X(3.6) + "' y='" + (Y(4) + 36) + "' font-size='22' font-weight='900' fill='#2f9e44'>보정 후: 모두 약 4 pc</text></g>";
+    document.getElementById("trSvg").innerHTML = s;
+  })();
+</script>
+</body>
+</html>
