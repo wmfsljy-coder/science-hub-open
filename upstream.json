@@ -1,6 +1,6 @@
 {
   "_": "배포판에 마지막으로 반영한 원본 저장소 커밋(폴더 이름 → 커밋). sync-upstream.yml 이 업데이트 요청 때 바꿉니다. 고치지 마세요.",
-  "updated": "2026-11-29T03:30:40.820Z",
+  "updated": "2026-11-29T03:33:55.019Z",
   "date": "2026-11-29",
   "repos": {
     "integrated-science-1": "ae68dcf3ba65385a63a0b9eaf96ed620a24d27a8",
@@ -19,6 +19,6 @@
     "science-inquiry": "b5abbc8e5058db0e7db33629097f8cb5692d5b01",
     "earth-system": "115d45844534a2c910e3ee47a660bf52e2ff683f",
     "planet-space": "1fee239667b9ea94ae2e6bad1bd0278353932eaa",
-    "science-teacher-hub": "3976b455485c73b40b83279b21d394a9730fc174"
+    "science-teacher-hub": "c94b2cd7afedac362d387fdbbe05c884a1006830"
   }
 }
