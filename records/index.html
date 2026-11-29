@@ -33,6 +33,7 @@
   .mockbar { background: var(--amber); color: #000; font-weight: 800; font-size: 13px; padding: 6px 12px; border-radius: 10px; display: inline-block; margin-top: 8px; }
   .note { font-size: 12.5px; color: var(--mist); line-height: 1.7; margin: 10px 0; }
 </style>
+<script src="../pwa.js" defer></script>
 </head>
 <body>
 <div class="hero">
@@ -63,8 +64,8 @@
 <script>
 /* 배포판: 우리 학교 연결 키트 — class-config.js 에 웹 앱 주소가 없으면 위에 안내를 띄움 */
 window.STH_KIT_URL = (function () { var m = /^([^.]+)\.github\.io$/i.exec(location.hostname); if (!m) return "../KIT.md"; var seg = location.pathname.split("/")[1] || ""; var repo = seg && !/^(class|records)$/.test(seg) ? seg : m[1] + ".github.io"; return "https://github.com/" + m[1] + "/" + repo + "/blob/HEAD/KIT.md"; })();
-window.STH_KIT_NOTE = '아직 연결하지 않았습니다 — <a href="' + window.STH_KIT_URL + '">연결 키트 안내(KIT.md)</a>';
-(function () { if (window.STH_SHARE_URL) return; var h = document.querySelector(".hero h1"), p = document.createElement("p"); p.className = "kit-note"; p.setAttribute("role", "note"); p.setAttribute("data-kit", "off"); p.style.cssText = "border:2px solid var(--amber);border-radius:12px;padding:10px 14px;font-weight:800;margin:10px 0;color:var(--ink)"; p.innerHTML = window.STH_KIT_NOTE + '<br><span style="font-weight:600;font-size:13px">저장소 뿌리의 <code>class-config.js</code> 에 내 웹 앱 주소(STH_SHARE_URL)를 넣으면 이 화면이 열립니다.</span>'; if (h && h.parentNode) h.parentNode.insertBefore(p, h.nextSibling); })();
+window.STH_KIT_NOTE = '아직 연결하지 않았습니다 — <a href="../connect/">우리 반 연결하기</a> 또는 <a href="' + window.STH_KIT_URL + '">연결 키트 안내(KIT.md)</a>';
+(function () { if (window.STH_SHARE_URL) return; var h = document.querySelector(".hero h1"), p = document.createElement("p"); p.className = "kit-note"; p.setAttribute("role", "note"); p.setAttribute("data-kit", "off"); p.style.cssText = "border:2px solid var(--amber);border-radius:12px;padding:10px 14px;font-weight:800;margin:10px 0;color:var(--ink)"; p.innerHTML = window.STH_KIT_NOTE + '<br><span style="font-weight:600;font-size:13px">이 기기에서 <a href="../connect/">우리 반 연결하기</a>로 연결 시험을 하거나, 저장소 뿌리의 <code>class-config.js</code> 에 내 웹 앱 주소(STH_SHARE_URL)를 넣으면 이 화면이 열립니다.</span>'; if (h && h.parentNode) h.parentNode.insertBefore(p, h.nextSibling); })();
 </script>
 <script src="../assets/precheck-all.js"></script>
 <script src="../assets/unit-items-all.js"></script>

@@ -22,3 +22,20 @@ window.STH_CLASSES = [];
 /* ③ 학생 로그인(학번·이름·PIN 6자리) — 시트에 명단을 넣은 뒤 true 로 바꿉니다.
      켜면 문제 풀이 탭은 로그인해야 열리고, 교사 화면 records/(학생 기록)가 열립니다. 명단 없이 켜지 마세요. */
 window.STH_LOGIN = false;
+
+/* ───────── 여기부터는 고치지 마세요 ─────────
+   위 ① 주소가 비어 있으면, 사이트의 '우리 반 연결하기'(connect/)에서 이 기기에 저장한 연결을 씁니다.
+   ① 에 주소를 넣으면 그 주소가 늘 먼저입니다(모든 기기). */
+(function () {
+  if (window.STH_CONN_FROM) return;
+  window.STH_CONN_FROM = window.STH_SHARE_URL ? "config" : "";
+  if (window.STH_SHARE_URL) return;
+  try {
+    var c = JSON.parse(localStorage.getItem("sth-class-conn") || "null");
+    if (!c || !/^https:\/\/script\.google\.com\/macros\/s\/AKfy[0-9A-Za-z_-]{20,200}\/exec$/.test(c.url || "")) return;
+    window.STH_SHARE_URL = c.url;
+    window.STH_CLASSES = (c.classes || []).filter(function (k) { return k && k.v; }).map(function (k) { return { v: String(k.v), t: String(k.t || k.v) }; });
+    window.STH_LOGIN = c.login === true;
+    window.STH_CONN_FROM = "device";
+  } catch (e) {}
+})();
