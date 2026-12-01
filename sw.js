@@ -7,7 +7,7 @@
  * - 바깥 주소(구글 웹 앱·유튜브·지도 등)는 절대 저장하지 않음(손대지 않고 그대로 보냄).
  * - 새 버전: 바로 넘겨받고(skipWaiting + clients.claim) 옛 저장소를 지움. 내려받은 과목은 새 버전으로 다시 받음.
  * - 학생 기록(localStorage)은 건드리지 않습니다. */
-const VERSION = "20261129-1652-6b976ee";
+const VERSION = "20261201-2041-e47d4c4";
 const SCOPE = self.registration.scope; /* https://…/<뿌리>/ */
 const SCOPE_PATH = new URL(SCOPE).pathname;
 const PREFIX = "sth-pwa:" + SCOPE_PATH + ":"; /* 같은 github.io 주소의 다른 사이트와 섞이지 않게 */
