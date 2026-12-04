@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 현대 예술과 과학 (과학의 역사와 문화 Ⅱ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-02.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학의 역사와 문화 · Ⅱ 변화하는 과학과 세계 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 현대 예술과 과학</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 점묘법 — 가까이 보면 점, 멀리서 보면 새로운 색</h2>
+  <ul>
+    <li>순수한 색을 작은 점으로 나란히 찍는 <b class="blank" data-n="1">점묘법</b> — 쇠라·시냐크 같은 신인상주의 화가(1880년대)</li>
+    <li>팔레트가 아니라 보는 사람의 눈 속에서 색이 섞인다 → <b class="blank" data-n="2">병치 혼합</b> (점이 작고 멀면 눈이 하나하나 구별하지 못함)</li>
+    <li>빨강 점의 비율을 0%→100%로 늘리면 노랑에서 빨강 쪽으로 차츰 바뀌고, 비슷하게 섞이면 멀리서 <b class="blank" data-n="3">주황</b></li>
+  </ul>
+  <table>
+    <tr><th style="width:24%">파랑 + 노랑</th><th>어떻게 섞이나</th><th style="width:22%">보이는 색</th></tr>
+    <tr><td>물감을 섞으면</td><td>서로 빛을 흡수해 없애며 섞인다 → <b class="blank" data-n="4">감법 혼합</b></td><td>초록</td></tr>
+    <tr><td>점을 반반 찍으면</td><td>각 점이 반사한 빛이 눈에서 합쳐진다 (두 색의 평균 쪽)</td><td><b class="blank" data-n="5">회색빛</b></td></tr>
+  </table>
+  <p style="font-size:12px;color:#5f6b80">※ 빛을 내는 화면의 점은 가법 혼합, 그림 속 점은 가법·감법 혼합의 중간쯤으로 보인다.</p>
+
+  <h2>② 현수선 아치 — 가우디의 매달린 모형</h2>
+  <ul>
+    <li>양 끝을 잡고 늘어뜨린 사슬이 스스로 만드는 곡선 → <b class="blank" data-n="6">현수선</b></li>
+    <li>늘어뜨린 사슬은 <b class="blank" data-n="7">당기는 힘</b>만 받고, 뒤집은 아치는 <b class="blank" data-n="8">누르는 힘</b>만 받는다 → 돌·벽돌로 쌓기에 알맞다</li>
+    <li>현수선 아치 높이 = a × (cosh(10 ÷ a) − 1) : a를 키우면 곡선이 완만해지고 높이는 낮아진다 (a = 10 → 약 5.4 m, a = 5 → 약 13.8 m)</li>
+    <li>폭 20 m, 높이 10 m(± 0.3 m) 아치 → a ≈ <b class="blank" data-n="9">6.2</b></li>
+  </ul>
+
+  <h2>③ 과학이 바꾼 예술</h2>
+  <table>
+    <tr><th style="width:24%">인상주의·점묘법</th><td>광학·색채 연구 → 빛과 색을 새롭게 다룸</td></tr>
+    <tr><th><b class="blank" data-n="10">입체주의</b></th><td>4차원 공간·비유클리드 기하학 → 여러 시점을 한 화면에</td></tr>
+    <tr><th><b class="blank" data-n="11">옵아트</b></th><td>시지각 연구 → 기하학적 무늬의 착시</td></tr>
+    <tr><th>디지털 아트</th><td>컴퓨터·알고리즘·인공지능으로 작품 생성</td></tr>
+    <tr><th>현대 건축</th><td>현수선 아치, 철골을 <b class="blank" data-n="12">삼각형</b> 트러스로 짠 탑, 지오데식 돔</td></tr>
+  </table>
+  <ul>
+    <li>과학은 예술에 새로운 재료와 <b class="blank" data-n="13">시각</b>을 주고, 예술은 과학이 보여 준 세계를 사람들이 느끼게 한다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 빨강 점과 노랑 점에서 빨강 점의 비율을 0%에서 100%까지 늘리면, 멀리서 보이는 색은? <span class="ans">→ ㉡</span><br>
+      ㉠ 멀리서도 빨강 점과 노랑 점으로만 보인다 &nbsp; ㉡ 노랑에서 빨강 쪽으로 차츰 바뀐다 &nbsp; ㉢ 비율과 상관없이 늘 같은 색이다</p>
+    <p>2. 현수선의 매개변수 a를 키우면, 폭 20 m인 아치의 높이는? <span class="ans">→ ㉢</span><br>
+      ㉠ 높아진다 &nbsp; ㉡ 폭이 정해져 있으니 그대로다 &nbsp; ㉢ 낮아진다(곡선이 완만해진다)</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>예술가와 건축가가 과학을 공부한 까닭을, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「모네의 점, 가우디의 사슬」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 우리 주변에서 천연 항생물질 찾기 · 화학 반응 과학 마술 (과학탐구실험1 Ⅱ-2 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-04.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-04.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험1 · Ⅱ-2 과학 탐구의 과정과 절차 (2) · 04 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 우리 주변에서 천연 항생물질 찾기 · 화학 반응 과학 마술</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 천연 항생물질 찾기</h2>
+  <ul>
+    <li>두 동아리가 먼저 함께 정한 것: 같은 <b class="blank" data-n="1">연구 질문</b>(“우리 주변 식물에도 항생물질이 있을까?”), 잘하는 것을 살린 <b class="blank" data-n="2">역할</b> 나누기</li>
+    <li>세균을 바른 배지에 추출물 디스크(지름 6 mm)를 올려 항균 효과를 재는 방법 = <b class="blank" data-n="3">디스크 확산법</b></li>
+    <li>디스크 둘레에 세균이 자라지 못한 맑은 고리 = <b class="blank" data-n="4">억제대</b> (지름이 클수록 효과가 크다)</li>
+    <li>에탄올만 적신 비교의 기준 = <b class="blank" data-n="5">대조군</b> → 억제대가 없어야 추출물의 효과라고 말할 수 있다.</li>
+  </ul>
+  <table>
+    <tr><th>농도 50% · 24시간</th><td>마늘</td><td>편백</td><td>녹차</td><td>대조군(에탄올)</td></tr>
+    <tr><th>억제대 지름(모형 값)</th><td>약 19 mm</td><td>약 15 mm</td><td>약 12 mm</td><td>6 mm(디스크뿐)</td></tr>
+  </table>
+  <ul>
+    <li>같은 추출물이라도 농도가 높을수록 억제대가 넓어진다 → 농도·배양 시간을 똑같이 맞추는 <b class="blank" data-n="6">변인 통제</b></li>
+  </ul>
+
+  <h2>② 화학 반응 과학 마술</h2>
+  <ul>
+    <li>BTB 용액: 산성 노랑 · 중성 초록 · 염기성 파랑 → 산성·염기성에 따라 색이 바뀌는 물질 = <b class="blank" data-n="7">지시약</b></li>
+    <li>빨대로 숨을 불어넣으면 숨 속 <b class="blank" data-n="8">이산화 탄소</b>가 물에 녹아 탄산이 되어 용액이 <b class="blank" data-n="9">산성</b> → 노랑</li>
+    <li>베이킹소다를 넣으면 용액이 <b class="blank" data-n="10">염기성</b> → 파랑</li>
+  </ul>
+
+  <h2>③ 협력적 탐구</h2>
+  <ol>
+    <li>함께 연구 질문 정하기 → 역할 나누기 → 실험 설계 공유하기(조건 같게, 대조군 두기)</li>
+    <li>실험하고 공동 기록표에 적기 → 서로의 자료를 <b class="blank" data-n="11">검토</b>하고 이상한 값은 다시 실험하기 → 발표하고 질문에 답하기</li>
+  </ol>
+  <ul>
+    <li>분야가 다른 사람들이 역할을 나누고, 자료를 공유하고, 서로 검토하는 탐구 = <b class="blank" data-n="12">협력적 탐구</b></li>
+    <li>배지에서 억제대가 생긴다고 사람 몸에서 약이 되는 것은 아니다 → 실험에서 얻은 <b class="blank" data-n="13">증거</b>가 말해 주는 범위 안에서만 결론을 낸다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 초록 BTB 용액에 베이킹소다를 넣으면? &nbsp; 노랑 · 초록 그대로 · 파랑 <span class="ans">→ 파랑</span></p>
+    <p>2. 마늘만 농도 80%, 녹차는 30%로 재었다. 무엇이 문제일까? <span class="ans">→ ㉡</span><br>
+      ㉠ 대조군이 너무 많다 &nbsp; ㉡ 농도가 달라 공정한 비교가 아니다 &nbsp; ㉢ 디스크가 너무 작다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>두 동아리의 탐구가 믿을 만했던 까닭을 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+
+  <div class="foot"><span>칠판 강의 화면: board-04.html · 이야기 ④ 「마늘 대 세균」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

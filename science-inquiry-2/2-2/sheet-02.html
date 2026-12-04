@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 센서로 문제를 해결하는 프로젝트 (과학탐구실험2 Ⅱ-1 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<style>/* 이 학습지는 내용이 많아 A4 한 장에 맞게 줄 간격을 조금 줄인다 */ p, li { line-height: 1.74; } td, th { padding: 3px 8px; line-height: 1.5; } h2 { margin: 9px 0 4px; } .write { height: 46px; }</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험2 · Ⅱ-1 미래 사회와 첨단 과학 탐구 (1) · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 센서로 문제를 해결하는 프로젝트</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 자동 급수 장치의 원리</h2>
+  <ul>
+    <li>흙의 수분을 재어 숫자로 바꾸는 부품 → <b class="blank" data-n="1">센서</b> · 숫자를 기준값과 비교해 판단 → <b class="blank" data-n="2">마이크로컨트롤러</b></li>
+    <li>펌프가 준 물의 결과를 다시 재어 다음 동작을 정한다 → <b class="blank" data-n="3">되먹임 제어</b> (재고 → 판단하고 → 움직이고 → 다시 잰다)</li>
+    <li>흙에 물이 많을수록 <b class="blank" data-n="4">전기</b>가 잘 통하는 성질을 0~1023 사이의 숫자로 바꾼다 (마른 흙 약 820, 젖은 흙 약 380)</li>
+  </ul>
+
+  <h2>② 센서 보정</h2>
+  <ul>
+    <li>센서의 숫자를 우리가 아는 단위(%)로 바꾸기 → <b class="blank" data-n="5">보정</b> · 마른 흙(0%)과 젖은 흙(100%) 두 <b class="blank" data-n="6">기준점</b>을 잰다</li>
+    <li><span class="formula">수분 = (마른 값 − 잰 값) ÷ (마른 값 − 젖은 값) × 100</span> &nbsp;예) (820 − 600) ÷ (820 − 380) × 100 = 50%</li>
+    <li>마른 1000·젖은 200으로 넣으면 50% 흙은 우연히 50%, 30% 흙(688)은 <b class="blank" data-n="7">39</b>%로 읽힌다 → 시험 흙을 두 개 쓴다</li>
+  </ul>
+
+  <h2>③ 켜는 기준과 끄는 기준</h2>
+  <ul>
+    <li>기준이 30% 하나면 센서 값이 흔들릴 때마다 켜졌다 꺼졌다 → 하루 <b class="blank" data-n="8">19</b>번 켜짐</li>
+    <li>켜는 기준과 끄는 기준 사이에 간격을 두는 방법 → <b class="blank" data-n="9">이력 제어</b> (보일러 온도 조절기도 같은 방법)</li>
+  </ul>
+  <table>
+    <tr><th style="width:24%">켜기 · 끄기</th><th>30% · 30%</th><th>30% · 40%</th><th>30% · <b class="blank" data-n="10">50</b>%</th><th>30% · 70%</th></tr>
+    <tr><td>하루 켜짐</td><td>19번</td><td>5번</td><td>2번</td><td>1번</td></tr>
+    <tr><td>흙 수분</td><td>약 30~50%</td><td>약 31~50%</td><td>약 30~50%</td><td>약 33~71%</td></tr>
+  </table>
+  <ul>
+    <li>간격이 넓을수록 펌프는 덜 켜지지만 흙 수분이 오르내리는 <b class="blank" data-n="11">폭</b>이 커진다 → 두 조건을 함께 맞춘다</li>
+  </ul>
+
+  <h2>④ 산출물을 나누기</h2>
+  <ul>
+    <li>정리 → 발표 자료 → 축제 발표 → 질문·<b class="blank" data-n="12">피드백</b> → 장치 고치기(수위 센서·경고등) → 누리집 공개</li>
+    <li>회로도·코드·부품 목록을 공개해 누구나 쓰고 고치게 → <b class="blank" data-n="13">오픈 소스</b> · 이웃 학교 세 곳이 따라 만듦 → 산출물의 <b class="blank" data-n="14">확산</b></li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 마른 흙 820, 젖은 흙 380으로 보정한 센서가 600을 읽었다. 흙 수분은? <span class="ans">→ ㉡ 50%</span> &nbsp; ㉠ 약 27% &nbsp; ㉡ 50% &nbsp; ㉢ 약 73%</p>
+    <p>2. 기준을 30% 하나로 두면 펌프가 자주 켜지는 까닭은? <span class="ans">→ ㉡</span> &nbsp; ㉠ 펌프의 힘이 약해서 &nbsp; ㉡ 센서 값이 기준 근처에서 흔들려서 &nbsp; ㉢ 흙이 물을 흡수하지 못해서</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>타이머로 매일 같은 양의 물을 주는 장치와 오늘 만든 장치의 차이를 ‘되먹임 제어’라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「방학 동안의 화분」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

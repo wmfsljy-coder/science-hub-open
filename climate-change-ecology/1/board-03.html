@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 기후변화와 생태계·생활환경 (기후변화와 환경생태 Ⅰ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .six .bx { background: #fff; border-radius: 20px; padding: 16px 20px; border-left: 10px solid var(--line); min-height: 170px; }
+  .six .bx h3 { font-size: 30px; margin-bottom: 6px; }
+  .six .bx p { font-size: 25px; color: var(--mute); line-height: 1.45; }
+  .six .l { border-left-color: #2b8a3e; } .six .m { border-left-color: #1864ab; } .six .w { border-left-color: #15aabf; }
+  .six .f { border-left-color: #e67700; } .six .h { border-left-color: #5f3dc4; } .six .p { border-left-color: #c92a2a; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="연못 위를 나는 푸른 실잠자리와 북쪽을 가리키는 화살표">
+      <defs>
+        <linearGradient id="cv3-pond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3bc9db"/><stop offset="1" stop-color="#0b7285"/></linearGradient>
+        <marker id="cv3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffd43b"/></marker>
+      </defs>
+      <ellipse cx="560" cy="400" rx="380" ry="80" fill="url(#cv3-pond)"/>
+      <g stroke="#2b8a3e" stroke-width="8" stroke-linecap="round"><line x1="270" y1="400" x2="250" y2="230"/><line x1="300" y1="405" x2="320" y2="250"/><line x1="840" y1="400" x2="860" y2="260"/></g>
+      <g transform="translate(560 220)">
+        <rect x="-160" y="-6" width="250" height="12" rx="6" fill="#4dabf7"/>
+        <circle cx="100" cy="0" r="16" fill="#1c7ed6"/>
+        <ellipse cx="40" cy="-34" rx="70" ry="18" fill="#e7f5ff" opacity=".75"/>
+        <ellipse cx="40" cy="34" rx="70" ry="18" fill="#e7f5ff" opacity=".75"/>
+      </g>
+      <line x1="1180" y1="440" x2="1180" y2="120" stroke="#ffd43b" stroke-width="10" marker-end="url(#cv3-arr)"/>
+      <text x="1210" y="140" fill="#ffd43b" font-size="30" font-weight="900">북쪽</text>
+      <text x="1210" y="440" fill="#ffe066" font-size="26" font-weight="800">남부 지방</text>
+      <text x="1560" y="40" fill="#7b8598" font-size="17" text-anchor="end">⚠ 실잠자리는 보기 쉽게 크게 그렸습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">기후변화와 환경생태 · Ⅰ 기후와 환경생태의 특성 · 03</p>
+    <h1>기후변화와 생태계·생활환경</h1>
+    <p class="sub" data-step="1">남쪽 손님은 왜 올라왔을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 기후변화가 생태계와 우리 생활에 미친 사례를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="경기도에 나타난 남쪽 곤충" data-part="도입">
+  <p class="kicker">도입 · 생태 기자의 첫 제보</p>
+  <h2>남부 지방의 실잠자리가 경기도에?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>아열대성 곤충 <b>푸른아시아실잠자리</b>는 원래 남부 지방에서만 발견되었다.</p>
+      <p class="mt" data-step="1">2019년 이후 <b>경기도</b>에서도 발견되기 시작했다.</p>
+      <p class="mt" data-step="2">철새 붉은가슴울새도 기존 서식지에서 북쪽으로 약 <b>500 km</b> 옮겨 갔다는 보고가 있다.</p>
+    </div>
+    <div class="card yel">
+      <h3>첫 추리</h3>
+      <p>남부 지방에 살던 실잠자리가 경기도에서 발견되기 시작한 까닭은?</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>제보를 하나씩 엽니다.</p>
+    <p data-at="1">곤충이 스스로 먼 길을 날아온 것일까요? 아직 답하지 않습니다.</p>
+    <p data-at="2">첫 추리 질문을 던지고 이유를 한 문장으로 말하게 합니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>서식지 북상</b><span>살 수 있는 곳이 북쪽으로 옮겨 간다</span></div>
+    <div class="card"><b>생물 계절</b><span>꽃 피는 때, 알 낳는 때 같은 생물의 시간표</span></div>
+    <div class="card"><b>돌발 홍수</b><span>짧은 시간에 많은 비가 내려 생기는 홍수</span></div>
+    <div class="card"><b>해상 도시</b><span>해수면 상승에 대비해 바다 위에 짓는 도시</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 기온과 서식 범위 -->
+<section class="slide" id="s-range" data-title="기온이 정하는 서식 범위" data-part="① 서식지 북상">
+  <p class="kicker">① 서식지 북상 · 곤충은 기온을 따라간다</p>
+  <h2>체온을 스스로 조절하지 못하는 생물</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>곤충은 기온에 따라 살 곳이 정해진다</h3>
+      <p>기온이 낮은 곳에서는 겨울을 나거나 번식하지 못한다.</p>
+      <p class="mt" data-step="1">살 수 있는 곳의 경계 → <b class="blank" data-n="1" data-step="1">서식 한계선</b></p>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>단원 화면 모형의 가정</h3>
+      <p>실잠자리는 연평균 기온 <b>14.6 ℃ 이상</b>인 곳에서만 겨울을 난다.</p>
+      <p class="mt">우리나라는 남쪽에서 북쪽으로 위도 1°마다 연평균 기온이 약 <b class="blank" data-n="2" data-step="3">0.8</b> ℃ 낮아진다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>곤충처럼 체온을 스스로 조절하지 못하는 생물은 기온에 따라 살 수 있는 지역이 정해집니다.</p>
+    <p data-at="1">빈칸 1번, 서식 한계선.</p>
+    <p data-at="2">단원 화면의 모형은 연평균 기온 하나로 단순하게 정했어요. 14.6 ℃는 모형을 위한 값입니다.</p>
+    <p data-at="3">빈칸 2번, 0.8. 위도 1°마다 약 0.8 ℃씩 낮아진다고 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 5 한계선 계산 -->
+<section class="slide" id="s-move" data-title="한계선은 얼마나 옮겨 갈까" data-part="① 서식지 북상">
+  <p class="kicker">① 서식지 북상 · 전체 기온이 오르면</p>
+  <h2>같은 기온의 선이 북쪽으로 옮겨 간다</h2>
+  <svg viewBox="0 0 1400 420" width="1400" height="420" aria-label="위도 34도부터 39도까지 눈금과 서식 한계선 이동">
+    <defs><marker id="mv-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker></defs>
+    <rect x="300" y="20" width="800" height="380" rx="16" fill="#ebfbee"/>
+    <g font-size="24" font-weight="800" fill="#5f6b80" text-anchor="end">
+      <text x="285" y="388">34°</text><text x="285" y="316">35°</text><text x="285" y="244">36°</text><text x="285" y="172">37°</text><text x="285" y="100">38°</text><text x="285" y="28">39°</text>
+    </g>
+    <g stroke="#c9d1dd" stroke-width="2"><line x1="300" y1="380" x2="1100" y2="380"/><line x1="300" y1="308" x2="1100" y2="308"/><line x1="300" y1="236" x2="1100" y2="236"/><line x1="300" y1="164" x2="1100" y2="164"/><line x1="300" y1="92" x2="1100" y2="92"/></g>
+    <line x1="300" y1="128" x2="1100" y2="128" stroke="#1462d8" stroke-width="4" stroke-dasharray="10 8"/>
+    <text x="1110" y="136" font-size="24" font-weight="900" fill="#1462d8">경기도 북위 37.5°</text>
+    <line x1="300" y1="272" x2="1100" y2="272" stroke="#2b8a3e" stroke-width="7"/>
+    <text x="1110" y="280" font-size="24" font-weight="900" fill="#2b8a3e">지금 한계선 35.5°</text>
+    <g data-step="2">
+      <line x1="300" y1="200" x2="1100" y2="200" stroke="#d9302c" stroke-width="7"/>
+      <text x="1110" y="208" font-size="24" font-weight="900" fill="#d9302c">+0.8 ℃ → 36.5°</text>
+      <line x1="700" y1="266" x2="700" y2="210" stroke="#d9302c" stroke-width="5" marker-end="url(#mv-arr)"/>
+    </g>
+    <text x="1390" y="412" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 위도만으로 기온을 정한 단원 화면 모형 · 실제 한계선은 구불구불</text>
+  </svg>
+  <p data-step="1">전체 기온이 0.8 ℃ 오르면 한계선이 위도 약 1°, 약 <b class="blank" data-n="3" data-step="1">111</b> km 북쪽으로</p>
+  <p data-step="2">지금 북위 35.5° → 0.8 ℃ 오르면 북위 <b class="blank" data-n="4" data-step="2">36.5</b>° &nbsp;<span class="c-mute">경기도(37.5°)까지는? 단원 화면 미션에서</span></p>
+  <aside class="script">
+    <p>모형에서 지금 서식 한계선은 북위 35.5° 부근입니다.</p>
+    <p data-at="1">위도 1°마다 0.8 ℃ 낮아지니, 전체 기온이 0.8 ℃ 오르면 같은 기온의 선이 1°, 약 111 km 북쪽으로 옮겨 갑니다. 빈칸 3번, 111.</p>
+    <p data-at="2">빈칸 4번, 36.5. 경기도에 닿게 하는 기온 상승은 학생들이 단원 화면에서 직접 찾게 합니다. 이 모형에서는 오른 만큼 늘 같은 거리씩 옮겨 갑니다.</p>
+  </aside>
+</section>
+
+<!-- 6 북쪽으로, 높은 곳으로, 이른 때로 -->
+<section class="slide" id="s-shift" data-title="장소와 시간이 바뀐다" data-part="① 서식지 북상">
+  <p class="kicker">① 생물에게 일어나는 변화</p>
+  <h2>북쪽으로, 높은 곳으로, 이른 때로</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>📍 사는 곳이 바뀐다</h3>
+      <p>서식 범위가 북쪽으로, <b class="blank" data-n="5" data-step="1">높은</b> 곳으로 옮겨 간다.</p>
+      <p class="mt c-mute">실잠자리 · 붉은가슴울새</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>📅 생물의 시간표가 바뀐다</h3>
+      <p>꽃 피는 때, 알 낳는 때가 달라진다 → <b class="blank" data-n="6" data-step="2">생물 계절</b>의 변화</p>
+      <p class="mt c-mute">기온이 올라 두꺼비의 산란 시기가 빨라졌다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>기온이 오르면 생물이 사는 곳과 사는 때가 함께 바뀝니다.</p>
+    <p data-at="1">빈칸 5번, 높은. 산에서는 같은 기온의 선이 위로 올라가니 서식 범위도 높은 곳으로 옮겨 갑니다.</p>
+    <p data-at="2">빈칸 6번, 생물 계절.</p>
+  </aside>
+</section>
+
+<!-- 7 여섯 분야 -->
+<section class="slide" id="s-six" data-title="여섯 분야의 영향" data-part="② 여섯 분야">
+  <p class="kicker">② 영향은 생태계를 넘어 생활까지</p>
+  <h2>기후변화가 미치는 여섯 분야</h2>
+  <div class="six">
+    <div class="bx l"><h3>🌳 육상 생태계</h3><p>곤충·철새의 서식지 북상</p></div>
+    <div class="bx m" data-step="1"><h3>🌊 <b class="blank" data-n="7" data-step="1">해양</b> 생태계</h3><p>바닷물 온도가 올라 산호 백화</p></div>
+    <div class="bx w" data-step="2"><h3>🐸 <b class="blank" data-n="8" data-step="2">담수</b> 생태계</h3><p>강·하천에 사는 종의 분포 변화</p></div>
+    <div class="bx f" data-step="3"><h3>🌾 식량과 농업</h3><p>폭우·폭염으로 작물 피해, 가격 급등</p></div>
+    <div class="bx h" data-step="4"><h3>🏘️ 주거 환경</h3><p>짧은 시간 많은 비 → <b class="blank" data-n="9" data-step="4">돌발 홍수</b>, 도시 침수</p></div>
+    <div class="bx p" data-step="5"><h3>🏥 건강과 보건</h3><p>폭염 온열 질환, 모기 같은 매개 곤충의 서식지 확대 → <b class="blank" data-n="10" data-step="5">곤충 매개 감염병</b></p></div>
+  </div>
+  <aside class="script">
+    <p>편집장의 말처럼 곤충만의 일이 아닙니다. 영향을 여섯 분야로 나눠 봅니다.</p>
+    <p data-at="1">빈칸 7번, 해양.</p>
+    <p data-at="2">빈칸 8번, 담수. 민물인 강과 하천의 생태계입니다.</p>
+    <p data-at="3">식량과 농업입니다. 날씨가 작물 생산과 가격을 흔듭니다.</p>
+    <p data-at="4">빈칸 9번, 돌발 홍수.</p>
+    <p data-at="5">빈칸 10번, 곤충 매개 감염병. 곤충의 서식지가 넓어진 '결과'가 건강 문제로 이어집니다. 제보 12건을 나누는 일은 단원 화면 미션입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 우리나라 기온 -->
+<section class="slide" id="s-kor" data-title="우리나라는 얼마나 올랐나" data-part="② 여섯 분야">
+  <p class="kicker">② 남쪽 손님이 올라온 배경</p>
+  <h2>우리나라 연평균 기온의 상승</h2>
+  <svg viewBox="0 0 1400 300" width="1400" height="300" aria-label="1912년과 2020년 사이 연평균 기온 상승을 나타낸 화살표">
+    <defs><marker id="kr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker></defs>
+    <line x1="160" y1="250" x2="1240" y2="250" stroke="#161b28" stroke-width="4"/>
+    <text x="200" y="285" font-size="26" font-weight="800" fill="#5f6b80" text-anchor="middle">1912년</text>
+    <text x="1200" y="285" font-size="26" font-weight="800" fill="#5f6b80" text-anchor="middle">2020년</text>
+    <path d="M200 210 L1180 70" stroke="#d9302c" stroke-width="8" marker-end="url(#kr-arr)" data-step="1"/>
+    <text x="700" y="110" font-size="34" font-weight="900" fill="#d9302c" text-anchor="middle" data-step="1">약 +1.6 ℃</text>
+    <text x="1390" y="24" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 해마다 오르내린 값을 직선으로 줄여 나타냈습니다</text>
+  </svg>
+  <p data-step="1">1912년부터 2020년까지 우리나라 연평균 기온은 약 <b class="blank" data-n="11" data-step="1">1.6</b> ℃ 올랐다.</p>
+  <aside class="script">
+    <p>그동안 우리나라의 기온은 얼마나 올랐을까요?</p>
+    <p data-at="1">빈칸 11번, 1.6. 약 100년 동안 약 1.6 ℃입니다. 해마다 들쭉날쭉했지만 전체로는 오르는 흐름이었다는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 대비: 해상 도시 -->
+<section class="slide" id="s-city" data-title="해상 도시" data-part="③ 대비하는 설계">
+  <p class="kicker">③ 달라진 환경에 대비하는 설계</p>
+  <h2>바다 위에 짓는 도시</h2>
+  <svg viewBox="0 0 1400 320" width="1400" height="320" aria-label="바다 위 모듈을 태양광, 농장, 주거로 나눈 해상 도시">
+    <defs><linearGradient id="ct-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#1864ab"/></linearGradient></defs>
+    <rect x="0" y="210" width="1400" height="110" fill="url(#ct-sea)"/>
+    <polygon points="700,60 1000,150 700,240 400,150" fill="#f8f9fa" stroke="#495057" stroke-width="3"/>
+    <polygon points="700,60 800,90 500,180 400,150" fill="#ffe066"/>
+    <polygon points="800,90 900,120 600,210 500,180" fill="#8ce99a"/>
+    <polygon points="900,120 1000,150 700,240 600,210" fill="#d0bfff"/>
+    <g font-size="24" font-weight="900" text-anchor="middle"><text x="580" y="140" fill="#7a5a00">태양광</text><text x="700" y="160" fill="#2b8a3e">농장</text><text x="800" y="190" fill="#5f3dc4">주거</text></g>
+    <text x="1390" y="310" font-size="18" fill="#e7f5ff" text-anchor="end">⚠ 모듈 모양과 크기는 설명을 위한 그림입니다</text>
+  </svg>
+  <p data-step="1">부산은 유엔 해비타트와 함께 <b class="blank" data-n="12" data-step="1">해수면</b> 상승에 대비한 해상 도시를 계획했다.</p>
+  <p data-step="2">기후변화 대응 = 원인을 줄이는 노력 + 달라진 환경에 대비하는 설계</p>
+  <aside class="script">
+    <p>영향을 알았으면 대비도 해야 합니다.</p>
+    <p data-at="1">빈칸 12번, 해수면. 바다 위 부지 한 모듈을 태양광, 농장, 주거로 나눕니다.</p>
+    <p data-at="2">원인을 줄이는 노력과 함께, 이미 달라진 환경에 대비하는 설계가 필요하다는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 맞바꿈 -->
+<section class="slide" id="s-trade" data-title="넓이가 정해진 곳의 맞바꿈" data-part="③ 대비하는 설계">
+  <p class="kicker">③ 해상 도시 설계 · 넓이는 정해져 있다</p>
+  <h2>한 구역을 늘리면 다른 구역이 준다</h2>
+  <table class="ledger" style="width:1400px">
+    <tr><td>태양광 1 %마다</td><td class="v">전력 자급률 약 3.3 %</td><td class="v">기준 100 % 이상</td></tr>
+    <tr><td>농장 1 %마다</td><td class="v">채소 자급률 3 %</td><td class="v">기준 60 % 이상</td></tr>
+    <tr><td>남은 주거 1 %마다</td><td class="v">주민 300명</td><td class="v">기준 12,000명</td></tr>
+  </table>
+  <div class="card mt2" data-step="1"><p>예) 농장은 그대로 두고 태양광을 늘리면 → 전력은 늘지만 주거 면적이 줄어 살 수 있는 주민 수가 준다 → <b class="blank" data-n="13" data-step="1">맞바꿈</b></p></div>
+  <p class="mt" data-step="2">세 기준을 함께 만족하려면 구역마다의 비율을 함께 따져 균형을 찾는다. <span class="c-mute">설계는 단원 화면 미션에서</span></p>
+  <aside class="script">
+    <p>단원 화면 모형의 수치입니다. 설계 원리를 보이기 위한 가상의 값이에요.</p>
+    <p data-at="1">빈칸 13번, 맞바꿈. 넓이가 한정된 곳에서는 하나를 늘리면 다른 것이 줄어듭니다.</p>
+    <p data-at="2">세 기준을 모두 넘는 비율은 학생들이 직접 찾게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide soft" id="s-check" data-title="확인: 서식 한계선" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>단원 화면 모형에서 기온이 오르면 서식 한계선은?</h2>
+  <div class="card">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 지도 위에 정해진 선이라 그대로다</div>
+      <div class="opt right" data-step="1">㉡ 오른 기온만큼 늘 같은 거리씩 북쪽으로 옮겨 간다</div>
+      <div class="opt wrong" data-step="1">㉢ 처음에는 많이, 북쪽으로 갈수록 점점 조금씩 옮겨 간다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. 모형에서는 기온이 위도에 따라 일정하게 낮아지기 때문입니다. 실제로는 지형과 서식지 때문에 한계선이 구불구불하고, 생물이 자리 잡기까지 시간이 걸린다는 점도 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">기온이 오르면 생물의 서식 한계선이 북쪽으로, 높은 곳으로 옮겨 간다.</li>
+    <li data-k="2" data-step="1">생물 계절도 바뀐다. 꽃 피는 때, 알 낳는 때가 달라진다.</li>
+    <li data-k="3" data-step="2">영향은 육상·해양·담수 생태계, 식량과 농업, 주거 환경, 건강과 보건까지 이어진다.</li>
+    <li data-k="4" data-step="3">대응에는 원인을 줄이는 노력과 해상 도시처럼 대비하는 설계가 함께 필요하다.</li>
+  </ul>
+  <aside class="script">
+    <p>한 줄씩 열며 학생들에게 먼저 말하게 합니다. 새 빈칸은 없어요.</p>
+    <p data-at="3">부제 질문 '남쪽 손님은 왜 올라왔을까'에 이제 답할 수 있는지 묻습니다. 기온을 따라 올라왔습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 위도 1°마다 0.8 ℃ 낮아지는 모형에서 전체 기온이 1.6 ℃ 오르면 한계선은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">약 1° 북쪽</div>
+        <div class="opt right" data-step="1">약 2° (약 222 km) 북쪽</div>
+        <div class="opt wrong" data-step="1">그대로</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. ‘폭염으로 온열 질환자가 늘었다’는 어느 분야?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">주거 환경</div>
+        <div class="opt right" data-step="2">건강과 보건</div>
+        <div class="opt wrong" data-step="2">식량과 농업</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 1.6 ÷ 0.8 = 2°, 약 222 km입니다.</p>
+    <p data-at="2">2번은 건강과 보건입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「실잠자리가 북쪽으로 온 까닭」</h2>
+  <div class="cols">
+    <div class="card"><h3>기자가 되어 보세요</h3><p>서식 한계선을 경기도에 닿게 하는 기온 상승을 찾고, 제보 12건을 여섯 분야로 나누고, 세 기준을 모두 만족하는 해상 도시를 설계하는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 단원 · Ⅱ 기후위기와 환경생태 변화</h3><p>기후위기의 원인과 해수면 상승부터 극한 기상, 생물과 감염병의 변화까지 이어서 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

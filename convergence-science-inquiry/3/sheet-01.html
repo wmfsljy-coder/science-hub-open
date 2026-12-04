@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 미래 사회와 융합과학기술 (융합과학 탐구 Ⅲ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">융합과학 탐구 · Ⅲ 융합과학 탐구의 전망 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 미래 사회와 융합과학기술</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 융합과학기술</h2>
+  <ul>
+    <li>2016년 세계 경제 포럼: 디지털 · 바이오 · 물리학의 경계가 허물어지는 기술 혁명 = <b class="blank" data-n="1">4차 산업혁명</b></li>
+  </ul>
+  <table>
+    <tr><th style="width:26%">기술</th><th>설명</th></tr>
+    <tr><td><b class="blank" data-n="2">인공지능</b></td><td>인간의 학습 · 추론 · 지각 능력을 인공적으로 구현, 여러 기술의 두뇌</td></tr>
+    <tr><td>우주 <b class="blank" data-n="3">3D 프린팅</b></td><td>부품을 실어 보내는 비용 문제 → 우주에서 직접 구조물 제작</td></tr>
+    <tr><td><b class="blank" data-n="4">메디컬 트윈</b></td><td>신체를 가상 공간에 똑같이 구현해 진단, 신약 임상 시험의 비용 · 시간을 줄임</td></tr>
+    <tr><td><b class="blank" data-n="5">도심 항공 교통</b>(UAM)</td><td>도심 상공에서 사람과 화물을 나름, 충돌 회피 · 자율 비행 + 전지 · 모터</td></tr>
+    <tr><td><b class="blank" data-n="6">웨어러블 로봇</b></td><td>척수 손상 환자의 재활, 무거운 물건을 드는 작업자 지원</td></tr>
+  </table>
+
+  <h2>② 추세로 예측하기 — 하늘 택시의 배터리</h2>
+  <ul>
+    <li>가정: 하늘 택시에 400 Wh/kg 필요, 2025년 배터리 약 270 Wh/kg</li>
+    <li>해마다 같은 비율로 좋아지면 늘어나는 양이 점점 커진다 = <b class="blank" data-n="7">지수적 증가</b> (5%: 270 → 283.5 → 297.7 → 312.6)</li>
+    <li>400 Wh/kg에 처음 닿는 해: 연 5%면 <b class="blank" data-n="8">2034</b>년, 연 3%면 <b class="blank" data-n="9">2039</b>년 → 2%p 느려지면 5년 늦어짐</li>
+    <li>예측은 어떤 <b class="blank" data-n="10">가정</b>을 했는지 함께 밝히고 범위로 말한다.</li>
+  </ul>
+
+  <h2>③ 메디컬 트윈 — 나에게 맞는 약의 양</h2>
+  <ul>
+    <li>몸이 약을 치우는 빠르기 = <b class="blank" data-n="11">청소율</b> (사람마다 다르다)</li>
+    <li>들어오는 빠르기 = 빠져나가는 빠르기 → 농도가 더 오르지 않고 일정 = <b class="blank" data-n="12">정상 상태</b></li>
+    <li><span class="formula">안정 농도 = 투여 속도 ÷ 청소율</span></li>
+  </ul>
+  <table>
+    <tr><th style="width:30%">환자</th><th>알맞은 농도 10~20 mg/L를 만드는 시간당 투여량</th></tr>
+    <tr><td>A (청소율 2 L/시)</td><td><b class="blank" data-n="13">20~40</b> mg (50 mg이면 25 mg/L로 너무 높음)</td></tr>
+    <tr><td>B (청소율 4 L/시)</td><td>40~80 mg (50 mg이면 12.5 mg/L로 알맞음)</td></tr>
+  </table>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 청소율이 5 L/시인 환자의 농도를 10~20 mg/L에 두려면 시간당 투여량은? <span class="ans">→ ㉢</span><br>
+      ㉠ 2~4 mg &nbsp; ㉡ 10~20 mg &nbsp; ㉢ 50~100 mg</p>
+    <p>2. 성능 100인 기술이 해마다 10%씩 좋아지면 2년 뒤 성능은? <span class="ans">→ ㉡ (100 × 1.1 × 1.1)</span><br>
+      ㉠ 120 &nbsp; ㉡ 121 &nbsp; ㉢ 200</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>“하늘 택시는 언제 우리 동네에 오나요?”라는 물음에 가정을 넣어 한 문장으로 답하세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「2035년의 등굣길」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

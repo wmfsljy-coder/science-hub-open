@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 고대 그리스의 과학 (과학의 역사와 문화 Ⅰ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sch5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 22px; }
+  .sch5 .bk { background: #fff; border-radius: 20px; padding: 18px 18px; border-top: 10px solid var(--line); min-height: 440px; }
+  .sch5 .bk h3 { font-size: 30px; margin: 0 0 4px; letter-spacing: -.03em; }
+  .sch5 .bk .sb { font-size: 21px; color: var(--mute); display: block; margin-bottom: 12px; }
+  .sch5 .it { font-size: 24px; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; line-height: 1.38; }
+  .sch5 .c1 { border-top-color: var(--blue); } .sch5 .c2 { border-top-color: var(--violet); } .sch5 .c3 { border-top-color: var(--orange); }
+  .sch5 .c4 { border-top-color: var(--green); } .sch5 .c5 { border-top-color: var(--red); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="멀리서 나란하게 들어오는 햇빛과, 둥근 지구 위 두 도시에 세운 막대. 한 막대에는 그림자가 없고 다른 막대에는 짧은 그림자가 생긴다">
+      <defs>
+        <radialGradient id="cv2-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3bf"/><stop offset=".6" stop-color="#ffd43b"/><stop offset="1" stop-color="#ffd43b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cv2-earth" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#1c3f73"/></radialGradient>
+      </defs>
+      <circle cx="140" cy="110" r="90" fill="url(#cv2-sun)"/>
+      <g stroke="#ffe8a3" stroke-width="4" opacity=".85">
+        <line x1="634" y1="20" x2="634" y2="122"/><line x1="800" y1="20" x2="800" y2="104"/><line x1="960" y1="20" x2="960" y2="178"/><line x1="1120" y1="20" x2="1120" y2="230"/>
+      </g>
+      <circle cx="800" cy="860" r="700" fill="url(#cv2-earth)"/>
+      <line x1="800" y1="160" x2="800" y2="104" stroke="#fff" stroke-width="7"/>
+      <line x1="650" y1="176" x2="634" y2="122" stroke="#fff" stroke-width="7"/>
+      <line x1="650" y1="176" x2="628" y2="181" stroke="#ffd43b" stroke-width="6"/>
+      <text x="800" y="90" font-size="24" font-weight="900" fill="#dbe7ff" text-anchor="middle">시에네</text>
+      <text x="600" y="108" font-size="24" font-weight="900" fill="#dbe7ff" text-anchor="end">알렉산드리아</text>
+      <text x="1590" y="510" font-size="18" fill="#c9d4ee" text-anchor="end">⚠ 막대·도시 사이 거리·각도를 크게 키워 그린 모식도</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학의 역사와 문화 · Ⅰ 과학과 문명의 탄생과 통합 · 02</p>
+    <h1>고대 그리스의 과학</h1>
+    <p class="sub" data-step="1">그림자로 잰 지구 — 신화 대신 이성으로 자연을 설명하다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 기원전 240년 무렵 알렉산드리아의 새내기 연구원이 되어, 막대 하나의 그림자로 지구 둘레를 잽니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 · 첫 추리 -->
+<section class="slide soft" id="s-hook" data-title="땅의 모양을 어떻게 알까?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>땅의 모양을 알아내는 그리스 학자다운 방법은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>기원전 240년 무렵, 이집트의 항구 도시 알렉산드리아. 바다 건너 온 선원들은 배가 멀어질 때 <b>돛대 끝이 가장 늦게 사라진다</b>고 말한다.</p>
+      <p class="mt">우주선도 비행기도 없던 때, 우리가 선 땅이 어떤 모양인지 어떻게 알 수 있을까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 가장 높은 산에 올라가 멀리 내다본다</div>
+        <div class="opt">㉡ 관찰한 사실에서 논리와 수학으로 추론한다</div>
+        <div class="opt">㉢ 신전의 신탁에 물어본다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 이야기 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 지구를 밖에서 볼 수 없던 때, 땅의 모양을 알아내는 방법을 생각하게 합니다.</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>자연철학</b><span>신화 대신 관찰과 이성으로 자연을 설명하려 한 학문</span></div>
+    <div class="card"><b>천동설</b><span>지구가 우주의 중심이고 하늘이 돈다는 생각</span></div>
+    <div class="card"><b>에라토스테네스</b><span>막대 그림자로 지구 둘레를 잰 학자</span></div>
+    <div class="card"><b>무세이온</b><span>알렉산드리아의 연구 기관</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 무세이온 -->
+<section class="slide" id="s-museion" data-title="알렉산드리아의 연구 기관" data-part="① 신화에서 이성으로">
+  <p class="kicker">① 신화에서 이성으로 · 학자들이 모인 곳</p>
+  <h2>지중해의 학자와 두루마리가 한곳에 모였다</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>기원전 3세기, 알렉산드리아</h3>
+      <p>왕이 세운 연구 기관 <b class="blank" data-n="1" data-step="1">무세이온</b>과 거대한 도서관</p>
+      <p class="mt small">지중해 곳곳의 학자와 두루마리가 모여들었고, 도서관장 에라토스테네스도 이곳에서 일했다.</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>그리스 학자들의 공통점</h3>
+      <p>자연을 신의 뜻 대신 <b>관찰과 논리</b>로 설명하려 했다 → <b class="blank" data-n="2" data-step="2">자연철학</b></p>
+    </div>
+  </div>
+  <svg viewBox="0 0 1400 170" width="1400" height="170" data-step="2" aria-label="신화에서 관찰, 논리, 수학을 거쳐 자연의 설명으로 이어지는 흐름">
+    <g font-size="28" font-weight="900" text-anchor="middle">
+      <rect x="40" y="40" width="260" height="90" rx="18" fill="#e8edf4"/><text x="170" y="96" fill="#7b8598">신화 · 신의 뜻</text>
+      <text x="345" y="96" fill="#7b8598">→</text>
+      <rect x="390" y="40" width="260" height="90" rx="18" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="520" y="96" fill="#1462d8">관찰</text>
+      <text x="695" y="96" fill="#161b28">+</text>
+      <rect x="740" y="40" width="260" height="90" rx="18" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="870" y="96" fill="#1462d8">논리 · 수학</text>
+      <text x="1045" y="96" fill="#161b28">→</text>
+      <rect x="1090" y="40" width="270" height="90" rx="18" fill="#fff8db" stroke="#e8590c" stroke-width="4"/><text x="1225" y="96" fill="#e8590c">자연의 설명</text>
+    </g>
+  </svg>
+  <aside class="script">
+    <p>이야기의 무대입니다. 기원전 240년 무렵의 알렉산드리아예요.</p>
+    <p data-at="1">빈칸 1번, 무세이온. 왕이 세운 연구 기관으로, 오늘날 박물관을 뜻하는 뮤지엄이라는 말이 여기서 나왔어요.</p>
+    <p data-at="2">빈칸 2번, 자연철학. 그리스 학자들은 번개나 별의 움직임을 신의 뜻 대신 관찰과 논리로 설명하려 했습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 다섯 학자 -->
+<section class="slide" id="s-five" data-title="두루마리를 학자에게" data-part="① 신화에서 이성으로">
+  <p class="kicker">① 신화에서 이성으로 · 두루마리 문장 나누기</p>
+  <h2>다섯 학자, 저마다의 방법으로 자연을 읽다</h2>
+  <div class="sch5">
+    <div class="bk c1" data-step="1"><h3>탈레스</h3><span class="sb">최초의 자연철학자</span>
+      <div class="it">만물의 근원은 <b class="blank" data-n="3" data-step="1">물</b>이다</div>
+      <div class="it">자연현상 자체로 세계를 설명</div></div>
+    <div class="bk c2" data-step="2"><h3>피타고라스</h3><span class="sb">수와 조화</span>
+      <div class="it"><b class="blank" data-n="4" data-step="2">수</b>가 만물의 근원이다</div>
+      <div class="it">지구는 둥근 구 모양</div></div>
+    <div class="bk c3" data-step="3"><h3>아리스토텔레스</h3><span class="sb">관찰을 근거로 논증</span>
+      <div class="it">흙·물·불·공기의 <b class="blank" data-n="5" data-step="3">4원소</b>설</div>
+      <div class="it">월식 그림자로 지구가 둥글다고 논증</div></div>
+    <div class="bk c4" data-step="4"><h3>유클리드</h3><span class="sb">『원론』</span>
+      <div class="it">몇 개의 <b class="blank" data-n="6" data-step="4">공리</b>에서 정리를 이끌어 냄</div>
+      <div class="it">무세이온에서 기하학을 체계화</div></div>
+    <div class="bk c5" data-step="5"><h3>프톨레마이오스</h3><span class="sb">『알마게스트』</span>
+      <div class="it">주전원으로 행성 운동 계산</div>
+      <div class="it">지구 중심의 <b class="blank" data-n="7" data-step="5">천동설</b>을 1,400년 넘게 쓰인 표준으로</div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 두루마리 문장 10개를 다섯 학자에게 돌려줬어요. 하나씩 열면서 먼저 학생에게 물어봅니다.</p>
+    <p data-at="1">빈칸 3번, 물. 탈레스는 자연을 신이 아닌 물질로 설명하려 한 첫 사람으로 꼽힙니다.</p>
+    <p data-at="2">빈칸 4번, 수. 피타고라스는 자연 속 비율과 조화를 수로 읽었어요.</p>
+    <p data-at="3">빈칸 5번, 4원소. 아리스토텔레스의 4원소설은 2천 년 가까이 이어졌습니다. 월식 논증은 뒤에서 직접 확인합니다.</p>
+    <p data-at="4">빈칸 6번, 공리. 유클리드는 몇 개의 공리에서 정리를 차례로 이끌어 냈어요. 지금 수학 교과서의 증명 방식입니다.</p>
+    <p data-at="5">빈칸 7번, 천동설. 프톨레마이오스의 지구 중심 모형은 중세 내내 표준이었어요.</p>
+  </aside>
+</section>
+
+<!-- 6 관찰과 가정 -->
+<section class="slide" id="s-setup" data-title="하짓날 정오의 두 도시" data-part="② 그림자로 잰 지구">
+  <p class="kicker">② 그림자로 잰 지구 · 관찰과 가정</p>
+  <h2>같은 시각, 한 도시에만 그림자가 생긴다</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>관찰 (하짓날 정오)</h3>
+      <p>남쪽 시에네: 햇빛이 우물 바닥까지 곧게 → <b>그림자 없음</b></p>
+      <p class="mt">북쪽 알렉산드리아: 1 m 막대에 <b>짧은 그림자</b></p>
+      <p class="mt">두 도시 사이 거리 약 <b>800 km</b></p>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>가정 두 가지</h3>
+      <p>① 태양은 아주 멀어 햇빛은 서로 <b class="blank" data-n="8" data-step="1">나란</b>하게 들어온다</p>
+      <p class="mt">② 지구는 둥글다</p>
+    </div>
+  </div>
+  <svg viewBox="0 0 1400 210" width="1400" height="210" aria-label="나란한 햇빛 아래 둥근 땅 위의 두 막대. 시에네 막대는 그림자가 없고 알렉산드리아 막대는 그림자가 생긴다">
+    <path d="M200 200 Q 700 60 1200 200" fill="#e9d8b4" stroke="#a87b42" stroke-width="4"/>
+    <g stroke="#f59f00" stroke-width="4" data-step="1"><line x1="444" y1="0" x2="444" y2="108"/><line x1="700" y1="0" x2="700" y2="94"/><line x1="960" y1="0" x2="960" y2="118"/></g>
+    <line x1="700" y1="130" x2="700" y2="94" stroke="#161b28" stroke-width="6"/>
+    <text x="700" y="196" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">시에네 · 그림자 없음</text>
+    <line x1="450" y1="147" x2="444" y2="108" stroke="#161b28" stroke-width="6"/>
+    <line x1="450" y1="148" x2="426" y2="151" stroke="#e8590c" stroke-width="6"/>
+    <text x="420" y="200" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">알렉산드리아 · 그림자</text>
+    <text x="1395" y="24" font-size="18" fill="#7b8598" text-anchor="end">⚠ 땅의 휘어짐과 막대를 크게 키워 그림</text>
+  </svg>
+  <aside class="script">
+    <p>에라토스테네스가 들은 이야기입니다. 하짓날 정오, 남쪽 시에네에서는 햇빛이 우물 바닥까지 곧게 비쳐 그림자가 없었어요. 같은 시각 알렉산드리아의 막대에는 짧은 그림자가 생겼습니다.</p>
+    <p data-at="1">빈칸 8번, 나란. 태양이 아주 멀어서 햇빛은 서로 나란하게 들어온다고 봅니다. 그리고 지구가 둥글다고 가정해요. 이 두 가정이 방법의 핵심입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 그림자 각 = 중심각 -->
+<section class="slide" id="s-angle" data-title="그림자 각과 중심각" data-part="② 그림자로 잰 지구">
+  <p class="kicker">② 그림자로 잰 지구 · 각도 옮기기</p>
+  <h2>막대와 햇빛의 각 = 지구 중심에서 벌어진 각</h2>
+  <svg viewBox="0 0 1400 480" width="1400" height="480" aria-label="지구 단면. 지구 중심에서 시에네와 알렉산드리아로 그은 두 반지름 사이의 중심각이, 알렉산드리아 막대와 나란한 햇빛 사이의 각과 같다">
+    <circle cx="350" cy="470" r="330" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/>
+    <g stroke="#f59f00" stroke-width="4"><line x1="350" y1="0" x2="350" y2="140"/><line x1="193" y1="0" x2="193" y2="150"/></g>
+    <line x1="350" y1="140" x2="350" y2="50" stroke="#161b28" stroke-width="7"/>
+    <line x1="226" y1="164" x2="193" y2="81" stroke="#161b28" stroke-width="7"/>
+    <text x="370" y="80" font-size="22" font-weight="800" fill="#161b28">시에네</text>
+    <text x="176" y="196" font-size="22" font-weight="800" fill="#161b28" text-anchor="end">알렉산드리아</text>
+    <g data-step="1">
+      <path d="M193 121 A 40 40 0 0 0 208 118" fill="none" stroke="#d9302c" stroke-width="5"/>
+      <text x="120" y="70" font-size="26" font-weight="900" fill="#d9302c">7.2°</text>
+    </g>
+    <g data-step="2">
+      <line x1="350" y1="470" x2="350" y2="140" stroke="#7048e8" stroke-width="4" stroke-dasharray="8 6"/>
+      <line x1="350" y1="470" x2="226" y2="164" stroke="#7048e8" stroke-width="4" stroke-dasharray="8 6"/>
+      <path d="M350 400 A 70 70 0 0 0 324 405" fill="none" stroke="#7048e8" stroke-width="6"/>
+      <circle cx="350" cy="470" r="8" fill="#7048e8"/>
+      <text x="380" y="420" font-size="26" font-weight="900" fill="#7048e8">중심각 7.2°</text>
+    </g>
+    <text x="1395" y="474" font-size="18" fill="#7b8598" text-anchor="end">⚠ 각을 잘 보이게 약 3배로 키워 그림 (실제 7.2°)</text>
+    <g font-size="28" font-weight="800" fill="#161b28">
+      <text x="760" y="90">1 m 막대의 그림자 약 12.6 cm</text>
+      <text x="760" y="140" data-step="1">→ 햇빛이 막대와 이루는 각으로 바꾼다</text>
+      <text x="760" y="230" data-step="2">나란한 두 직선을 다른 직선이 가로지르면</text>
+      <text x="760" y="280" data-step="2">엇갈린 자리의 두 각은 크기가 같다</text>
+    </g>
+  </svg>
+  <p class="big center" data-step="1">막대와 햇빛의 각 약 <b class="blank" data-n="9" data-step="1">7.2</b>° <span data-step="3">= 중심각 &nbsp;(<b class="blank" data-n="10" data-step="3">엇각</b>)</span></p>
+  <aside class="script">
+    <p>그림자를 각도로 바꿉니다. 1 m 막대의 그림자가 약 12.6 cm면,</p>
+    <p data-at="1">햇빛이 막대와 이루는 각은 약 7.2도예요. 빈칸 9번, 7.2.</p>
+    <p data-at="2">이제 지구 중심에서 두 도시로 반지름을 그어 봅니다. 시에네 쪽 반지름은 햇빛과 같은 방향이고, 알렉산드리아 막대는 반지름 방향으로 서 있어요.</p>
+    <p data-at="3">빈칸 10번, 엇각. 햇빛이 나란하니 엇갈린 자리의 두 각이 같습니다. 그래서 그림자의 각이 곧 중심각이에요. 그림은 각을 키워 그렸다는 점도 말해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 8 둘레 계산 -->
+<section class="slide" id="s-calc" data-title="지구 둘레 계산" data-part="② 그림자로 잰 지구">
+  <p class="kicker">② 그림자로 잰 지구 · 비례식</p>
+  <h2>7.2°가 원의 몇 분의 1인지 알면 둘레가 나온다</h2>
+  <p class="formula">360° ÷ 7.2° = <b class="blank" data-n="11" data-step="1">50</b> &nbsp;→ 두 도시 사이는 지구 둘레의 1/50</p>
+  <p class="formula" data-step="2">지구 둘레 = 800 km × 50 = 약 <b class="blank" data-n="12" data-step="2">40,000</b> km</p>
+  <svg viewBox="0 0 1400 280" width="1400" height="280" data-step="3" aria-label="그림자 각이 6도이면 둘레 48,000 km, 7.2도이면 40,000 km, 9도이면 32,000 km. 그림자가 길수록 계산되는 둘레가 작다">
+    <g font-size="26" font-weight="800" fill="#161b28">
+      <text x="40" y="62">그림자 각 6°</text><text x="40" y="142">그림자 각 7.2°</text><text x="40" y="222">그림자 각 9°</text>
+    </g>
+    <rect x="260" y="30" width="960" height="50" rx="12" fill="#adb5bd"/>
+    <rect x="260" y="110" width="800" height="50" rx="12" fill="#1462d8"/>
+    <rect x="260" y="190" width="640" height="50" rx="12" fill="#e8590c"/>
+    <g font-size="26" font-weight="900" fill="#161b28">
+      <text x="1236" y="64">48,000 km</text><text x="1076" y="144">40,000 km</text><text x="916" y="224">32,000 km</text>
+    </g>
+    <text x="1395" y="272" font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end">그림자가 길수록(햇빛이 더 비스듬) → 중심각이 크다 → 계산되는 지구는 더 작다</text>
+  </svg>
+  <aside class="script">
+    <p>두 도시가 지구 중심에서 7.2도 벌어져 있다면, 그 거리는 원 한 바퀴 360도의 얼마일까요?</p>
+    <p data-at="1">빈칸 11번, 50. 360을 7.2로 나누면 50, 두 도시 사이는 지구 둘레의 50분의 1입니다.</p>
+    <p data-at="2">빈칸 12번, 40,000. 800 km에 50을 곱하면 약 4만 km. 오늘날 값과 거의 같아요.</p>
+    <p data-at="3">이야기 속 질문입니다. 그림자를 더 길게 맞추면 둘레는? 중심각이 커지니 같은 거리로 원을 더 빨리 한 바퀴 돌아, 지구가 작게 계산됩니다.</p>
+  </aside>
+</section>
+
+<!-- 9 땅이 평평하다면 -->
+<section class="slide" id="s-flat" data-title="땅이 평평하다면?" data-part="② 그림자로 잰 지구">
+  <p class="kicker">② 그림자로 잰 지구 · 반대로 생각해 보기</p>
+  <h2>땅이 평평하다면 두 막대의 그림자는?</h2>
+  <svg viewBox="0 0 1400 360" width="1400" height="360" aria-label="평평한 땅에 나란한 햇빛이 비치면 두 막대의 그림자가 같지만, 둥근 땅에서는 두 막대의 그림자가 다르다">
+    <text x="330" y="36" font-size="28" font-weight="900" fill="#161b28" text-anchor="middle">평평한 땅이라면</text>
+    <g stroke="#f59f00" stroke-width="4"><line x1="190" y1="50" x2="190" y2="150"/><line x1="470" y1="50" x2="470" y2="150"/></g>
+    <rect x="60" y="250" width="540" height="20" fill="#c99a5a"/>
+    <line x1="190" y1="250" x2="190" y2="150" stroke="#161b28" stroke-width="7"/>
+    <line x1="470" y1="250" x2="470" y2="150" stroke="#161b28" stroke-width="7"/>
+    <text x="330" y="310" font-size="26" font-weight="800" fill="#d9302c" text-anchor="middle" data-step="1">두 곳 모두 그림자 없음</text>
+    <g data-step="2">
+      <text x="1050" y="36" font-size="28" font-weight="900" fill="#161b28" text-anchor="middle">실제(둥근 땅)</text>
+      <g stroke="#f59f00" stroke-width="4"><line x1="883" y1="50" x2="883" y2="145"/><line x1="1050" y1="50" x2="1050" y2="125"/></g>
+      <path d="M760 290 Q 1050 150 1340 290" fill="#e9d8b4" stroke="#a87b42" stroke-width="4"/>
+      <line x1="1050" y1="220" x2="1050" y2="125" stroke="#161b28" stroke-width="7"/>
+      <line x1="905" y1="237" x2="883" y2="145" stroke="#161b28" stroke-width="7"/>
+      <line x1="905" y1="238" x2="872" y2="246" stroke="#e8590c" stroke-width="7"/>
+      <text x="1050" y="320" font-size="26" font-weight="800" fill="#1462d8" text-anchor="middle">한 곳만 그림자 → 땅이 휘어 있다</text>
+    </g>
+    <text x="1395" y="354" font-size="18" fill="#7b8598" text-anchor="end">⚠ 휘어짐을 크게 키워 그린 모식도</text>
+  </svg>
+  <p class="big center" data-step="1">평평한 땅 + 나란한 햇빛 → 두 막대의 그림자 길이가 <b class="blank" data-n="13" data-step="1">같다</b></p>
+  <aside class="script">
+    <p>단원 화면의 미션입니다. 만약 땅이 평평하다면, 하짓날 정오 알렉산드리아 막대의 그림자는 어떻게 될까요? 먼저 짐작하게 합니다.</p>
+    <p data-at="1">빈칸 13번, 같다. 평평한 땅에 나란한 햇빛이면 어느 막대든 같은 각도로 빛을 받으니, 시에네처럼 알렉산드리아에도 그림자가 없어야 해요.</p>
+    <p data-at="2">실제로는 그림자 길이가 달랐습니다. 이 차이 자체가 땅이 휘어 있다는 증거이고, 에라토스테네스는 그 차이로 지구 둘레까지 쟀어요.</p>
+  </aside>
+</section>
+
+<!-- 10 월식 그림자 -->
+<section class="slide" id="s-eclipse" data-title="월식 그림자는 늘 둥글다" data-part="③ 월식의 논증">
+  <p class="kicker">③ 월식의 논증 · 아리스토텔레스의 두루마리</p>
+  <h2>어느 쪽에서 비추어도 둥근 그림자를 만드는 모양은?</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="햇빛이 정면에서 올 때와 60도 넘게 기울어 올 때의 그림자. 평평한 원판은 기울면 납작한 타원 그림자가 되고, 둥근 공은 언제나 둥근 그림자를 만든다">
+    <g font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">
+      <text x="560" y="40">햇빛 정면(0°)</text><text x="1060" y="40">햇빛 70° 기울기</text>
+      <text x="170" y="150">평평한 원판</text><text x="170" y="310">둥근 공</text>
+    </g>
+    <rect x="380" y="70" width="360" height="140" rx="16" fill="#3b4a7a"/>
+    <rect x="880" y="70" width="360" height="140" rx="16" fill="#3b4a7a"/>
+    <rect x="380" y="230" width="360" height="140" rx="16" fill="#3b4a7a"/>
+    <rect x="880" y="230" width="360" height="140" rx="16" fill="#3b4a7a"/>
+    <circle cx="560" cy="128" r="40" fill="#111827"/>
+    <circle cx="560" cy="284" r="40" fill="#111827"/>
+    <g data-step="1">
+      <ellipse cx="1060" cy="128" rx="40" ry="14" fill="#111827"/>
+      <text x="1060" y="200" font-size="22" font-weight="900" fill="#ffd43b" text-anchor="middle">납작한 그림자</text>
+    </g>
+    <g data-step="2">
+      <circle cx="1060" cy="284" r="40" fill="#111827"/>
+      <text x="1060" y="362" font-size="22" font-weight="900" fill="#74c0fc" text-anchor="middle">여전히 둥근 그림자</text>
+    </g>
+    <text x="40" y="222" font-size="18" fill="#7b8598">⚠ 가장자리를 또렷하게 그린 모형</text>
+  </svg>
+  <p class="big center" data-step="3">월식 때 달에 비친 지구 그림자는 언제나 둥글다 → 지구는 <b class="blank" data-n="14" data-step="3">공</b> 모양</p>
+  <aside class="script">
+    <p>아리스토텔레스의 주장을 모형으로 시험합니다. 월식은 달이 하늘 어디에 있든 일어나니, 햇빛이 지구를 여러 방향에서 비추는 셈이에요. 정면에서는 원판도 공도 둥근 그림자를 만듭니다.</p>
+    <p data-at="1">햇빛을 70도 기울이면 평평한 원판의 그림자는 납작한 타원이 됩니다.</p>
+    <p data-at="2">공은 어느 방향에서 비추어도 둥근 그림자예요.</p>
+    <p data-at="3">빈칸 14번, 공. 월식 그림자가 늘 둥글다는 관찰은 공 모양 지구만 설명할 수 있습니다. 실제 월식에서는 그림자 가장자리의 일부만 보이지만 그 호가 늘 원의 일부처럼 휘어 있어요.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 신화에서 이성으로" data-part="③ 월식의 논증">
+  <p class="kicker">사건 파일 ② 해결</p>
+  <h2>막대 하나와 거리, 그리고 논리로 지구를 쟀다</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>그리스 과학의 힘</h3>
+      <p><b>관찰</b>(그림자 · 월식) + <b>가정</b>(나란한 햇빛 · 둥근 지구) + <b>추론</b>(엇각 · 비례식)으로 직접 가 볼 수 없는 것을 알아냈다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <h3>천 년 넘게 이어진 영향</h3>
+      <p>유클리드의 공리적 방법과 프톨레마이오스의 천동설 모형은 이후 천 년이 넘도록 과학의 기준이 되었다.</p>
+    </div>
+  </div>
+  <p class="small center mt2" data-step="2">📎 과학자의 눈: 에라토스테네스가 쓴 거리 단위(스타디온)가 몇 m인지 정확히 알 수 없어, 그의 결과가 실제와 얼마나 가까웠는지는 학자마다 다르게 본다. 오늘은 두 도시 사이를 800 km로 어림했다.</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 에라토스테네스는 지구를 한 바퀴 돌지 않고 지구 둘레를 쟀어요.</p>
+    <p data-at="1">이런 방법과 모형은 중세를 지나 천 년 넘게 기준이 되었습니다. 다음 시간에 이 지식이 어디로 이어졌는지 봅니다.</p>
+    <p data-at="2">다만 그의 단위를 오늘날 m로 정확히 바꿀 수 없어 결과가 얼마나 정확했는지는 의견이 갈린다는 점도 짚어 줍니다. 핵심은 값보다 방법이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 꼭 필요한 가정" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>에라토스테네스의 방법에 꼭 필요한 두 가정은?</h2>
+  <div class="card">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 지구가 하루에 한 바퀴 돈다 · 태양이 지구 가까이 있다</div>
+      <div class="opt right" data-step="1">㉡ 햇빛은 나란하게 들어온다 · 지구는 둥글다</div>
+      <div class="opt wrong" data-step="1">㉢ 우물이 아주 깊다 · 막대가 1 m보다 길다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지금까지 본 것으로 골라 보게 합니다. 손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉡입니다. 햇빛이 나란해야 엇각으로 각을 옮길 수 있고, 지구가 둥글어야 중심각으로 둘레를 셀 수 있어요. 첫 추리 질문으로 돌아가 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>그림자로 잰 지구가 남긴 것</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>무세이온</b>에 모인 그리스 학자들은 신화 대신 관찰과 이성으로 자연을 설명했다(<b>자연철학</b>)</li>
+    <li data-k="2" data-step="2">탈레스 물 · 피타고라스 수 · 아리스토텔레스 4원소 · 유클리드 공리 · 프톨레마이오스 <b>천동설</b></li>
+    <li data-k="3" data-step="3">나란한 햇빛 + 둥근 지구 → 그림자 각 7.2° = 중심각 → 800 km × 50 = 약 40,000 km</li>
+    <li data-k="4" data-step="4">평평하면 그림자가 같아야 하고, 월식 그림자는 늘 둥글다 → 지구는 공 모양</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 신화 대신 이성으로 자연을 설명한다는 것이 무엇인지 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 두 도시 사이가 800 km이고 그림자 각이 9°였다면 계산되는 지구 둘레는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 32,000 km</div>
+        <div class="opt wrong" data-step="1">㉡ 40,000 km</div>
+        <div class="opt wrong" data-step="1">㉢ 50,000 km</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 햇빛이 60° 넘게 비스듬해도 둥근 그림자를 만드는 지구 모형은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 평평한 원판</div>
+        <div class="opt right" data-step="2">㉡ 둥근 공</div>
+        <div class="opt wrong" data-step="2">㉢ 원판과 공 둘 다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 360 ÷ 9 = 40, 800 km × 40 = 32,000 km입니다. 각이 커지면 지구가 작게 계산돼요.</p>
+    <p data-at="2">2번은 ㉡. 원판은 기울면 납작한 그림자를 만듭니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「그림자로 잰 지구」</h2>
+  <div class="cols">
+    <div class="card"><h3>그림자와 월식을 직접 다뤄 보세요</h3><p>두루마리를 학자에게 돌려주고, 그림자 길이를 맞춰 지구 둘레를 약 40,000 km로 계산하고, 원판과 공 모형에 비스듬한 햇빛을 비추는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 지혜의 집에서 경복궁까지</h3><p>‘중세에는 종교 때문에 과학이 멈췄다’는 말은 맞을까요?</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다. 오늘 칠판에서 본 7.2도와 4만 km를 학생이 직접 그림자를 움직여 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

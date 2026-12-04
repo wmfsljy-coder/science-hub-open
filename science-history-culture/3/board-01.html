@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 과학 문화 · 과학 용어 (과학의 역사와 문화 Ⅲ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+  .chk2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+  .chk2 .card h3 { font-size: 32px; }
+  .chk2 .card p { font-size: 28px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="‘양자 도약’이라고 크게 적힌 샴푸 광고 포스터 옆에, 붉은빛을 내는 수소 방전관이 놓인 과학 축제 부스">
+      <g class="gwrap">
+        <rect x="260" y="50" width="420" height="400" rx="18" fill="#f3d9fa"/>
+        <rect x="420" y="250" width="100" height="170" rx="22" fill="#be4bdb"/><rect x="445" y="220" width="50" height="40" rx="8" fill="#862e9c"/>
+        <text x="470" y="120" font-size="40" font-weight="900" fill="#862e9c" text-anchor="middle">양자 에너지 샴푸</text>
+        <text x="470" y="176" font-size="30" font-weight="900" fill="#c2255c" text-anchor="middle">두피가 양자 도약!</text>
+        <rect x="960" y="380" width="380" height="40" rx="10" fill="#495057"/>
+        <rect x="1020" y="160" width="260" height="56" rx="28" fill="#ff6b6b" opacity=".35"/>
+        <rect x="1040" y="172" width="220" height="32" rx="16" fill="#ff8787"/>
+        <line x1="1060" y1="216" x2="1060" y2="380" stroke="#adb5bd" stroke-width="6"/><line x1="1240" y1="216" x2="1240" y2="380" stroke="#adb5bd" stroke-width="6"/>
+        <text x="1150" y="140" font-size="24" font-weight="900" fill="#ffc9c9" text-anchor="middle">수소 방전관의 붉은빛</text>
+      </g>
+      <g data-step="1">
+        <text x="800" y="270" font-size="56" font-weight="900" fill="#ffd43b" text-anchor="middle">?</text>
+        <text x="800" y="330" font-size="22" font-weight="800" fill="#ffd43b" text-anchor="middle">같은 ‘양자’</text>
+      </g>
+      <text x="1560" y="510" fill="#9aa4b5" font-size="18" text-anchor="end">⚠ 축제 부스는 상상해서 꾸민 그림 · 광고 문구는 수업용으로 지어낸 것</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학의 역사와 문화 · Ⅲ 과학과 인류의 미래 · 01</p>
+    <h1>과학 문화 · 과학 용어</h1>
+    <p class="sub" data-step="1">‘양자 도약’은 정말 엄청난 변화일까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 학교 과학 축제 준비 위원이 되어, 광고에 적힌 과학 용어를 따져 보고 진짜 과학 문화 행사를 설계합니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">포스터와 방전관이 같은 ‘양자’라는 말을 씁니다. 같은 뜻일까요? 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="이 문구, 붙여도 될까" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>물리학에서 ‘양자 도약’의 크기는 어느 정도일까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p><b>과학 축제 ‘과학 문화의 밤’ 일주일 전</b> 후원사가 부스 포스터를 보내왔다. “양자 에너지 샴푸 — 두피가 양자 도약합니다!”</p>
+      <p class="mt"><b>축제 규칙</b> 모든 게시물은 과학적으로 틀린 내용이 없어야 한다.</p>
+      <p class="small mt">일상에서 ‘양자 도약(quantum leap)’은 엄청나게 큰 도약을 뜻한다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 일상의 뜻처럼 엄청나게 큰 변화</div>
+        <div class="opt">㉡ 사람이 느낄 수 있을 만큼의 변화</div>
+        <div class="opt">㉢ 원자 하나 안에서 일어나는 아주 작은 변화</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 오늘 계산으로 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>과학 동아리 선배의 고민입니다. 이 문구를 과학 축제에 붙여도 될까요? 먼저 물리학에서 양자 도약이 어느 정도 크기인지 짐작해 봅시다.</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>과학 용어</b><span>과학에서 뜻을 정해 두고 쓰는 말</span></div>
+    <div class="card"><b>양자 도약</b><span>원자 속 전자가 에너지 준위 사이를 옮겨 가는 것</span></div>
+    <div class="card"><b>과학 문화</b><span>누구나 과학을 즐기고 함께 만드는 문화</span></div>
+    <div class="card"><b>시민 과학</b><span>시민이 함께 자료를 모으고 연구에 참여하는 것</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 에너지 준위 -->
+<section class="slide" id="s-level" data-title="전자는 정해진 층에만 있다" data-part="① 양자 도약의 크기">
+  <p class="kicker">① 양자 도약의 크기 · 수소 원자</p>
+  <h2>전자는 정해진 에너지 준위에만 있을 수 있다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="수소 원자의 에너지 준위 n = 1부터 6까지의 가로선. n = 3에서 n = 2로 뛰어내리는 빨간 화살표와 붉은빛">
+    <defs><marker id="lv-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+    <g id="lv-lines"></g>
+    <g data-step="2">
+      <line x1="700" y1="78" x2="700" y2="112" stroke="#e03131" stroke-width="8" marker-end="url(#lv-arr)"/>
+      <path d="M720 160 q20 -14 40 0 t40 0 t40 0 t40 0" fill="none" stroke="#e03131" stroke-width="6"/>
+      <line x1="700" y1="100" x2="720" y2="160" stroke="#e03131" stroke-width="3" stroke-dasharray="6 5"/>
+      <text x="900" y="170" font-size="25" font-weight="900" fill="#c92a2a">n = 3 → 2 · 빛이 나온다 (붉은빛)</text>
+    </g>
+    <text x="1395" y="394" font-size="18" fill="#7b8598" text-anchor="end">⚠ 준위 높이는 실제 에너지 비율대로 그림(위로 갈수록 촘촘) · 보어 모형의 단순한 그림</text>
+  </svg>
+  <p class="big" data-step="1">전자가 있을 수 있는 정해진 에너지 → <b class="blank" data-n="1" data-step="1">에너지 준위</b> (그 사이 값에는 있을 수 없다)</p>
+  <p class="big" data-step="2">위 준위에서 아래 준위로 뛰어내리며 빛을 내는 것 → <b class="blank" data-n="2" data-step="2">양자 도약</b></p>
+  <aside class="script">
+    <p>물리 선생님의 설명입니다. 수소 원자 속 전자는 사다리의 가로대처럼 정해진 에너지에만 있을 수 있어요.</p>
+    <p data-at="1">빈칸 1번, 에너지 준위. 계단처럼 띄엄띄엄 떨어져 있고, 그 사이 값에는 있을 수 없습니다.</p>
+    <p data-at="2">빈칸 2번, 양자 도약. 전자가 위 준위에서 아래 준위로 옮겨 가는 것이고, 그 에너지 차이만큼 빛이 나옵니다. 축제 탁자의 수소 방전관이 내는 붉은빛이 바로 그 빛이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 계산 -->
+<section class="slide" id="s-calc" data-title="붉은빛을 내는 도약 찾기" data-part="① 양자 도약의 크기">
+  <p class="kicker">① 양자 도약의 크기 · 에너지 준위 = −13.6 eV ÷ n²</p>
+  <h2>둘째 준위(n = 2)로 뛰어내리는 도약과 빛의 색</h2>
+  <div class="cols" style="grid-template-columns: 1fr 560px; align-items:center">
+    <table class="ledger">
+      <tr><td>출발 준위 → n = 2</td><td class="v">나오는 빛의 에너지</td><td class="v">빛의 파장 · 색</td></tr>
+      <tr data-step="1"><td>n = <b class="blank" data-n="3" data-step="1">3</b> → 2</td><td class="v"><b class="blank" data-n="4" data-step="1">1.89</b> eV</td><td class="v">656 nm · 빨강</td></tr>
+      <tr data-step="2"><td>n = 4 → 2</td><td class="v">2.55 eV</td><td class="v">486 nm · 청록</td></tr>
+      <tr data-step="2"><td>n = 5 → 2</td><td class="v">2.86 eV</td><td class="v">434 nm · 파랑</td></tr>
+      <tr data-step="2"><td>n = 6 → 2</td><td class="v">3.02 eV</td><td class="v">410 nm · 보라</td></tr>
+    </table>
+    <svg viewBox="0 0 560 300" width="560" height="300" aria-label="400 nm에서 700 nm까지의 색 띠 위에 수소가 내는 네 줄의 빛: 410, 434, 486, 656 nm" data-step="1">
+      <defs><linearGradient id="cl-vis" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7048e8"/><stop offset=".2" stop-color="#1c7ed6"/><stop offset=".33" stop-color="#15aabf"/><stop offset=".5" stop-color="#40c057"/><stop offset=".63" stop-color="#fcc419"/><stop offset=".77" stop-color="#fd7e14"/><stop offset="1" stop-color="#e03131"/></linearGradient></defs>
+      <rect x="20" y="40" width="520" height="40" rx="8" fill="url(#cl-vis)" opacity=".45"/>
+      <rect x="20" y="100" width="520" height="120" rx="12" fill="#111827"/>
+      <rect x="455" y="100" width="8" height="120" fill="#ff6b6b"/>
+      <g data-step="2"><rect x="167" y="100" width="6" height="120" fill="#3bc9db"/><rect x="77" y="100" width="6" height="120" fill="#4c6ef5"/><rect x="36" y="100" width="6" height="120" fill="#9775fa"/></g>
+      <g font-size="20" font-weight="800" fill="#161b28" text-anchor="middle"><text x="20" y="256">400</text><text x="193" y="256">500</text><text x="367" y="256">600</text><text x="540" y="256">700 nm</text></g>
+      <text x="280" y="290" font-size="20" font-weight="900" fill="#161b28" text-anchor="middle">수소가 내는 빛의 줄</text>
+    </svg>
+  </div>
+  <p class="big mt" data-step="1">붉은빛(656 nm) = n = 3 → 2 도약 · 13.6 × (1/4 − 1/9) ≈ 1.89 eV</p>
+  <aside class="script">
+    <p>에너지 준위는 −13.6 eV를 n의 제곱으로 나눈 값입니다. 둘째 준위로 뛰어내리는 도약 가운데 수소가 내는 붉은빛, 656 nm가 나오는 것은 어느 것일지 묻습니다.</p>
+    <p data-at="1">빈칸 3번, 3. 빈칸 4번, 1.89. 셋째 준위에서 둘째 준위로 내려오는 도약이고, 13.6 × (1/4 − 1/9) ≈ 1.89 eV입니다.</p>
+    <p data-at="2">더 높은 준위에서 내려올수록 에너지가 커지고 빛은 청록, 파랑, 보라 쪽으로 갑니다. 이 줄무늬가 수소의 지문이에요. 실제 측정값은 공기 중에서 약 656.3 nm라는 점도 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 일상과 비교 -->
+<section class="slide" id="s-compare" data-title="클립 하나 드는 에너지와 비교" data-part="① 양자 도약의 크기">
+  <p class="kicker">① 양자 도약의 크기 · 일상의 에너지와 견주기</p>
+  <h2>양자 도약은 자연에서 가장 작은 축의 변화</h2>
+  <svg viewBox="0 0 1400 330" width="1400" height="330" aria-label="에너지를 10배마다 한 칸인 눈금에 놓으면, 양자 도약 1.89 eV는 왼쪽 끝, 종이 클립을 1 cm 들어 올리는 에너지 약 6.1 × 10의 14제곱 eV는 14칸 넘게 오른쪽에 있다">
+    <line x1="100" y1="170" x2="1320" y2="170" stroke="#495057" stroke-width="5"/>
+    <g id="cp-ticks"></g>
+    <text x="710" y="250" font-size="23" font-weight="900" fill="#5f6b80" text-anchor="middle">에너지 (eV, 눈금 한 칸 = 10배)</text>
+    <g><circle cx="131" cy="170" r="16" fill="#e03131"/><text x="131" y="122" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="middle">양자 도약</text><text x="131" y="92" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">1.89 eV</text></g>
+    <g data-step="1"><circle cx="1219" cy="170" r="18" fill="#f59f00"/>
+      <text x="1219" y="122" font-size="24" font-weight="900" fill="#b08900" text-anchor="middle">클립 1 cm 들기</text>
+      <text x="1219" y="92" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">약 6.1 × 10¹⁴ eV</text>
+      <path d="M131 290 H1219" stroke="#d9302c" stroke-width="5"/><path d="M131 280 V300 M1219 280 V300" stroke="#d9302c" stroke-width="5"/>
+      <text x="680" y="320" font-size="23" font-weight="900" fill="#d9302c" text-anchor="middle">14칸 넘게 — 약 3 × 10¹⁴ 배</text></g>
+  </svg>
+  <p class="big" data-step="1">양자 도약은 종이 클립을 1 cm 들어 올리는 에너지보다도 <b class="blank" data-n="5" data-step="1">10¹⁴</b> 배 넘게 작다</p>
+  <p class="big" data-step="2">일상으로 건너가며 크기의 뜻이 <b class="blank" data-n="6" data-step="2">정반대</b>로 뒤집혔다 (엄청난 도약 ↔ 가장 작은 축의 변화)</p>
+  <aside class="script">
+    <p>계산한 1.89 eV를 일상의 에너지와 견주어 봅시다. 종이 클립 하나를 1 cm 들어 올리는 에너지는 약 6.1 × 10¹⁴ eV입니다. 눈금 한 칸이 10배예요.</p>
+    <p data-at="1">빈칸 5번, 10의 14제곱. 클립 하나 드는 일이 양자 도약보다 약 3 × 10¹⁴ 배, 14칸 넘게 큽니다.</p>
+    <p data-at="2">빈칸 6번, 정반대. 일상에서는 ‘엄청난 도약’인데 물리학에서는 가장 작은 축의 변화예요. 포스터 문구는 축제 규칙에 맞을까요? 학생들에게 판정하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 용어 지도 -->
+<section class="slide" id="s-terms" data-title="뜻이 바뀐 과학 용어들" data-part="② 과학 용어의 여행">
+  <p class="kicker">② 과학 용어의 여행 · 국어 선생님의 용어 지도</p>
+  <h2>일상으로 건너간 과학 용어는 뜻이 바뀐다</h2>
+  <svg viewBox="0 0 1400 420" width="1400" height="420" aria-label="가로축은 일상에서 쓰이는 정도, 세로축은 원래 뜻에서 멀어진 정도인 용어 지도. 양자·파동·진화·에너지·유전자는 크게 달라진 구역에 있고, 스펙트럼·관성은 아래쪽에 있다">
+    <rect x="200" y="20" width="1000" height="340" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <rect x="200" y="20" width="1000" height="112.5" fill="#fff5f5"/>
+    <text x="210" y="46" font-size="21" font-weight="900" fill="#d9302c">크게 달라진 구역</text>
+    <text x="700" y="396" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">일상에서 쓰이는 정도 →</text>
+    <text x="150" y="190" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 150 190)">원래 뜻에서 멀어진 정도 →</text>
+    <g id="tm-pts" data-step="1"></g>
+    <text x="1395" y="416" font-size="18" fill="#7b8598" text-anchor="end">⚠ 두 값은 비교하려고 어림한 값</text>
+  </svg>
+  <p class="big" data-step="2">‘<b class="blank" data-n="7" data-step="2">진화</b>했다’ = 더 나아졌다? — 과학의 진화에는 방향도 목적도 없다</p>
+  <aside class="script">
+    <p>국어 선생님의 말입니다. 과학 용어가 일상으로 건너가면 뜻이 조금씩, 때로는 정반대로 바뀌어요. 가로축은 일상에서 많이 쓰이는 정도, 세로축은 원래 뜻에서 멀어진 정도입니다.</p>
+    <p data-at="1">위쪽 빨간 구역이 크게 달라진 말들입니다. 양자, 파동, 진화, 에너지, 유전자. 아래쪽 스펙트럼과 관성은 뜻이 비교적 잘 옮겨 갔어요.</p>
+    <p data-at="2">빈칸 7번, 진화. ‘신제품이 진화했다’처럼 더 나아졌다는 뜻으로 쓰지만, 과학의 진화는 집단의 유전적 구성이 세대를 거치며 변하는 것으로 방향도 목적도 없습니다. 말이 변하는 것 자체가 잘못은 아니라는 점도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 8 광고 판단 -->
+<section class="slide soft" id="s-ad" data-title="과학 용어를 쓴 광고를 만나면" data-part="② 과학 용어의 여행">
+  <p class="kicker">② 과학 용어의 여행 · 판단하는 두 가지 질문</p>
+  <h2>과학 용어가 근거처럼 쓰이면, 두 가지를 묻는다</h2>
+  <div class="chk2">
+    <div class="card" data-step="1"><h3>① 과학에서의 뜻으로 쓰였나?</h3><p>‘에너지 균형’, ‘좋은 파동’은 과학에서 정의할 수 없는 말이다</p></div>
+    <div class="card" data-step="2"><h3>② 확인한 근거가 있나?</h3><p>효과를 <b class="blank" data-n="8" data-step="2">측정</b>해 확인한 자료가 있는지 따진다</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">용어가 많다고, 유명인이 광고한다고 근거가 되지는 않는다</p>
+  <aside class="script">
+    <p>단원 화면의 질문입니다. ‘양자 파동 에너지 팔찌’ 같은 광고를 과학적으로 판단하려면 무엇을 물어야 할까요?</p>
+    <p data-at="1">첫째, 그 말이 과학에서의 뜻으로 쓰였는지 봅니다.</p>
+    <p data-at="2">빈칸 8번, 측정. 둘째, 효과를 측정해 확인한 근거가 있는지 따집니다.</p>
+    <p data-at="3">과학 용어를 근거로 무언가를 주장할 때, 과학의 뜻과 일상의 뜻을 구분하지 못하면 근거 없는 주장이 과학처럼 들립니다. 이것이 과학 용어가 사회에 미치는 파급효과예요.</p>
+  </aside>
+</section>
+
+<!-- 9 시민 과학 -->
+<section class="slide" id="s-citizen" data-title="우리 동네 새 세기" data-part="③ 시민 과학">
+  <p class="kicker">③ 시민 과학 · 광고 대신 진짜 과학 문화 행사</p>
+  <h2>여럿이 센 값을 평균 내면 오차가 줄어든다</h2>
+  <svg viewBox="0 0 1400 430" width="1400" height="430" aria-label="참가자 수에 따른 평균의 오차 범위 곡선. 1명이면 ±60%, 9명이면 ±20%, 36명이면 ±10%">
+    <rect x="160" y="40" width="1080" height="320" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g stroke="#e2e8f0" stroke-width="2"><line x1="160" y1="146.7" x2="1240" y2="146.7"/><line x1="160" y1="253.3" x2="1240" y2="253.3"/></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="148" y="368">0%</text><text x="148" y="261">±20%</text><text x="148" y="155">±40%</text><text x="148" y="48">±60%</text></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="160" y="392">1</text><text x="342.9" y="392">11</text><text x="525.8" y="392">21</text><text x="708.6" y="392">31</text><text x="891.5" y="392">41</text><text x="1074.4" y="392">51</text></g>
+    <text x="700" y="426" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">참가자 수 (명)</text>
+    <text x="50" y="200" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 50 200)">평균의 오차 범위</text>
+    <path id="ct-curve" fill="none" stroke="#2f9e44" stroke-width="6" d=""/>
+    <line x1="160" y1="306.7" x2="1240" y2="306.7" stroke="#d9302c" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="1230" y="296" font-size="22" font-weight="900" fill="#d9302c" text-anchor="end">목표 ±10%</text>
+    <g data-step="1"><circle cx="306.3" cy="253.3" r="11" fill="#495057"/><text x="326" y="246" font-size="22" font-weight="900" fill="#495057">9명 → ±20%</text></g>
+    <g data-step="2"><circle cx="800.9" cy="306.7" r="13" fill="#d9302c"/>
+      <rect x="690" y="196" width="230" height="52" rx="14" fill="#d9302c"/><text x="805" y="230" font-size="23" font-weight="900" fill="#fff" text-anchor="middle">36명 → ±10%</text></g>
+    <text x="1395" y="24" font-size="18" fill="#7b8598" text-anchor="end" dominant-baseline="hanging">⚠ 한 사람이 센 값의 흩어짐 30%로 둔 단순 모형</text>
+  </svg>
+  <p class="big" data-step="1">시민이 함께 자료를 모으는 <b class="blank" data-n="9" data-step="1">시민 과학</b> · 평균의 오차 범위 ≈ 2 × 30% ÷ √(참가자 수)</p>
+  <p class="big" data-step="2">± 10% 안에 드는 가장 적은 참가자: <b class="blank" data-n="10" data-step="2">36</b> 명 · 오차는 참가자 수의 <b class="blank" data-n="11" data-step="3">제곱근</b>에 반비례</p>
+  <aside class="script">
+    <p>축제 기획 선배의 제안입니다. 광고 대신 시민이 함께 새를 세는 ‘우리 동네 새 세기’를 열자고 해요. 한 사람이 센 수는 실제보다 30%쯤 들쭉날쭉합니다. 참가자를 늘리면 평균의 오차가 어떻게 될지 먼저 묻습니다.</p>
+    <p data-at="1">빈칸 9번, 시민 과학. 들쭉날쭉한 값은 평균을 내면 서로 상쇄됩니다. 9명이면 2 × 30 ÷ 3 = ±20%.</p>
+    <p data-at="2">빈칸 10번, 36. √36 = 6이니 60 ÷ 6 = ±10%입니다. 너무 많이 모으면 행사를 운영하기 어려우니 가장 적은 수를 찾았어요.</p>
+    <p data-at="3">빈칸 11번, 제곱근. 참가자를 두 배로 늘려도 오차는 절반이 되지 않습니다. 절반으로 줄이려면 네 배가 필요해요. 줄어드는 속도가 점점 느려집니다.</p>
+  </aside>
+</section>
+
+<!-- 10 같은 쪽 오차 -->
+<section class="slide" id="s-bias" data-title="사람을 늘려도 줄지 않는 오차" data-part="③ 시민 과학">
+  <p class="kicker">③ 시민 과학 · 과학자의 눈</p>
+  <h2>같은 쪽으로 틀리는 오차는 줄지 않는다</h2>
+  <svg viewBox="0 0 1400 300" width="1400" height="300" aria-label="왼쪽 과녁은 화살이 참값 둘레에 고르게 흩어져 평균이 가운데에 오고, 오른쪽 과녁은 화살이 모두 한쪽으로 치우쳐 평균도 치우친다">
+    <g>
+      <circle cx="330" cy="150" r="120" fill="#fff" stroke="#adb5bd" stroke-width="4"/><circle cx="330" cy="150" r="70" fill="none" stroke="#adb5bd" stroke-width="4"/><circle cx="330" cy="150" r="14" fill="#2f9e44"/>
+      <g fill="#1462d8"><circle cx="280" cy="110" r="9"/><circle cx="390" cy="130" r="9"/><circle cx="300" cy="200" r="9"/><circle cx="370" cy="190" r="9"/><circle cx="330" cy="90" r="9"/><circle cx="260" cy="160" r="9"/><circle cx="400" cy="170" r="9"/></g>
+      <text x="330" y="296" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">들쭉날쭉 → 평균이 참값 가까이</text>
+    </g>
+    <g data-step="1">
+      <circle cx="1070" cy="150" r="120" fill="#fff" stroke="#adb5bd" stroke-width="4"/><circle cx="1070" cy="150" r="70" fill="none" stroke="#adb5bd" stroke-width="4"/><circle cx="1070" cy="150" r="14" fill="#2f9e44"/>
+      <g fill="#e03131"><circle cx="1130" cy="80" r="9"/><circle cx="1150" cy="100" r="9"/><circle cx="1120" cy="105" r="9"/><circle cx="1160" cy="70" r="9"/><circle cx="1140" cy="125" r="9"/><circle cx="1110" cy="85" r="9"/><circle cx="1170" cy="95" r="9"/></g>
+      <text x="1070" y="296" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">모두 같은 쪽 → 평균도 치우침</text>
+    </g>
+  </svg>
+  <p class="big" data-step="1">비슷한 새를 헷갈리거나 같은 새를 두 번 세는 오차는 참가자를 늘려도 줄지 않는다</p>
+  <p class="big" data-step="2">그래서 시민 과학에서는 참가자 수와 함께 <b class="blank" data-n="12" data-step="2">세는 방법</b>을 맞추는 일이 중요하다</p>
+  <aside class="script">
+    <p>그렇다면 사람만 많이 모으면 될까요? 왼쪽 과녁처럼 사람마다 이쪽저쪽으로 틀리면 평균이 참값에 가까워집니다.</p>
+    <p data-at="1">오른쪽처럼 모두가 같은 쪽으로 틀리면 평균도 치우칩니다. 비슷한 새를 헷갈리거나 같은 새를 두 번 세는 경우예요.</p>
+    <p data-at="2">빈칸 12번, 세는 방법. 그래서 시민 과학 행사는 새 구별법과 세는 규칙을 먼저 함께 익힙니다.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 양자 도약은 부스에서 빠졌다" data-part="③ 시민 과학">
+  <p class="kicker">결말 · “양자 도약”은 부스에서 빠졌다</p>
+  <h2>과학기술이 낳은 새로운 문화</h2>
+  <div class="cols">
+    <div class="card"><h3>과학 용어</h3><p>과학에서의 뜻으로 쓰였는지, 측정할 수 있는 근거가 있는지 먼저 확인한다</p></div>
+    <div class="card" data-step="1"><h3>축제 부스</h3><p>광고 대신 시민 과학 ‘우리 동네 새 세기’ · 과학 유튜브, 과학 축제처럼 누구나 즐기고 함께 만드는 과학</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">과학기술은 누구나 과학을 즐기고 함께 만드는 새로운 <b class="blank" data-n="13" data-step="2">과학 문화</b>를 낳았다</p>
+  <aside class="script">
+    <p>축제 위원회의 결정입니다. 포스터의 ‘양자 도약’은 과학적으로 틀린 뜻이라 부스에서 빠졌어요.</p>
+    <p data-at="1">그 자리에는 시민 과학 행사가 들어갔습니다.</p>
+    <p data-at="2">빈칸 13번, 과학 문화. 과학 유튜브, 시민 과학, 과학 축제처럼 과학기술은 새로운 문화를 낳았습니다. 이것이 오늘 성취기준의 핵심이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 양자 도약의 크기" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>물리학에서 ‘양자 도약’의 크기는 어느 정도일까?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 일상의 뜻처럼 엄청나게 큰 변화</div>
+    <div class="opt wrong" data-step="1">㉡ 사람이 느낄 수 있을 만큼의 변화</div>
+    <div class="opt right" data-step="1">㉢ 원자 하나 안에서 일어나는 아주 작은 변화</div>
+  </div>
+  <p class="big mt2" data-step="1">정답 ㉢ — 1.89 eV, 클립 하나 드는 에너지의 약 3 × 10¹⁴ 분의 1</p>
+  <aside class="script">
+    <p>첫 추리 질문으로 돌아왔습니다. 손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉢입니다. 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>같은 말, 다른 뜻 — 그리고 함께 만드는 과학</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">전자는 정해진 <b>에너지 준위</b>에만 있고, 준위 사이를 옮겨 가며 빛을 내는 것이 <b>양자 도약</b> · n = <b>3</b> → 2 도약 <b>1.89</b> eV(656 nm)</li>
+    <li data-k="2" data-step="2">클립 하나 드는 에너지보다 <b>10¹⁴</b> 배 넘게 작다 → 일상의 뜻과 <b>정반대</b> · ‘<b>진화</b>했다’도 뜻이 바뀐 말</li>
+    <li data-k="3" data-step="3">과학 용어를 쓴 광고는 과학에서의 뜻인지, <b>측정</b>한 근거가 있는지 따진다</li>
+    <li data-k="4" data-step="4"><b>시민 과학</b>: 36명이면 ±10%(오차는 <b>제곱근</b>에 반비례) · <b>세는 방법</b>을 맞춘다 → 새로운 <b>과학 문화</b></li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, ‘양자 도약’은 정말 엄청난 변화일까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 한 사람이 센 값의 흩어짐이 30%일 때, 9명이 센 값을 평균 내면 오차 범위는 약?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ ±60%</div>
+        <div class="opt right" data-step="1">㉡ ±20%</div>
+        <div class="opt wrong" data-step="1">㉢ ±3%</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. ‘이번 스마트폰은 한 단계 진화했다’는 말에서 과학의 ‘진화’와 다른 점은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 과학의 진화에는 더 나아진다는 방향이나 목적이 없다</div>
+        <div class="opt wrong" data-step="2">㉡ 과학의 진화는 한 개체가 살아 있는 동안 바뀌는 것이다</div>
+        <div class="opt wrong" data-step="2">㉢ 다른 점이 없다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 2 × 30 ÷ √9 = 60 ÷ 3 = 20입니다.</p>
+    <p data-at="2">2번은 ㉠. 진화는 집단의 유전적 구성이 세대를 거치며 변하는 것으로, 방향이나 목적이 없습니다. ㉡도 흔한 오개념이에요.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「양자 샴푸의 비밀」</h2>
+  <div class="cols">
+    <div class="card"><h3>도약과 용어와 참가자 수를 직접</h3><p>붉은빛을 내는 양자 도약을 찾고, 용어 지도에서 뜻이 크게 달라진 말을 살펴보고, ± 10%가 되는 가장 적은 참가자 수를 찾는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 같은 ‘라’, 다른 소리</h3><p>피아노와 바이올린이 같은 ‘라’를 연주해도 소리가 다른 까닭은? 인공지능 작곡까지 이어집니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다. 오늘 칠판에서 본 값을 학생이 직접 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var ns = "http://www.w3.org/2000/svg";
+    function el(tag, at, txt) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
+    /* 에너지 준위: −13.6/n² eV, Y = 40 + (E + 13.6) 대신 위쪽 n 이 촘촘해 보이도록 Y = 50 + (−E) × 22 (n=1 은 −13.6 → 349) */
+    var lv = document.getElementById("lv-lines");
+    for (var n = 1; n <= 6; n++) {
+      var E = -13.6 / (n * n), y = 40 + (-E) * 23;
+      lv.appendChild(el("line", { x1: 300, y1: y.toFixed(1), x2: 1100, y2: y.toFixed(1), stroke: n === 2 || n === 3 ? "#1462d8" : "#868e96", "stroke-width": n === 2 || n === 3 ? 6 : 4 }));
+      if (n <= 3) lv.appendChild(el("text", { x: 280, y: (y + 8).toFixed(1), "font-size": 22, "font-weight": 900, fill: "#161b28", "text-anchor": "end" }, "n = " + n));
+      if (n === 5) lv.appendChild(el("text", { x: 280, y: (y - 4).toFixed(1), "font-size": 20, "font-weight": 900, fill: "#5f6b80", "text-anchor": "end" }, "n = 4, 5, 6 …"));
+      if (n <= 3) lv.appendChild(el("text", { x: 1120, y: (y + 8).toFixed(1), "font-size": 22, "font-weight": 800, fill: "#5f6b80" }, E.toFixed(2) + " eV"));
+    }
+    /* 에너지 눈금: log10(eV) 0~15, X = 110 + log × 75 */
+    var tk = document.getElementById("cp-ticks");
+    for (var p = 0; p <= 15; p++) { var x = 110 + p * 75; tk.appendChild(el("line", { x1: x, y1: 160, x2: x, y2: 180, stroke: "#495057", "stroke-width": 3 })); if (p % 3 === 0) tk.appendChild(el("text", { x: x, y: 212, "font-size": 20, "font-weight": 800, fill: "#5f6b80", "text-anchor": "middle" }, p === 0 ? "1" : "10" + ({3: "³", 6: "⁶", 9: "⁹", 12: "¹²", 15: "¹⁵"})[p])); }
+    /* 용어 지도: X = 200 + (use − 0.2) × 1250, Y = 20 + (1 − drift) × 425 */
+    var T = [["양자", .95, .55], ["진화", .85, .9], ["에너지", .8, .95], ["파동", .9, .5], ["촉매", .45, .7], ["관성", .3, .75], ["스펙트럼", .25, .8], ["임계점", .5, .6], ["유전자", .75, .85], ["시너지", .6, .9]];
+    var tp = document.getElementById("tm-pts");
+    T.forEach(function (t) { var x = 200 + (t[2] - 0.2) * 1250, y = 20 + (1 - t[1]) * 425; var big = t[1] > 0.7; tp.appendChild(el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 12, fill: big ? "#e03131" : "#1462d8" })); tp.appendChild(el("text", { x: (x + 18).toFixed(1), y: (y + 8).toFixed(1), "font-size": 23, "font-weight": 900, fill: big ? "#c92a2a" : "#1864ab" }, t[0])); });
+    /* 시민 과학: 오차 = 60 ÷ √N %, X = 160 + (N − 1) × 1080/59, Y = 360 − % × 320/60 */
+    var d = ""; for (var N = 1; N <= 60; N++) { d += (N === 1 ? "M" : "L") + (160 + (N - 1) * 1080 / 59).toFixed(1) + " " + (360 - 60 / Math.sqrt(N) * 320 / 60).toFixed(1) + " "; }
+    document.getElementById("ct-curve").setAttribute("d", d);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

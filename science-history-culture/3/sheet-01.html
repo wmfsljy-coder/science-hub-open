@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 과학 문화 · 과학 용어 (과학의 역사와 문화 Ⅲ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학의 역사와 문화 · Ⅲ 과학과 인류의 미래 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 과학 문화 · 과학 용어</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 양자 도약의 크기 (수소 원자)</h2>
+  <ul>
+    <li>전자가 있을 수 있는 정해진 에너지 → <b class="blank" data-n="1">에너지 준위</b> (준위 에너지 = −13.6 eV ÷ n²)</li>
+    <li>위 준위에서 아래 준위로 옮겨 가며 빛을 내는 것 → <b class="blank" data-n="2">양자 도약</b></li>
+  </ul>
+  <table>
+    <tr><th style="width:34%">출발 준위 → n = 2</th><th>나오는 빛의 에너지</th><th>파장 · 색</th></tr>
+    <tr><td>n = <b class="blank" data-n="3">3</b> → 2</td><td><b class="blank" data-n="4">1.89</b> eV (= 13.6 × (1/4 − 1/9))</td><td>656 nm · 빨강</td></tr>
+    <tr><td>n = 4 → 2</td><td>2.55 eV</td><td>486 nm · 청록</td></tr>
+    <tr><td>n = 5 → 2 / 6 → 2</td><td>2.86 eV / 3.02 eV</td><td>434 nm 파랑 / 410 nm 보라</td></tr>
+  </table>
+  <ul>
+    <li>종이 클립을 1 cm 들어 올리는 에너지(약 6.1 × 10¹⁴ eV)보다 <b class="blank" data-n="5">10¹⁴</b> 배 넘게 작다 → 자연에서 가장 작은 축의 변화</li>
+    <li>일상의 ‘양자 도약’(엄청난 도약)과 크기의 뜻이 <b class="blank" data-n="6">정반대</b>로 뒤집혔다</li>
+  </ul>
+
+  <h2>② 과학 용어의 여행</h2>
+  <table>
+    <tr><th style="width:16%">용어</th><th>과학에서의 뜻</th><th>일상에서의 쓰임</th></tr>
+    <tr><td><b class="blank" data-n="7">진화</b></td><td>집단의 유전적 구성이 세대를 거치며 변함 (방향·목적 없음)</td><td>‘진화했다’ = 더 나아졌다</td></tr>
+    <tr><td>에너지</td><td>일을 할 수 있는 능력, 단위가 있고 보존됨</td><td>‘에너지가 좋다’ = 기운·분위기</td></tr>
+    <tr><td>파동</td><td>진동이 퍼져 나가는 현상, 진동수·파장으로 잼</td><td>‘좋은 파동’ = 느낌·기운</td></tr>
+  </table>
+  <ul>
+    <li>과학 용어를 쓴 광고를 만나면: ① 과학에서의 뜻으로 쓰였나? ② 효과를 <b class="blank" data-n="8">측정</b>해 확인한 근거가 있나?</li>
+  </ul>
+
+  <h2>③ 시민 과학 — 우리 동네 새 세기</h2>
+  <ul>
+    <li>시민이 함께 자료를 모으고 연구에 참여하는 <b class="blank" data-n="9">시민 과학</b></li>
+    <li>평균의 오차 범위 ≈ 2 × 30% ÷ √(참가자 수) → ± 10% 안에 드는 가장 적은 참가자: <b class="blank" data-n="10">36</b> 명 (9명이면 ± 20%)</li>
+    <li>오차는 참가자 수의 <b class="blank" data-n="11">제곱근</b>에 반비례 → 오차를 절반으로 줄이려면 참가자 4배</li>
+    <li>모두 같은 쪽으로 틀리는 오차(새 헷갈리기, 두 번 세기)는 사람을 늘려도 줄지 않는다 → <b class="blank" data-n="12">세는 방법</b>을 맞춘다</li>
+    <li>과학 유튜브·시민 과학·과학 축제: 누구나 과학을 즐기고 함께 만드는 새로운 <b class="blank" data-n="13">과학 문화</b></li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 한 사람이 센 값의 흩어짐이 30%일 때, 9명이 센 값을 평균 내면 오차 범위는 약? <span class="ans">→ ㉡</span><br>
+      ㉠ ±60% &nbsp; ㉡ ±20% &nbsp; ㉢ ±3%</p>
+    <p>2. ‘이번 스마트폰은 한 단계 진화했다’는 말에서 과학의 ‘진화’와 다른 점은? <span class="ans">→ ㉠</span><br>
+      ㉠ 과학의 진화에는 더 나아진다는 방향이나 목적이 없다 &nbsp; ㉡ 과학의 진화는 한 개체가 살아 있는 동안 바뀌는 것이다 &nbsp; ㉢ 다른 점이 없다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>‘두피가 양자 도약합니다’라는 문구가 과학 축제에 맞지 않는 까닭을, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「양자 샴푸의 비밀」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

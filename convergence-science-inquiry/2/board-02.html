@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 데이터 수집과 시각화 (융합과학 탐구 Ⅱ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+  .three .t { background: #fff; border-radius: 22px; padding: 20px 24px; border-top: 12px solid var(--line); }
+  .three .t h3 { font-size: 32px; margin: 0 0 4px; letter-spacing: -.03em; }
+  .three .t .sb { font-size: 22px; color: var(--mute); display: block; margin-bottom: 8px; }
+  .three .t .st { font-size: 24px; font-weight: 700; padding: 9px 14px; border-radius: 12px; background: var(--soft); margin-top: 10px; line-height: 1.38; }
+  .three .g { border-top-color: var(--blue); } .three .c { border-top-color: var(--orange); } .three .d { border-top-color: var(--green); }
+  .flow { display: flex; align-items: stretch; gap: 12px; margin-top: 26px; }
+  .flow .fb { flex: 1; background: #fff; border-radius: 18px; padding: 18px 16px; border-top: 10px solid var(--teal); }
+  .flow .fb b { display: block; font-size: 30px; margin-bottom: 6px; }
+  .flow .fb span { font-size: 23px; line-height: 1.42; color: var(--mute); display: block; }
+  .flow .ar { align-self: center; font-size: 40px; color: var(--dim); font-weight: 900; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="떨어지는 커피 필터와 위에서 거리를 재는 운동 센서, 그리고 평평해지는 속도 그래프">
+      <rect x="380" y="30" width="120" height="40" rx="10" fill="#343a4f"/><text x="440" y="58" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">센서</text>
+      <g fill="#f3e2c0" stroke="#c9a46a" stroke-width="3">
+        <path d="M400 110 L480 110 L466 136 L414 136 Z" opacity=".35"/><path d="M400 200 L480 200 L466 226 L414 226 Z" opacity=".55"/>
+        <path d="M400 310 L480 310 L466 336 L414 336 Z" opacity=".75"/><path d="M400 430 L480 430 L466 456 L414 456 Z"/>
+      </g>
+      <rect x="760" y="80" width="640" height="360" rx="20" fill="#11182b"/>
+      <path id="cv22-curve" fill="none" stroke="#ffd43b" stroke-width="6" d=""/>
+      <line x1="800" y1="400" x2="1370" y2="400" stroke="#5c6b8a" stroke-width="3"/><line x1="800" y1="400" x2="800" y2="110" stroke="#5c6b8a" stroke-width="3"/>
+      <text x="1370" y="430" font-size="22" font-weight="800" fill="#a5b4cf" text-anchor="end">시간</text>
+      <text x="810" y="130" font-size="22" font-weight="800" fill="#a5b4cf">속력</text>
+      <text x="1560" y="510" fill="#7b8598" font-size="18" text-anchor="end">⚠ 흐린 필터는 같은 시간 간격마다 지나온 자리를 겹쳐 그린 것</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅱ 융합과학 탐구의 과정 · 02</p>
+    <h1>데이터 수집과 시각화</h1>
+    <p class="sub" data-step="1">1.5초의 순간을 어떻게 붙잡고, 어떻게 보여 줄까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 떨어지는 커피 필터의 짧은 순간을 센서로 붙잡고, 목적에 맞는 그래프로 보여 줍니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="필터를 겹치면?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>필터를 여러 장 겹쳐 떨어뜨리면 종단 속도는 어떻게 될까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>커피 필터를 떨어뜨리면 처음에는 빨라지다가 곧 <b>일정한 속력</b>으로 내려옵니다.</p>
+      <p class="mt">모둠원 하린: “필터를 여러 장 겹치면 무거워지니까, 그 일정한 속력은 어떻게 될까?”</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 모양이 같으니 그대로다</div>
+        <div class="opt">㉡ 장수에 정비례해 커진다</div>
+        <div class="opt">㉢ 커지지만, 장수만큼은 아니다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 그래프로 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 필터를 겹쳐 무겁게 하면 일정해지는 속력은 어떻게 될까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(5,1fr)">
+    <div class="card"><b>MBL</b><span>센서와 컴퓨터를 이어 데이터를 모으는 실험</span></div>
+    <div class="card"><b>운동 센서</b><span>물체까지의 거리를 재는 센서</span></div>
+    <div class="card"><b>측정 간격</b><span>몇 초마다 한 번 재는가</span></div>
+    <div class="card"><b>그래프·차트·다이어그램</b><span>목적에 맞게 고르는 시각 자료</span></div>
+    <div class="card"><b>종단 속도</b><span>더 빨라지지 않는 일정한 속력</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 다섯 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 1.5초의 낙하 -->
+<section class="slide" id="s-fall" data-title="1.5초의 낙하" data-part="① 데이터 수집">
+  <p class="kicker">① 데이터 수집 · 1.5 m 높이에서 떨어뜨린 커피 필터</p>
+  <h2>빨라지다가, 더 빨라지지 않는다</h2>
+  <div class="cols" style="grid-template-columns: 1fr 520px; align-items:center">
+    <div>
+      <div class="card"><p>떨어지기 시작하면 중력 때문에 점점 빨라진다</p></div>
+      <div class="card mt" data-step="1"><p>속력이 커질수록 공기 저항도 커져, 공기 저항이 중력과 같아지면 더 빨라지지 않는다</p></div>
+      <p class="big mt" data-step="2">이때의 일정한 속력 → <b class="blank" data-n="1" data-step="2">종단 속도</b></p>
+    </div>
+    <svg viewBox="0 0 520 440" width="520" height="440" aria-label="필터에 작용하는 중력(아래)과 공기 저항(위): 처음에는 공기 저항이 작고, 나중에는 중력과 같아진다">
+      <defs>
+        <marker id="fa-dn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+        <marker id="fa-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1c7ed6"/></marker>
+      </defs>
+      <g fill="#f3e2c0" stroke="#c9a46a" stroke-width="4"><path d="M70 190 L190 190 L170 226 L90 226 Z"/><path d="M330 190 L450 190 L430 226 L350 226 Z"/></g>
+      <text x="130" y="40" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">떨어지기 시작</text>
+      <text x="390" y="40" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle" data-step="1">얼마 뒤</text>
+      <line x1="130" y1="230" x2="130" y2="360" stroke="#d9302c" stroke-width="8" marker-end="url(#fa-dn)"/>
+      <line x1="130" y1="186" x2="130" y2="150" stroke="#1c7ed6" stroke-width="8" marker-end="url(#fa-up)"/>
+      <g data-step="1"><line x1="390" y1="230" x2="390" y2="360" stroke="#d9302c" stroke-width="8" marker-end="url(#fa-dn)"/>
+        <line x1="390" y1="186" x2="390" y2="66" stroke="#1c7ed6" stroke-width="8" marker-end="url(#fa-up)"/></g>
+      <g font-size="22" font-weight="800"><text x="150" y="330" fill="#d9302c">중력</text><text x="150" y="160" fill="#1c7ed6">공기 저항</text></g>
+      <text x="260" y="420" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle" data-step="1">두 힘이 같아짐 → 일정한 속력</text>
+    </svg>
+  </div>
+  <p class="center small" data-step="2">눈으로 보기엔 너무 짧은 순간 → 센서와 컴퓨터를 이은 MBL로 붙잡는다</p>
+  <aside class="script">
+    <p>필터를 떨어뜨리면 처음에는 중력 때문에 빨라집니다. 공기 저항은 아직 작아요.</p>
+    <p data-at="1">속력이 커질수록 공기 저항이 커져서, 중력과 같아지면 더 빨라지지 않습니다.</p>
+    <p data-at="2">빈칸 1번, 종단 속도. 1.5초 남짓한 순간이라 눈으로는 볼 수 없으니, 센서를 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 5 MBL 단계 -->
+<section class="slide soft" id="s-mbl" data-title="MBL 데이터 수집 과정" data-part="① 데이터 수집">
+  <p class="kicker">① 데이터 수집 · 센서 + 컴퓨터</p>
+  <h2>MBL로 데이터를 모으는 네 단계</h2>
+  <div class="flow">
+    <div class="fb" data-step="1"><b>① 연결</b><span>센서와 분석 프로그램이 도는 기기를 유선·블루투스로 잇는다</span></div><div class="ar" data-step="2">→</div>
+    <div class="fb" data-step="2"><b>② 전송</b><span>수집을 시작하면 측정값이 <b class="blank" data-n="3" data-step="2" style="display:inline-block;font-size:23px">실시간</b>으로 기기에 전송된다</span></div><div class="ar" data-step="3">→</div>
+    <div class="fb" data-step="3"><b>③ 분석</b><span>분석 프로그램으로 그래프·통계를 만든다</span></div><div class="ar" data-step="4">→</div>
+    <div class="fb" data-step="4"><b>④ <b class="blank" data-n="4" data-step="4" style="display:inline-block;font-size:30px">공유</b></b><span>모둠의 데이터와 결과를 네트워크로 나눈다</span></div>
+  </div>
+  <p class="big center mt2" data-step="1">센서(Microcomputer-Based Laboratory)로 데이터를 모으는 실험 → <b class="blank" data-n="2" data-step="1">MBL</b></p>
+  <aside class="script">
+    <p>선생님의 질문입니다. MBL로 데이터를 모으는 과정을 순서대로 떠올려 봅시다.</p>
+    <p data-at="1">빈칸 2번, MBL. 먼저 센서와 기기를 연결합니다.</p>
+    <p data-at="2">수집을 시작하면 빈칸 3번, 실시간으로 값이 전송됩니다.</p>
+    <p data-at="3">분석 프로그램으로 그래프와 통계를 만들고,</p>
+    <p data-at="4">빈칸 4번, 공유. 모둠의 결과를 나눕니다.</p>
+  </aside>
+</section>
+
+<!-- 6 측정 간격 -->
+<section class="slide" id="s-rate" data-title="몇 번 재야 할까" data-part="① 데이터 수집">
+  <p class="kicker">① 데이터 수집 · 조건: 낙하 1.5초 동안 점 30개 이상, 1초에 50번 이하</p>
+  <h2>1초에 몇 번 재야 속도 변화가 보일까</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="속력-시간 곡선 위에 1초에 5번 잰 점 8개와 1초에 20번 잰 점 31개를 비교">
+    <g id="rt-a"></g>
+    <g id="rt-b" data-step="1"></g>
+    <text x="1395" y="396" font-size="18" fill="#7b8598" text-anchor="end">⚠ 필터 4장 모형 · 원리를 보이기 위한 값</text>
+  </svg>
+  <p class="big" data-step="1">1초에 5번 → 점 8개뿐 · 1초에 <b class="blank" data-n="5" data-step="1">20</b> 번 → 점 31개로 변화가 보인다</p>
+  <p class="big" data-step="2">현상의 빠르기에 맞춘 <b class="blank" data-n="6" data-step="2">측정 간격</b> · 너무 촘촘하면(1초에 50번 넘게) 속도 계산의 잡음이 커지고 데이터만 많아진다</p>
+  <aside class="script">
+    <p>낙하는 1.5초뿐입니다. 1초에 5번 재면 왼쪽처럼 점이 8개밖에 안 찍혀 빨라지는 부분을 제대로 볼 수 없어요.</p>
+    <p data-at="1">1.5초 동안 30개 이상이려면 1초에 20번, 빈칸 5번. 그러면 점 31개로 곡선이 드러납니다.</p>
+    <p data-at="2">빈칸 6번, 측정 간격. 거꾸로 너무 촘촘하면 위치 차이로 계산하는 속도의 잡음이 커지고 데이터만 많아집니다. 지난 단원의 표본화와 같은 생각이에요.</p>
+  </aside>
+</section>
+
+<!-- 7 시각화 고르기 -->
+<section class="slide" id="s-vis" data-title="어떤 그림이 알맞을까" data-part="② 시각화">
+  <p class="kicker">② 시각화 · 상황 9가지 나누기</p>
+  <h2>같은 데이터라도 목적에 맞는 그림을</h2>
+  <div class="three">
+    <div class="t g"><h3>📈 <b class="blank" data-n="7" data-step="1">그래프</b></h3><span class="sb">수치 관계 · 시간 변화</span>
+      <div data-step="1"><div class="st">필터 속도가 시간에 따라 변하는 모습</div><div class="st">한 달 동안의 미세 먼지 농도 추이</div><div class="st">여러 나라의 연도별 이산화 탄소 배출 추세</div></div></div>
+    <div class="t c"><h3>📊 <b class="blank" data-n="8" data-step="2">차트</b></h3><span class="sb">막대·부채꼴 크기로 비교</span>
+      <div data-step="2"><div class="st">좋아하는 계절별 인원수</div><div class="st">혈액형별 인원수</div><div class="st">필터 1~6장의 종단 속도 비교</div></div></div>
+    <div class="t d"><h3>🗺️ <b class="blank" data-n="9" data-step="3">다이어그램</b>·지도</h3><span class="sb">관계 · 구조 · 지리적 분포</span>
+      <div data-step="3"><div class="st">재활용 쓰레기 배출 장소와 수거 동선</div><div class="st">먹이 그물의 관계 구조</div><div class="st">MBL 센서 → 기기 → 분석 → 공유 흐름</div></div></div>
+  </div>
+  <aside class="script">
+    <p>선생님의 말입니다. 같은 데이터라도 목적에 맞는 그림을 골라야 한다. 단원 화면에서 상황 9가지를 나눴지요.</p>
+    <p data-at="1">시간에 따른 변화는 빈칸 7번, 그래프.</p>
+    <p data-at="2">크기 비교는 빈칸 8번, 차트. 필터 1~6장의 종단 속도를 나란히 놓는 것은 시간 변화가 아니라 항목 사이의 비교라서 차트예요.</p>
+    <p data-at="3">관계·구조·분포는 빈칸 9번, 다이어그램과 지도입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 두 그래프 -->
+<section class="slide" id="s-graphs" data-title="종단 속도가 보이는 그래프" data-part="② 시각화">
+  <p class="kicker">② 시각화 · 필터 4장 낙하 1.5초</p>
+  <h2>종단 속도가 한눈에 보이는 그래프는?</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="왼쪽 위치-시간 그래프는 휘어 올라가는 곡선, 오른쪽 속도-시간 그래프는 가파르게 오르다 2 m/s에서 평평해지는 곡선">
+    <g font-size="26" font-weight="900" fill="#161b28" text-anchor="middle"><text x="340" y="30">위치-시간 그래프</text><text x="1060" y="30" data-step="1">속도-시간 그래프</text></g>
+    <rect x="60" y="50" width="560" height="290" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <path id="gr-x" fill="none" stroke="#1462d8" stroke-width="6" d=""/>
+    <text x="340" y="376" font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle">시간 0 → 1.5 s</text>
+    <text x="70" y="78" font-size="22" font-weight="800" fill="#5f6b80">위치</text>
+    <g data-step="1">
+      <rect x="780" y="50" width="560" height="290" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+      <path id="gr-v" fill="none" stroke="#e8590c" stroke-width="6" d=""/>
+      <text x="1060" y="376" font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle">시간 0 → 1.5 s</text>
+      <text x="790" y="78" font-size="22" font-weight="800" fill="#5f6b80">속력</text>
+    </g>
+    <g data-step="2"><line x1="780" y1="85.5" x2="1340" y2="85.5" stroke="#d9a400" stroke-width="3" stroke-dasharray="10 8"/>
+      <text x="1330" y="130" font-size="23" font-weight="900" fill="#b86e00" text-anchor="end">평평해진 높이 = 종단 속도 2.0 m/s</text></g>
+  </svg>
+  <p class="big center" data-step="2">위치-시간은 기울기가 속력이라 읽기 어렵다 → <b class="blank" data-n="10" data-step="2">속도-시간</b> 그래프에서 평평해지는 높이로 한눈에</p>
+  <aside class="script">
+    <p>모은 데이터를 그려 봅니다. 왼쪽 위치-시간 그래프에서 종단 속도를 읽을 수 있을까요? 기울기가 속력이라 바로 읽기 어렵습니다.</p>
+    <p data-at="1">같은 데이터를 속도-시간 그래프로 바꿉니다. 가파르게 오르다 평평해지지요.</p>
+    <p data-at="2">빈칸 10번, 속도-시간. 평평해진 높이가 바로 종단 속도, 필터 4장이면 2.0 m/s입니다. 막대 차트로는 시간에 따른 변화가 안 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 필터 수와 종단 속도 -->
+<section class="slide" id="s-n" data-title="필터 수와 종단 속도" data-part="② 시각화">
+  <p class="kicker">② 시각화 · 겹친 필터 수 → 종단 속도 (막대 차트로 비교)</p>
+  <h2>무게가 4배가 되자 종단 속도는 2배</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="필터 1~6장의 종단 속도 막대: 1.00, 1.41, 1.73, 2.00, 2.24, 2.45 m/s">
+    <line x1="120" y1="320" x2="1300" y2="320" stroke="#161b28" stroke-width="4"/>
+    <g id="nb-bars"></g>
+    <text x="120" y="30" font-size="22" font-weight="800" fill="#5f6b80">겹친 필터 수(장)별 종단 속도</text>
+    <text x="1395" y="376" font-size="18" fill="#7b8598" text-anchor="end">⚠ 필터 1장의 종단 속도를 1 m/s로 둔 모형</text>
+  </svg>
+  <p class="big" data-step="1">종단 속도 2 m/s가 되는 필터 수: <b class="blank" data-n="11" data-step="1">4</b> 장 (무게 4배 → 속도 2배)</p>
+  <p class="big" data-step="2">무거울수록 빨라지지만 비례하지 않는다 → 종단 속도는 무게의 <b class="blank" data-n="12" data-step="2">제곱근</b>에 비례 (공기 저항 ∝ 속력²)</p>
+  <aside class="script">
+    <p>필터 수를 바꿔 가며 종단 속도를 재고, 이번에는 항목끼리 비교하니 막대 차트로 그립니다.</p>
+    <p data-at="1">2 m/s가 되는 건 빈칸 11번, 4장. 무게가 4배인데 속도는 2배입니다.</p>
+    <p data-at="2">공기 저항이 속력의 제곱에 비례하기 때문에 종단 속도는 무게의 빈칸 12번, 제곱근에 비례해요. 첫 추리에서 ㉢을 고른 학생이 맞았습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 실험 보고서" data-part="② 시각화">
+  <p class="kicker">결말 · 실험 보고서</p>
+  <h2>1.5초의 순간을 30개의 점으로, 30개의 점을 한 장의 그래프로</h2>
+  <div class="cols">
+    <div class="card"><h3>수집</h3><p>MBL: 연결 → 실시간 전송 → 분석 → 공유. 측정 간격은 현상의 빠르기에 맞춘다</p></div>
+    <div class="card" data-step="1"><h3>시각화</h3><p>시간 변화는 그래프, 크기 비교는 차트, 관계·분포는 다이어그램·지도</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">시각 자료는 데이터가 아니라 탐구 <b class="blank" data-n="13" data-step="2">목적</b>에 맞춰 고른다</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 사람 눈으로 볼 수 없는 짧은 변화를 MBL이 붙잡았습니다.</p>
+    <p data-at="1">그리고 무엇을 보여 주고 싶은지에 따라 그림을 골랐어요.</p>
+    <p data-at="2">빈칸 13번, 목적. 표지의 질문에 대한 답입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 알맞은 시각화" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>‘필터 1~6장의 종단 속도를 나란히 비교’에 알맞은 것은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 속도-시간 그래프</div>
+    <div class="opt right" data-step="1">㉡ 막대 차트</div>
+    <div class="opt wrong" data-step="1">㉢ 지도</div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. 시간 변화가 아니라 항목 사이의 크기 비교이기 때문이에요. 첫 추리로 돌아가 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>붙잡고, 고르고, 보여 준다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">공기 저항이 중력과 같아지면 일정한 속력 → <b>종단 속도</b></li>
+    <li data-k="2" data-step="2"><b>MBL</b>: 연결 → <b>실시간</b> 전송 → 분석 → <b>공유</b> · 1초에 <b>20</b>번이면 1.5초 동안 점 31개</li>
+    <li data-k="3" data-step="3">시간 변화는 <b>그래프</b>, 크기 비교는 <b>차트</b>, 관계·분포는 <b>다이어그램</b> → <b>목적</b>에 맞게</li>
+    <li data-k="4" data-step="4"><b>속도-시간</b> 그래프의 평평한 높이 = 종단 속도 · 필터 4장이면 2배(무게의 <b>제곱근</b>)</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 1.5초의 순간을 어떻게 붙잡고 어떻게 보여 줄까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 2초 동안 일어나는 현상에서 점 40개 이상을 얻으려면 1초에 몇 번 이상 재야 할까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 2번</div>
+        <div class="opt right" data-step="1">㉡ 20번</div>
+        <div class="opt wrong" data-step="1">㉢ 80번</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 이 모형에서 필터를 9장 겹치면 종단 속도는? (1장일 때 1 m/s)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 9 m/s</div>
+        <div class="opt right" data-step="2">㉡ 3 m/s</div>
+        <div class="opt wrong" data-step="2">㉢ 1 m/s</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 40 ÷ 2 = 20번, ㉡.</p>
+    <p data-at="2">2번은 √9 = 3 m/s, ㉡. 무게에 비례하지 않고 제곱근에 비례합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「커피 필터 낙하 실험」</h2>
+  <div class="cols">
+    <div class="card"><h3>센서와 그래프를 직접 골라 보세요</h3><p>MBL 과정을 순서대로 놓고, 측정 간격을 정하고, 상황 9가지를 시각화로 나누고, 종단 속도 2 m/s가 되는 필터 수를 찾는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 학교 자기장 지도</h3><p>한 번씩 잰 두 값으로 결론을 내려도 될까요? 평균과 표준 편차로 따져 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script>
+  /* 낙하 모형(단원 화면과 같은 식): 종단 속도 u = √(필터 수) m/s, 속력 v = u·tanh(g t / u), 위치 x = u²/g · ln cosh(g t / u), g = 9.8 */
+  (function () {
+    var NS = "http://www.w3.org/2000/svg", G = 9.8;
+    function v(t, u) { return u * Math.tanh(G * t / u); }
+    function x(t, u) { return u * u / G * Math.log(Math.cosh(G * t / u)); }
+    function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+    function line(f, X0, X1, Y0, Y1, vmax) { var d = ""; for (var t = 0; t <= 1.5001; t += 0.01) d += (t ? "L" : "M") + (X0 + (X1 - X0) * t / 1.5).toFixed(1) + " " + (Y0 - (Y0 - Y1) * f(t) / vmax).toFixed(1) + " "; return d; }
+    /* 표지 */
+    document.getElementById("cv22-curve").setAttribute("d", line(function (t) { return v(t, 2); }, 800, 1370, 400, 130, 2.2));
+    /* 측정 간격: 왼쪽 1초에 5번, 오른쪽 1초에 20번 (필터 4장, u = 2) */
+    [["rt-a", 5, 60, "1초에 5번"], ["rt-b", 20, 760, "1초에 20번"]].forEach(function (r) {
+      var g = document.getElementById(r[0]), X0 = r[2], X1 = r[2] + 580, Y0 = 330, Y1 = 60;
+      g.appendChild(el("rect", { x: X0, y: Y1 - 10, width: 580, height: Y0 - Y1 + 10, fill: "#f8fafc", stroke: "#c9d1dd", "stroke-width": 2 }));
+      g.appendChild(el("path", { d: line(function (t) { return v(t, 2); }, X0, X1, Y0, Y1, 2.2), fill: "none", stroke: "#adb5bd", "stroke-width": 3, "stroke-dasharray": "8 6" }));
+      var n = Math.floor(1.5 * r[1]) + 1;
+      for (var k = 0; k < n; k++) { var t = k / r[1]; g.appendChild(el("circle", { cx: (X0 + 580 * t / 1.5).toFixed(1), cy: (Y0 - (Y0 - Y1) * v(t, 2) / 2.2).toFixed(1), r: 8, fill: "#e8590c" })); }
+      var tx = el("text", { x: X0 + 290, y: 30, "font-size": 26, "font-weight": 900, fill: "#161b28", "text-anchor": "middle" }); tx.textContent = r[3] + " → 점 " + n + "개"; g.appendChild(tx);
+      var ax = el("text", { x: X0 + 290, y: 366, "font-size": 22, "font-weight": 800, fill: "#5f6b80", "text-anchor": "middle" }); ax.textContent = "시간 0 → 1.5 s"; g.appendChild(ax);
+    });
+    /* 두 그래프 (필터 4장) */
+    document.getElementById("gr-x").setAttribute("d", line(function (t) { return x(t, 2); }, 60, 620, 340, 60, x(1.5, 2)));
+    document.getElementById("gr-v").setAttribute("d", line(function (t) { return v(t, 2); }, 780, 1340, 340, 60, 2.2));
+    /* 필터 수 막대 */
+    var b = document.getElementById("nb-bars");
+    for (var k = 1; k <= 6; k++) {
+      var u = Math.sqrt(k), h = u * 100, X = 160 + (k - 1) * 190, on = k === 4;
+      b.appendChild(el("rect", { x: X, y: (320 - h).toFixed(1), width: 120, height: h.toFixed(1), rx: 8, fill: on ? "#e03131" : "#9aa5b4" }));
+      var t1 = el("text", { x: X + 60, y: (310 - h).toFixed(1), "font-size": 24, "font-weight": 900, fill: on ? "#c92a2a" : "#161b28", "text-anchor": "middle" }); t1.textContent = u.toFixed(2) + " m/s"; b.appendChild(t1);
+      var t2 = el("text", { x: X + 60, y: 348, "font-size": 24, "font-weight": 900, fill: "#161b28", "text-anchor": "middle" }); t2.textContent = k + "장"; b.appendChild(t2);
+    }
+  })();
+</script>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

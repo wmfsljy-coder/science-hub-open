@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 중세의 종교와 과학 (과학의 역사와 문화 Ⅰ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학의 역사와 문화 · Ⅰ 과학과 문명의 탄생과 통합 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 중세의 종교와 과학</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 세 갈래의 중세</h2>
+  <table>
+    <tr><th style="width:18%">중세 서유럽</th><td>아리스토텔레스 철학 + 그리스도교 신학 → <b class="blank" data-n="1">스콜라 철학</b> · 11~13세기 <b class="blank" data-n="2">대학</b>이 세워짐</td></tr>
+    <tr><th>이슬람 세계</th><td>바그다드 <b class="blank" data-n="3">지혜의 집</b>에서 그리스·인도의 책을 아랍어로 번역 · 알콰리즈미의 대수학 · <b class="blank" data-n="4">이븐 시나</b>의 『의학전범』</td></tr>
+    <tr><th>고려 · 조선</th><td><b class="blank" data-n="5">측우기</b>로 비의 양 기록 · 앙부일구(해시계) · 자격루(물시계) · 『칠정산』</td></tr>
+  </table>
+  <ul>
+    <li>그리스·인도의 지식 → 아랍어 번역으로 자람 → 다시 <b class="blank" data-n="6">라틴어</b>로 번역되어 유럽에 전해짐</li>
+    <li>지혜의 집이 활발했던 때(9세기 무렵)와 세종 때(15세기)는 수백 년 떨어져 있다.</li>
+  </ul>
+
+  <h2>② 대수학 — 넓이로 푸는 방정식</h2>
+  <ul>
+    <li>9세기 바그다드의 <b class="blank" data-n="7">알콰리즈미</b>: “어떤 수의 제곱에 그 수의 10배를 더하면 39” (x² + 10x = 39)</li>
+    <li>정사각형 x² + 직사각형 5x 두 개 → 모서리 빈칸 5 × 5 = <b class="blank" data-n="8">25</b>를 채우면 한 변이 x + 5인 정사각형</li>
+    <li><span class="formula">(x + 5)² = 39 + 25 = <b class="blank" data-n="9">64</b></span> → x + 5 = 8 → x = <b class="blank" data-n="10">3</b></li>
+    <li>빈칸을 채워 완전한 정사각형을 만드는 방법 = <b class="blank" data-n="11">완전제곱</b> (algebra라는 말이 그의 책에서 나옴)</li>
+    <li>넓이 합 x² + 10x는 x가 커질수록 점점 더 가파르게 커진다.</li>
+  </ul>
+
+  <h2>③ 칠정산 — 우리 하늘에 맞춘 역법</h2>
+  <ul>
+    <li>지구는 24시간(1,440분)에 360° 자전 → 경도 1°마다 남중 시각이 <b class="blank" data-n="12">4</b>분 차이</li>
+    <li>베이징 116.4°E, 한양 약 127°E → 경도 차 약 10.6° × 4분 ≈ <b class="blank" data-n="13">42</b>분 (한양이 앞섬)</li>
+    <li>세종 때(1442년) 한양의 하늘에 맞춰 새로 계산한 역법 『<b class="blank" data-n="14">칠정산</b>』 (내편 · 외편)</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 알콰리즈미의 방법으로 x² + 4x = 21을 풀면 양수인 x는? <span class="ans">→ ㉠ ((x + 2)² = 25)</span><br>
+      ㉠ 3 &nbsp; ㉡ 5 &nbsp; ㉢ 7</p>
+    <p>2. 경도가 15° 다른 두 곳에서 해가 남중하는 시각의 차이는? <span class="ans">→ ㉢ (15 × 4분)</span><br>
+      ㉠ 4분 &nbsp; ㉡ 15분 &nbsp; ㉢ 60분</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>‘중세 = 과학의 암흑시대’라는 이름표를 고쳐 쓰고, 그 까닭을 오늘 배운 사례 두 가지를 들어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「지혜의 집에서 경복궁까지」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

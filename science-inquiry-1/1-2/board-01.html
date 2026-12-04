@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 여러 관찰에서 규칙으로 (과학탐구실험1 Ⅱ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #c01-quiz .opt, #c01-check .opt { font-size: 27px; padding: 14px 22px; }
+  .sorts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+  .sorts .s { background: #fff; border-radius: 18px; padding: 18px 22px; font-size: 26px; line-height: 1.45; border-left: 10px solid var(--line); }
+  .sorts .s b.tag { display: inline-block; margin-top: 8px; padding: 2px 12px; border-radius: 10px; color: #fff; font-size: 24px; }
+  .sorts .s.ind { border-left-color: #1971c2; } .sorts .s.ind b.tag { background: #1971c2; }
+  .sorts .s.ded { border-left-color: #e8590c; } .sorts .s.ded b.tag { background: #e8590c; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="c01-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="밤 야영장의 귀뚜라미와 온도계">
+      <defs><linearGradient id="c01c-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1424"/><stop offset="1" stop-color="#1b2b45"/></linearGradient></defs>
+      <rect x="0" y="0" width="1600" height="520" fill="url(#c01c-sky)"/>
+      <circle cx="1300" cy="110" r="46" fill="#fff3bf"/>
+      <path d="M0 430 Q400 380 800 420 T1600 410 L1600 520 L0 520 Z" fill="#1f3d2b"/>
+      <path d="M260 430 L400 250 L540 430 Z" fill="#e8590c"/>
+      <path d="M400 250 L400 430" stroke="#a63c00" stroke-width="4"/>
+      <g transform="translate(860 360)">
+        <ellipse cx="0" cy="0" rx="70" ry="26" fill="#5c4a2e"/>
+        <ellipse cx="-62" cy="-6" rx="24" ry="20" fill="#4a3b24"/>
+        <path d="M-10 -18 Q40 -60 90 -30" stroke="#8a7350" stroke-width="10" fill="none"/>
+        <path d="M-80 -16 Q-150 -90 -200 -70 M-78 -10 Q-160 -40 -210 -20" stroke="#8a7350" stroke-width="4" fill="none"/>
+        <path d="M110 -70 q14 -14 0 -28 M130 -80 q22 -22 0 -46" stroke="#ffd43b" stroke-width="5" fill="none"/>
+      </g>
+      <g transform="translate(1180 200)">
+        <rect x="-16" y="0" width="32" height="200" rx="16" fill="#e9ecef"/>
+        <rect x="-8" y="70" width="16" height="130" fill="#e03131"/>
+        <circle cx="0" cy="212" r="30" fill="#e03131"/>
+      </g>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 귀뚜라미와 온도계의 크기는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학탐구실험1 · Ⅱ 과학 탐구의 과정과 절차 · 01</p>
+    <h1>여러 관찰에서 규칙으로</h1>
+    <p class="sub" data-step="1">귀뚜라미는 온도계가 될 수 있을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 귀뚜라미 울음과 기온의 관계를 찾아가며 귀납적 탐구의 힘과 한계를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문, 귀뚜라미가 온도계가 될 수 있을지 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="c01-hook" data-title="야영장의 밤" data-part="도입">
+  <p class="kicker">도입 · 여름 야영장의 두 밤</p>
+  <h2>“기온에 따라 우는 빠르기가 바뀌는 거 아닐까?”</h2>
+  <div class="cols">
+    <div class="card"><h3>첫날 밤</h3><p>더웠다 · 귀뚜라미가 쉴 새 없이 울었다</p><h3 class="mt">둘째 날 밤</h3><p>비가 와서 선선했다 · 느릿느릿 울었다</p></div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>우는 빠르기와 기온 사이에 규칙이 있는지 알아보려면 <b>무엇부터</b> 해야 할까?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 밤의 경험에서 나온 생각입니다. 그럴듯하지요.</p>
+    <p data-at="1">지도 교사가 묻습니다. 두 밤만 보고 결론을 내도 될까요? 첫 추리는 답을 주지 않고 한 문장으로 적게만 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="c01-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>관찰에서 규칙으로, 규칙에서 예측으로</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">열두 밤의 기록 — 귀납적 탐구</li>
+        <li data-k="②">규칙이 통하지 않는 밤 — 귀납의 한계</li>
+        <li data-k="③">귀납이냐 연역이냐</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 덩어리로 갑니다. 열두 밤의 기록, 규칙이 통하지 않는 밤, 그리고 귀납과 연역입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 귀뚜라미 -->
+<section class="slide" id="c01-bug" data-title="귀뚜라미는 어떻게 우나" data-part="① 열두 밤의 기록">
+  <p class="kicker">① 열두 밤의 기록 · 무엇을 잴까</p>
+  <h2>날개를 비벼 운다, 기온이 오르면 더 자주</h2>
+  <div class="cols">
+    <div class="card">
+      <p>귀뚜라미 수컷은 앞날개를 들어 서로 비벼 소리를 낸다.</p>
+      <p class="mt" data-step="1">몸의 온도가 바깥 기온을 따라가는 <b class="blank" data-n="1" data-step="1">변온 동물</b> → 기온이 오르면 몸의 반응이 빨라져 더 자주 운다.</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>밤마다 두 가지를 잰다</h3>
+      <p>🌡️ 그 밤의 기온(°C)</p>
+      <p class="mt">🦗 <b class="blank" data-n="2" data-step="2">8초</b> 동안 우는 횟수</p>
+      <p class="mt">→ 관찰한 밤의 수를 늘려 가며 자료를 모은다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>먼저 귀뚜라미가 어떻게 우는지 봅니다. 날개를 비벼서 소리를 내요.</p>
+    <p data-at="1">빈칸 1번, 변온 동물. 기온이 오르면 몸의 화학 반응이 빨라져 더 자주 웁니다.</p>
+    <p data-at="2">동아리는 밤마다 기온을 재고, 빈칸 2번, 8초 동안 우는 횟수를 셌습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 산점도 -->
+<section class="slide" id="c01-plot" data-title="열두 밤의 기록" data-part="① 열두 밤의 기록">
+  <p class="kicker">① 열두 밤의 기록 · 규칙을 찾자</p>
+  <h2>우는 횟수 + □ = 기온</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 470" aria-label="열두 밤의 우는 횟수와 기온 산점도, 그리고 우는 횟수 + 5 = 기온 직선">
+        <g id="c01-chart"></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>두 밤만으로는 규칙인지 우연인지 알 수 없다 → 관찰한 밤을 <b>열두 밤</b>까지 늘린다.</p>
+      <p class="mt" data-step="2">여덟 밤 이상의 자료에 가장 잘 맞는 규칙</p>
+      <p class="big" data-step="2">우는 횟수 + <b class="blank" data-n="3" data-step="2">5</b> ≈ 기온(°C)</p>
+    </div>
+  </div>
+  <p class="note">자료는 원리를 보이기 위해 만든 값입니다.</p>
+  <aside class="script">
+    <p>가로축은 8초 동안 우는 횟수, 세로축은 기온입니다.</p>
+    <p data-at="1">열두 밤의 점을 찍었습니다. 우는 횟수가 많은 밤일수록 기온이 높네요.</p>
+    <p data-at="2">여덟 밤 이상의 자료에 가장 잘 맞는 □는 빈칸 3번, 5입니다. 우는 횟수에 5를 더하면 기온이 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 6 귀납 -->
+<section class="slide soft" id="c01-ind" data-title="딱 맞는 값은 없다" data-part="① 열두 밤의 기록">
+  <p class="kicker">① 열두 밤의 기록 · 이것이 귀납</p>
+  <h2>점이 직선 위에 딱 놓이지 않는 까닭</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>밤마다 조금씩 어긋난다</h3><p>자료에는 <b class="blank" data-n="4" data-step="1">측정 오차</b>와 자연스러운 변동이 있다 → 모든 밤에 딱 맞는 값은 없고, 전체적으로 가장 잘 맞는 값을 찾는다.</p></div>
+    <div class="card" data-step="2"><h3>여러 번 관찰하는 까닭</h3><p>한 번 맞은 것이 우연인지 규칙인지는 관찰을 늘려야 가릴 수 있다. 관찰의 수와 다양성이 결론의 믿음직함을 정한다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">여러 번의 관찰에서 <b class="blank" data-n="5" data-step="3">공통된 경향</b>을 찾아 일반적인 규칙을 이끌어 내는 것 = <b class="blank" data-n="6" data-step="3">귀납적 탐구</b></p>
+  <aside class="script">
+    <p>점들이 직선 위에 딱 놓이지 않지요?</p>
+    <p data-at="1">빈칸 4번, 측정 오차. 귀뚜라미 수를 세는 일에도 오차가 있고 밤마다 자연스러운 변동도 있습니다.</p>
+    <p data-at="2">그래서 관찰을 여러 번 해야 합니다. 두 밤으로는 우연과 규칙을 가릴 수 없어요.</p>
+    <p data-at="3">빈칸 5번 공통된 경향, 빈칸 6번 귀납적 탐구. 개별 관찰을 모아 일반 규칙을 이끌어 내는 방법입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 한계 -->
+<section class="slide" id="c01-lim" data-title="규칙이 통하지 않는 밤" data-part="② 귀납의 한계">
+  <p class="kicker">② 귀납의 한계 · 가을 야영</p>
+  <h2>아주 추운 밤에도 이 규칙이 통할까</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="0~35 °C 기온 눈금 위에 관찰한 범위와 귀뚜라미가 울지 않는 범위">
+      <g id="c01-line"></g>
+    </svg>
+  </div>
+  <div class="cols">
+    <div class="card" data-step="2"><p>약 <b class="blank" data-n="7" data-step="2">13</b> °C 아래에서는 귀뚜라미가 울지 않는다 → 울음 횟수로 기온을 맞힐 수 없다.</p></div>
+    <div class="card" data-step="3"><p>규칙을 쓸 때는 그 규칙을 얻은 <b class="blank" data-n="8" data-step="3">자료의 범위</b>를 함께 따져야 한다.</p></div>
+  </div>
+  <aside class="script">
+    <p>가을 야영에서 이 규칙으로 기온을 맞혀 보기로 했습니다.</p>
+    <p data-at="1">초록 띠가 열두 밤 동안 실제로 관찰한 기온, 약 15.5 °C에서 29.5 °C입니다.</p>
+    <p data-at="2">빈칸 7번, 13. 약 13 °C 아래에서는 귀뚜라미가 울지 않아요. 관찰하지 않은 범위였습니다.</p>
+    <p data-at="3">빈칸 8번, 자료의 범위. 규칙은 그 규칙을 얻은 자료의 범위 안에서 믿을 만합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 귀납의 결론 -->
+<section class="slide soft" id="c01-tent" data-title="귀납으로 얻은 규칙의 특징" data-part="② 귀납의 한계">
+  <p class="kicker">② 귀납의 한계 · 결론은 고쳐질 수 있다</p>
+  <h2>흰 백조만 보던 사람들은 검은 백조를 만났다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>보장하지 못한다</h3><p>아무리 많이 관찰해도 관찰하지 않은 경우까지 보장하지는 못한다.</p></div>
+    <div class="card" data-step="2"><h3>버리지 않고 고친다</h3><p>틀린 경우를 알게 되면 규칙이 통하는 조건을 더 정확히 적는다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">귀납으로 얻은 결론은 <b class="blank" data-n="9" data-step="3">새로운 관찰</b>로 늘 고쳐질 수 있다</p>
+  <p class="note" data-step="3">귀뚜라미 온도계 설명서: ‘약 13 °C 이상, 관찰한 30 °C 안팎까지에서만’</p>
+  <aside class="script">
+    <p>유럽 사람들은 오랫동안 흰 백조만 보았지만 호주에서 검은 백조를 만났습니다.</p>
+    <p data-at="1">관찰이 많을수록 믿을 만하지만, 관찰하지 않은 경우까지 보장하지는 못합니다.</p>
+    <p data-at="2">그렇다고 규칙을 버리지 않아요. 조건을 붙여 고칩니다.</p>
+    <p data-at="3">빈칸 9번, 새로운 관찰. 그래서 동아리는 설명서에 조건을 붙였습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 귀납과 연역 -->
+<section class="slide" id="c01-two" data-title="귀납과 연역" data-part="③ 귀납과 연역">
+  <p class="kicker">③ 귀납이냐 연역이냐 · 방향이 반대</p>
+  <h2>관찰 → 규칙, 규칙 → 예측</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="귀납은 여러 관찰에서 규칙으로, 연역은 규칙에서 구체적 예측으로 가는 흐름">
+      <defs>
+        <marker id="c01t-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker>
+        <marker id="c01t-ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+      </defs>
+      <g data-step="1">
+        <rect x="40" y="40" width="250" height="56" rx="12" fill="#d0ebff"/><text x="165" y="77" font-size="24" font-weight="800" fill="#0b4f8a" text-anchor="middle">관찰 1 · 2 · 3 …</text>
+        <line x1="300" y1="68" x2="560" y2="68" stroke="#1971c2" stroke-width="6" marker-end="url(#c01t-ab)"/>
+        <text x="430" y="50" font-size="24" font-weight="900" fill="#1971c2" text-anchor="middle">귀납</text>
+        <rect x="575" y="40" width="250" height="56" rx="12" fill="#fff3bf" stroke="#f59f00" stroke-width="3"/><text x="700" y="77" font-size="24" font-weight="900" fill="#7a4a00" text-anchor="middle">일반 규칙</text>
+      </g>
+      <g data-step="2">
+        <line x1="835" y1="68" x2="1095" y2="68" stroke="#e8590c" stroke-width="6" marker-end="url(#c01t-ao)"/>
+        <text x="965" y="50" font-size="24" font-weight="900" fill="#e8590c" text-anchor="middle">연역</text>
+        <rect x="1110" y="40" width="250" height="56" rx="12" fill="#ffe8cc"/><text x="1235" y="77" font-size="24" font-weight="800" fill="#a63c00" text-anchor="middle">구체적 예측</text>
+      </g>
+      <g data-step="3" font-size="22" fill="#1c3a5e">
+        <text x="165" y="150" text-anchor="middle">열두 밤의 기록</text>
+        <text x="700" y="150" text-anchor="middle">우는 횟수 + 5 ≈ 기온</text>
+        <text x="1235" y="150" text-anchor="middle">20번 울면 → 약 25 °C</text>
+      </g>
+    </svg>
+  </div>
+  <p class="big center" data-step="2">이미 아는 규칙을 새 상황에 적용해 결론을 끌어내는 것 = <b class="blank" data-n="10" data-step="2">연역</b></p>
+  <aside class="script">
+    <p>지금까지 한 것은 왼쪽, 관찰에서 규칙으로 가는 귀납입니다.</p>
+    <p data-at="2">반대로 이미 아는 규칙에서 출발해 새 상황의 결론을 끌어내면 빈칸 10번, 연역입니다.</p>
+    <p data-at="3">귀뚜라미로 보면, 열두 밤의 기록에서 규칙을 얻은 것이 귀납, 그 규칙으로 오늘 밤 기온을 맞히는 것이 연역입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 나누기 -->
+<section class="slide" id="c01-sort" data-title="동아리 기록장 나누기" data-part="③ 귀납과 연역">
+  <p class="kicker">③ 귀납이냐 연역이냐 · 기록장의 문장</p>
+  <h2>이 문장은 귀납일까, 연역일까</h2>
+  <div class="sorts">
+    <div class="s ind">까마귀 100마리를 관찰했더니 모두 검었다. 그러므로 까마귀는 검다.<br><b class="tag" data-step="1">귀납</b></div>
+    <div class="s ded">‘우는 횟수 + 5 = 기온’이므로, 8초에 20번 울면 기온은 약 <b class="blank" data-n="11" data-step="2">25</b> °C일 것이다.<br><b class="tag" data-step="2">연역</b></div>
+    <div class="s ind">구리, 철, 알루미늄을 가열해 보니 모두 늘어났다. 금속은 가열하면 팽창한다.<br><b class="tag" data-step="3">귀납</b></div>
+    <div class="s ded">만유인력 법칙으로 천왕성의 궤도를 계산해, 보이지 않는 행성(해왕성)의 위치를 예측했다.<br><b class="tag" data-step="4">연역</b></div>
+  </div>
+  <aside class="script">
+    <p>문장마다 규칙이 먼저인지, 관찰이 먼저인지 묻고 손을 들게 합니다.</p>
+    <p data-at="1">까마귀는 관찰한 사례들을 일반화했으니 귀납.</p>
+    <p data-at="2">이미 아는 규칙을 적용했으니 연역. 20에 5를 더해 빈칸 11번, 약 25 °C.</p>
+    <p data-at="3">금속 세 가지에서 공통점을 찾았으니 귀납.</p>
+    <p data-at="4">이론에서 예측을 이끌어 내고 관측으로 확인했으니 연역입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 번갈아 -->
+<section class="slide soft" id="c01-loop" data-title="귀납과 연역은 번갈아 쓰인다" data-part="③ 귀납과 연역">
+  <p class="kicker">③ 귀납이냐 연역이냐 · 실제 탐구에서는</p>
+  <h2>귀납으로 얻은 규칙을 연역으로 시험한다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="관찰에서 규칙으로, 규칙에서 예측으로, 예측을 다시 관찰로 시험하는 고리">
+      <defs><marker id="c01l-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1c3a5e"/></marker></defs>
+      <rect x="110" y="120" width="260" height="80" rx="16" fill="#d0ebff"/><text x="240" y="170" font-size="28" font-weight="900" fill="#0b4f8a" text-anchor="middle">관찰·자료</text>
+      <rect x="570" y="20" width="260" height="80" rx="16" fill="#fff3bf"/><text x="700" y="70" font-size="28" font-weight="900" fill="#7a4a00" text-anchor="middle">규칙·가설</text>
+      <rect x="1030" y="120" width="260" height="80" rx="16" fill="#ffe8cc"/><text x="1160" y="170" font-size="28" font-weight="900" fill="#a63c00" text-anchor="middle">예측</text>
+      <g data-step="1"><path d="M320 115 Q420 40 560 55" fill="none" stroke="#1c3a5e" stroke-width="5" marker-end="url(#c01l-a)"/><text x="400" y="55" font-size="24" font-weight="800" fill="#1971c2">귀납</text></g>
+      <g data-step="2"><path d="M840 55 Q980 40 1080 115" fill="none" stroke="#1c3a5e" stroke-width="5" marker-end="url(#c01l-a)"/><text x="960" y="40" font-size="24" font-weight="800" fill="#e8590c">연역</text></g>
+      <g data-step="3"><path d="M1100 210 Q700 330 300 210" fill="none" stroke="#1c3a5e" stroke-width="5" stroke-dasharray="12 10" marker-end="url(#c01l-a)"/><text x="700" y="300" font-size="24" font-weight="800" fill="#1c3a5e" text-anchor="middle">새로운 관찰로 시험 → 맞으면 믿음이 커지고, 틀리면 고친다</text></g>
+    </svg>
+  </div>
+  <p class="big center" data-step="2">규칙에서 이끌어 낸, 관찰로 확인할 수 있는 결론 = <b class="blank" data-n="12" data-step="2">예측</b></p>
+  <aside class="script">
+    <p>귀납과 연역은 따로 노는 방법이 아닙니다.</p>
+    <p data-at="1">관찰에서 규칙을 얻는 귀납.</p>
+    <p data-at="2">규칙에서 빈칸 12번, 예측을 이끌어 내는 연역.</p>
+    <p data-at="3">그 예측을 새 관찰로 시험합니다. 가을 야영의 추운 밤이 바로 그 시험이었어요. 다음 시간에는 가설과 예측으로 시작하는 연역적 탐구를 자세히 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="c01-check" data-title="확인 — 귀납일까 연역일까" data-part="③ 귀납과 연역">
+  <p class="kicker">확인 · 하나만 더</p>
+  <h2>“손에 묻은 시체 입자가 원인이라면, 손을 씻을 때 사망률이 줄어들 것이다”</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 귀납 — 여러 관찰에서 규칙을 이끌어 냈다</div>
+    <div class="opt right" data-step="1">㉡ 연역 — 가설에서 시험할 수 있는 예측을 이끌어 냈다</div>
+  </div>
+  <p class="big center mt2" data-step="2">‘~라면, ~할 것이다’ = 가설에서 나온 <span class="c-orange">예측</span></p>
+  <aside class="script">
+    <p>다음 시간에 만날 문장을 미리 봅니다. 손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡ 연역. 원인이라는 가설에서 시험할 수 있는 예측을 끌어냈습니다.</p>
+    <p data-at="2">‘~라면 ~할 것이다’ 꼴이 보이면 예측입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="c01-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>여러 번 보고, 규칙을 세우고, 한계를 적는다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">열두 밤의 관찰 → ‘8초 동안 우는 횟수 + <b>5</b> ≈ 기온(°C)’</li>
+    <li data-k="2" data-step="2">여러 관찰에서 공통된 경향을 찾아 일반 규칙을 이끌어 냄 = <b>귀납적 탐구</b></li>
+    <li data-k="3" data-step="3">관찰하지 않은 범위(약 <b>13 °C</b> 아래)에서는 규칙이 틀릴 수 있다 → <b>자료의 범위</b>를 따진다</li>
+    <li data-k="4" data-step="4">규칙·가설에서 예측을 이끌어 냄 = <b>연역</b> · 실제 탐구에서는 둘이 번갈아 쓰인다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 귀뚜라미는 온도계가 될 수 있을까요? 조건을 넣어 한 문장으로 답하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="c01-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 8초에 17번 울었다. 규칙으로 맞힌 기온은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 약 12 °C</div>
+        <div class="opt right" data-step="1">㉡ 약 22 °C</div>
+        <div class="opt wrong" data-step="1">㉢ 약 85 °C</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 귀납으로 얻은 규칙에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 충분히 관찰하면 어떤 경우에도 맞는다</div>
+        <div class="opt right" data-step="2">㉡ 새로운 관찰로 고쳐질 수 있다</div>
+        <div class="opt wrong" data-step="2">㉢ 틀린 경우가 하나라도 나오면 버린다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 17에 5를 더해 약 22 °C. 관찰한 범위 안이라 믿을 만합니다.</p>
+    <p data-at="2">2번은 ㉡. 버리지 않고 조건을 붙여 고칩니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="c01-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「귀뚜라미 온도계」</h2>
+  <div class="cols">
+    <div class="card"><h3>밤을 늘려 가며 찾아보세요</h3><p>여덟 밤 이상의 자료에 가장 잘 맞는 규칙 찾기, 규칙이 통하지 않는 밤 찾기, 기록장 여덟 문장을 귀납과 연역으로 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 가설을 세우고, 예측하고, 공정하게 시험한다</h3><p>두 병동의 사망률 차이, 그 원인을 가설과 변인 통제로 찾아갑니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다. 칠판에서 본 □ = 5와 13 °C를 학생이 직접 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function mk(tag, at, parent, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; if (parent) parent.appendChild(e); return e; }
+    /* 산점도: 단원 화면과 같은 열두 밤(우는 횟수 N, 기온 = N + 5 + 오차) */
+    var c = document.getElementById("c01-chart"), X0 = 90, Y0 = 400, PW = 630, PH = 350, x0 = 10, x1 = 26, y0 = 14, y1 = 32;
+    function px(v) { return X0 + (v - x0) / (x1 - x0) * PW; } function py(v) { return Y0 - (v - y0) / (y1 - y0) * PH; }
+    mk("line", { x1: X0, y1: Y0, x2: X0 + PW, y2: Y0, stroke: "#1c3a5e", "stroke-width": 3 }, c);
+    mk("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - PH, stroke: "#1c3a5e", "stroke-width": 3 }, c);
+    [10, 14, 18, 22, 26].forEach(function (v) { mk("text", { x: px(v), y: Y0 + 28, "font-size": 19, fill: "#1c3a5e", "text-anchor": "middle" }, c, v); });
+    [14, 20, 26, 32].forEach(function (v) { mk("text", { x: X0 - 12, y: py(v) + 6, "font-size": 19, fill: "#1c3a5e", "text-anchor": "end" }, c, v); });
+    mk("text", { x: X0 + PW / 2, y: Y0 + 58, "font-size": 20, fill: "#1c3a5e", "text-anchor": "middle" }, c, "8초 동안 우는 횟수");
+    mk("text", { x: X0 + 8, y: Y0 - PH - 12, "font-size": 20, fill: "#1c3a5e" }, c, "기온 (°C)");
+    var N = [11, 13, 15, 17, 19, 20, 22, 24, 12, 16, 18, 21], E = [-0.5, 0.6, -0.4, 0.9, -0.6, 0.3, -0.9, 0.5, 0.4, -0.3, 0.4, -0.5];
+    var ln = mk("g", { "data-step": "2" }, c);
+    mk("line", { x1: px(10), y1: py(15), x2: px(26), y2: py(31), stroke: "#2b8a3e", "stroke-width": 5 }, ln);
+    mk("text", { x: px(11), y: py(27), "font-size": 22, "font-weight": 800, fill: "#2b8a3e" }, ln, "우는 횟수 + 5 = 기온");
+    var first = mk("g", {}, c), rest = mk("g", { "data-step": "1" }, c);
+    N.forEach(function (n, i) { mk("circle", { cx: px(n), cy: py(n + 5 + E[i]), r: 10, fill: i < 2 ? "#e8590c" : "#1971c2" }, i < 2 ? first : rest); });
+    /* 기온 눈금: 0~35 °C, 관찰 범위 15.5~29.5, 13 °C 아래 울지 않음 */
+    var g = document.getElementById("c01-line");
+    function tx(t) { return 60 + t / 35 * 1280; }
+    mk("line", { x1: tx(0), y1: 160, x2: tx(35), y2: 160, stroke: "#1c3a5e", "stroke-width": 4 }, g);
+    for (var t = 0; t <= 35; t += 5) { mk("line", { x1: tx(t), y1: 150, x2: tx(t), y2: 170, stroke: "#1c3a5e", "stroke-width": 3 }, g); mk("text", { x: tx(t), y: 200, "font-size": 21, fill: "#1c3a5e", "text-anchor": "middle" }, g, t + " °C"); }
+    var ob = mk("g", { "data-step": "1" }, g);
+    mk("rect", { x: tx(15.5), y: 110, width: tx(29.5) - tx(15.5), height: 40, rx: 10, fill: "#b2f2bb" }, ob);
+    mk("text", { x: (tx(15.5) + tx(29.5)) / 2, y: 138, "font-size": 22, "font-weight": 800, fill: "#2b8a3e", "text-anchor": "middle" }, ob, "열두 밤 동안 관찰한 기온");
+    var cold = mk("g", { "data-step": "2" }, g);
+    mk("rect", { x: tx(0), y: 110, width: tx(13) - tx(0), height: 40, rx: 10, fill: "#d0ebff" }, cold);
+    mk("text", { x: (tx(0) + tx(13)) / 2, y: 138, "font-size": 22, "font-weight": 800, fill: "#1864ab", "text-anchor": "middle" }, cold, "울지 않는다");
+    mk("line", { x1: tx(13), y1: 90, x2: tx(13), y2: 230, stroke: "#e03131", "stroke-width": 4, "stroke-dasharray": "10 8" }, cold);
+    mk("text", { x: tx(13), y: 260, "font-size": 22, "font-weight": 900, fill: "#e03131", "text-anchor": "middle" }, cold, "약 13 °C");
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

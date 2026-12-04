@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 우리 곁의 과학 (과학탐구실험2 Ⅰ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<style>/* 이 학습지는 내용이 많아 A4 한 장에 맞게 줄 간격을 조금 줄인다 */ p, li { line-height: 1.74; } td, th { padding: 3px 8px; line-height: 1.5; } h2 { margin: 9px 0 4px; } .write { height: 46px; }</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험2 · Ⅰ-1 생활 속의 과학 탐구 (1) · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 우리 곁의 과학</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 소리로 소리를 지우기</h2>
+  <ul>
+    <li>소리는 공기의 떨림이 퍼져 나가는 파동 · 떨림의 크기 = <b class="blank" data-n="1">진폭</b>(클수록 큰 소리) · 1초에 떨리는 횟수 = <b class="blank" data-n="2">진동수</b>(Hz, 클수록 높은 소리)</li>
+    <li>노이즈 캔슬링 헤드폰: 바깥 마이크가 소음을 듣고 → 회로가 새 소리의 <b class="blank" data-n="3">위상</b>과 세기를 정하고 → 스피커가 새 소리를 낸다</li>
+    <li>두 파동이 만나면 각 지점의 변위가 더해진다 → <b class="blank" data-n="4">중첩</b></li>
+    <li>위상차 0°: 마루와 마루가 만나 커진다 → <b class="blank" data-n="5">보강 간섭</b> &nbsp;·&nbsp; 위상차 180°: 마루와 골이 만나 작아진다 → <b class="blank" data-n="6">상쇄 간섭</b></li>
+    <li>귀에 남는 소리를 10% 이하로: 위상차 <b class="blank" data-n="7">180°</b>(반대), <b class="blank" data-n="8">세기</b>는 소음과 같게</li>
+  </ul>
+
+  <h2>② 말소리는 왜 들릴까</h2>
+  <ul>
+    <li>마이크로 듣고 새 소리를 내기까지 걸리는 시간(단원 화면 0.1 ms) → <b class="blank" data-n="9">처리 지연</b></li>
+    <li><span class="formula">위상 어긋남 = 360° × 진동수 × 지연</span></li>
+  </ul>
+  <table>
+    <tr><th style="width:22%">진동수</th><th>200 Hz</th><th>800 Hz</th><th>1,250 Hz</th><th>2,000 Hz</th></tr>
+    <tr><td>위상 어긋남</td><td>7.2°</td><td>28.8°</td><td>45°</td><td>72°</td></tr>
+    <tr><td>귀에 남는 소리</td><td>약 13%</td><td>약 50%</td><td>약 77%</td><td>약 118%</td></tr>
+  </table>
+  <ul>
+    <li>절반 이상 줄일 수 있는 가장 높은 진동수 ≈ <b class="blank" data-n="10">800</b> Hz</li>
+    <li>엔진 소리(진동수 낮음)는 잘 지우고, 말소리 속 자음처럼 진동수가 <b class="blank" data-n="11">높은</b> 성분은 덜 지워진다</li>
+    <li>실제 헤드폰: 높은 소리는 귀덮개·이어팁으로 막고(<b class="blank" data-n="12">차음</b>), 낮은 소리는 상쇄 간섭으로 줄인다</li>
+  </ul>
+
+  <h2>③ 생활 속 과학 원리 지도</h2>
+  <table>
+    <tr><th style="width:22%">원리</th><th>생활 속 기술</th></tr>
+    <tr><td>파동(소리·빛·전파)</td><td>노이즈 캔슬링 · GPS(전파가 닿는 시간 차) · 3D 안경(양쪽 눈에 <b class="blank" data-n="13">편광</b> 방향이 다른 빛)</td></tr>
+    <tr><td>열의 이동</td><td>보냉 도시락통(진공층이 <b class="blank" data-n="14">전도·대류</b>를 막음) · 이중창 · 수비드</td></tr>
+    <tr><td>힘과 운동</td><td>에어백(부딪히는 시간을 늘려 힘을 줄임) · 바나나킥</td></tr>
+  </table>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 세기가 같은 두 소리의 위상차가 0°일 때 귀에 남는 소리는? <span class="ans">→ ㉢</span><br>
+      ㉠ 사라진다(0%) &nbsp; ㉡ 원래 소음과 같다(100%) &nbsp; ㉢ 두 배로 커진다(200%)</p>
+    <p>2. 처리 지연 0.1 ms일 때 400 Hz 소음의 위상 어긋남은 몇 °인가? <span class="ans">→ 14.4°</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>노이즈 캔슬링 헤드폰이 엔진 소리는 잘 지우는데 안내 방송은 들리는 까닭을 ‘처리 지연’과 ‘진동수’를 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「비행기 안의 고요」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

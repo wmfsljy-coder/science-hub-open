@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 미래를 여는 과학 기술 (과학탐구실험2 Ⅱ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<style>/* 이 학습지는 내용이 많아 A4 한 장에 맞게 줄 간격을 조금 줄인다 */ p, li { line-height: 1.74; } td, th { padding: 3px 8px; line-height: 1.5; } h2 { margin: 9px 0 4px; } .write { height: 46px; }</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험2 · Ⅱ-1 미래 사회와 첨단 과학 탐구 (1) · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 미래를 여는 과학 기술</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 인공지능은 보여 준 만큼 배운다</h2>
+  <ul>
+    <li>‘고양이’·‘고양이 아님’ 이름표가 붙은 사진 → <b class="blank" data-n="1">학습 데이터</b></li>
+    <li>데이터에서 구별하는 특징을 스스로 찾아 배운다 → <b class="blank" data-n="2">기계 학습</b></li>
+    <li>학습에 쓰지 않은 처음 보는 사진을 맞힌 비율 → <b class="blank" data-n="3">정확도</b></li>
+  </ul>
+  <table>
+    <tr><th style="width:22%">학습 사진 수</th><th>10장</th><th>100장</th><th>1천 장</th><th>1만 장</th><th>10만 장</th><th>100만 장</th></tr>
+    <tr><td>정확도(모형)</td><td>50%</td><td>약 78%</td><td>약 89%</td><td>약 94%</td><td>약 96%</td><td>약 96.5%</td></tr>
+  </table>
+  <ul>
+    <li>정확도 90%에 이르는 가장 적은 사진 수 ≈ <b class="blank" data-n="4">1,260</b>장 · 100만 장이어도 100%는 아니다</li>
+    <li>사진을 10배 늘릴 때마다 정확도가 오르는 폭은 점점 <b class="blank" data-n="5">줄어든다</b></li>
+  </ul>
+
+  <h2>② 데이터의 구성</h2>
+  <ul>
+    <li>흰 고양이 90%로 학습 → 흰 고양이 약 95%, 검은 고양이 약 77% · 양보다 중요한 것: 데이터의 <b class="blank" data-n="6">구성</b></li>
+    <li>흰 고양이 비율 <b class="blank" data-n="7">35~65</b>%이면 두 고양이 모두 85% 이상 (반반이면 둘 다 약 90%)</li>
+    <li>학습 데이터가 한쪽으로 치우쳐 판단까지 치우치는 것 → <b class="blank" data-n="8">데이터 편향</b></li>
+    <li>조명·각도·배경·품종도 편향의 원인 → 데이터를 <b class="blank" data-n="9">고르게</b> 모아 다시 학습시킨다</li>
+  </ul>
+
+  <h2>③ 첨단 기술 속 과학 원리</h2>
+  <table>
+    <tr><th style="width:16%">분야</th><th>첨단 기술과 원리</th></tr>
+    <tr><td>물리</td><td>라이다: 레이저 빛이 <b class="blank" data-n="10">반사</b>되어 돌아오는 시간으로 거리를 잰다 · VR 헤드셋</td></tr>
+    <tr><td>화학</td><td>리튬 이온 전지: <b class="blank" data-n="11">산화·환원</b> 반응으로 충전·방전 · 수소 연료 전지</td></tr>
+    <tr><td>생명과학</td><td>유전자 가위: 특정 <b class="blank" data-n="12">DNA</b> 염기 서열을 찾아 자르고 고친다 · mRNA 백신</td></tr>
+    <tr><td>정보</td><td>고양이를 알아보는 인공지능: 데이터에서 <b class="blank" data-n="13">패턴</b>을 찾는 알고리즘 · 동영상 추천</td></tr>
+  </table>
+  <ul>
+    <li>첨단 기술은 작동 원리와 함께 <b class="blank" data-n="14">한계</b>와 영향까지 알고 쓰며, 알게 된 것을 발표·공유한다</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 모형에서 학습 사진을 1만 장에서 10만 장으로 늘리면 정확도는? <span class="ans">→ ㉠</span> &nbsp; ㉠ 약 2%p 오른다 &nbsp; ㉡ 약 10배가 된다 &nbsp; ㉢ 100%가 된다</p>
+    <p>2. 흰 고양이 50%, 검은 고양이 50%로 학습하면? <span class="ans">→ ㉡</span> &nbsp; ㉠ 흰 고양이만 잘 알아본다 &nbsp; ㉡ 둘 다 85% 넘게 알아본다 &nbsp; ㉢ 둘 다 잘 못 알아본다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>보호소 앱이 검은 고양이를 못 알아본 까닭과 해결 방법을 ‘데이터 편향’이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「고양이를 못 알아보는 인공지능」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

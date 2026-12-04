@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 기후 재해 (기후변화와 환경생태 Ⅲ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">기후변화와 환경생태 · Ⅲ 기후위기에 대응하는 우리의 노력 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 기후 재해</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 같은 비, 다른 재해</h2>
+  <ul>
+    <li>2023년 <b class="blank" data-n="1">캐나다</b>: 관측 이래 가장 넓은 숲이 산불에 탐 · 같은 해 다른 곳은 폭우로 도시가 잠김 · 사헬 지대: 가뭄과 과도한 방목으로 사막이 넓어짐</li>
+    <li>메마른 땅이 점점 사막처럼 바뀌는 것 → <b class="blank" data-n="2">사막화</b></li>
+    <li>기온 1 ℃ 상승당 대기가 품는 수증기량 약 <b class="blank" data-n="3">7</b> % 증가(클라우지우스-클라페이롱 관계)</li>
+    <li>센 비는 더 세지고 약한 비는 줄어 같은 양의 비가 더 적은 날에 몰려 내린다 → <b class="blank" data-n="4">극한 강수</b> 증가</li>
+    <li>비 없는 날이 길어지면 토양·식생이 말라 가뭄·사막화와 <b class="blank" data-n="5">대형 산불</b> 위험이 커진다.</li>
+    <li>마른 땅에 폭우가 오면 물을 머금지 못해 그대로 흘러 <b class="blank" data-n="6">홍수</b>가 된다.</li>
+  </ul>
+
+  <h2>② 재해마다 다른 대응</h2>
+  <table>
+    <tr><th>사막화</th><th>대형 산불</th><th>가뭄</th><th>홍수</th></tr>
+    <tr><td>사막 가장자리에 <b class="blank" data-n="7">방풍림</b> 띠 · 방목 조절</td><td>나무 없는 띠(<b class="blank" data-n="8">방화선</b>) · 불씨 조기 감시</td><td>빗물 모아 재이용 · 방울 관개</td><td>투수성 포장·녹지 · 하천 옆 저류지</td></tr>
+  </table>
+
+  <h2>③ 스펀지 도시</h2>
+  <ul>
+    <li>비가 땅에 스며들게 하는 <b class="blank" data-n="9">투수성</b> 포장·녹지 + 빗물을 잠시 담아 두는 빗물 <b class="blank" data-n="10">저류조</b></li>
+    <li>모형: 흘러드는 물 = 100 × (1 − 0.8 × 투수 비율) − 저류조 용량 · 비용 = 투수 비율(%) + 1.5 × 저류조 용량 · 목표 50 mm 이하, 예산 70</li>
+    <li>저류조만 50 mm → 비용 75(예산 초과) / 투수 50% + 저류조 10 mm → 흘러드는 물 <b class="blank" data-n="11">50</b> mm, 비용 <b class="blank" data-n="12">65</b> (통과)</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 하천 옆에 물이 넘쳐도 되는 저류지를 두는 것은 어떤 재해 대응일까? <span class="ans">→ ㉡</span> &nbsp; ㉠ 가뭄 &nbsp; ㉡ 홍수 &nbsp; ㉢ 사막화</p>
+    <p>2. 투수 비율 0%에 저류조 30 mm이면 흘러드는 물은? <span class="ans">→ ㉡</span> &nbsp; ㉠ 30 mm &nbsp; ㉡ 70 mm &nbsp; ㉢ 100 mm</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>‘1년 강수량은 비슷한데 가뭄과 홍수가 함께 늘어나는 까닭’을 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「같은 비, 다른 재해」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

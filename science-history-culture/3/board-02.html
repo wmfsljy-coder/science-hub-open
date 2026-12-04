@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 과학기술과 음악 · 인공지능 작곡 (과학의 역사와 문화 Ⅲ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="신시사이저 건반 위로 서로 다른 모양의 세 파형이 떠 있는 그림">
+      <g class="gwrap">
+        <rect x="300" y="330" width="1000" height="130" rx="14" fill="#343a40"/>
+        <g id="cv-keys"></g>
+        <path id="cv-w1" d="" fill="none" stroke="#74c0fc" stroke-width="5"/>
+        <path id="cv-w2" d="" fill="none" stroke="#ffa94d" stroke-width="5"/>
+      </g>
+      <g data-step="1"><path id="cv-w3" d="" fill="none" stroke="#b197fc" stroke-width="5"/></g>
+      <text x="1560" y="510" fill="#9aa4b5" font-size="18" text-anchor="end">⚠ 같은 높이 ‘라’의 세 가지 음색 파형을 단순하게 그린 그림</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학의 역사와 문화 · Ⅲ 과학과 인류의 미래 · 02</p>
+    <h1>과학기술과 음악 · 인공지능 작곡</h1>
+    <p class="sub" data-step="1">같은 ‘라’인데 왜 피아노와 바이올린은 다르게 들릴까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 학교 밴드의 음향 담당이 되어, 소리를 만들고 기록하고 인공지능으로 곡을 짓는 과학을 봅니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">세 파형 모두 같은 높이의 ‘라’입니다. 모양이 왜 다를까요? 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="지워진 음색 설정" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>피아노와 바이올린이 같은 ‘라’를 낼 때, 무엇이 다를까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p><b>밴드 연습실</b> 신시사이저의 음색 설정이 모두 지워졌다. 같은 건반 ‘라’를 눌러도 피아노도 바이올린도 아닌, 삐— 하는 밋밋한 소리만 난다.</p>
+      <p class="mt"><b>게시판</b> ‘인공지능 작곡 공모전’ 포스터</p>
+      <p class="small mt">밴드 부장: “악기마다 소리가 다른 건 알겠는데, 기계는 그 차이를 어떻게 만들어 내는 걸까?”</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 기본 진동수</div>
+        <div class="opt">㉡ 소리의 크기</div>
+        <div class="opt">㉢ 배음의 세기 분포</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 오늘 수업 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 같은 높이의 ‘라’인데 두 악기의 소리에서 무엇이 다를까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. ‘배음’이라는 말을 처음 듣는 학생도 있으니 고르기만 해도 된다고 말하고, 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>배음</b><span>기본음의 2배, 3배 … 진동수로 함께 울리는 소리</span></div>
+    <div class="card"><b>음색</b><span>높이와 크기가 같아도 다르게 들리는 소리의 빛깔</span></div>
+    <div class="card"><b>표본화</b><span>소리를 1초에 여러 번 재어 숫자로 바꾸는 것</span></div>
+    <div class="card"><b>인공지능 작곡</b><span>곡에서 음의 이어짐을 배워 새 곡을 만드는 것</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 같은 라, 다른 파형 -->
+<section class="slide" id="s-wave" data-title="같은 높이, 다른 파형" data-part="① 음색과 배음">
+  <p class="kicker">① 음색과 배음 · 오실로스코프로 본 ‘라’(440 Hz)</p>
+  <h2>한 주기의 길이는 같고, 모양만 다르다</h2>
+  <svg viewBox="0 0 1400 362" width="1400" height="362" aria-label="세 파형: 순음은 매끈한 사인 곡선, 클라리넷 흉내는 네모에 가까운 모양, 톱니파는 톱니 모양. 세 파형 모두 한 주기의 길이가 같다">
+    <g font-size="24" font-weight="900">
+      <text x="20" y="62" fill="#1864ab">순음</text>
+      <text x="20" y="168" fill="#5f3dc4" data-step="2">클라리넷 흉내</text>
+      <text x="20" y="274" fill="#d9480f" data-step="2">톱니파</text>
+    </g>
+    <g stroke="#dee2e6" stroke-width="2"><line x1="220" y1="50" x2="1260" y2="50"/><line x1="220" y1="156" x2="1260" y2="156"/><line x1="220" y1="262" x2="1260" y2="262"/></g>
+    <path id="wv-1" d="" fill="none" stroke="#1c7ed6" stroke-width="5"/>
+    <g data-step="2"><path id="wv-2" d="" fill="none" stroke="#7048e8" stroke-width="5"/><path id="wv-3" d="" fill="none" stroke="#e8590c" stroke-width="5"/></g>
+    <g data-step="1">
+      <line x1="220" y1="324" x2="480" y2="324" stroke="#161b28" stroke-width="3"/><path d="M220 316 V332 M480 316 V332" stroke="#161b28" stroke-width="3"/>
+      <text x="350" y="356" font-size="21" font-weight="900" fill="#161b28" text-anchor="middle">한 주기 = 1/440 초</text>
+    </g>
+  </svg>
+  <p class="big" data-step="1">음의 높이를 정하는 것: <b class="blank" data-n="1" data-step="1">기본 진동수</b>(1배음, 라 = 440 Hz)</p>
+  <p class="big" data-step="3">2배, 3배 … 진동수로 함께 울리는 <b class="blank" data-n="2" data-step="3">배음</b>이 섞인 방식 → 소리의 빛깔 <b class="blank" data-n="3" data-step="3">음색</b></p>
+  <aside class="script">
+    <p>신시사이저를 오실로스코프에 이으면 소리의 파형을 눈으로 볼 수 있어요. 맨 위가 지워진 설정에서 나던 밋밋한 순음입니다.</p>
+    <p data-at="1">빈칸 1번, 기본 진동수. 라는 1초에 440번 진동합니다. 세 파형 모두 한 주기의 길이가 같으니 같은 높이로 들려요.</p>
+    <p data-at="2">그런데 모양이 다릅니다. 한 주기 안에 더 촘촘한 떨림이 얹혀 있어요.</p>
+    <p data-at="3">빈칸 2번, 배음. 빈칸 3번, 음색. 기본음 위에 2배, 3배, 4배 … 진동수의 배음이 얼마나 섞이느냐가 소리의 빛깔을 정합니다. 첫 추리의 답은 ㉢이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 배음 막대 -->
+<section class="slide" id="s-harm" data-title="배음의 세기 막대" data-part="① 음색과 배음">
+  <p class="kicker">① 음색과 배음 · 음향 기사의 미션</p>
+  <h2>클라리넷 소리: 짝수 배음이 거의 없다</h2>
+  <div class="cols" style="grid-template-columns: 760px 1fr; align-items:center">
+    <svg viewBox="0 0 760 400" width="760" height="400" aria-label="1배음부터 8배음까지 세기 막대. 홀수 배음 1, 3, 5, 7은 있고 짝수 배음 2, 4, 6, 8은 거의 0이다">
+      <line x1="60" y1="330" x2="740" y2="330" stroke="#495057" stroke-width="4"/>
+      <g id="hm-bars"></g>
+      <text x="400" y="392" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">배음 번호 (진동수 = 440 Hz × 번호)</text>
+      <text x="740" y="24" font-size="18" fill="#7b8598" text-anchor="end">⚠ 막대 높이는 예시 값</text>
+    </svg>
+    <div>
+      <table class="ledger">
+        <tr><td>1배음</td><td class="v">440 Hz</td></tr>
+        <tr data-step="1"><td>2배음</td><td class="v">880 Hz</td></tr>
+        <tr data-step="1"><td>3배음</td><td class="v">1320 Hz</td></tr>
+      </table>
+      <p class="big mt" data-step="2">짝수 배음은 거의 없고 <b class="blank" data-n="4" data-step="2">홀수</b> 배음만 → 속이 빈 듯한 클라리넷 소리</p>
+      <p class="mt" data-step="3">다른 막대를 아무리 움직여도 높이는 ‘라’ 그대로 — 음색만 바뀐다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>음향 기사의 미션입니다. 배음 막대를 움직여 클라리넷처럼 짝수 배음이 거의 없는 소리를 만들어 보자고 해요.</p>
+    <p data-at="1">2배음은 880 Hz, 3배음은 1320 Hz. 배음의 진동수는 기본음의 정수배입니다.</p>
+    <p data-at="2">빈칸 4번, 홀수. 짝수 배음 2, 4, 6, 8을 거의 없애고 3, 5배음을 키우면 클라리넷처럼 속이 빈 듯한 소리가 납니다. 이 특징은 낮은 음역에서 특히 뚜렷해요.</p>
+    <p data-at="3">음의 높이는 1배음이 정하니, 나머지 막대는 음색만 바꿉니다. 단원 화면에서 소리로 직접 들어 보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 6 신시사이저 -->
+<section class="slide soft" id="s-synth" data-title="기계가 악기 소리를 만든다" data-part="① 음색과 배음">
+  <p class="kicker">① 음색과 배음 · 원리를 알자 생긴 악기</p>
+  <h2>배음을 섞으면 어떤 악기 소리든 흉내 낼 수 있다</h2>
+  <svg viewBox="0 0 1400 230" width="1400" height="230" aria-label="여러 배음의 사인파가 더해져 하나의 악기 파형이 되는 흐름">
+    <defs><marker id="sy-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <g id="sy-parts"></g>
+    <text x="612" y="128" font-size="44" font-weight="900" fill="#495057" text-anchor="middle">＋</text>
+    <line x1="650" y1="115" x2="765" y2="115" stroke="#495057" stroke-width="6" marker-end="url(#sy-arr)" data-step="1"/>
+    <g data-step="1"><rect x="780" y="20" width="600" height="190" rx="20" fill="#fff" stroke="#7048e8" stroke-width="4"/><path id="sy-sum" d="" fill="none" stroke="#7048e8" stroke-width="5"/><text x="1080" y="200" font-size="22" font-weight="900" fill="#5f3dc4" text-anchor="middle">더한 소리 = 새로운 음색</text></g>
+  </svg>
+  <p class="big mt" data-step="2">배음을 섞어 악기 소리를 만드는 전자 악기 → <b class="blank" data-n="5" data-step="2">신시사이저</b></p>
+  <aside class="script">
+    <p>왼쪽은 1배음, 3배음, 5배음의 순음입니다. 이것들을 더하면 어떻게 될까요?</p>
+    <p data-at="1">더한 소리는 새 파형, 곧 새로운 음색이 됩니다.</p>
+    <p data-at="2">빈칸 5번, 신시사이저. 배음의 원리를 알게 되자 전자 악기와 신시사이저가 어떤 악기 소리든 만들어 냈습니다. 실제 악기는 배음의 세기가 시간에 따라 변해 훨씬 복잡하다는 점도 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 표본화와 에일리어싱 -->
+<section class="slide" id="s-sample" data-title="너무 드문드문 재면" data-part="② 디지털 녹음">
+  <p class="kicker">② 디지털 녹음 · 20 kHz 소리를 1초에 24,000번 재면</p>
+  <h2>드문드문 재면 다른 높이의 소리로 기록된다</h2>
+  <svg viewBox="0 0 1400 340" width="1400" height="340" aria-label="촘촘한 20 kHz 파형 위에 24 kHz로 잰 점들이 찍혀 있고, 그 점들을 이으면 훨씬 느린 4 kHz 파형이 된다">
+    <line x1="100" y1="160" x2="1340" y2="160" stroke="#dee2e6" stroke-width="2"/>
+    <path id="sp-true" d="" fill="none" stroke="#adb5bd" stroke-width="3"/>
+    <text x="100" y="30" font-size="22" font-weight="900" fill="#868e96">실제 소리 20 kHz</text>
+    <g data-step="1" id="sp-dots" fill="#1462d8"></g>
+    <text data-step="1" x="520" y="30" font-size="22" font-weight="900" fill="#1462d8">● 1초에 24,000번 잰 값</text>
+    <g data-step="2"><path id="sp-alias" d="" fill="none" stroke="#e03131" stroke-width="6"/>
+      <text x="960" y="30" font-size="22" font-weight="900" fill="#c92a2a">점을 이으면 4 kHz!</text></g>
+    <text x="1395" y="334" font-size="18" fill="#7b8598" text-anchor="end">⚠ 0.5 ms(2000분의 1초) 동안의 모습 · 수업용 단순 모형</text>
+  </svg>
+  <p class="big" data-step="1">소리를 1초에 여러 번 재어 숫자로 저장하는 것 → <b class="blank" data-n="6" data-step="1">표본화</b></p>
+  <p class="big" data-step="2">너무 드물게 재면 실제보다 낮은 다른 소리(24 − 20 = 4 kHz)로 기록된다 → <b class="blank" data-n="7" data-step="2">에일리어싱</b></p>
+  <aside class="script">
+    <p>오늘날 음악은 대부분 디지털로 녹음돼요. 회색 선은 사람이 들을 수 있는 가장 높은 소리, 약 20 kHz입니다.</p>
+    <p data-at="1">빈칸 6번, 표본화. 1초에 24,000번 재어 파란 점을 찍었습니다. 컴퓨터는 이 점만 기억해요.</p>
+    <p data-at="2">빈칸 7번, 에일리어싱. 이 점들을 이으면 회색 소리가 아니라 훨씬 느린 빨간 4 kHz 파형과 똑같아집니다. 높이는 그대로이고 크기만 작아진다고 생각하는 학생이 많으니 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 8 얼마나 촘촘히 -->
+<section class="slide" id="s-nyq" data-title="1초에 몇 번 재야 할까" data-part="② 디지털 녹음">
+  <p class="kicker">② 디지털 녹음 · 가장 낮은 표본화 주파수 찾기</p>
+  <h2>가장 높은 소리의 두 배보다 촘촘히 잰다</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; align-items:center">
+    <table class="ledger">
+      <tr><td>표본화 주파수</td><td class="v">20 kHz 소리가 기록되는 모습</td></tr>
+      <tr><td>24 kHz</td><td class="v">4 kHz로 잘못 기록</td></tr>
+      <tr data-step="1"><td>30 kHz</td><td class="v">10 kHz로 잘못 기록</td></tr>
+      <tr data-step="1"><td>40 kHz</td><td class="v">경계 — 아직 불안</td></tr>
+      <tr data-step="2"><td>41~45 kHz</td><td class="v">제대로 기록 ✓</td></tr>
+    </table>
+    <div>
+      <p class="big" data-step="2">20 kHz를 제대로 기록하려면 그 <b class="blank" data-n="8" data-step="2">두 배</b>(40 kHz)보다 조금 더 촘촘히</p>
+      <p class="big mt" data-step="3">그래서 CD는 1초에 <b class="blank" data-n="9" data-step="3">44.1</b> kHz로 잰다 (여유를 두어 48 kHz도 쓴다)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 미션입니다. 20 kHz 소리를 제대로 기록하는 가장 낮은 표본화 주파수를 찾아요. 24 kHz로는 4 kHz로 잘못 기록되었지요.</p>
+    <p data-at="1">30 kHz로 올려도 10 kHz로 잘못 기록되고, 40 kHz는 경계입니다.</p>
+    <p data-at="2">빈칸 8번, 두 배. 기록하려는 가장 높은 소리의 두 배보다 조금 더 촘촘히 재야 합니다. 단원 화면에서는 41에서 45 kHz 사이에서 통과해요.</p>
+    <p data-at="3">빈칸 9번, 44.1. 그래서 CD는 44.1 kHz를 씁니다. 잰 값 하나를 몇 단계로 나눠 저장하는지, CD는 16비트라는 것도 음질을 정한다고 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 인공지능 작곡 -->
+<section class="slide" id="s-ai" data-title="다음 음을 확률로 고른다" data-part="③ 인공지능 작곡">
+  <p class="kicker">③ 인공지능 작곡 · 공모전 심사위원의 설명</p>
+  <h2>앞의 두 음을 보고 다음 음을 확률로 고른다</h2>
+  <svg viewBox="0 0 1400 360" width="1400" height="360" aria-label="‘도 도’ 다음에 올 음의 확률 막대. 창의성이 낮으면 배운 곡의 ‘솔’에 확률이 몰리고, 높으면 여러 음에 고르게 퍼진다">
+    <g font-size="26" font-weight="900" fill="#161b28">
+      <rect x="20" y="130" width="200" height="90" rx="18" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="3"/><text x="120" y="186" text-anchor="middle">도 · 도 → ?</text>
+      <text x="120" y="250" font-size="20" fill="#5f6b80" text-anchor="middle">배운 곡: 도도솔솔라라솔</text>
+    </g>
+    <g id="ai-low"></g>
+    <g data-step="1" id="ai-mid"></g>
+    <g data-step="2" id="ai-high"></g>
+    <text x="1395" y="354" font-size="18" fill="#7b8598" text-anchor="end">⚠ 확률 막대는 원리를 보이려고 그린 예시 · 앞의 두 음만 보는 아주 단순한 모형</text>
+  </svg>
+  <p class="big" data-step="1">배운 곡에서 음의 이어짐을 <b class="blank" data-n="10" data-step="1">확률</b>로 익혀 다음 음을 고른다</p>
+  <p class="big" data-step="2"><b class="blank" data-n="11" data-step="2">창의성</b>(확률을 고르게 펴는 정도): 낮으면 그대로 베끼고, 높으면 엉뚱한 음이 튀어나온다</p>
+  <aside class="script">
+    <p>공모전의 작곡 인공지능은 동요 ‘반짝반짝 작은 별’ 한 곡을 배웠어요. ‘도 도’ 다음에는 배운 곡에서 늘 ‘솔’이 왔습니다.</p>
+    <p data-at="1">빈칸 10번, 확률. 인공지능은 다음 음을 하나로 정하지 않고 확률로 고릅니다. 가운데 막대처럼 ‘솔’이 가장 높지만 다른 음도 가끔 나와요.</p>
+    <p data-at="2">빈칸 11번, 창의성. 왼쪽처럼 낮추면 ‘솔’만 나와 배운 곡을 그대로 베끼고, 오른쪽처럼 높이면 확률이 고르게 퍼져 엉뚱한 음이 나옵니다. 공모전 기준은 베낀 조각 50% 이하, 엉뚱한 이음새 30% 이하로, 그 사이를 찾아야 해요.</p>
+  </aside>
+</section>
+
+<!-- 10 새 과제 -->
+<section class="slide soft" id="s-issue" data-title="인공지능 작곡이 가져온 과제" data-part="③ 인공지능 작곡">
+  <p class="kicker">③ 인공지능 작곡 · 새로운 과제</p>
+  <h2>새로운 가능성과 함께 새로운 질문이 생겼다</h2>
+  <div class="cols">
+    <div class="card"><h3>🎼 베끼기 문제</h3><p>배운 곡을 거의 그대로 내놓으면 원래 곡을 만든 사람의 권리를 해칠 수 있다</p></div>
+    <div class="card" data-step="1"><h3>🖋️ 누구의 곡인가</h3><p>인공지능이 만든 곡의 <b class="blank" data-n="12" data-step="1">저작자</b>를 누구로 볼지 — 나라마다 판단이 달라 논의가 이어지고 있다</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">오늘날의 작곡 인공지능은 훨씬 많은 곡과 긴 흐름을 배운다 · 로봇 연주도 등장</p>
+  <aside class="script">
+    <p>인공지능 작곡이 가져온 과제입니다. 먼저 베끼기 문제예요.</p>
+    <p data-at="1">빈칸 12번, 저작자. 프로그램을 만든 사람, 명령을 넣은 사람, 학습한 곡의 작곡가 가운데 누구일까요? 학생 의견을 두세 개 들어 봅니다. 정답이 정해진 문제가 아니라는 점을 짚습니다.</p>
+    <p data-at="2">오늘 본 모형은 앞의 두 음만 보는 아주 단순한 것이고, 실제 인공지능은 훨씬 많은 곡과 긴 맥락을 배웁니다.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 과학이 넓힌 음악의 재료" data-part="③ 인공지능 작곡">
+  <p class="kicker">결말 · 과학이 넓힌 음악의 재료</p>
+  <h2>소리를 이해하자, 음악의 재료가 넓어졌다</h2>
+  <svg viewBox="0 0 1400 170" width="1400" height="170" aria-label="배음의 원리, 신시사이저, 축음기와 자기 테이프, 디지털 녹음, 인공지능 작곡으로 이어지는 흐름">
+    <defs><marker id="en-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <g font-size="23" font-weight="900" text-anchor="middle">
+      <rect x="10" y="40" width="240" height="80" rx="18" fill="#e7f5ff"/><text x="130" y="88" fill="#1864ab">배음의 원리</text>
+      <line x1="255" y1="80" x2="285" y2="80" stroke="#495057" stroke-width="5" marker-end="url(#en-arr)"/>
+      <rect x="290" y="40" width="240" height="80" rx="18" fill="#f3f0ff"/><text x="410" y="88" fill="#5f3dc4">신시사이저</text>
+      <line x1="535" y1="80" x2="565" y2="80" stroke="#495057" stroke-width="5" marker-end="url(#en-arr)"/>
+      <rect x="570" y="40" width="260" height="80" rx="18" fill="#fff4e6"/><text x="700" y="88" fill="#d9480f">축음기·자기 테이프</text>
+      <line x1="835" y1="80" x2="865" y2="80" stroke="#495057" stroke-width="5" marker-end="url(#en-arr)"/>
+      <rect x="870" y="40" width="240" height="80" rx="18" fill="#ebfbee"/><text x="990" y="88" fill="#2b8a3e">디지털 녹음</text>
+      <line x1="1115" y1="80" x2="1145" y2="80" stroke="#495057" stroke-width="5" marker-end="url(#en-arr)"/>
+      <rect x="1150" y="40" width="240" height="80" rx="18" fill="#fff5f5"/><text x="1270" y="88" fill="#c92a2a">인공지능 작곡</text>
+    </g>
+  </svg>
+  <p class="big center mt" data-step="1">과학 원리로 만든 소리에서 아름다움을 느낀다 → 과학의 <b class="blank" data-n="13" data-step="1">심미적 가치</b></p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 배음의 원리를 알게 되자 신시사이저가 생겼고, 녹음은 축음기와 자기 테이프를 거쳐 디지털 녹음으로, 이제는 인공지능 작곡까지 왔습니다.</p>
+    <p data-at="1">빈칸 13번, 심미적 가치. 과학의 원리로 만든 소리와 곡에서 아름다움을 느끼는 것, 이것이 오늘 성취기준의 핵심입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 같은 ‘라’, 다른 것" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>피아노와 바이올린이 같은 ‘라’를 낼 때, 무엇이 다를까?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 기본 진동수</div>
+    <div class="opt wrong" data-step="1">㉡ 소리의 크기</div>
+    <div class="opt right" data-step="1">㉢ 배음의 세기 분포</div>
+  </div>
+  <p class="big mt2" data-step="1">정답 ㉢ — 높이(기본 진동수)는 같고, 배음이 섞인 방식(음색)이 다르다</p>
+  <aside class="script">
+    <p>첫 추리 질문으로 돌아왔습니다. 손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉢입니다. 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>소리를 만들고, 기록하고, 짓는 과학</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">높이는 <b>기본 진동수</b>(라 440 Hz), 음색은 <b>배음</b>이 섞인 방식 · 클라리넷은 <b>홀수</b> 배음 → <b>음색</b></li>
+    <li data-k="2" data-step="2">배음을 섞어 어떤 악기 소리든 흉내 내는 <b>신시사이저</b></li>
+    <li data-k="3" data-step="3"><b>표본화</b>가 드물면 <b>에일리어싱</b> · 가장 높은 소리의 <b>두 배</b>보다 촘촘히 → CD <b>44.1</b> kHz</li>
+    <li data-k="4" data-step="4">인공지능 작곡: 음의 이어짐을 <b>확률</b>로, <b>창의성</b>으로 베끼기와 엉뚱함 사이 · <b>저작자</b> 문제 · 과학의 <b>심미적 가치</b></li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 같은 ‘라’인데 왜 다르게 들릴까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 클라리넷 소리를 흉내 내려면 배음 막대를 어떻게 해야 할까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 1배음만 남긴다</div>
+        <div class="opt right" data-step="1">㉡ 짝수 배음을 거의 없애고 홀수 배음을 키운다</div>
+        <div class="opt wrong" data-step="1">㉢ 기본 진동수를 두 배로 올린다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 20 kHz 소리를 제대로 기록하려면 1초에 최소 몇 번쯤 재야 할까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 10,000번</div>
+        <div class="opt wrong" data-step="2">㉡ 20,000번</div>
+        <div class="opt right" data-step="2">㉢ 40,000번보다 조금 더</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. ㉢은 높이를 바꾸는 것이지 음색을 바꾸는 것이 아니에요.</p>
+    <p data-at="2">2번은 ㉢. 가장 높은 소리의 두 배보다 촘촘히 재야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「같은 ‘라’, 다른 소리」</h2>
+  <div class="cols">
+    <div class="card"><h3>소리를 직접 만들고 들어 보세요</h3><p>배음 막대로 클라리넷 음색을 만들어 듣고, 20 kHz를 제대로 기록하는 표본화 주파수를 찾고, 인공지능 작곡가의 창의성을 맞춰 새 멜로디를 만드는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 멀미 나는 가상 교실</h3><p>가상현실 기기를 쓰면 왜 멀미가 날까요? 사람과 사물을 잇는 기술의 조건을 따져 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다. 소리가 나는 활동이니 이어폰을 준비하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var ns = "http://www.w3.org/2000/svg";
+    function el(tag, at, txt) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
+    /* 배음 합: amps[k] = (k+1)배음 세기 */
+    function wave(id, amps, x0, w, cy, a, periods) {
+      var d = "", N = 400, norm = 0, i, k, vals = [];
+      for (i = 0; i <= N; i++) { var t = i / N * periods, v = 0; for (k = 0; k < amps.length; k++) v += amps[k] * Math.sin(2 * Math.PI * (k + 1) * t); vals.push(v); norm = Math.max(norm, Math.abs(v)); }
+      for (i = 0; i <= N; i++) d += (i ? "L" : "M") + (x0 + i / N * w).toFixed(1) + " " + (cy - vals[i] / norm * a).toFixed(1) + " ";
+      document.getElementById(id).setAttribute("d", d);
+    }
+    var PURE = [1], CLAR = [1, 0, 1 / 3, 0, 1 / 5, 0, 1 / 7], SAW = [1, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 6, 1 / 7, 1 / 8];
+    wave("cv-w1", PURE, 300, 1000, 90, 50, 3); wave("cv-w2", SAW, 300, 1000, 200, 50, 3); wave("cv-w3", CLAR, 300, 1000, 290, 30, 3);
+    var kg = document.getElementById("cv-keys");
+    for (var i = 0; i < 20; i++) kg.appendChild(el("rect", { x: 316 + i * 48.5, y: 346, width: 44, height: 104, rx: 4, fill: "#f8f9fa" }));
+    [0, 1, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 17, 18].forEach(function (j) { kg.appendChild(el("rect", { x: 316 + j * 48.5 + 32, y: 346, width: 28, height: 62, rx: 3, fill: "#212529" })); });
+    /* 한 주기 = 260 px, 4주기 */
+    wave("wv-1", PURE, 220, 1040, 50, 38, 4); wave("wv-2", CLAR, 220, 1040, 156, 38, 4); wave("wv-3", SAW, 220, 1040, 262, 38, 4);
+    /* 배음 막대(예시 값) */
+    var H = [100, 2, 40, 1, 25, 2, 12, 1], hb = document.getElementById("hm-bars");
+    H.forEach(function (v, k) { var x = 80 + k * 82, h = v * 2.8, even = (k + 1) % 2 === 0;
+      hb.appendChild(el("rect", { x: x, y: 330 - h, width: 58, height: Math.max(h, 3), rx: 6, fill: even ? "#ff8787" : "#7048e8" }));
+      hb.appendChild(el("text", { x: x + 29, y: 360, "font-size": 22, "font-weight": 900, fill: "#161b28", "text-anchor": "middle" }, String(k + 1))); });
+    /* 신시사이저: 1, 3, 5배음 순음 세 줄 + 합 */
+    var sp = document.getElementById("sy-parts");
+    [[1, 1, "#1c7ed6"], [3, 1 / 3, "#7048e8"], [5, 1 / 5, "#e8590c"]].forEach(function (p, r) {
+      var d = "", cy = 40 + r * 70; for (var q = 0; q <= 200; q++) { var t = q / 200 * 2; d += (q ? "L" : "M") + (20 + q * 2.4).toFixed(1) + " " + (cy - Math.sin(2 * Math.PI * p[0] * t) * 26 * (r === 0 ? 1 : 0.8)).toFixed(1) + " "; }
+      sp.appendChild(el("path", { d: d, fill: "none", stroke: p[2], "stroke-width": 4 }));
+      sp.appendChild(el("text", { x: 515, y: cy + 8, "font-size": 20, "font-weight": 900, fill: p[2] }, p[0] + "배음"));
+    });
+    wave("sy-sum", [1, 0, 1 / 3, 0, 1 / 5], 810, 540, 105, 70, 2);
+    /* 표본화: 0.5 ms 동안. X = 100 + t(ms) × 2480, Y = 160 − 값 × 110 */
+    var dT = "", dA = "";
+    for (var q2 = 0; q2 <= 1000; q2++) { var tm = q2 / 1000 * 0.5; dT += (q2 ? "L" : "M") + (100 + tm * 2480).toFixed(1) + " " + (160 - Math.sin(2 * Math.PI * 20 * tm) * 110).toFixed(1) + " "; dA += (q2 ? "L" : "M") + (100 + tm * 2480).toFixed(1) + " " + (160 - Math.sin(2 * Math.PI * 20 * tm) * 0 + Math.sin(2 * Math.PI * 4 * tm) * 110).toFixed(1) + " "; }
+    document.getElementById("sp-true").setAttribute("d", dT); document.getElementById("sp-alias").setAttribute("d", dA);
+    var sd = document.getElementById("sp-dots");
+    for (var s = 0; s <= 12; s++) { var ts = s / 24; sd.appendChild(el("circle", { cx: (100 + ts * 2480).toFixed(1), cy: (160 - Math.sin(2 * Math.PI * 20 * ts) * 110).toFixed(1), r: 11 })); }
+    /* 인공지능 확률 막대(예시): 도 레 미 파 솔 라 */
+    function bars(id, x0, title, ps, col) {
+      var g = document.getElementById(id), NOTE = ["도", "레", "미", "파", "솔", "라"];
+      g.appendChild(el("text", { x: x0 + 165, y: 40, "font-size": 23, "font-weight": 900, fill: col, "text-anchor": "middle" }, title));
+      g.appendChild(el("line", { x1: x0, y1: 290, x2: x0 + 330, y2: 290, stroke: "#495057", "stroke-width": 3 }));
+      ps.forEach(function (p, k) { var h = p * 2.2; g.appendChild(el("rect", { x: x0 + 8 + k * 54, y: 290 - h, width: 40, height: Math.max(h, 2), rx: 5, fill: k === 4 ? col : "#ced4da" })); g.appendChild(el("text", { x: x0 + 28 + k * 54, y: 320, "font-size": 21, "font-weight": 900, fill: "#161b28", "text-anchor": "middle" }, NOTE[k])); });
+    }
+    bars("ai-low", 270, "창의성 낮음 → 베끼기", [2, 0, 0, 0, 96, 2], "#1462d8");
+    bars("ai-mid", 650, "알맞게 → 새 멜로디", [15, 8, 8, 4, 55, 10], "#2f9e44");
+    bars("ai-high", 1030, "창의성 높음 → 엉뚱함", [18, 16, 17, 16, 18, 15], "#e03131");
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 수생태계와 곤충 매개 감염병 (기후변화와 환경생태 Ⅱ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  #s-kw .kw b { font-size: 28px; white-space: nowrap; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 24px; }
+  .two .card h3 { font-size: 34px; margin-bottom: 10px; }
+  .two .card p { font-size: 27px; line-height: 1.5; }
+  .two .g { border-top: 12px solid var(--green); } .two .r { border-top: 12px solid var(--red); }
+  .pair { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 22px; }
+  .pair .card { text-align: center; padding: 18px 10px; }
+  .pair .card .ic { font-size: 50px; display: block; }
+  .pair .card b { display: block; font-size: 26px; margin-top: 6px; }
+  .pair .card span { display: block; font-size: 24px; color: var(--mute); line-height: 1.4; margin-top: 8px; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .curve { fill: none; stroke-width: 6; stroke-linecap: round; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="초록색으로 변한 강물 단면과 여름 모기">
+      <defs><linearGradient id="cv4-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c7ed6"/><stop offset="1" stop-color="#0b3d6e"/></linearGradient></defs>
+      <rect x="380" y="220" width="840" height="250" fill="url(#cv4-deep)"/>
+      <rect x="380" y="220" width="840" height="70" fill="#5c940d"/>
+      <g fill="#94d82d"><circle cx="450" cy="232" r="9"/><circle cx="560" cy="226" r="7"/><circle cx="690" cy="236" r="9"/><circle cx="820" cy="228" r="7"/><circle cx="960" cy="234" r="9"/><circle cx="1100" cy="228" r="8"/></g>
+      <text x="400" y="330" fill="#e7f5ff" font-size="22" font-weight="800">따뜻한 윗물</text>
+      <text x="400" y="440" fill="#a5d8ff" font-size="22" font-weight="800">차가운 아랫물</text>
+      <g fill="#ced4da"><ellipse cx="1260" cy="120" rx="34" ry="12"/><ellipse cx="1330" cy="90" rx="30" ry="10"/></g>
+      <g stroke="#ced4da" stroke-width="3"><line x1="1240" y1="125" x2="1225" y2="150"/><line x1="1280" y1="125" x2="1295" y2="150"/><line x1="1315" y1="95" x2="1300" y2="118"/><line x1="1345" y1="95" x2="1360" y2="118"/></g>
+      <text x="1560" y="510" fill="#7b8598" font-size="17" text-anchor="end">⚠ 물의 두 층과 모기는 보기 쉽게 과장했습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">기후변화와 환경생태 · Ⅱ 기후위기와 환경생태 변화 · 04</p>
+    <h1>수생태계와 곤충 매개 감염병</h1>
+    <p class="sub" data-step="1">더워진 물과 공기가 작은 생물의 무대를 넓힌다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 환경 보건 조사관이 되어 초록색으로 변한 강과 일찍 나타난 모기를 조사합니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">‘작은 생물’이 오늘의 주인공입니다. 남세균과 모기예요.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="초록색으로 변한 강" data-part="도입">
+  <p class="kicker">도입 · 조사관의 첫 추리</p>
+  <h2>올여름 녹조가 유난히 심한 까닭은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>한여름, 호수와 강물이 <b>초록 물감을 푼 것처럼</b> 변했습니다. 물고기가 죽고, 물놀이와 수돗물로 쓸 물을 뜨는 일(취수)이 막혔습니다.</p>
+      <p class="mt">“올여름은 왜 이렇게 심할까요?”</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 첫 추리</h3>
+      <div class="opts">
+        <div class="opt">㉠ 비가 많이 와서</div>
+        <div class="opt">㉡ 뜨거운 물 + 영양염</div>
+        <div class="opt">㉢ 물고기가 줄어서</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 손을 들고, 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>사진 대신 이야기로 장면을 그려 주고 첫 추리를 받습니다. 답은 말하지 않습니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 칠판에 적어 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(5,1fr)">
+    <div class="card"><b>물꽃 현상</b><span>녹조·적조처럼 조류가 폭발적으로 늘어나는 것</span></div>
+    <div class="card"><b>부영양화</b><span>물에 질소·인 같은 영양염이 넘치는 것</span></div>
+    <div class="card"><b>성층 현상</b><span>따뜻한 윗물과 차가운 아랫물이 섞이지 않는 것</span></div>
+    <div class="card"><b>매개 곤충</b><span>병원체를 사람에게 옮기는 곤충</span></div>
+    <div class="card"><b>곤충 매개 감염병</b><span>모기·파리 등이 옮기는 감염병</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 다섯 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 녹조와 적조 -->
+<section class="slide" id="s-bloom" data-title="녹조와 적조" data-part="① 물꽃 현상">
+  <p class="kicker">① 물꽃 현상 · 초록 강, 붉은 바다</p>
+  <h2>물이 초록·붉은색으로 변하는 까닭</h2>
+  <div class="two">
+    <div class="card g" data-step="1"><h3>🟢 녹조 · 호수와 강</h3><p><b class="blank" data-n="1" data-step="1">남세균</b>(남조류)이 폭발적으로 늘어난다. 독소를 내는 것도 있어 물고기가 죽고 물놀이·취수가 막힌다.</p></div>
+    <div class="card r" data-step="2"><h3>🔴 <b class="blank" data-n="2" data-step="2">적조</b> · 바다</h3><p>와편모조류가 늘어 바닷물이 붉게 변한다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">녹조와 적조를 합쳐 <span class="c-orange">물꽃 현상</span>이라고 한다</p>
+  <aside class="script">
+    <p>물꽃 현상의 두 얼굴을 봅니다.</p>
+    <p data-at="1">빈칸 1번, 남세균. 남조류라고도 부릅니다. 독소를 내는 종류가 있어 위험해요.</p>
+    <p data-at="2">빈칸 2번, 적조. 바다에서는 와편모조류가 늘어 붉게 변합니다.</p>
+    <p data-at="3">둘을 합쳐 물꽃 현상. 꽃이 피듯 한꺼번에 불어난다는 뜻입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 두 조건 -->
+<section class="slide" id="s-cond" data-title="물꽃의 두 조건" data-part="① 물꽃 현상">
+  <p class="kicker">① 물꽃 현상 · 호수 실험</p>
+  <h2>뜨겁고 고인 물, 넘치는 영양염</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 380" aria-label="여름 호수 단면: 따뜻한 윗물과 차가운 아랫물로 나뉜 성층, 비료와 하수의 영양염 유입, 수면에 모인 남세균">
+      <defs><marker id="cd-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker></defs>
+      <rect x="300" y="110" width="900" height="110" fill="#74c0fc"/>
+      <rect x="300" y="220" width="900" height="140" fill="#1864ab"/>
+      <g data-step="2"><line x1="300" y1="220" x2="1200" y2="220" stroke="#fff" stroke-width="5" stroke-dasharray="14 8"/>
+        <text x="1215" y="170" font-size="24" font-weight="800" fill="#e8590c">따뜻한 윗물</text>
+        <text x="1215" y="300" font-size="24" font-weight="800" fill="#1864ab">차가운 아랫물</text>
+        <text x="750" y="210" font-size="22" font-weight="800" fill="#fff" text-anchor="middle">← 잘 섞이지 않음 →</text></g>
+      <g data-step="1"><text x="70" y="60" font-size="26" font-weight="800" fill="#e8590c">🌾 비료 · 🏠 생활 하수</text>
+        <path d="M150 80 C200 110 250 120 300 130" stroke="#e8590c" stroke-width="6" fill="none" marker-end="url(#cd-ar)"/>
+        <text x="40" y="190" font-size="24" font-weight="800" fill="#343a40">질소 · 인</text></g>
+      <g data-step="3" fill="#5c940d"><rect x="300" y="110" width="900" height="16"/>
+        <circle cx="360" cy="108" r="9"/><circle cx="480" cy="104" r="8"/><circle cx="620" cy="108" r="9"/><circle cx="760" cy="104" r="8"/><circle cx="900" cy="108" r="9"/><circle cx="1040" cy="104" r="8"/><circle cx="1150" cy="108" r="9"/>
+        <text x="750" y="88" font-size="24" font-weight="800" fill="#5c940d" text-anchor="middle">수면으로 떠올라 햇빛을 독차지하는 남세균</text></g>
+    </svg>
+  </div>
+  <p class="center" data-step="1">질소·인 같은 영양염이 넘치는 것 → <b class="blank" data-n="3" data-step="1">부영양화</b></p>
+  <p class="center" data-step="2">수면이 뜨거워져 윗물과 아랫물이 섞이지 않는 것 → <b class="blank" data-n="4" data-step="2">성층</b> 현상</p>
+  <p class="note">윗물과 아랫물의 경계는 한 줄로 단순하게 그렸습니다. 실제로는 수온이 점점 바뀌는 구간이 있습니다.</p>
+  <aside class="script">
+    <p>이야기의 호수 실험에서 찾은 두 조건입니다.</p>
+    <p data-at="1">첫째, 비료와 생활 하수의 질소·인. 빈칸 3번, 부영양화.</p>
+    <p data-at="2">둘째, 수온 상승. 수면이 뜨거워지면 윗물과 아랫물이 섞이지 않아요. 빈칸 4번, 성층 현상.</p>
+    <p data-at="3">공기주머니로 떠오를 수 있는 남세균은 섞이지 않는 윗물에서 햇빛을 독차지하며 불어납니다. 첫 추리 ㉡을 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 6 확인 -->
+<section class="slide" id="s-check1" data-title="물속의 빛" data-part="① 물꽃 현상">
+  <p class="kicker">① 물꽃 현상 · 확인</p>
+  <h2>남세균이 수면을 덮으면 물속으로 들어가는 햇빛은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt right" data-step="1">① 얕은 곳까지만 들어가 물속이 어두워진다</div>
+    <div class="opt wrong" data-step="1">② 남세균 하나하나는 작아서 그대로다</div>
+    <div class="opt wrong" data-step="1">③ 남세균이 빛을 내서 오히려 밝아진다</div>
+  </div>
+  <p class="why mt" data-step="2">하나하나는 작아도 수면을 빽빽하게 덮으면 빛을 가립니다. 녹조는 물속 다른 생물이 쓸 빛을 빼앗습니다.</p>
+  <aside class="script">
+    <p>30초 동안 짝과 이야기하게 한 뒤 번호를 손가락으로 들게 합니다.</p>
+    <p data-at="1">정답은 ①. ③은 광합성을 ‘빛을 내는 것’으로 착각한 답입니다.</p>
+    <p data-at="2">빛이 줄면 물속 식물과 조류가 광합성을 못 합니다. 다음 장면으로 이어집니다.</p>
+  </aside>
+</section>
+
+<!-- 7 떼죽음 과정 -->
+<section class="slide" id="s-chain" data-title="누가 사라지나" data-part="① 물꽃 현상">
+  <p class="kicker">① 물꽃 현상 · 원인과 결과</p>
+  <h2>녹조는 어떻게 물고기 떼죽음으로 이어지나</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 260" aria-label="수온 상승과 영양염 유입, 남세균 증식, 빛 차단, 조류가 죽어 분해, 산소 감소, 물고기 떼죽음의 순서">
+      <defs><marker id="ch-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+      <g font-size="24" font-weight="800" text-anchor="middle">
+        <g><rect x="0" y="60" width="200" height="130" rx="18" fill="#fff4e6" stroke="#e8590c" stroke-width="4"/><text x="100" y="115" fill="#d9480f">🌡️ 수온 상승</text><text x="100" y="150" fill="#d9480f">+ 영양염</text></g>
+        <g data-step="1"><path d="M205 125 L235 125" stroke="#495057" stroke-width="5" marker-end="url(#ch-ar)"/><rect x="240" y="60" width="200" height="130" rx="18" fill="#ebfbee" stroke="#2f9e44" stroke-width="4"/><text x="340" y="115" fill="#2b8a3e">🟢 남세균</text><text x="340" y="150" fill="#2b8a3e">폭발적 증식</text></g>
+        <g data-step="2"><path d="M445 125 L475 125" stroke="#495057" stroke-width="5" marker-end="url(#ch-ar)"/><rect x="480" y="60" width="200" height="130" rx="18" fill="#f1f3f5" stroke="#495057" stroke-width="4"/><text x="580" y="115" fill="#343a40">☀️ 빛 차단</text><text x="580" y="150" fill="#343a40">물속이 어두움</text></g>
+        <g data-step="3"><path d="M685 125 L715 125" stroke="#495057" stroke-width="5" marker-end="url(#ch-ar)"/><rect x="720" y="60" width="200" height="130" rx="18" fill="#f8f0fc" stroke="#9c36b5" stroke-width="4"/><text x="820" y="115" fill="#862e9c">🦠 조류가 죽어</text><text x="820" y="150" fill="#862e9c">분해됨</text></g>
+        <g data-step="4"><path d="M925 125 L955 125" stroke="#495057" stroke-width="5" marker-end="url(#ch-ar)"/><rect x="960" y="60" width="200" height="130" rx="18" fill="#e7f5ff" stroke="#1971c2" stroke-width="4"/><text x="1060" y="115" fill="#1864ab">💧 물속</text><text x="1060" y="150" fill="#1864ab">산소 감소</text></g>
+        <g data-step="5"><path d="M1165 125 L1195 125" stroke="#495057" stroke-width="5" marker-end="url(#ch-ar)"/><rect x="1200" y="60" width="195" height="130" rx="18" fill="#ffe3e3" stroke="#e03131" stroke-width="4"/><text x="1297" y="115" fill="#c92a2a">🐟 물고기</text><text x="1297" y="150" fill="#c92a2a">떼죽음</text></g>
+      </g>
+    </svg>
+  </div>
+  <p class="center" data-step="4">조류가 죽어 분해될 때 미생물이 물속의 <b class="blank" data-n="5" data-step="4">산소</b>를 써 버린다</p>
+  <p class="big center" data-step="5">빛과 산소가 줄고 찬물 물고기의 서식지도 줄어 수생태계의 <b class="blank" data-n="6" data-step="5">생물다양성</b>이 떨어진다</p>
+  <aside class="script">
+    <p>이야기에서 관찰 기록을 원인과 결과로 순서를 맞췄지요. 한 칸씩 엽니다.</p>
+    <p data-at="1">조건이 맞으면 남세균이 폭발적으로 늘어납니다.</p>
+    <p data-at="2">수면을 덮어 빛을 가립니다.</p>
+    <p data-at="3">빛을 못 받은 조류가 죽고, 미생물이 분해합니다.</p>
+    <p data-at="4">빈칸 5번, 산소. 분해하는 데 물속 산소가 쓰여요.</p>
+    <p data-at="5">물고기가 떼죽음을 당합니다. 수온이 오르면 찬물을 좋아하는 물고기가 살 곳도 줄어요. 빈칸 6번, 생물다양성.</p>
+  </aside>
+</section>
+
+<!-- 8 대책 -->
+<section class="slide soft" id="s-stop" data-title="녹조를 막으려면" data-part="① 물꽃 현상">
+  <p class="kicker">① 물꽃 현상 · 막을 수 있을까</p>
+  <h2>수온은 못 낮춰도, 줄일 수 있는 것이 있다</h2>
+  <div class="two">
+    <div class="card" data-step="1"><h3>🔥 수온 30 ℃ 이상인 여름</h3><p>모형에서 영양염을 그대로 두면 남세균이 경보 기준(모형 5,000 세포/mL)을 훌쩍 넘는다.</p></div>
+    <div class="card g" data-step="2"><h3>✂️ 흘러드는 질소·인을 줄이면</h3><p>같은 수온에서도 남세균을 1,000 세포/mL 아래로 막을 수 있다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">더운 여름에도 <b class="blank" data-n="7" data-step="2">영양염</b>을 줄이면 물꽃을 억제할 수 있다</p>
+  <p class="note">세포 수와 경보 기준은 원리를 보이기 위한 모형 값입니다. 실제 녹조는 물이 머무는 시간, 햇빛, 비에도 크게 좌우됩니다.</p>
+  <aside class="script">
+    <p>이야기의 두 번째 미션입니다. 수온 30 ℃ 이상에서도 녹조를 막을 수 있었나요?</p>
+    <p data-at="1">수온만 높고 손을 놓으면 경보 기준을 넘습니다.</p>
+    <p data-at="2">빈칸 7번, 영양염. 비료와 하수를 관리하는 것이 우리가 바로 할 수 있는 대책입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 모기의 계절 -->
+<section class="slide" id="s-mosq" data-title="길어지는 모기의 계절" data-part="② 곤충 매개 감염병">
+  <p class="kicker">② 곤충 매개 감염병 · 모기의 계절</p>
+  <h2>기온이 오르면 모기가 활동하는 기간은?</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 360" aria-label="1년 동안의 하루 평균 기온 곡선이 위로 올라가면 15도를 넘는 기간이 봄에는 더 일찍, 가을에는 더 늦게까지 늘어나는 그래프">
+      <defs><marker id="mq-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+      <line x1="120" y1="320" x2="1060" y2="320" stroke="#495057" stroke-width="4" marker-end="url(#mq-ar)"/>
+      <line x1="120" y1="340" x2="120" y2="30" stroke="#495057" stroke-width="4" marker-end="url(#mq-ar)"/>
+      <text x="1060" y="352" font-size="22" text-anchor="end" fill="#495057">1월 → 12월</text>
+      <text x="136" y="40" font-size="22" fill="#495057">하루 평균 기온</text>
+      <line x1="120" y1="180" x2="1040" y2="180" stroke="#e03131" stroke-width="4" stroke-dasharray="12 8"/>
+      <text x="1070" y="188" font-size="26" font-weight="800" fill="#e03131">15 ℃</text>
+      <path class="curve" d="M130 300 C350 300 420 90 580 90 C740 90 810 300 1030 300" stroke="#1971c2"/>
+      <g data-step="1"><path class="curve" d="M130 250 C350 250 420 40 580 40 C740 40 810 250 1030 250" stroke="#e8590c" stroke-dasharray="14 8"/>
+        <text x="580" y="28" font-size="24" font-weight="800" fill="#e8590c" text-anchor="middle">기온 상승 뒤</text></g>
+      <g data-step="2" stroke-width="10">
+        <line x1="397" y1="200" x2="763" y2="200" stroke="#1971c2"/>
+        <line x1="333" y1="215" x2="827" y2="215" stroke="#e8590c"/>
+        <text x="345" y="248" font-size="22" font-weight="800" fill="#e8590c" text-anchor="start" stroke="none">← 더 일찍 시작</text>
+        <text x="815" y="248" font-size="22" font-weight="800" fill="#e8590c" text-anchor="end" stroke="none">더 늦게 끝남 →</text>
+      </g>
+    </svg>
+  </div>
+  <p class="center" data-step="2">모형: 하루 평균 기온이 <b class="blank" data-n="8" data-step="2">15</b> ℃ 이상인 날에 모기가 활동한다</p>
+  <p class="big center" data-step="3"><b class="blank" data-n="9" data-step="3">일본뇌염</b>을 옮기는 작은빨간집모기의 계절이 봄에는 일찍, 가을에는 늦게까지 이어진다</p>
+  <p class="note">곡선은 모형입니다. 실제로는 비와 물웅덩이도 모기 수를 크게 좌우합니다.</p>
+  <aside class="script">
+    <p>작은빨간집모기는 추운 겨울에 활동을 멈췄다가 따뜻해지면 시작합니다.</p>
+    <p data-at="1">연평균 기온이 오르면 1년 기온 곡선 전체가 위로 올라갑니다.</p>
+    <p data-at="2">빈칸 8번, 15 ℃ 선을 넘는 구간이 양쪽으로 늘어나요. 시작은 일찍, 끝은 늦게.</p>
+    <p data-at="3">빈칸 9번, 일본뇌염. 단원 화면에서 활동 기간이 2주 이상 길어지는 기온 상승을 찾아봅니다.</p>
+  </aside>
+</section>
+
+<!-- 10 확인 -->
+<section class="slide" id="s-check2" data-title="기간은 어떻게 바뀔까" data-part="② 곤충 매개 감염병">
+  <p class="kicker">② 곤충 매개 감염병 · 확인</p>
+  <h2>연평균 기온이 오르면 모기 활동 기간은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">① 여름이 더 더워질 뿐, 시작하고 끝내는 날짜는 같다</div>
+    <div class="opt wrong" data-step="1">② 봄에 일찍 시작하는 만큼 가을에 일찍 끝나 기간은 같다</div>
+    <div class="opt right" data-step="1">③ 봄에는 더 일찍 시작하고 가을에는 더 늦게 끝나 길어진다</div>
+  </div>
+  <p class="why mt" data-step="2">기온 곡선 전체가 올라가므로 기준 기온을 넘는 날이 앞뒤로 함께 늘어납니다.</p>
+  <aside class="script">
+    <p>30초 동안 짝과 이야기하게 한 뒤 번호를 손가락으로 들게 합니다.</p>
+    <p data-at="1">정답은 ③. ②를 고른 학생에게 그래프의 양쪽 끝을 다시 보여 줍니다.</p>
+    <p data-at="2">활동 기간이 길어지면 감염병이 퍼질 기회도 늘어납니다.</p>
+  </aside>
+</section>
+
+<!-- 11 매개 곤충 -->
+<section class="slide" id="s-vector" data-title="감염병과 매개 곤충" data-part="② 곤충 매개 감염병">
+  <p class="kicker">② 곤충 매개 감염병 · 짝짓기</p>
+  <h2>병원체를 옮기는 곤충 → <b class="blank" data-n="10" data-step="1">매개 곤충</b></h2>
+  <div class="pair">
+    <div class="card" data-step="2"><span class="ic">🦟</span><b>얼룩날개모기</b><span><b class="blank" data-n="11" data-step="2" style="display:inline-block;font-size:24px">말라리아</b></span></div>
+    <div class="card" data-step="2"><span class="ic">🦟</span><b>숲모기류</b><span><b class="blank" data-n="12" data-step="2" style="display:inline-block;font-size:24px">뎅기열</b> · 지카 · 치쿤구니야열</span></div>
+    <div class="card" data-step="2"><span class="ic">🦟</span><b>작은빨간집모기</b><span>일본뇌염</span></div>
+    <div class="card" data-step="3"><span class="ic">🪰</span><b>모래파리</b><span>리슈만편모충증</span></div>
+    <div class="card" data-step="3"><span class="ic">🪰</span><b>체체파리</b><span>아프리카수면병</span></div>
+  </div>
+  <p class="big center mt2" data-step="3">기온이 오르면 매개 곤충의 서식지가 넓어지고 활동 기간이 길어져, 곤충 매개 감염병이 새 지역에 나타나거나 빠르게 퍼질 수 있다</p>
+  <aside class="script">
+    <p>이야기에서 감염병과 곤충을 짝지었지요.</p>
+    <p data-at="1">빈칸 10번, 매개 곤충. 병을 직접 일으키는 것은 곤충 몸속의 병원체이고, 곤충은 옮기는 역할입니다.</p>
+    <p data-at="2">빈칸 11번 말라리아는 얼룩날개모기, 빈칸 12번 뎅기열은 숲모기류가 옮깁니다.</p>
+    <p data-at="3">파리 가운데에도 매개 곤충이 있습니다. 서식지가 넓어지면 지금 없는 감염병이 우리나라에 나타날 수도 있어요.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리 · 여름 보건 경보</p>
+  <h2>더워진 물과 공기는 작은 생물의 무대를 넓힌다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">수온이 오르고 질소·인이 흘러들면(부영양화) 남세균·와편모조류가 폭발적으로 늘어 물꽃 현상(녹조·적조)이 생긴다.</li>
+    <li data-k="2" data-step="2">물꽃은 빛을 가리고, 죽은 조류가 분해되며 산소를 줄여 수생태계의 생물다양성을 떨어뜨린다.</li>
+    <li data-k="3" data-step="3">영양염을 줄이면 더운 여름에도 물꽃을 억제할 수 있다.</li>
+    <li data-k="4" data-step="4">기온이 오르면 매개 곤충의 서식지와 활동 기간이 늘어 곤충 매개 감염병이 새 지역에 나타나거나 빠르게 퍼질 수 있다.</li>
+  </ul>
+  <aside class="script">
+    <p>한 줄씩 열며 학생이 먼저 말하게 합니다.</p>
+    <p data-at="1">첫 추리의 답, 두 조건.</p>
+    <p data-at="2">떼죽음으로 이어지는 과정.</p>
+    <p data-at="3">우리가 할 수 있는 대책.</p>
+    <p data-at="4">모기의 계절.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 녹조가 물고기 떼죽음으로 이어질 때, 물속에서 줄어드는 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 영양염</div>
+        <div class="opt right" data-step="1">㉡ 산소</div>
+        <div class="opt wrong" data-step="1">㉢ 수온</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 감염병과 매개 곤충의 짝이 바른 것은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 말라리아 - 얼룩날개모기</div>
+        <div class="opt wrong" data-step="2">㉡ 일본뇌염 - 체체파리</div>
+        <div class="opt wrong" data-step="2">㉢ 뎅기열 - 모래파리</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡ 산소입니다. 죽은 조류를 분해하는 데 쓰입니다.</p>
+    <p data-at="2">2번은 ㉠. 일본뇌염은 작은빨간집모기, 뎅기열은 숲모기류가 옮깁니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「초록 강, 여름 모기」</h2>
+  <div class="cols">
+    <div class="card"><h3>호수와 모기를 직접 조절해 보세요</h3><p>경보 기준을 넘는 조건과 막는 조건 찾기, 떼죽음 과정 순서 맞추기, 모기 활동 기간이 2주 이상 길어지는 기온 찾기, 감염병 짝짓기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 단원 정리</h3><p>Ⅱ 단원의 네 이야기를 정리하기 탭에서 나만의 말로 묶고, 수준별 문제로 확인합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

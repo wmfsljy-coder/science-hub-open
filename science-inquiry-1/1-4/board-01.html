@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 귀납적 탐구 사례 · 파스퇴르의 생물속생설 도출 과정 재연 (과학탐구실험1 Ⅱ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .gtab { border-collapse: collapse; font-size: 27px; margin-top: 16px; width: 100%; }
+  .gtab th, .gtab td { border: 3px solid var(--line); padding: 11px 18px; text-align: left; line-height: 1.4; }
+  .gtab th { background: var(--soft); font-weight: 900; white-space: nowrap; }
+  .gtab td.c { text-align: center; white-space: nowrap; font-weight: 800; }
+  .gtab tr.split td { background: #fff8db; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 570" aria-label="목이 S자로 길게 휜 유리 플라스크 안에 맑은 고기즙이 담겨 있다">
+      <defs><linearGradient id="cv-broth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe8a3"/><stop offset="1" stop-color="#f0b84a"/></linearGradient></defs>
+      <path d="M760 360 Q700 360 700 420 Q700 480 800 480 Q900 480 900 420 Q900 360 840 360 L840 330 Q840 290 880 280 Q930 268 900 300" fill="none" stroke="#c5f6fa" stroke-width="10" stroke-linecap="round"/>
+      <path d="M760 360 L760 330" stroke="#c5f6fa" stroke-width="10"/>
+      <path d="M708 430 Q712 474 800 474 Q888 474 892 430 Z" fill="url(#cv-broth)"/>
+      <text x="1400" y="505" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 플라스크 모양은 단순하게 그렸다</text>
+    </svg>
+  </div>
+  <p class="kicker">과학탐구실험1 · Ⅱ-2 과학 탐구의 과정과 절차 (2) · 01</p>
+  <h1>목이 휜 플라스크</h1>
+  <p class="sub">생물은 저절로 생겨날까 — 귀납과 연역으로 답하다</p>
+  <aside class="script">
+    <p>1859년 프랑스 과학 아카데미가 상금을 걸었습니다. “생물은 저절로 생겨나는가?” 오늘은 파스퇴르의 조수가 되어 이 질문에 답합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="열어 둔 고기즙" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>끓여 식힌 고기즙을 열어 두었더니 사흘 뒤 미생물이 가득했다</h2>
+  <div class="cols">
+    <div class="card">
+      <p>고기즙을 끓인 뒤 식혀 입구를 연 채 두었다.</p>
+      <p class="mt">사흘 뒤 뿌옇게 흐려지고, 현미경 속에 미생물이 우글거렸다.</p>
+      <p class="mt">푸셰 교수: “생명은 공기 속 ‘생명력’으로 저절로 생겨나는 거요!”</p>
+    </div>
+    <div class="card yel">
+      <h3>이 결과는 무엇을 보여 줄까?</h3>
+      <p>푸셰의 말대로 생물이 저절로 생겼다는 증거일까?</p>
+      <p class="small mt" data-step="1">짝과 이야기하고 한 문장으로 말해 보세요. 답은 이야기 끝에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>끓여서 미생물을 없앴는데 다시 미생물이 생겼습니다. 이것이 무엇을 보여 주는지 묻습니다.</p>
+    <p data-at="1">두세 명의 생각을 듣고 답은 주지 않습니다. ‘공기에서 들어왔다’, ‘저절로 생겼다’ 두 생각이 나오면 칠판에 나란히 적어 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>귀납적 탐구</b><span>여러 관찰에서 일반적인 결론을 끌어내는 탐구</span></div>
+    <div class="card"><b>연역적 탐구</b><span>가설에서 예측을 끌어내 실험으로 확인하는 탐구</span></div>
+    <div class="card"><b>가설</b><span>문제에 대한 잠정적인 답</span></div>
+    <div class="card"><b>변인 통제</b><span>확인할 조건만 다르게, 나머지는 같게</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 두 설명 -->
+<section class="slide" id="s-two" data-title="두 가지 설명" data-part="① 귀납의 한계">
+  <p class="kicker">① 두 가지 설명</p>
+  <h2>미생물은 어디서 왔을까?</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <h3>🌬️ 푸셰의 설명</h3>
+      <p>생명력이 있는 공기만 있으면 생물이 저절로 생긴다.</p>
+      <p class="mt">= <b class="blank" data-n="1" data-step="1">자연발생설</b></p>
+    </div>
+    <div class="card blue" data-step="2">
+      <h3>🦠 파스퇴르의 설명</h3>
+      <p>생물은 생물에서만 생긴다. 미생물은 밖에서 들어온다.</p>
+      <p class="mt">= <b class="blank" data-n="2" data-step="2">생물속생설</b></p>
+    </div>
+  </div>
+  <p class="mt" data-step="3">푸셰는 ‘열어 둔 고기즙은 언제나 상했다’는 관찰을 수없이 쌓았다. 관찰을 많이 쌓으면 결론이 확실해질까?</p>
+  <aside class="script">
+    <p>같은 결과를 두고 두 설명이 맞섰습니다.</p>
+    <p data-at="1">빈칸 1번, 자연발생설.</p>
+    <p data-at="2">빈칸 2번, 생물속생설.</p>
+    <p data-at="3">푸셰는 관찰을 많이 쌓았어요. 관찰을 쌓는 것만으로 충분한지 백조 이야기로 시험해 봅시다.</p>
+  </aside>
+</section>
+
+<!-- 5 백조 -->
+<section class="slide" id="s-swan" data-title="흰 백조와 검은 백조" data-part="① 귀납의 한계">
+  <p class="kicker">① 귀납의 한계</p>
+  <h2>흰 백조를 수없이 보았다면, 모든 백조는 흰가?</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="흰 백조 여러 마리 뒤에 1697년 오스트레일리아의 검은 백조 한 마리">
+      <g id="s5-whites"></g>
+      <g data-step="2">
+        <ellipse cx="1210" cy="190" rx="70" ry="38" fill="#212529"/><path d="M1250 175 Q1290 120 1270 90" stroke="#212529" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M1266 88 l26 6" stroke="#e03131" stroke-width="8" stroke-linecap="round"/>
+        <text x="1210" y="270" font-size="28" font-weight="900" fill="#e03131" text-anchor="middle">1697년 오스트레일리아</text>
+      </g>
+      <text x="520" y="290" font-size="26" font-weight="800" fill="#495057" text-anchor="middle" data-step="1">흰 백조 60마리 관찰 → “모든 백조는 희다”</text>
+    </svg>
+  </div>
+  <p data-step="1">여러 관찰에서 일반적인 결론을 끌어내는 방법 = <b class="blank" data-n="3" data-step="1">귀납</b></p>
+  <p data-step="2"><b class="blank" data-n="4" data-step="2">검은 백조</b> 한 마리가 수천 년의 결론을 무너뜨렸다 → 관찰이 늘면 더 믿을 만해지지만, 확실해지지는 않는다.</p>
+  <aside class="script">
+    <p>옛 유럽 사람들은 흰 백조만 보았습니다.</p>
+    <p data-at="1">빈칸 3번, 귀납. 60마리가 모두 희니 모든 백조는 희다고 결론 내립니다.</p>
+    <p data-at="2">빈칸 4번, 검은 백조. 1697년 오스트레일리아에서 검은 백조가 발견되자 결론이 무너졌어요. 푸셰의 ‘언제나 상했다’도 같은 한계가 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 가설과 예측 -->
+<section class="slide" id="s-hyp" data-title="가설에서 예측으로" data-part="② 연역적 탐구">
+  <p class="kicker">② 가설을 세우고 예측하기</p>
+  <h2>파스퇴르는 관찰을 더 쌓는 대신 무엇을 했나</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <h3>문제에 대한 잠정적인 답</h3>
+      <p>“고기즙을 상하게 하는 미생물은 저절로 생기지 않고, 공기 속 먼지에 묻어 들어온다.”</p>
+      <p class="mt">= <b class="blank" data-n="5" data-step="1">가설</b></p>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>가설이 옳다면 …</h3>
+      <p>공기는 드나들되 먼지만 막으면 고기즙은 상하지 않아야 한다.</p>
+      <p class="mt">가설에서 이끌어 낸, 시험할 수 있는 결과 = <b class="blank" data-n="6" data-step="2">예측</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>파스퇴르는 관찰을 더 쌓지 않고 다른 길을 택했어요.</p>
+    <p data-at="1">빈칸 5번, 가설. 아직 확인하지 않은 잠정적인 답입니다.</p>
+    <p data-at="2">빈칸 6번, 예측. ‘가설이 옳다면 이렇게 될 것이다’ 꼴로 시험할 수 있게 만듭니다. 그럼 공기는 통하고 먼지만 막는 그릇이 필요하겠죠.</p>
+  </aside>
+</section>
+
+<!-- 7 백조목 플라스크 -->
+<section class="slide" id="s-flask" data-title="곧은 목과 백조목" data-part="② 연역적 탐구">
+  <p class="kicker">② 백조목 플라스크</p>
+  <h2>공기는 드나드는데, 14일 동안 맑다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 380" aria-label="곧은 목 플라스크의 고기즙은 흐려지고, 백조목 플라스크의 고기즙은 맑게 남는다. 백조목의 굽은 곳에 먼지가 걸려 있다">
+      <defs>
+        <marker id="s7-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#868e96"/></marker>
+      </defs>
+      <!-- 곧은 목 -->
+      <path d="M300 60 L300 200 Q220 210 220 280 Q220 350 330 350 Q440 350 440 280 Q440 210 360 200 L360 60" fill="none" stroke="#495057" stroke-width="6"/>
+      <path d="M226 290 Q232 344 330 344 Q428 344 434 290 Z" fill="#f0b84a"/>
+      <path data-step="1" d="M226 290 Q232 344 330 344 Q428 344 434 290 Z" fill="#8d6e63" opacity=".75"/>
+      <g fill="#868e96"><circle cx="318" cy="40" r="5"/><circle cx="340" cy="26" r="4"/><circle cx="330" cy="90" r="5" data-step="1"/><circle cx="322" cy="150" r="4" data-step="1"/></g>
+      <text data-step="1" x="330" y="378" font-size="28" font-weight="900" fill="#c92a2a" text-anchor="middle">곧은 목 · 흐려짐</text>
+      <!-- 백조목 -->
+      <path d="M940 200 Q860 210 860 280 Q860 350 970 350 Q1080 350 1080 280 Q1080 210 1000 200 L1000 160 Q1000 110 1060 110 Q1130 110 1130 170 Q1130 210 1170 200 Q1210 190 1200 120" fill="none" stroke="#495057" stroke-width="6"/>
+      <path d="M866 290 Q872 344 970 344 Q1068 344 1074 290 Z" fill="#f0b84a"/>
+      <g fill="#868e96" data-step="2"><circle cx="1128" cy="190" r="6"/><circle cx="1138" cy="196" r="5"/><circle cx="1120" cy="198" r="5"/></g>
+      <path data-step="2" d="M1230 60 Q1280 60 1210 110" fill="none" stroke="#868e96" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#s7-ar)"/>
+      <text data-step="2" x="1250" y="50" font-size="26" font-weight="800" fill="#495057">공기 드나듦</text>
+      <text data-step="2" x="1225" y="240" font-size="26" font-weight="800" fill="#495057">먼지 걸림</text>
+      <text data-step="1" x="970" y="378" font-size="28" font-weight="900" fill="#2b8a3e" text-anchor="middle">백조목 · 14일 동안 맑음</text>
+      <text x="10" y="20" font-size="18" fill="#5f6b80">⚠ 먼지 알갱이는 크게 그렸다</text>
+    </svg>
+  </div>
+  <p data-step="2">백조목의 굽은 곳에 공기 속 <b class="blank" data-n="7" data-step="2">먼지</b>가 걸려 고기즙까지 닿지 못했다.</p>
+  <aside class="script">
+    <p>두 플라스크 모두 고기즙을 끓인 뒤 입구를 열어 두었습니다. 목 모양만 다릅니다.</p>
+    <p data-at="1">곧은 목은 흐려지고, 백조목은 14일 동안 맑습니다.</p>
+    <p data-at="2">빈칸 7번, 먼지. 입구는 열려 있어 공기는 드나들지만, 먼지는 굽은 곳에 가라앉았어요.</p>
+  </aside>
+</section>
+
+<!-- 8 비교 플라스크 -->
+<section class="slide" id="s-control" data-title="먼지를 닿게 하면" data-part="② 연역적 탐구">
+  <p class="kicker">② 비교 실험</p>
+  <h2>맑던 백조목 플라스크에 먼지를 닿게 하면?</h2>
+  <table class="gtab">
+    <tr><th>플라스크 (모두 끓인 뒤)</th><th>먼지가 고기즙에</th><th>결과</th></tr>
+    <tr><td>곧은 목</td><td class="c">닿는다</td><td class="c">상함</td></tr>
+    <tr><td>S자 백조목</td><td class="c">닿지 않는다</td><td class="c">맑음</td></tr>
+    <tr data-step="1"><td>백조목 — 기울여 굽은 곳을 적심</td><td class="c">닿는다</td><td class="c">상함</td></tr>
+    <tr data-step="1"><td>백조목 — 목을 부러뜨림</td><td class="c">닿는다</td><td class="c">상함</td></tr>
+  </table>
+  <p class="mt" data-step="2">고기즙을 상하게 하는 것은 공기 자체가 아니라 먼지에 묻어 들어온 <b class="blank" data-n="8" data-step="2">미생물</b>이다.</p>
+  <p data-step="3">목 모양(먼지가 닿는지)만 다르게 하고 나머지는 같게 한 실험 = <b class="blank" data-n="9" data-step="3">대조 실험</b>, 이렇게 조건을 맞추는 것 = <b class="blank" data-n="10" data-step="3">변인 통제</b></p>
+  <aside class="script">
+    <p>맑은 플라스크를 그대로 두지 않고, 먼지를 일부러 닿게 해 봅니다.</p>
+    <p data-at="1">기울여 굽은 곳을 적시거나 목을 부러뜨리면 곧 상합니다.</p>
+    <p data-at="2">빈칸 8번, 미생물. 먼지가 닿느냐 마느냐가 결과를 갈랐어요.</p>
+    <p data-at="3">빈칸 9번 대조 실험, 10번 변인 통제. 같은 고기즙, 같이 끓임, 같은 날수. 다른 것은 먼지가 닿는지 하나뿐입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 예측이 갈리는 실험 -->
+<section class="slide" id="s-split" data-title="예측이 갈리는 실험" data-part="③ 결정적 실험">
+  <p class="kicker">③ 결정적 실험</p>
+  <h2>두 설명이 서로 다른 결과를 예측하는 실험은?</h2>
+  <table class="gtab">
+    <tr><th>실험 (모두 끓인 고기즙)</th><th>자연발생설 예측</th><th>생물속생설 예측</th></tr>
+    <tr><td>곧은 목 플라스크, 입구 열기</td><td class="c">상한다</td><td class="c">상한다</td></tr>
+    <tr data-step="1"><td>입구를 불에 녹여 완전히 막기</td><td class="c">안 상한다 (공기 없음)</td><td class="c">안 상한다</td></tr>
+    <tr class="split" data-step="2"><td>S자 백조목 플라스크</td><td class="c">상한다 (공기 있음)</td><td class="c">안 상한다 (먼지 막힘)</td></tr>
+  </table>
+  <p class="mt" data-step="3">두 설명의 예측이 갈려 어느 쪽이 옳은지 가를 수 있는 실험 = <b class="blank" data-n="11" data-step="3">결정적 실험</b> → 결과는 ‘맑음’</p>
+  <aside class="script">
+    <p>단원 화면의 여덟 가지 실험 가운데 세 가지를 골랐어요. 곧은 목은 두 설명 모두 상한다고 예측하니 이 실험으로는 가를 수 없습니다.</p>
+    <p data-at="1">입구를 완전히 막으면 두 설명 모두 안 상한다고 해요. 자연발생설은 ‘공기가 없어서’라고 말할 수 있으니 논쟁이 끝나지 않았습니다.</p>
+    <p data-at="2">백조목은 공기는 들어가고 먼지는 막히니 예측이 갈립니다.</p>
+    <p data-at="3">빈칸 11번, 결정적 실험. 결과는 맑음, 생물속생설의 예측이 맞았어요.</p>
+  </aside>
+</section>
+
+<!-- 10 귀납과 연역 -->
+<section class="slide soft" id="s-compare" data-title="귀납적 탐구와 연역적 탐구" data-part="③ 결정적 실험">
+  <p class="kicker">③ 두 가지 탐구 방법</p>
+  <h2>관찰을 쌓는 탐구, 가설을 시험하는 탐구</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 250" aria-label="위 줄은 관찰을 모아 결론을 내는 흐름, 아래 줄은 가설에서 예측, 실험, 결론으로 가는 흐름">
+      <defs><marker id="s10-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5f6b80"/></marker></defs>
+      <g font-size="26" font-weight="900" text-anchor="middle">
+        <text x="70" y="62" fill="#495057">귀납</text>
+        <rect x="140" y="20" width="300" height="70" rx="16" fill="#f1f3f5" stroke="#adb5bd" stroke-width="4"/><text x="290" y="64">관찰 · 관찰 · 관찰</text>
+        <rect x="540" y="20" width="300" height="70" rx="16" fill="#f1f3f5" stroke="#adb5bd" stroke-width="4"/><text x="690" y="64">일반적인 결론</text>
+        <g data-step="1">
+          <text x="70" y="192" fill="#1462d8">연역</text>
+          <rect x="140" y="150" width="220" height="70" rx="16" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="250" y="194">가설</text>
+          <rect x="440" y="150" width="220" height="70" rx="16" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="550" y="194">예측</text>
+          <rect x="740" y="150" width="260" height="70" rx="16" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="870" y="194">대조 실험</text>
+          <rect x="1080" y="150" width="300" height="70" rx="16" fill="#fff3bf" stroke="#f59f00" stroke-width="4"/><text x="1230" y="194">가설 받아들임</text>
+        </g>
+      </g>
+      <line x1="444" y1="55" x2="532" y2="55" stroke="#5f6b80" stroke-width="5" marker-end="url(#s10-ar)"/>
+      <g data-step="1" stroke="#5f6b80" stroke-width="5"><line x1="364" y1="185" x2="432" y2="185" marker-end="url(#s10-ar)"/><line x1="664" y1="185" x2="732" y2="185" marker-end="url(#s10-ar)"/><line x1="1004" y1="185" x2="1072" y2="185" marker-end="url(#s10-ar)"/></g>
+    </svg>
+  </div>
+  <p data-step="1">가설을 세우고, 예측을 이끌어 내고, 실험으로 확인하는 탐구 = <b class="blank" data-n="12" data-step="1">연역적 탐구</b></p>
+  <p class="small" data-step="2">귀납은 규칙을 찾는 데 꼭 필요하다. 다만 귀납만으로는 원인을 확정하기 어려워, 결론을 늘 시험해야 한다.</p>
+  <aside class="script">
+    <p>푸셰는 관찰을 쌓아 결론을 냈어요. 귀납적 탐구입니다.</p>
+    <p data-at="1">빈칸 12번, 연역적 탐구. 파스퇴르는 가설에서 예측을 끌어내고 대조 실험으로 확인했습니다.</p>
+    <p data-at="2">귀납이 나쁜 것은 아닙니다. 백조목 실험의 가설도 여러 관찰에서 떠올렸어요. 두 방법은 함께 쓰입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 오개념 -->
+<section class="slide" id="s-miscon" data-title="공기를 막은 것이 아니다" data-part="③ 결정적 실험">
+  <p class="kicker">③ 첫 추리의 답 · 오개념</p>
+  <h2>백조목 고기즙이 상하지 않은 까닭은 ‘공기가 없어서’가 아니다</h2>
+  <div class="cols">
+    <div class="card">
+      <p>백조목 플라스크의 입구는 열려 있었다.</p>
+      <p class="mt" data-step="1">→ 백조목 플라스크는 <b class="blank" data-n="13" data-step="1">공기</b>를 막지 않았다. 먼지만 굽은 곳에 걸렸다.</p>
+      <p class="mt" data-step="2">그래서 ‘공기 속 생명력이 막혔다’는 반론이 통하지 않았다.</p>
+    </div>
+    <div class="card blue" data-step="3">
+      <h3>첫 추리의 답</h3>
+      <p>열어 둔 고기즙이 상한 것은 생물이 저절로 생긴 증거가 아니라, 공기 속 먼지에 묻은 미생물이 들어온 결과다.</p>
+      <p class="small mt">파스퇴르의 연구는 저온 살균법과 백신 개발로 이어졌다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>가장 흔한 오개념입니다. 상하지 않은 까닭을 ‘공기가 없어서’라고 생각하기 쉬워요.</p>
+    <p data-at="1">빈칸 13번, 공기. 입구는 열려 있었습니다.</p>
+    <p data-at="2">공기가 드나들었으니 자연발생설 쪽이 핑계를 댈 수 없었어요.</p>
+    <p data-at="3">처음 질문의 답입니다. 칠판에 적어 둔 두 생각과 견주어 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>귀납일까, 연역일까?</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="opts">
+        <div class="opt">1. 흰 백조만 보고 ‘모든 백조는 희다’고 결론 내렸다</div>
+        <div class="opt">2. ‘먼지가 원인이라면 먼지만 막을 때 안 상할 것이다’를 실험으로 확인했다</div>
+        <div class="opt">3. 열어 둔 고기즙이 늘 상하는 것을 보고 저절로 생긴다고 했다</div>
+      </div>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>답</h3>
+      <p>귀납: 1, 3</p>
+      <p>연역: 2</p>
+      <p class="small mt">2는 가설 → 예측 → 실험의 흐름이 있다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 문장을 귀납과 연역으로 나누게 합니다.</p>
+    <p data-at="1">1과 3은 관찰을 쌓아 결론을 낸 귀납, 2는 가설에서 예측을 끌어낸 연역입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">귀납은 관찰을 쌓아 결론을 내지만, 반대 사례 하나로 무너질 수 있다.</li>
+    <li data-k="2">파스퇴르는 가설에서 예측을 끌어내고 대조 실험으로 확인했다(연역적 탐구).</li>
+    <li data-k="3">백조목 플라스크는 공기는 통하고 먼지만 막아, 두 설명의 예측을 갈랐다.</li>
+    <li data-k="4">고기즙을 상하게 한 것은 먼지에 묻은 미생물이다 — 생물속생설.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 자연발생설과 생물속생설의 예측이 갈리는 실험은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 끓이지 않은 고기즙을 열어 둔다</div>
+        <div class="opt wrong" data-step="1">㉡ 끓인 뒤 입구를 완전히 막는다</div>
+        <div class="opt right" data-step="1">㉢ 끓인 뒤 솜마개로 막는다(공기는 통함)</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 백조목 실험에서 두 플라스크가 달라야 하는 조건은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">고기즙의 양</div>
+        <div class="opt right" data-step="2">먼지가 고기즙에 닿는지</div>
+        <div class="opt wrong" data-step="2">끓인 시간</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 ㉢. 솜마개는 백조목과 같은 논리예요. 공기는 통하고 미생물만 걸러집니다.</p>
+    <p data-at="2">2번은 먼지가 닿는지. 나머지 조건은 같게 맞춰야 대조 실험이 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「목이 휜 플라스크」</h2>
+  <div class="cols">
+    <div class="card"><h3>플라스크를 직접 바꿔 보세요</h3><p>백조 관찰로 결론 내리기, 14일 동안 맑은 플라스크 찾기, 여덟 가지 실험을 두 설명의 예측에 따라 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 뉴턴의 프리즘 실험</h3><p>흰빛은 원래 한 가지 빛일까, 여러 색이 섞인 빛일까? 가설과 예측으로 시험합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 백조 장면: 흰 백조 여러 마리(한 번 그린다) */
+  (function () {
+    var s = "";
+    for (var i = 0; i < 7; i++) {
+      var x = 90 + i * 140, y = 170 + (i % 2) * 30;
+      s += "<g data-step='" + (i < 3 ? 0 : 1) + "'><ellipse cx='" + x + "' cy='" + y + "' rx='56' ry='30' fill='#fff' stroke='#adb5bd' stroke-width='3'/>" +
+           "<path d='M" + (x + 34) + " " + (y - 12) + " Q" + (x + 66) + " " + (y - 60) + " " + (x + 50) + " " + (y - 86) + "' stroke='#fff' stroke-width='12' fill='none' stroke-linecap='round'/>" +
+           "<path d='M" + (x + 34) + " " + (y - 12) + " Q" + (x + 66) + " " + (y - 60) + " " + (x + 50) + " " + (y - 86) + "' stroke='#adb5bd' stroke-width='2' fill='none'/>" +
+           "<path d='M" + (x + 48) + " " + (y - 88) + " l20 6' stroke='#f08c00' stroke-width='6' stroke-linecap='round'/></g>";
+    }
+    document.getElementById("s5-whites").innerHTML = s;
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

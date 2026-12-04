@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 가설과 모형의 검증 (융합과학 탐구 Ⅱ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+  .apps td, .apps th { font-size: 28px; padding: 10px 16px; text-align: center; border-bottom: 2px solid var(--line); }
+  .apps th { color: var(--mute); font-weight: 800; }
+  .apps { border-collapse: collapse; width: 100%; background: #fff; border-radius: 18px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="학교 네 장소의 자기장 평균과 오차 막대">
+      <rect x="300" y="60" width="1000" height="380" rx="20" fill="#11182b"/>
+      <g id="cv23-bars"></g>
+      <text x="1560" y="510" fill="#7b8598" font-size="18" text-anchor="end">⚠ 장소별 값은 수업용으로 정한 값</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅱ 융합과학 탐구의 과정 · 03</p>
+    <h1>가설과 모형의 검증</h1>
+    <p class="sub" data-step="1">평균만 보면 속을 수 있다</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 스마트폰으로 학교의 자기장을 재어 가설을 검증합니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제를 읽어 주고, 왜 그런지 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="한 번씩 잰 두 값으로?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>교실 55, 과학실 68 — ‘과학실 자기장이 더 세다’고 결론 내려도 될까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>가설: “과학실은 실험 기구가 많아서 자기장이 더 셀 것이다.”</p>
+      <p class="mt">스마트폰 지자기 앱으로 한 번씩 잰 첫 결과는 교실 <b>55 μT</b>, 과학실 <b>68 μT</b>. 누군가 외칩니다. “가설이 맞았어!”</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 된다 — 68이 더 크니까</div>
+        <div class="opt">㉡ 안 된다 — 여러 번 재어 퍼짐까지 봐야 한다</div>
+        <div class="opt">㉢ 된다 — 스마트폰은 틀리지 않으니까</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 데이터로 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지도 선생님의 질문입니다. 한 번씩 잰 두 값으로 결론을 내려도 될까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>평균</b><span>데이터의 중심</span></div>
+    <div class="card"><b>표준 편차</b><span>값이 평균 둘레에 퍼진 정도</span></div>
+    <div class="card"><b>표준 오차</b><span>평균이 참값에서 벗어날 수 있는 정도</span></div>
+    <div class="card"><b>오차 막대</b><span>평균 위에 그려 믿을 만한 범위를 보여 준다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 스마트폰 나침반 -->
+<section class="slide" id="s-phone" data-title="스마트폰 나침반" data-part="① 평균과 표준 편차">
+  <p class="kicker">① 평균과 표준 편차 · 스마트폰의 지자기 센서</p>
+  <h2>같은 자리도 잴 때마다 조금씩 다르다</h2>
+  <svg viewBox="0 0 1400 420" width="1400" height="420" aria-label="교실에서 다섯 번 잰 값이 52~60 사이에 흩어져 있는 모습">
+    <rect x="80" y="40" width="300" height="340" rx="40" fill="#343a4f"/>
+    <rect x="100" y="80" width="260" height="260" rx="14" fill="#11182b"/>
+    <text x="230" y="190" font-size="30" font-weight="900" fill="#74c0fc" text-anchor="middle">지자기 앱</text>
+    <text x="230" y="250" font-size="40" font-weight="900" fill="#fff" text-anchor="middle">55 μT</text>
+    <line x1="480" y1="300" x2="1360" y2="300" stroke="#161b28" stroke-width="4"/>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="480" y="334">45</text><text x="773" y="334">55</text><text x="1067" y="334">65</text><text x="1360" y="334">75 μT</text></g>
+    <g data-step="1" fill="#1462d8"><circle cx="773" cy="270" r="13"/><circle cx="890" cy="270" r="13"/><circle cx="685" cy="270" r="13"/><circle cx="832" cy="240" r="13"/><circle cx="744" cy="240" r="13"/></g>
+    <text x="920" y="200" font-size="26" font-weight="900" fill="#1462d8" text-anchor="middle" data-step="1">교실에서 다섯 번 잰 값</text>
+    <text x="1355" y="400" font-size="18" fill="#7b8598" text-anchor="end">⚠ 수업용으로 정한 값 · 실제 지구 자기장은 우리나라에서 약 50 μT</text>
+  </svg>
+  <p class="big center" data-step="2">한두 번 잰 값으로는 결론을 낼 수 없다 → 여러 번 재어 중심과 퍼짐을 함께 본다</p>
+  <aside class="script">
+    <p>스마트폰에는 방향을 알려 주는 지자기 센서가 있어 자기장 세기를 μT, 마이크로테슬라로 잴 수 있습니다.</p>
+    <p data-at="1">그런데 같은 교실에서도 잴 때마다 값이 조금씩 다릅니다. 이 그림처럼 흩어지지요.</p>
+    <p data-at="2">그러니 한 번 잰 55와 68만 보고는 판단할 수 없습니다. 첫 추리에서 ㉡을 고른 학생의 생각이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 같은 평균 다른 퍼짐 -->
+<section class="slide" id="s-sd" data-title="같은 평균, 다른 퍼짐" data-part="① 평균과 표준 편차">
+  <p class="kicker">① 평균과 표준 편차 · 두 앱으로 같은 자리를 다섯 번씩</p>
+  <h2>평균은 같은데, 믿을 만한 정도는 다르다</h2>
+  <table class="apps">
+    <tr><th></th><th>1회</th><th>2회</th><th>3회</th><th>4회</th><th>5회</th><th>평균</th><th>표준 편차</th></tr>
+    <tr><th>앱 A</th><td>50</td><td>51</td><td>49</td><td>50</td><td>50</td><td data-step="1">50</td><td data-step="2">약 0.7</td></tr>
+    <tr><th>앱 B</th><td>45</td><td>55</td><td>48</td><td>52</td><td>50</td><td data-step="1">50</td><td data-step="2">약 3.8</td></tr>
+  </table>
+  <p class="big mt" data-step="1">데이터의 중심 → <b class="blank" data-n="1" data-step="1">평균</b> : 둘 다 50 μT</p>
+  <p class="big" data-step="2">값이 평균 둘레에 얼마나 퍼져 있는가 → <b class="blank" data-n="2" data-step="2">표준 편차</b></p>
+  <p class="big" data-step="3">더 믿을 만한 앱: 퍼짐이 작은 앱 <b class="blank" data-n="3" data-step="3">A</b> · 앱 B로 한 번 잰 45는 흔히 나올 수 있는 값</p>
+  <p class="small" data-step="2">표준 편차는 (n − 1)로 나눈 표본 표준 편차</p>
+  <aside class="script">
+    <p>선생님의 자료입니다. 두 앱으로 같은 자리를 다섯 번씩 쟀어요.</p>
+    <p data-at="1">빈칸 1번, 평균. 둘 다 50 μT입니다. 평균만 보면 두 앱이 똑같아 보여요.</p>
+    <p data-at="2">빈칸 2번, 표준 편차. A는 약 0.7, B는 약 3.8. B는 값이 넓게 퍼져 있습니다.</p>
+    <p data-at="3">빈칸 3번, A. 그리고 B로 한 번만 재서 45가 나와도 참값이 50일 수 있어요. B는 평균에서 5쯤 벗어나는 일이 흔하니까요.</p>
+  </aside>
+</section>
+
+<!-- 6 표준 오차 -->
+<section class="slide soft" id="s-se" data-title="평균은 얼마나 믿을 만한가" data-part="② 측정 횟수와 오차 막대">
+  <p class="kicker">② 측정 횟수와 오차 막대 · 퍼짐과 평균의 믿음은 다르다</p>
+  <h2>많이 재면 무엇이 줄어들까</h2>
+  <p class="formula">평균이 참값에서 벗어날 수 있는 정도 = <b class="blank" data-n="4" data-step="1">표준 오차</b></p>
+  <p class="formula mt" data-step="2">표준 오차 = 표준 편차 ÷ <b class="blank" data-n="5" data-step="2">√n</b> &nbsp;<span class="c-mute" style="font-size:28px">(n = 측정 횟수)</span></p>
+  <div class="cols mt2">
+    <div class="card" data-step="3"><h3>표준 편차</h3><p>한 번 잴 때 값이 흩어지는 정도 → 많이 재도 거의 <b class="blank" data-n="6" data-step="3">그대로</b></p></div>
+    <div class="card" data-step="3"><h3>표준 오차</h3><p>평균의 오차 → 많이 잴수록 줄어 오차 막대가 짧아진다</p></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 질문입니다. 측정 횟수를 늘려 가면 측정값들의 흩어짐은 어떻게 될까요? 먼저 짐작하게 합니다.</p>
+    <p data-at="1">빈칸 4번, 표준 오차. 평균 위에 그리는 오차 막대가 이것을 보여 줍니다.</p>
+    <p data-at="2">빈칸 5번, √n. 지난 단원 제멜바이스 이야기에서 본 식과 같아요.</p>
+    <p data-at="3">빈칸 6번, 그대로. 흩어짐은 그대로이고 평균의 오차 막대만 짧아집니다. 두 낱말을 헷갈리지 않게 강조합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 네 장소 오차 막대 -->
+<section class="slide" id="s-four" data-title="측정 횟수와 오차 막대" data-part="② 측정 횟수와 오차 막대">
+  <p class="kicker">② 측정 횟수와 오차 막대 · 네 장소, 평균 ± 표준 오차</p>
+  <h2>3번 잴 때와 36번 잴 때</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="교실·과학실·복도·운동장의 평균과 오차 막대: 3번 쟀을 때는 막대가 길고, 36번 쟀을 때는 모두 1 μT 이하로 짧다">
+    <g id="fr-a"></g><g id="fr-b" data-step="1"></g>
+    <text x="1395" y="396" font-size="18" fill="#7b8598" text-anchor="end">⚠ 장소별 표준 편차: 교실 4 · 과학실 5 · 복도 4.5 · 운동장 6 μT (수업용 값)</text>
+  </svg>
+  <p class="big" data-step="2">네 장소의 표준 오차가 모두 1 μT 이하가 되는 가장 적은 횟수: <b class="blank" data-n="7" data-step="2">36</b> 번 (운동장 6 ÷ √36 = 1)</p>
+  <aside class="script">
+    <p>네 장소를 3번씩 재면 왼쪽처럼 오차 막대가 깁니다. 평균도 아직 들쭉날쭉해요.</p>
+    <p data-at="1">36번씩 재면 오른쪽처럼 막대가 아주 짧아집니다.</p>
+    <p data-at="2">빈칸 7번, 36번. 퍼짐이 가장 큰 운동장, 표준 편차 6이 기준을 정합니다. 6 ÷ √36 = 1.</p>
+  </aside>
+</section>
+
+<!-- 8 막대가 떨어지는가 -->
+<section class="slide" id="s-test" data-title="가설 검증 — 막대가 겹치는가" data-part="③ 가설 검증">
+  <p class="kicker">③ 가설 검증 · 평균 ± 2 × 표준 오차 막대</p>
+  <h2>교실과 과학실, 막대가 떨어지는 순간</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="교실과 과학실의 평균 ± 2 × 표준 오차 막대: 3번 쟀을 때는 겹치고, 5번 쟀을 때는 떨어진다">
+    <g id="ts-axis"></g><g id="ts-a"></g><g id="ts-b" data-step="1"></g>
+  </svg>
+  <p class="big" data-step="1">평균 위의 <b class="blank" data-n="8" data-step="1">오차 막대</b>가 겹치지 않으면 → 차이가 우연이 아니라고 말할 근거</p>
+  <p class="big" data-step="2">교실·과학실은 <b class="blank" data-n="9" data-step="2">5</b> 번 재자 막대가 처음 떨어졌다 → “과학실이 교실보다 세다” 지지</p>
+  <aside class="script">
+    <p>두 장소의 평균에 표준 오차의 2배만큼 막대를 그립니다. 3번 재면 교실 약 53.9, 과학실 약 63.8인데 막대가 조금 겹칩니다.</p>
+    <p data-at="1">빈칸 8번, 오차 막대. 5번 재면 교실 약 55.8, 과학실 약 65.1이고 막대가 떨어집니다.</p>
+    <p data-at="2">빈칸 9번, 5번. 이 모형의 자료에서 처음 떨어지는 횟수예요. 이때부터 ‘과학실이 더 세다’는 가설이 데이터로 지지됩니다.</p>
+  </aside>
+</section>
+
+<!-- 9 운동장과 과학실 -->
+<section class="slide" id="s-hold" data-title="100번 재도 겹친다면" data-part="③ 가설 검증">
+  <p class="kicker">③ 가설 검증 · 운동장 vs 과학실, 100번씩</p>
+  <h2>100번 재도 막대가 겹친다</h2>
+  <svg viewBox="0 0 1400 260" width="1400" height="260" aria-label="운동장 62.5 ± 1.2와 과학실 63.6 ± 1.0의 막대가 겹친다">
+    <g id="hd-axis"></g><g id="hd-a"></g>
+  </svg>
+  <div class="cols mt">
+    <div class="card"><h3>결론</h3><p>“과학실이 운동장보다 세다”고 말할 근거가 부족하다 → 결론 <b class="blank" data-n="10" data-step="1">보류</b></p></div>
+    <div class="card yel" data-step="2"><h3>주의</h3><p>막대가 겹친다 ≠ 두 값이 같다. ‘차이가 있다’는 근거가 부족할 뿐, 같다는 증명은 아니다</p></div>
+  </div>
+  <aside class="script">
+    <p>이번에는 운동장과 과학실입니다. 100번씩 재도 운동장 약 62.5 ± 1.2, 과학실 약 63.6 ± 1.0, 막대가 겹쳐요.</p>
+    <p data-at="1">빈칸 10번, 보류. 차이가 오차보다 충분히 크지 않으니 결론을 미룹니다.</p>
+    <p data-at="2">단원 화면의 질문, 막대가 겹치면 두 값이 같다고 할 수 있나요? 아닙니다. 근거가 부족할 뿐 같다는 증거는 아니에요.</p>
+  </aside>
+</section>
+
+<!-- 10 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 검증 보고서" data-part="③ 가설 검증">
+  <p class="kicker">결말 · 검증 보고서</p>
+  <h2>“과학실 > 교실”은 지지, “과학실 > 운동장”은 보류</h2>
+  <div class="cols">
+    <div class="card"><h3>가설이 지지될 때</h3><p>두 평균의 차이가 오차보다 충분히 클 때에만 가설이 데이터로 <b class="blank" data-n="11" data-step="1">지지</b>된다</p></div>
+    <div class="card" data-step="2"><h3>과학자의 눈</h3><p>오차 막대 겹침은 쉬운 어림 방법 → 실제 연구는 t 검정 같은 <b class="blank" data-n="12" data-step="2">통계 검정</b>으로 더 정확히 판단한다</p></div>
+  </div>
+  <aside class="script">
+    <p>이야기의 결말입니다. 동아리는 두 가지 결론을 다르게 썼습니다.</p>
+    <p data-at="1">빈칸 11번, 지지. 차이가 오차보다 클 때만입니다.</p>
+    <p data-at="2">빈칸 12번, 통계 검정. 막대가 조금 겹쳐도 차이가 의미 있을 수 있어서, 과학자들은 통계 검정을 함께 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 많이 재면" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>측정 횟수를 늘리면 무엇이 달라질까?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 측정값들의 표준 편차가 크게 줄어든다</div>
+    <div class="opt right" data-step="1">㉡ 표준 편차는 거의 그대로, 평균의 오차 막대만 짧아진다</div>
+    <div class="opt wrong" data-step="1">㉢ 튀는 값이 섞여 표준 오차가 커진다</div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. 첫 추리로 돌아가 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>평균만 보면 속을 수 있다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>평균</b>은 중심, <b>표준 편차</b>는 퍼짐 → 평균이 같아도 퍼짐이 작은 쪽(앱 A)이 더 믿을 만하다</li>
+    <li data-k="2" data-step="2"><b>표준 오차</b> = 표준 편차 ÷ <b>√n</b> → 많이 재면 표준 편차는 그대로, 오차 막대만 짧아진다</li>
+    <li data-k="3" data-step="3">오차 막대가 떨어지면 가설 <b>지지</b>(교실·과학실, 5번), 겹치면 결론 <b>보류</b>(운동장·과학실)</li>
+    <li data-k="4" data-step="4">막대 겹침은 어림 방법 → 실제로는 <b>통계 검정</b>을 함께 쓴다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 말, 평균만 보면 왜 속을 수 있을까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 표준 편차 5인 측정을 25번 하면 평균의 표준 오차는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 0.2</div>
+        <div class="opt right" data-step="1">㉡ 1</div>
+        <div class="opt wrong" data-step="1">㉢ 5</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 두 장소의 ‘평균 ± 2 × 표준 오차’ 막대가 겹친다면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 두 장소의 값은 같다</div>
+        <div class="opt right" data-step="2">㉡ 차이가 있다고 말할 근거가 부족하다</div>
+        <div class="opt wrong" data-step="2">㉢ 측정이 잘못되었다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 5 ÷ √25 = 5 ÷ 5 = 1, ㉡.</p>
+    <p data-at="2">2번은 ㉡. 같다는 증명도, 측정이 틀렸다는 뜻도 아닙니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「학교 자기장 지도」</h2>
+  <div class="cols">
+    <div class="card"><h3>측정 횟수를 직접 바꿔 보세요</h3><p>두 앱 비교, 표준 오차 1 μT 이하가 되는 가장 적은 측정 횟수, 교실·과학실 막대가 처음 떨어지는 횟수, 운동장·과학실은 100번 재도 겹치는지 확인하는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 선크림 보고서</h3><p>측정한 세 점을 이어 그 밖의 값을 예측해도 될까요? 결론을 내리고 평가하고 발표합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script>
+  /* 단원 화면과 같은 자료: 장소별 참값·표준 편차(교실 57·4, 과학실 64·5, 복도 62·4.5, 운동장 63·6)와 같은 씨앗 난수로 만든 측정값 */
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function seeded(seed) { var s = seed; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+    function gauss(r) { var u1 = Math.max(1e-6, r()), u2 = r(); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); }
+    var PL = [{ n: "교실", m: 57, sd: 4, c: "#0f9f76" }, { n: "과학실", m: 64, sd: 5, c: "#e03131" }, { n: "복도", m: 62, sd: 4.5, c: "#1c7ed6" }, { n: "운동장", m: 63, sd: 6, c: "#7048e8" }];
+    PL.forEach(function (p, i) { var r = seeded(i * 131 + 7); p.s = []; for (var k = 0; k < 100; k++) p.s.push(p.m + gauss(r) * p.sd); });
+    function avg(p, n) { var s = 0; for (var k = 0; k < n; k++) s += p.s[k]; return s / n; }
+    function el(t, a, txt) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; }
+    /* 세로 막대 그림(평균 ± 표준 오차): 표지·네 장소 */
+    function vbars(g, X0, W, Y0, Y1, n, title, dark) {
+      var Y = function (v) { return Y0 - (v - 40) / 35 * (Y0 - Y1); };
+      if (title) g.appendChild(el("text", { x: X0 + W / 2, y: Y1 - 18, "font-size": 26, "font-weight": 900, fill: dark ? "#fff" : "#161b28", "text-anchor": "middle" }, title));
+      g.appendChild(el("line", { x1: X0, y1: Y0, x2: X0 + W, y2: Y0, stroke: dark ? "#5c6b8a" : "#161b28", "stroke-width": 3 }));
+      [40, 50, 60, 70].forEach(function (v) { g.appendChild(el("text", { x: X0 - 8, y: Y(v) + 7, "font-size": 20, "font-weight": 800, fill: dark ? "#a5b4cf" : "#5f6b80", "text-anchor": "end" }, v)); });
+      PL.forEach(function (p, i) {
+        var a = avg(p, n), se = p.sd / Math.sqrt(n), cx = X0 + W * (i + 0.5) / 4, bw = W / 4 * 0.5;
+        g.appendChild(el("rect", { x: (cx - bw / 2).toFixed(1), y: Y(a).toFixed(1), width: bw.toFixed(1), height: (Y0 - Y(a)).toFixed(1), rx: 6, fill: p.c, opacity: .75 }));
+        g.appendChild(el("path", { d: "M" + cx + " " + Y(a + se).toFixed(1) + " V" + Y(a - se).toFixed(1) + " M" + (cx - 14) + " " + Y(a + se).toFixed(1) + " H" + (cx + 14) + " M" + (cx - 14) + " " + Y(a - se).toFixed(1) + " H" + (cx + 14), stroke: dark ? "#fff" : "#161b28", "stroke-width": 4, fill: "none" }));
+        g.appendChild(el("text", { x: cx, y: Y0 + 28, "font-size": 22, "font-weight": 900, fill: dark ? "#fff" : "#161b28", "text-anchor": "middle" }, p.n));
+        if (!dark) g.appendChild(el("text", { x: cx, y: Y(a + se) - 10, "font-size": 20, "font-weight": 800, fill: "#161b28", "text-anchor": "middle" }, a.toFixed(1) + " ± " + se.toFixed(2)));
+      });
+    }
+    vbars(document.getElementById("cv23-bars"), 380, 860, 390, 120, 36, null, true);
+    vbars(document.getElementById("fr-a"), 110, 560, 330, 80, 3, "3번씩 잼");
+    vbars(document.getElementById("fr-b"), 810, 560, 330, 80, 36, "36번씩 잼");
+    /* 가로 구간(평균 ± 2 × 표준 오차) */
+    function axis(g, y) {
+      var X = function (v) { return 220 + (v - 45) / 30 * 1140; };
+      g.appendChild(el("line", { x1: 220, y1: y, x2: 1360, y2: y, stroke: "#161b28", "stroke-width": 3 }));
+      [45, 50, 55, 60, 65, 70, 75].forEach(function (v) { g.appendChild(el("line", { x1: X(v), y1: y, x2: X(v), y2: y + 10, stroke: "#161b28", "stroke-width": 3 })); g.appendChild(el("text", { x: X(v), y: y + 36, "font-size": 22, "font-weight": 800, fill: "#5f6b80", "text-anchor": "middle" }, v)); });
+      return X;
+    }
+    function bar(g, X, p, n, y, label) {
+      var a = avg(p, n), e = 2 * p.sd / Math.sqrt(n);
+      g.appendChild(el("rect", { x: X(a - e).toFixed(1), y: y - 14, width: (X(a + e) - X(a - e)).toFixed(1), height: 28, rx: 14, fill: p.c, opacity: .3 }));
+      g.appendChild(el("line", { x1: X(a - e).toFixed(1), y1: y, x2: X(a + e).toFixed(1), y2: y, stroke: p.c, "stroke-width": 6 }));
+      g.appendChild(el("circle", { cx: X(a).toFixed(1), cy: y, r: 11, fill: p.c }));
+      g.appendChild(el("text", { x: 0, y: y + 8, "font-size": 23, "font-weight": 900, fill: p.c }, label));
+      g.appendChild(el("text", { x: X(a).toFixed(1), y: y - 22, "font-size": 20, "font-weight": 800, fill: "#161b28", "text-anchor": "middle" }, a.toFixed(1) + " ± " + e.toFixed(1)));
+    }
+    var X1 = axis(document.getElementById("ts-axis"), 340);
+    var ga = document.getElementById("ts-a"); bar(ga, X1, PL[0], 3, 60, "교실 3번"); bar(ga, X1, PL[1], 3, 120, "과학실 3번");
+    var gb = document.getElementById("ts-b"); bar(gb, X1, PL[0], 5, 210, "교실 5번"); bar(gb, X1, PL[1], 5, 270, "과학실 5번");
+    var X2 = axis(document.getElementById("hd-axis"), 200);
+    var gh = document.getElementById("hd-a"); bar(gh, X2, PL[3], 100, 60, "운동장 100번"); bar(gh, X2, PL[1], 100, 130, "과학실 100번");
+  })();
+</script>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

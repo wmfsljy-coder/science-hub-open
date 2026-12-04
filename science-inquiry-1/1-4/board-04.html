@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 우리 주변에서 천연 항생물질 찾기 · 화학 반응 과학 마술 (과학탐구실험1 Ⅱ-2 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .gtab { border-collapse: collapse; font-size: 27px; margin-top: 16px; width: 100%; }
+  .gtab th, .gtab td { border: 3px solid var(--line); padding: 11px 18px; text-align: left; line-height: 1.4; }
+  .gtab th { background: var(--soft); font-weight: 900; white-space: nowrap; }
+  .flow6 { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .flow6 li { position: relative; background: #fff; border-radius: 18px; padding: 14px 20px 14px 76px; font-size: 26px; line-height: 1.4; border-left: 8px solid var(--line); }
+  .flow6 li::before { content: attr(data-k); position: absolute; left: 20px; top: 14px; width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 900; font-size: 22px; text-align: center; line-height: 40px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 570" aria-label="왼쪽에는 세균을 바른 페트리 접시 위 종이 디스크 둘레에 맑은 고리가 있고, 오른쪽에는 노랑·초록·파랑 용액이 든 비커 세 개가 있다">
+      <circle cx="560" cy="400" r="120" fill="#f8f0d8" stroke="#ced4da" stroke-width="6"/>
+      <circle cx="560" cy="400" r="112" fill="#e8d9a8"/>
+      <circle cx="560" cy="400" r="48" fill="#f8f0d8"/>
+      <circle cx="560" cy="400" r="14" fill="#fff" stroke="#adb5bd" stroke-width="2"/>
+      <g>
+        <path d="M900 310 L900 470 Q900 490 920 490 L1000 490 Q1020 490 1020 470 L1020 310" fill="none" stroke="#c5f6fa" stroke-width="5"/>
+        <rect x="904" y="380" width="112" height="106" rx="6" fill="#ffd43b"/>
+        <path d="M1060 310 L1060 470 Q1060 490 1080 490 L1160 490 Q1180 490 1180 470 L1180 310" fill="none" stroke="#c5f6fa" stroke-width="5"/>
+        <rect x="1064" y="380" width="112" height="106" rx="6" fill="#51cf66"/>
+        <path d="M1220 310 L1220 470 Q1220 490 1240 490 L1320 490 Q1340 490 1340 470 L1340 310" fill="none" stroke="#c5f6fa" stroke-width="5"/>
+        <rect x="1224" y="380" width="112" height="106" rx="6" fill="#339af0"/>
+      </g>
+      <text x="1400" y="290" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 억제대 크기와 색은 원리를 보이기 위한 모형</text>
+    </svg>
+  </div>
+  <p class="kicker">과학탐구실험1 · Ⅱ-2 과학 탐구의 과정과 절차 (2) · 04</p>
+  <h1>마늘 대 세균</h1>
+  <p class="sub">두 동아리가 함께한 탐구 — 천연 항생물질과 과학 마술</p>
+  <aside class="script">
+    <p>생명과학 동아리와 화학 동아리가 처음으로 함께 탐구합니다. 주제는 “우리 주변 식물에도 항생물질이 있을까?”예요.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="첫 회의" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>두 동아리가 잘 협력하려면 무엇부터 정해야 할까?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>🧫 생명과학 동아리</h3>
+      <p>세균을 기를 줄 안다.</p>
+      <h3 class="mt">⚗️ 화학 동아리</h3>
+      <p>식물에서 성분을 뽑아낼 줄 안다.</p>
+    </div>
+    <div class="card yel">
+      <h3>첫 회의부터 …</h3>
+      <p>“우리 방식대로 하자!” 서로 목소리가 높아졌다.</p>
+      <p class="small mt" data-step="1">짝과 이야기하고 한 문장으로 말해 보세요. 답은 이야기 끝에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>잘하는 것이 다른 두 동아리가 함께할 때 무엇부터 정해야 할지 묻습니다.</p>
+    <p data-at="1">답은 주지 않습니다. ‘목표’, ‘역할’, ‘규칙’ 같은 말이 나오면 칠판 구석에 적어 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>디스크 확산법</b><span>종이 디스크로 항균 효과를 재는 방법</span></div>
+    <div class="card"><b>억제대</b><span>디스크 둘레에 세균이 자라지 못한 고리</span></div>
+    <div class="card"><b>대조군</b><span>비교의 기준이 되는 실험 집단</span></div>
+    <div class="card"><b>지시약</b><span>산성·염기성에 따라 색이 바뀌는 물질</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 함께 정하기 -->
+<section class="slide" id="s-plan" data-title="먼저 함께 정할 것" data-part="① 항생물질 찾기">
+  <p class="kicker">① 함께 시작하기</p>
+  <h2>“우리 주변 식물에도 항생물질이 있을까?”</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <h3>1. 함께 풀 문제</h3>
+      <p>두 동아리가 같은 <b class="blank" data-n="1" data-step="1">연구 질문</b>을 정한다.</p>
+    </div>
+    <div class="card blue" data-step="2">
+      <h3>2. 잘하는 것을 살려</h3>
+      <p>화학 동아리는 추출물, 생명과학 동아리는 세균 배양 → <b class="blank" data-n="2" data-step="2">역할</b> 나누기</p>
+    </div>
+  </div>
+  <p class="mt" data-step="2">조사할 추출물: 마늘 · 편백나무 · 녹차</p>
+  <aside class="script">
+    <p>두 동아리가 먼저 정한 것부터 봅니다.</p>
+    <p data-at="1">빈칸 1번, 연구 질문. 같은 문제를 풀어야 함께할 수 있어요.</p>
+    <p data-at="2">빈칸 2번, 역할. 각자 잘하는 것을 맡습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 디스크 확산법 -->
+<section class="slide" id="s-disk" data-title="디스크 확산법" data-part="① 항생물질 찾기">
+  <p class="kicker">① 항균 효과 재기</p>
+  <h2>세균을 바른 배지에 추출물 디스크를 올리면</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 360" aria-label="페트리 접시 단면과 위에서 본 모습. 세균이 고르게 자란 배지 위 종이 디스크 둘레에 세균이 자라지 않는 맑은 고리가 생긴다">
+      <circle cx="350" cy="180" r="160" fill="#f8f9fa" stroke="#adb5bd" stroke-width="6"/>
+      <circle cx="350" cy="180" r="150" fill="#e8d9a8"/>
+      <circle data-step="2" cx="350" cy="180" r="70" fill="#f8f9fa"/>
+      <circle cx="350" cy="180" r="22" fill="#fff" stroke="#495057" stroke-width="3"/>
+      <g font-size="24" font-weight="800" fill="#161b28">
+        <text x="580" y="80">· 세균을 고르게 바른 배지</text>
+        <text x="580" y="140">· 추출물을 적신 종이 디스크(지름 6 mm)</text>
+        <text x="580" y="200" data-step="2" fill="#1462d8">· 디스크 둘레의 맑은 고리 = 세균이 자라지 못함</text>
+        <text x="580" y="260" data-step="3">· 고리의 지름(mm)을 자로 잰다 → 클수록 효과가 크다</text>
+      </g>
+      <line data-step="3" x1="280" y1="180" x2="420" y2="180" stroke="#e03131" stroke-width="5"/>
+      <text x="1400" y="350" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 디스크와 고리 크기는 과장했다</text>
+    </svg>
+  </div>
+  <p data-step="1">추출물 디스크를 올려 항균 효과를 재는 방법 = <b class="blank" data-n="3" data-step="1">디스크 확산법</b></p>
+  <p data-step="2">디스크 둘레에 세균이 자라지 못한 고리 = <b class="blank" data-n="4" data-step="2">억제대</b></p>
+  <aside class="script">
+    <p>생명과학 동아리가 세균을 배지에 고르게 바릅니다.</p>
+    <p data-at="1">빈칸 3번, 디스크 확산법. 추출물을 적신 작은 종이 디스크를 올려요.</p>
+    <p data-at="2">빈칸 4번, 억제대. 추출물이 퍼져 나간 곳에서 세균이 자라지 못해 맑은 고리가 생깁니다.</p>
+    <p data-at="3">고리의 지름을 자로 잽니다. 경계가 흐릿할 수 있으니 두 방향으로 재어 평균하는 식으로 재는 법을 미리 정한다는 것도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 6 대조군 -->
+<section class="slide" id="s-control" data-title="대조군부터" data-part="① 항생물질 찾기">
+  <p class="kicker">① 비교의 기준</p>
+  <h2>추출물을 녹인 에탄올이 세균을 막는 것은 아닐까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>추출물은 에탄올에 녹여 디스크에 적신다.</p>
+      <p class="mt" data-step="1">→ 에탄올만 적신 디스크를 함께 올려, 억제대가 없는지 먼저 확인한다.</p>
+      <p class="mt" data-step="1">이렇게 비교의 기준이 되는 실험 = <b class="blank" data-n="5" data-step="1">대조군</b></p>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>대조군에 억제대가 없다면</h3>
+      <p>추출물 디스크의 억제대는 에탄올이 아니라 추출물 때문이라고 말할 수 있다.</p>
+      <p class="small mt">단원 화면: 24시간 이상 배양해 대조군을 먼저 확인한다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>추출물은 에탄올에 녹여 씁니다. 그럼 에탄올 때문에 세균이 죽은 건 아닐까요?</p>
+    <p data-at="1">빈칸 5번, 대조군. 에탄올만 적신 디스크가 기준이에요.</p>
+    <p data-at="2">대조군에 억제대가 없어야 추출물의 효과라고 말할 수 있습니다. 백조목 플라스크의 비교 실험과 같은 생각이에요.</p>
+  </aside>
+</section>
+
+<!-- 7 결과 비교 -->
+<section class="slide" id="s-result" data-title="같은 조건에서 비교" data-part="① 항생물질 찾기">
+  <p class="kicker">① 결과</p>
+  <h2>같은 조건(농도 50%·24시간)에서 잰 억제대</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="억제대 지름 막대: 마늘 약 19 mm, 편백 약 15 mm, 녹차 약 12 mm, 대조군 에탄올은 디스크 6 mm뿐 억제대 없음">
+      <line x1="220" y1="20" x2="220" y2="300" stroke="#495057" stroke-width="3"/>
+      <g font-size="26" font-weight="900" fill="#161b28">
+        <text x="200" y="68" text-anchor="end">마늘</text><rect x="220" y="40" width="748" height="44" rx="8" fill="#f59f00"/><text x="985" y="72">약 19 mm</text>
+        <text x="200" y="138" text-anchor="end">편백</text><rect x="220" y="110" width="596" height="44" rx="8" fill="#51cf66"/><text x="833" y="142">약 15 mm</text>
+        <text x="200" y="208" text-anchor="end">녹차</text><rect x="220" y="180" width="496" height="44" rx="8" fill="#94d82d"/><text x="733" y="212">약 12 mm</text>
+        <text x="200" y="278" text-anchor="end">대조군</text><rect x="220" y="250" width="240" height="44" rx="8" fill="#ced4da"/><text x="477" y="282">6 mm(디스크뿐) · 억제대 없음</text>
+      </g>
+      <text x="1400" y="325" font-size="18" fill="#5f6b80" text-anchor="end">단원 화면 모형 값 · 억제대 지름(디스크 포함)</text>
+    </svg>
+  </div>
+  <p data-step="1">같은 추출물이라도 농도가 높을수록 억제대가 넓어진다 → 농도·배양 시간을 똑같이 맞추는 <b class="blank" data-n="6" data-step="1">변인 통제</b>가 필요하다.</p>
+  <aside class="script">
+    <p>같은 농도 50%, 같은 24시간 조건에서 잰 모형 값입니다. 마늘이 가장 크고 편백, 녹차 순이며, 대조군에는 억제대가 없어요.</p>
+    <p data-at="1">빈칸 6번, 변인 통제. 한 추출물만 진하게 하면 비교가 공정하지 않겠죠.</p>
+  </aside>
+</section>
+
+<!-- 8 BTB 지시약 -->
+<section class="slide" id="s-btb" data-title="색이 바뀌는 용액" data-part="② 과학 마술">
+  <p class="kicker">② 화학 동아리의 마술</p>
+  <h2>BTB 용액은 산성·염기성에 따라 색이 바뀐다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="BTB 용액이 산성에서 노랑, 중성에서 초록, 염기성에서 파랑인 비커 세 개">
+      <g font-size="30" font-weight="900" text-anchor="middle">
+        <path d="M260 40 L260 230 Q260 260 290 260 L430 260 Q460 260 460 230 L460 40" fill="none" stroke="#495057" stroke-width="5"/>
+        <rect x="264" y="110" width="192" height="146" rx="6" fill="#ffd43b"/><text x="360" y="295">산성 · 노랑</text>
+        <path d="M600 40 L600 230 Q600 260 630 260 L770 260 Q800 260 800 230 L800 40" fill="none" stroke="#495057" stroke-width="5"/>
+        <rect x="604" y="110" width="192" height="146" rx="6" fill="#51cf66"/><text x="700" y="295">중성 · 초록</text>
+        <path d="M940 40 L940 230 Q940 260 970 260 L1110 260 Q1140 260 1140 230 L1140 40" fill="none" stroke="#495057" stroke-width="5"/>
+        <rect x="944" y="110" width="192" height="146" rx="6" fill="#339af0"/><text x="1040" y="295">염기성 · 파랑</text>
+      </g>
+    </svg>
+  </div>
+  <p data-step="1">BTB처럼 용액의 산성·염기성에 따라 색이 바뀌는 물질 = <b class="blank" data-n="7" data-step="1">지시약</b></p>
+  <aside class="script">
+    <p>과학 축제 부스에서 관객의 눈길을 끌 마술이에요. BTB 용액은 산성에서 노랑, 중성에서 초록, 염기성에서 파랑입니다.</p>
+    <p data-at="1">빈칸 7번, 지시약. 실제로는 경계에서 연두나 청록 같은 중간 색도 보인다는 점을 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 9 마술의 원리 -->
+<section class="slide" id="s-magic" data-title="숨과 베이킹소다" data-part="② 과학 마술">
+  <p class="kicker">② 마술의 원리</p>
+  <h2>초록 → 노랑 → 초록 → 파랑, 무엇이 색을 바꿀까?</h2>
+  <div class="cols">
+    <div class="card yel" data-step="1">
+      <h3>🫧 빨대로 숨을 불어넣으면</h3>
+      <p>숨 속 <b class="blank" data-n="8" data-step="1">이산화 탄소</b>가 물에 녹아 탄산이 된다.</p>
+      <p class="mt">→ 용액이 <b class="blank" data-n="9" data-step="2">산성</b>이 되어 노랗게 변한다.</p>
+    </div>
+    <div class="card blue" data-step="3">
+      <h3>🥄 베이킹소다를 넣으면</h3>
+      <p>용액이 <b class="blank" data-n="10" data-step="3">염기성</b>이 되어 파랗게 변한다.</p>
+      <p class="mt">관객의 호기심을 끌어 탐구 결과를 소개하는 데 쓴다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>초록 BTB 용액에 빨대로 숨을 불어넣으면 어떻게 될지 예측하게 합니다.</p>
+    <p data-at="1">빈칸 8번, 이산화 탄소. 숨은 공기일 뿐이라 색이 안 변한다고 생각하기 쉬워요.</p>
+    <p data-at="2">빈칸 9번, 산성. 탄산이 생겨 노랗게 변합니다.</p>
+    <p data-at="3">빈칸 10번, 염기성. 베이킹소다를 넣으면 파랑이 됩니다. 시약을 다룰 때는 선생님의 지도와 안전 수칙을 지킨다는 점도 말해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 10 협력 탐구 단계 -->
+<section class="slide" id="s-flow" data-title="협력 탐구의 여섯 단계" data-part="③ 협력적 탐구">
+  <p class="kicker">③ 함께 걸어온 과정</p>
+  <h2>다음 합동 탐구의 설계도</h2>
+  <ol class="flow6">
+    <li data-k="1">함께 연구 질문 정하기</li>
+    <li data-k="2" data-step="1">역할 나누기 — 추출물 / 세균 배양</li>
+    <li data-k="3" data-step="1">실험 설계 공유하기 — 농도·배양 시간 같게, 대조군 두기</li>
+    <li data-k="4" data-step="2">실험하고 공동 기록표에 적기</li>
+    <li data-k="5" data-step="2">서로의 자료를 <b class="blank" data-n="11" data-step="2">검토</b>하고, 이상한 값은 다시 실험하기</li>
+    <li data-k="6" data-step="3">과학 축제에서 발표하고 질문에 답하기</li>
+  </ol>
+  <aside class="script">
+    <p>두 동아리가 걸어온 과정을 여섯 단계로 정리합니다.</p>
+    <p data-at="1">역할은 나누되 실험 설계는 함께 공유해요.</p>
+    <p data-at="2">빈칸 11번, 검토. 서로의 자료를 보고 이상한 값은 다시 잽니다. 이 과정이 탐구를 믿을 만하게 만들어요.</p>
+    <p data-at="3">마지막은 발표와 질문에 답하기, 곧 소통입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 협력적 탐구 -->
+<section class="slide soft" id="s-coop" data-title="혼자라면 못 했을 탐구" data-part="③ 협력적 탐구">
+  <p class="kicker">③ 첫 추리의 답</p>
+  <h2>혼자라면 못 했을 탐구</h2>
+  <div class="cols">
+    <div class="card">
+      <p>분야가 다른 사람들이 역할을 나누고, 자료를 공유하고, 서로 검토하는 탐구 = <b class="blank" data-n="12" data-step="1">협력적 탐구</b></p>
+      <p class="mt" data-step="2">첫 추리의 답: 함께 풀 연구 질문과 실험 설계(조건·대조군)를 먼저 정하고, 역할을 나눈다.</p>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>결과를 해석할 때</h3>
+      <p>배지에서 억제대가 생긴다고 해서 사람 몸속에서 약처럼 듣는 것은 아니다.</p>
+      <p class="mt">실험에서 얻은 <b class="blank" data-n="13" data-step="3">증거</b>가 말해 주는 범위 안에서만 결론을 낸다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>추출은 화학 동아리, 세균 배양은 생명과학 동아리가 맡았기에 가능한 탐구였어요.</p>
+    <p data-at="1">빈칸 12번, 협력적 탐구.</p>
+    <p data-at="2">처음 질문의 답입니다. 칠판 구석에 적어 둔 말과 견주어 봅니다.</p>
+    <p data-at="3">빈칸 13번, 증거. ‘마늘이 약이 된다’처럼 실험보다 큰 결론을 내지 않도록 짚어 줍니다. 세균 실험은 반드시 선생님의 지도 아래 해야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>옳은 문장에 손을 드세요</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="opts">
+        <div class="opt">1. 억제대가 클수록 항균 효과가 크다</div>
+        <div class="opt">2. 대조군에는 마늘 추출물을 가장 진하게 적신다</div>
+        <div class="opt">3. 숨을 불어넣으면 BTB 용액이 노랗게 변한다</div>
+        <div class="opt">4. 배지에서 억제대가 생기면 사람 몸에서도 약이 된다</div>
+      </div>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>답: 1, 3</h3>
+      <p>2 → 대조군은 에탄올만 적신다.</p>
+      <p>4 → 실험 결과가 말해 주는 범위를 넘는 결론이다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>네 문장을 차례로 읽고 옳다고 생각하면 손을 들게 합니다.</p>
+    <p data-at="1">1과 3이 옳습니다. 2와 4가 왜 틀렸는지 학생에게 먼저 말하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">디스크 확산법에서 억제대의 지름으로 추출물의 항균 효과를 잰다.</li>
+    <li data-k="2">에탄올만 적신 대조군과 같은 농도·배양 시간(변인 통제)으로 공정하게 비교한다.</li>
+    <li data-k="3">BTB는 산성 노랑, 중성 초록, 염기성 파랑으로 변하는 지시약이다.</li>
+    <li data-k="4">역할을 나누고 설계·자료를 공유하며 서로 검토하는 것이 협력적 탐구다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 초록 BTB 용액에 베이킹소다를 넣으면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">노랑</div>
+        <div class="opt wrong" data-step="1">초록 그대로</div>
+        <div class="opt right" data-step="1">파랑</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 마늘만 농도 80%, 녹차는 30%로 재었다. 무엇이 문제일까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 대조군이 너무 많다</div>
+        <div class="opt right" data-step="2">㉡ 농도가 달라 공정한 비교가 아니다</div>
+        <div class="opt wrong" data-step="2">㉢ 디스크가 너무 작다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 파랑. 베이킹소다는 용액을 염기성으로 만듭니다.</p>
+    <p data-at="2">2번은 ㉡. 농도가 높으면 억제대가 넓어지니, 조건을 같게 맞춰야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「마늘 대 세균」</h2>
+  <div class="cols">
+    <div class="card"><h3>조건을 직접 맞춰 보세요</h3><p>대조군 확인하기, 세 추출물을 같은 조건에서 재기, BTB 세 가지 색 보여 주기, 협력 탐구 여섯 단계 놓기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html?sec=04" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 단원 마무리</h3><p>수준별 문제와 응용 실험실로 귀납·연역, 자료 분석, 협력 탐구를 다시 확인합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>
