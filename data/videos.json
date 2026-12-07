@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03",
- "note": "유튜브 「교실 너머 과학」(옛 이름 와이랩) 영상 ↔ 단원 소단원 연결. targets: repo(과목 키)·pages(저장소 이름)·unit(단원 폴더)·n(소단원 번호). 단원 화면은 assets/video-links.js 가, 허브 칠판모드는 fetch-content 가 읽습니다.",
+ "updated": "2026-12-07",
+ "note": "유튜브 「교실 너머 과학」(옛 이름 와이랩) 영상 ↔ 단원 소단원 연결. targets: repo(과목 키)·pages(저장소 이름)·unit(단원 폴더)·n(소단원 번호). 단원 화면은 assets/video-links.js 가, 허브 칠판모드는 fetch-content 가 읽습니다. role: 핵심(성취기준과 바로 맞음)·도입(흥미 끌기·적용). 영상당 최대 3곳. beyond: 교육과정 밖 내용 안내(있을 때만).",
  "videos": [
   {
    "id": "QUXF0ENOBEc",
@@ -14,31 +14,22 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-2",
-     "n": "01"
+     "n": "01",
+     "role": "핵심"
     },
     {
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "2-1",
-     "n": "02"
+     "n": "02",
+     "role": "도입"
     },
     {
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "3-2",
-     "n": "02"
-    },
-    {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-1",
-     "n": "02"
-    },
-    {
-     "repo": "planet-space-2",
-     "pages": "planet-space-2",
-     "unit": "2-1",
-     "n": "01"
+     "n": "02",
+     "role": "도입"
     }
    ]
   },
@@ -54,37 +45,22 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-2",
-     "n": "01"
+     "n": "01",
+     "role": "핵심"
     },
     {
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-2",
-     "n": "02"
+     "n": "02",
+     "role": "도입"
     },
     {
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "3-1",
-     "n": "02"
-    },
-    {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-2",
-     "n": "01"
-    },
-    {
-     "repo": "integrated-science-2",
-     "pages": "integrated-science-2",
-     "unit": "2-2",
-     "n": "03"
-    },
-    {
-     "repo": "earth-system-1",
-     "pages": "earth-system-1",
-     "unit": "1-1",
-     "n": "03"
+     "n": "02",
+     "role": "도입"
     }
    ]
   },
@@ -100,27 +76,18 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-1",
-     "n": "03"
+     "n": "03",
+     "role": "핵심"
     },
     {
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "1-2",
-     "n": "01"
-    },
-    {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "1-1",
-     "n": "02"
-    },
-    {
-     "repo": "climate-change-ecology",
-     "pages": "climate-change-ecology",
-     "unit": "1",
-     "n": "02"
+     "n": "01",
+     "role": "핵심"
     }
-   ]
+   ],
+   "beyond": "라니냐는 통합과학2 교과서 밖이에요(지구과학에서 배움)."
   },
   {
    "id": "DeqhJRaZ4cY",
@@ -134,19 +101,15 @@
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-1",
-     "n": "04"
+     "n": "04",
+     "role": "핵심"
     },
     {
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "3-1",
-     "n": "02"
-    },
-    {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-1",
-     "n": "03"
+     "n": "02",
+     "role": "도입"
     }
    ]
   },
@@ -162,49 +125,22 @@
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-2",
-     "n": "01"
-    },
-    {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "1-2",
-     "n": "03"
+     "n": "01",
+     "role": "핵심"
     },
     {
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-1",
-     "n": "03"
+     "n": "03",
+     "role": "핵심"
     },
     {
-     "repo": "earth-system-1",
-     "pages": "earth-system-1",
-     "unit": "1-1",
-     "n": "01"
-    },
-    {
-     "repo": "earth-system-1",
-     "pages": "earth-system-1",
-     "unit": "1-1",
-     "n": "03"
-    },
-    {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-1",
-     "n": "02"
-    },
-    {
-     "repo": "climate-change-ecology",
-     "pages": "climate-change-ecology",
-     "unit": "2",
-     "n": "01"
-    },
-    {
-     "repo": "climate-change-ecology",
-     "pages": "climate-change-ecology",
-     "unit": "1",
-     "n": "02"
+     "repo": "earth-science-2",
+     "pages": "earth-science-2",
+     "unit": "1-2",
+     "n": "03",
+     "role": "도입"
     }
    ]
   },
@@ -220,13 +156,15 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-2",
-     "n": "03"
+     "n": "03",
+     "role": "핵심"
     },
     {
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-2",
-     "n": "02"
+     "n": "02",
+     "role": "도입"
     }
    ]
   },
@@ -239,24 +177,21 @@
    "note": "비둘기 똥 잡음 추리 → 38만 년 전후(안개가 걷히듯 빛이 퍼져 나감) → 파장이 늘어 2.7K → 1948년 예측과 정상 우주론 비교까지, 빅뱅 우주론의 증거를 영상으로 정리합니다.",
    "targets": [
     {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "2-1",
-     "n": "01"
-    },
-    {
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "3-2",
-     "n": "04"
+     "n": "04",
+     "role": "핵심"
     },
     {
-     "repo": "planet-space-2",
-     "pages": "planet-space-2",
-     "unit": "2-2",
-     "n": "04"
+     "repo": "integrated-science-1",
+     "pages": "integrated-science-1",
+     "unit": "2-1",
+     "n": "01",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "우주 배경 복사는 통합과학1에서는 맛보기, 자세한 내용은 지구과학에서 배워요."
   },
   {
    "id": "Psl5byWqemQ",
@@ -270,31 +205,22 @@
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "1-1",
-     "n": "04"
+     "n": "04",
+     "role": "핵심"
     },
     {
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "1-2",
-     "n": "01"
+     "n": "01",
+     "role": "도입"
     },
     {
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-1",
-     "n": "03"
-    },
-    {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-1",
-     "n": "03"
-    },
-    {
-     "repo": "climate-change-ecology",
-     "pages": "climate-change-ecology",
-     "unit": "2",
-     "n": "02"
+     "n": "03",
+     "role": "도입"
     }
    ]
   },
@@ -310,13 +236,8 @@
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "3-1",
-     "n": "03"
-    },
-    {
-     "repo": "science-history-culture",
-     "pages": "science-history-culture",
-     "unit": "1",
-     "n": "02"
+     "n": "03",
+     "role": "핵심"
     }
    ]
   },
@@ -332,19 +253,15 @@
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-2",
-     "n": "03"
+     "n": "03",
+     "role": "핵심"
     },
     {
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-2",
-     "n": "02"
-    },
-    {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "1-1",
-     "n": "03"
+     "n": "02",
+     "role": "도입"
     }
    ]
   },
@@ -360,37 +277,22 @@
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "1-2",
-     "n": "02"
+     "n": "02",
+     "role": "핵심"
     },
     {
      "repo": "earth-system-1",
      "pages": "earth-system-1",
      "unit": "1-2",
-     "n": "03"
-    },
-    {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-2",
-     "n": "01"
-    },
-    {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-1",
-     "n": "01"
-    },
-    {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-1",
-     "n": "03"
+     "n": "03",
+     "role": "도입"
     },
     {
      "repo": "science-history-culture",
      "pages": "science-history-culture",
      "unit": "2",
-     "n": "02"
+     "n": "02",
+     "role": "도입"
     }
    ]
   },
@@ -406,7 +308,8 @@
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-2",
-     "n": "02"
+     "n": "02",
+     "role": "핵심"
     }
    ]
   },
@@ -422,15 +325,11 @@
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "3-2",
-     "n": "02"
-    },
-    {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-2",
-     "n": "03"
+     "n": "02",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "양력과 활공은 교육과정 밖 이야기예요. '힘과 운동' 도입용으로만 써요."
   },
   {
    "id": "USWsewzGL7k",
@@ -441,40 +340,25 @@
    "note": "율곡의 『석담일기』와 튀코 브라헤가 본 1572년 새 별, 아리스토텔레스의 변하지 않는 하늘, 지구 자전으로 생기는 시차와 달만큼 가까웠다면 생겼을 약 1° 어긋남, 백색 왜성이 터진 Ia형 초신성, 튀코의 관측에서 케플러 법칙까지를 정리합니다.",
    "targets": [
     {
-     "repo": "science-history-culture",
-     "pages": "science-history-culture",
-     "unit": "1",
-     "n": "04"
-    },
-    {
-     "repo": "science-inquiry-1",
-     "pages": "science-inquiry-1",
-     "unit": "1-1",
-     "n": "02"
-    },
-    {
      "repo": "planet-space-2",
      "pages": "planet-space-2",
      "unit": "2-1",
-     "n": "02"
+     "n": "04",
+     "role": "핵심"
     },
     {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "3-2",
-     "n": "02"
+     "repo": "science-history-culture",
+     "pages": "science-history-culture",
+     "unit": "1",
+     "n": "04",
+     "role": "핵심"
     },
     {
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "2-1",
-     "n": "02"
-    },
-    {
-     "repo": "planet-space-2",
-     "pages": "planet-space-2",
-     "unit": "2-1",
-     "n": "04"
+     "n": "02",
+     "role": "도입"
     }
    ]
   },
@@ -490,27 +374,11 @@
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "3-1",
-     "n": "02"
-    },
-    {
-     "repo": "integrated-science-2",
-     "pages": "integrated-science-2",
-     "unit": "2-2",
-     "n": "02"
-    },
-    {
-     "repo": "earth-system-1",
-     "pages": "earth-system-1",
-     "unit": "1-1",
-     "n": "01"
-    },
-    {
-     "repo": "earth-system-1",
-     "pages": "earth-system-1",
-     "unit": "1-2",
-     "n": "04"
+     "n": "02",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "깊이 들어갈수록 뜨거워지는 지하 온도 이야기는 교과서보다 한 걸음 더 나간 내용이에요."
   },
   {
    "id": "ST8C98gS40k",
@@ -521,22 +389,18 @@
    "note": "2026년 11월 24일 슈퍼문(지구 중심에서 약 36만 km, 평균보다 약 2만 4천 km 가까움)으로 달의 타원 궤도(근지점·원지점), 겉보기 지름 약 13% 차이, 슈퍼문 사진이 거대해 보이는 원근 효과와 달 착시, 근지점 부근 보름의 기조력(평균 거리 때보다 약 20%↑)과 사리를 정리합니다.",
    "targets": [
     {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-1",
-     "n": "04"
-    },
-    {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-1",
-     "n": "02"
-    },
-    {
      "repo": "planet-space-1",
      "pages": "planet-space-1",
      "unit": "1-2",
-     "n": "01"
+     "n": "01",
+     "role": "핵심"
+    },
+    {
+     "repo": "earth-system-2",
+     "pages": "earth-system-2",
+     "unit": "2-1",
+     "n": "04",
+     "role": "도입"
     }
    ]
   },
@@ -549,22 +413,25 @@
    "note": "1422년 세종실록에 남은 일식 예보 1각(약 15분) 오차와 곤장, 일식이 나라의 큰일이었던 까닭, 한양 기준으로 해와 달의 움직임을 계산한 역법 칠정산, 2035년 9월 2일 서울 부분일식 예고를 정리합니다.",
    "targets": [
     {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "3-1",
-     "n": "03"
-    },
-    {
      "repo": "science-history-culture",
      "pages": "science-history-culture",
      "unit": "1",
-     "n": "03"
+     "n": "03",
+     "role": "핵심"
+    },
+    {
+     "repo": "earth-science-2",
+     "pages": "earth-science-2",
+     "unit": "3-1",
+     "n": "03",
+     "role": "도입"
     },
     {
      "repo": "science-inquiry-1",
      "pages": "science-inquiry-1",
      "unit": "1-3",
-     "n": "02"
+     "n": "02",
+     "role": "도입"
     }
    ]
   },
@@ -580,13 +447,15 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "1-2",
-     "n": "02"
+     "n": "02",
+     "role": "핵심"
     },
     {
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "1-2",
-     "n": "03"
+     "n": "03",
+     "role": "도입"
     }
    ]
   },
@@ -602,21 +471,25 @@
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "3-1",
-     "n": "03"
+     "n": "03",
+     "role": "핵심"
     },
     {
      "repo": "science-history-culture",
      "pages": "science-history-culture",
      "unit": "1",
-     "n": "02"
+     "n": "02",
+     "role": "도입"
     },
     {
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-1",
-     "n": "04"
+     "n": "04",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "조석 마찰로 하루가 조금씩 길어진다는 내용은 교육과정 밖 심화예요."
   },
   {
    "id": "dNgUi0S6Nak",
@@ -630,19 +503,8 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-1",
-     "n": "02"
-    },
-    {
-     "repo": "integrated-science-2",
-     "pages": "integrated-science-2",
-     "unit": "2-1",
-     "n": "01"
-    },
-    {
-     "repo": "integrated-science-2",
-     "pages": "integrated-science-2",
-     "unit": "1-1",
-     "n": "03"
+     "n": "02",
+     "role": "핵심"
     }
    ]
   },
@@ -655,34 +517,25 @@
    "note": "범선 시대 말 위도(아열대 고압대) 전설에서 출발해, 위도 30° 사막 띠, 기압대 4개(적도 저압대·아열대 고압대·한대 전선대·극 고압대), 해들리·극 순환(직접 순환)과 페렐 순환(간접 순환), 자전 때문에 고리가 셋인 이유, 무역풍·편서풍·극동풍을 정리합니다.",
    "targets": [
     {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "1-1",
-     "n": "01"
-    },
-    {
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "3-1",
-     "n": "02"
+     "n": "02",
+     "role": "도입"
+    },
+    {
+     "repo": "earth-science-2",
+     "pages": "earth-science-2",
+     "unit": "1-1",
+     "n": "01",
+     "role": "도입"
     },
     {
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-1",
-     "n": "01"
-    },
-    {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-2",
-     "n": "01"
-    },
-    {
-     "repo": "climate-change-ecology",
-     "pages": "climate-change-ecology",
-     "unit": "1",
-     "n": "02"
+     "n": "01",
+     "role": "도입"
     }
    ]
   },
@@ -698,13 +551,15 @@
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "1-1",
-     "n": "03"
+     "n": "03",
+     "role": "도입"
     },
     {
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-2",
-     "n": "04"
+     "n": "04",
+     "role": "도입"
     }
    ]
   },
@@ -720,19 +575,15 @@
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "1-1",
-     "n": "03"
+     "n": "03",
+     "role": "핵심"
     },
     {
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-2",
-     "n": "03"
-    },
-    {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-2",
-     "n": "04"
+     "n": "04",
+     "role": "도입"
     }
    ]
   },
@@ -748,19 +599,8 @@
      "repo": "climate-change-ecology",
      "pages": "climate-change-ecology",
      "unit": "1",
-     "n": "01"
-    },
-    {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-1",
-     "n": "01"
-    },
-    {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-2",
-     "n": "01"
+     "n": "01",
+     "role": "핵심"
     }
    ]
   },
@@ -773,16 +613,18 @@
    "note": "찬 공기가 따뜻한 서해를 지나며 데워지고 수증기를 얻어(해기차) 솟아오르면 구름거리가 생겨 서해안·호남에 눈이 몰리는 까닭을 위성사진으로 정리합니다.",
    "targets": [
     {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-2",
-     "n": "02"
-    },
-    {
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "1-1",
-     "n": "04"
+     "n": "04",
+     "role": "핵심"
+    },
+    {
+     "repo": "earth-system-2",
+     "pages": "earth-system-2",
+     "unit": "2-2",
+     "n": "02",
+     "role": "핵심"
     }
    ]
   },
@@ -798,15 +640,11 @@
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-2",
-     "n": "01"
-    },
-    {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-1",
-     "n": "02"
+     "n": "01",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "다리 위아래로 열을 잃는 원리(열전달)는 교과서보다 한 걸음 더 나간 생활 과학이에요."
   },
   {
    "id": "pChE6LTIEOE",
@@ -820,7 +658,8 @@
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "1-1",
-     "n": "04"
+     "n": "04",
+     "role": "핵심"
     }
    ]
   },
@@ -833,18 +672,14 @@
    "note": "같은 영하 2도라도 바람이 불면 더 춥게 느끼는 까닭을, 피부 위 따뜻한 공기층(경계층)을 바람이 걷어 가 몸의 열을 더 빨리 잃는 과정과 기상청 체감온도 식(기온·풍속)으로 정리합니다. 바람이 불어도 자동차·수도관은 기온 아래로 식지 않는다는 점도 다룹니다.",
    "targets": [
     {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "1-1",
-     "n": "03"
-    },
-    {
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-2",
-     "n": "01"
+     "n": "01",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "체감온도는 교육과정 밖 생활 과학이에요. 열 출입 도입용으로 써요."
   },
   {
    "id": "BdMGBGmZSvE",
@@ -858,13 +693,15 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "1-2",
-     "n": "03"
+     "n": "03",
+     "role": "핵심"
     },
     {
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "1-2",
-     "n": "01"
+     "n": "01",
+     "role": "핵심"
     }
    ]
   },
@@ -877,36 +714,21 @@
    "note": "「쥬라기 공원」처럼 호박이나 화석 속 DNA로 공룡을 되살릴 수 있는지를 따져 봅니다. 4,600만 년 된 모기 화석의 배 속에는 피 분자(헴)에서 온 성분이 남았지만 DNA는 없었던 까닭을, 뉴질랜드 모아 뼈로 잰 DNA 반감기(약 521년, 약 13℃ 땅속 기준 추정)로 계산해 보여 줍니다. 새를 뺀 공룡이 약 6,600만 년 전 멸종했다는 점과 새가 살아남은 공룡의 한 갈래라는 점도 다룹니다.",
    "targets": [
     {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-3",
-     "n": "03"
+     "repo": "earth-science-2",
+     "pages": "earth-science-2",
+     "unit": "2-1",
+     "n": "02",
+     "role": "도입"
     },
     {
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "2-2",
-     "n": "03"
-    },
-    {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "2-1",
-     "n": "02"
-    },
-    {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "2-1",
-     "n": "03"
-    },
-    {
-     "repo": "integrated-science-2",
-     "pages": "integrated-science-2",
-     "unit": "1-1",
-     "n": "01"
+     "n": "03",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "DNA '반감기'는 분해 속도를 말하는 것으로, 방사성 동위 원소의 반감기와는 다른 개념이에요. 비교 소재로 써요."
   },
   {
    "id": "8gIZWGssRbo",
@@ -920,25 +742,15 @@
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "3-3",
-     "n": "01"
-    },
-    {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-3",
-     "n": "02"
+     "n": "01",
+     "role": "핵심"
     },
     {
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "1-2",
-     "n": "02"
-    },
-    {
-     "repo": "climate-change-ecology",
-     "pages": "climate-change-ecology",
-     "unit": "1",
-     "n": "01"
+     "n": "02",
+     "role": "도입"
     }
    ]
   },
@@ -954,21 +766,18 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "1-2",
-     "n": "03"
+     "n": "03",
+     "role": "핵심"
     },
     {
      "repo": "earth-system-2",
      "pages": "earth-system-2",
      "unit": "2-2",
-     "n": "01"
-    },
-    {
-     "repo": "earth-system-2",
-     "pages": "earth-system-2",
-     "unit": "2-2",
-     "n": "02"
+     "n": "02",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "습구 온도라는 말은 교육과정 밖 용어예요."
   },
   {
    "id": "l4OiBXZjQ3g",
@@ -982,15 +791,18 @@
      "repo": "integrated-science-1",
      "pages": "integrated-science-1",
      "unit": "2-2",
-     "n": "04"
+     "n": "04",
+     "role": "핵심"
     },
     {
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "1-1",
-     "n": "04"
+     "n": "04",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "패러데이 새장(전기 차폐)은 교육과정 밖 심화예요."
   },
   {
    "id": "tmcG4Z48jH8",
@@ -1001,16 +813,18 @@
    "note": "물이 모자란 토마토가 한 시간에 약 35번 초음파(약 50kHz)를 낸다는 실험을, 물 준 식물·빈 화분과 비교한 대조 실험과 사람이 들을 수 있는 소리 범위(약 16kHz까지)로 정리합니다. 물관에 공기 방울이 생기는 설명이 유력하지만 아직 확정은 아니라는 점, 비생물 요소인 물이 식물에 주는 영향을 다룹니다.",
    "targets": [
     {
-     "repo": "integrated-science-2",
-     "pages": "integrated-science-2",
-     "unit": "2-1",
-     "n": "01"
-    },
-    {
      "repo": "science-inquiry-1",
      "pages": "science-inquiry-1",
      "unit": "1-2",
-     "n": "02"
+     "n": "02",
+     "role": "도입"
+    },
+    {
+     "repo": "integrated-science-2",
+     "pages": "integrated-science-2",
+     "unit": "2-1",
+     "n": "01",
+     "role": "도입"
     }
    ]
   },
@@ -1026,25 +840,22 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "3-1",
-     "n": "01"
+     "n": "01",
+     "role": "핵심"
     },
     {
      "repo": "science-history-culture",
      "pages": "science-history-culture",
      "unit": "2",
-     "n": "03"
-    },
-    {
-     "repo": "science-inquiry-1",
-     "pages": "science-inquiry-1",
-     "unit": "1-1",
-     "n": "02"
+     "n": "03",
+     "role": "핵심"
     },
     {
      "repo": "science-inquiry-1",
      "pages": "science-inquiry-1",
      "unit": "1-2",
-     "n": "03"
+     "n": "03",
+     "role": "도입"
     }
    ]
   },
@@ -1057,30 +868,28 @@
    "note": "금성이 가장 밝을 때 망원경으로 보면 4분의 1쯤만 빛나는 손톱 모양인 이유를, 빛 받는 면의 비율과 지구까지의 거리로 풀어 봅니다. 1610년 갈릴레이가 관측한 금성의 위상 변화가 프톨레마이오스의 천동설로는 설명되지 않아 지동설의 결정적 증거가 된 과정과 내행성의 이각·관측 조건을 다룹니다.",
    "targets": [
     {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "3-1",
-     "n": "02"
-    },
-    {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "3-1",
-     "n": "01"
+     "repo": "science-inquiry-1",
+     "pages": "science-inquiry-1",
+     "unit": "1-1",
+     "n": "02",
+     "role": "핵심"
     },
     {
      "repo": "science-history-culture",
      "pages": "science-history-culture",
      "unit": "1",
-     "n": "04"
+     "n": "04",
+     "role": "핵심"
     },
     {
-     "repo": "science-inquiry-1",
-     "pages": "science-inquiry-1",
-     "unit": "1-1",
-     "n": "02"
+     "repo": "earth-science-2",
+     "pages": "earth-science-2",
+     "unit": "3-1",
+     "n": "02",
+     "role": "도입"
     }
-   ]
+   ],
+   "beyond": "내행성의 이각과 관측 조건은 지구과학에서 더 자세히 배워요."
   },
   {
    "id": "e3_HmBoooDo",
@@ -1094,15 +903,11 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "2-1",
-     "n": "01"
-    },
-    {
-     "repo": "integrated-science-1",
-     "pages": "integrated-science-1",
-     "unit": "3-3",
-     "n": "02"
+     "n": "01",
+     "role": "핵심"
     }
-   ]
+   ],
+   "beyond": "카로티노이드·안토시아닌 같은 색소 이름과 떨켜는 교과서보다 한 걸음 더 나간 내용이에요."
   },
   {
    "id": "HGJUe9mAvHE",
@@ -1116,31 +921,22 @@
      "repo": "integrated-science-2",
      "pages": "integrated-science-2",
      "unit": "1-1",
-     "n": "01"
+     "n": "01",
+     "role": "핵심"
     },
     {
      "repo": "earth-science-2",
      "pages": "earth-science-2",
      "unit": "2-1",
-     "n": "03"
-    },
-    {
-     "repo": "earth-science-2",
-     "pages": "earth-science-2",
-     "unit": "2-1",
-     "n": "02"
-    },
-    {
-     "repo": "science-inquiry-1",
-     "pages": "science-inquiry-1",
-     "unit": "1-1",
-     "n": "02"
+     "n": "03",
+     "role": "핵심"
     },
     {
      "repo": "planet-space-1",
      "pages": "planet-space-1",
      "unit": "1-1",
-     "n": "03"
+     "n": "03",
+     "role": "도입"
     }
    ]
   },
@@ -1156,13 +952,206 @@
      "repo": "science-inquiry-1",
      "pages": "science-inquiry-1",
      "unit": "1-4",
-     "n": "02"
+     "n": "02",
+     "role": "핵심"
+    }
+   ],
+   "beyond": "무지개가 42도 원뿔이라는 계산은 교육과정 밖 심화예요."
+  },
+  {
+   "id": "eYhyFYRPLc4",
+   "url": "https://youtube.com/shorts/eYhyFYRPLc4",
+   "title": "셔틀콕은 거꾸로 던져도, 왜 늘 머리부터 떨어질까?",
+   "label": "셔틀콕(무게중심과 공기 저항) 영상",
+   "dur": "1분 12초",
+   "note": "셔틀콕을 거꾸로 던져도 코르크부터 떨어지는 까닭을, 무게중심은 코르크 쪽에 있고 공기 저항은 깃털 치마에 걸려 셔틀콕을 돌려세우는 원리로 설명합니다. 공기가 없을 때의 낙하와 비교하며 중력과 공기 저항이 운동에 주는 영향을 다룹니다.",
+   "targets": [
+    {
+     "repo": "integrated-science-1",
+     "pages": "integrated-science-1",
+     "unit": "3-2",
+     "n": "01",
+     "role": "도입"
+    },
+    {
+     "repo": "integrated-science-1",
+     "pages": "integrated-science-1",
+     "unit": "3-2",
+     "n": "02",
+     "role": "도입"
     },
     {
      "repo": "science-inquiry-1",
      "pages": "science-inquiry-1",
+     "unit": "1-3",
+     "n": "01",
+     "role": "도입"
+    }
+   ],
+   "beyond": "무게중심과 공기 힘의 중심이 만드는 돌림힘은 교육과정 밖 심화예요."
+  },
+  {
+   "id": "Qt-4hf_hrEs",
+   "url": "https://youtube.com/shorts/Qt-4hf_hrEs",
+   "title": "고데기는 하루, 파마는 몇 달… 머리카락 속 '황 다리'의 비밀",
+   "label": "파마(머리카락 속 산화·환원) 영상",
+   "dur": "1분 7초",
+   "note": "고데기 열은 머리카락 속 약한 수소 결합만 잠깐 바꾸지만, 파마는 첫 번째 약(환원제)으로 이황화 결합을 끊고 두 번째 약(산화제)으로 휜 자리에서 다시 잇기 때문에 몇 달씩 간다는 것을 다룹니다. 생활 속 산화·환원 반응의 예입니다.",
+   "targets": [
+    {
+     "repo": "integrated-science-2",
+     "pages": "integrated-science-2",
+     "unit": "1-2",
+     "n": "01",
+     "role": "핵심"
+    },
+    {
+     "repo": "integrated-science-1",
+     "pages": "integrated-science-1",
+     "unit": "2-2",
+     "n": "02",
+     "role": "도입"
+    }
+   ],
+   "beyond": "이황화 결합·티오글리콜산염 같은 이름은 교과서보다 한 걸음 더 나간 내용이에요."
+  },
+  {
+   "id": "mVRMDdI3Czc",
+   "url": "https://youtube.com/shorts/mVRMDdI3Czc",
+   "title": "2억 5천만 년 뒤, 한반도는 어디에 있을까?",
+   "label": "한반도의 미래(판 운동과 초대륙) 영상",
+   "dur": "1분 19초",
+   "note": "한반도가 지금도 1년에 3cm 넘게 동남동쪽으로 움직인다는 GPS 관측에서 출발해, 판 운동이 이어지면 약 2억 5천만 년 뒤 대륙이 다시 모여 초대륙이 될 때 한반도가 어디에 있을지 여러 모델을 비교합니다. 베게너의 대륙 이동설과 판구조론을 함께 다룹니다.",
+   "targets": [
+    {
+     "repo": "integrated-science-1",
+     "pages": "integrated-science-1",
+     "unit": "3-1",
+     "n": "03",
+     "role": "핵심"
+    },
+    {
+     "repo": "earth-system-1",
+     "pages": "earth-system-1",
+     "unit": "1-2",
+     "n": "02",
+     "role": "핵심"
+    },
+    {
+     "repo": "earth-system-1",
+     "pages": "earth-system-1",
+     "unit": "1-2",
+     "n": "01",
+     "role": "도입"
+    }
+   ],
+   "beyond": "판게아 울티마·아마시아 같은 미래 초대륙 모델과 포유류가 살 땅 8~16% 계산은 교육과정 밖 내용이에요."
+  },
+  {
+   "id": "txLdxZ37ixs",
+   "url": "https://youtube.com/shorts/txLdxZ37ixs",
+   "title": "일본 지진, 부산엔 흔들림보다 문자가 먼저 올까? #shorts",
+   "label": "지진 조기경보(P파와 S파) 영상",
+   "dur": "1분 4초",
+   "note": "지진이 나면 빠르고 약한 P파가 먼저, 크게 흔드는 S파가 나중에 도착하고, 진원 근처 관측소가 P파를 잡아 보낸 경보가 전파로 S파를 앞지를 수 있다는 지진 조기경보의 원리를 다룹니다. 진원 가까운 곳은 경보보다 흔들림이 먼저 닿을 수 있다는 한계와 대피 요령도 정리합니다.",
+   "targets": [
+    {
+     "repo": "earth-system-1",
+     "pages": "earth-system-1",
+     "unit": "1-2",
+     "n": "04",
+     "role": "핵심"
+    },
+    {
+     "repo": "integrated-science-1",
+     "pages": "integrated-science-1",
+     "unit": "3-1",
+     "n": "03",
+     "role": "도입"
+    }
+   ],
+   "beyond": "지진 조기경보 시스템은 교과서 밖 적용 사례예요."
+  },
+  {
+   "id": "bqVzmiSTeVc",
+   "url": "https://youtube.com/shorts/bqVzmiSTeVc",
+   "title": "'공을 끝까지 봐라', 메이저리거는 어디까지 따라볼까? #shorts",
+   "label": "야구공(빠른 공과 눈의 추적 한계) 영상",
+   "dur": "36초",
+   "note": "빠른 공이 홈까지 오는 약 0.4초 동안 타자가 눈으로 공을 어디까지 따라갈 수 있는지를 다룹니다. 공이 가까워질수록 시선 방향을 바꿔야 하는 속도가 너무 빨라져 끝까지 따라볼 수 없다는 점을 1984년 실험 사례로 보여 줍니다.",
+   "targets": [
+    {
+     "repo": "science-inquiry-2",
+     "pages": "science-inquiry-2",
+     "unit": "2-1",
+     "n": "01",
+     "role": "도입"
+    }
+   ],
+   "beyond": "눈 운동(시선 추적)의 한계는 교육과정 밖 이야기예요."
+  },
+  {
+   "id": "KPWDAtmVzjI",
+   "url": "https://youtube.com/shorts/KPWDAtmVzjI",
+   "title": "구름 하나가 500톤인데, 왜 안 떨어질까? #shorts",
+   "label": "구름 무게(구름 물방울의 크기와 낙하 속도) 영상",
+   "dur": "37초",
+   "note": "뭉게구름 하나에 물이 약 500톤 들어 있어도 떠 있는 까닭을 다룹니다. 구름 물방울은 지름 0.02mm 정도로 아주 작아 1초에 약 1cm로 천천히 떨어지고 상승 기류에 쉽게 떠받쳐지며, 빗방울만큼 커져야 비로 떨어진다는 점을 정리합니다.",
+   "targets": [
+    {
+     "repo": "earth-system-2",
+     "pages": "earth-system-2",
+     "unit": "2-2",
+     "n": "02",
+     "role": "핵심"
+    },
+    {
+     "repo": "integrated-science-1",
+     "pages": "integrated-science-1",
+     "unit": "3-2",
+     "n": "01",
+     "role": "도입"
+    }
+   ]
+  },
+  {
+   "id": "dgL8XU_BFPY",
+   "url": "https://youtube.com/shorts/dgL8XU_BFPY",
+   "title": "별이 비처럼 쏟아졌는데, 다음 날 별은 그대로였다 #shorts",
+   "label": "1833년 유성 폭풍(혜성 먼지와 유성우) 영상",
+   "dur": "32초",
+   "note": "1833년 11월 별똥별이 비처럼 쏟아졌지만 다음 날 별은 그대로였던 까닭을 다룹니다. 유성은 별이 아니라 혜성이 남긴 먼지가 대기에 빠르게 들어오며 타는 빛줄기이고, 지구가 템펠-터틀 혜성의 먼지 띠를 지날 때 사자자리 유성우가 생긴다는 점을 정리합니다.",
+   "targets": [
+    {
+     "repo": "planet-space-1",
+     "pages": "planet-space-1",
+     "unit": "1-2",
+     "n": "02",
+     "role": "핵심"
+    },
+    {
+     "repo": "planet-space-1",
+     "pages": "planet-space-1",
      "unit": "1-1",
-     "n": "02"
+     "n": "03",
+     "role": "도입"
+    }
+   ]
+  },
+  {
+   "id": "c7ZIKhAWNIM",
+   "url": "https://youtube.com/shorts/c7ZIKhAWNIM",
+   "title": "나무에 닿은 전깃줄 하나가 5천만 명의 불을 껐다고?",
+   "label": "2003 북미 대정전(전력망의 수요·공급 균형) 영상",
+   "dur": "38초",
+   "note": "2003년 8월 오하이오에서 늘어진 송전선이 나무에 닿은 일이 북미 5천만 명 정전으로 번진 과정을 다룹니다. 전기는 거의 저장되지 않아 발전량과 소비량이 늘 맞아야 하고, 한 송전선이 끊기면 전력이 다른 선으로 몰려 연쇄적으로 차단된다는 전력망의 원리를 정리합니다.",
+   "targets": [
+    {
+     "repo": "integrated-science-2",
+     "pages": "integrated-science-2",
+     "unit": "2-2",
+     "n": "02",
+     "role": "핵심"
     }
    ]
   }
