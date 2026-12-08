@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 미래를 여는 과학 기술 (과학탐구실험2 Ⅱ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 24px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 14px; line-height: 1.45; }
+  .bucket h3 { font-size: 28px; margin-bottom: 10px; }
+  .bucket .it { font-size: 24px; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: #fff; margin-bottom: 8px; line-height: 1.4; }
+  .tri .card h3 { font-size: 30px; }
+  .tri .card p { font-size: 26px; line-height: 1.45; margin: 0; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="이름표가 붙은 고양이 사진 더미가 인공지능 칩으로 들어가고, 칩이 새 사진을 판정한다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학탐구실험2 · Ⅱ-1 미래 사회와 첨단 과학 탐구 (1) · 01</p>
+    <h1>미래를 여는 과학 기술</h1>
+    <p class="sub" data-step="1">고양이를 못 알아보는 인공지능 — 인공지능은 보여 준 만큼 배운다</p>
+  </div>
+  <aside class="script">
+    <p>동물 보호소의 입양 앱을 만드는 동아리 이야기입니다. 사진 속 동물이 고양이인지 알아보는 인공지능을 넣기로 했어요.</p>
+    <p data-at="1">그런데 검은 고양이만 자꾸 못 알아봅니다. 왜 그런지 따라가며 첨단 기술 속 과학 원리를 찾아봅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="인공지능은 어떻게 배울까?" data-part="도입">
+  <p class="kicker">도입 · 입양 앱의 고민</p>
+  <h2>“고양이란 귀가 뾰족하고…”는 누가 가르쳐 줄까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>보호소는 매주 새로 들어온 동물 사진을 수백 장씩 올립니다. 동아리는 사진 속 동물이 고양이인지 자동으로 알아보는 인공지능을 앱에 넣기로 했습니다.</p>
+      <p class="big mt">인공지능은 구별하는 방법을 어떻게 익힐까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 사람이 규칙을 하나하나 적는다</div>
+        <div class="opt">㉡ 이름표 붙은 사진에서 스스로 익힌다</div>
+        <div class="opt">㉢ 인터넷에서 정답을 찾아본다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>휴대전화 사진첩이 사진 속 얼굴이나 동물을 알아서 모아 주는 것을 본 적 있는지 묻습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 한 문장씩 듣습니다. 답은 주지 않습니다. 오늘 끝에 다시 고르게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>기계 학습</b><span>데이터에서 특징을 스스로 찾아 배우기</span></div>
+    <div class="card"><b>학습 데이터</b><span>배우는 데 쓰는 이름표 붙은 자료</span></div>
+    <div class="card"><b>정확도</b><span>처음 보는 사진을 맞힌 비율</span></div>
+    <div class="card"><b>데이터 편향</b><span>치우친 데이터가 만든 치우친 판단</span></div>
+    <div class="card"><b>원리와 한계</b><span>첨단 기술을 쓸 때 함께 알아야 할 것</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 기계 학습 -->
+<section class="slide" id="s-learn" data-title="인공지능이 배우는 방법" data-part="① 보여 준 만큼">
+  <p class="kicker">① 인공지능은 보여 준 만큼 배운다 · 정보 선생님의 설명</p>
+  <h2>규칙을 적어 주지 않아도, 사진에서 특징을 찾아낸다</h2>
+  <svg id="lnSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="이름표가 붙은 사진 더미를 보고 인공지능이 특징을 찾아 배운 뒤, 처음 보는 사진을 판정한다"></svg>
+  <div class="lines mt">
+    <p data-step="1">‘고양이’·‘고양이 아님’ 이름표가 붙은 사진 → <b class="blank" data-n="1" data-step="1">학습 데이터</b></p>
+    <p data-step="2">데이터에서 구별하는 특징을 스스로 찾아 배운다 → <b class="blank" data-n="2" data-step="2">기계 학습</b></p>
+    <p data-step="3">학습에 쓰지 않은 처음 보는 사진을 맞힌 비율 → <b class="blank" data-n="3" data-step="3">정확도</b></p>
+  </div>
+  <aside class="script">
+    <p>동아리 부장의 질문이었죠. 귀가 뾰족하다는 규칙을 누가 가르쳐 줄까요? 사람이 규칙을 다 적어 넣는 건 거의 불가능합니다.</p>
+    <p data-at="1">대신 이름표가 붙은 사진을 잔뜩 보여 줍니다. 빈칸 1번, 학습 데이터.</p>
+    <p data-at="2">인공지능은 그 사진들에서 고양이를 구별하는 특징을 스스로 찾아 배웁니다. 빈칸 2번, 기계 학습.</p>
+    <p data-at="3">얼마나 잘 배웠는지는 처음 보는 사진으로 시험합니다. 빈칸 3번, 정확도. 맞힌 비율이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 데이터의 양 -->
+<section class="slide" id="s-amount" data-title="사진을 몇 장이나 보여 줘야 할까" data-part="① 보여 준 만큼">
+  <p class="kicker">① 인공지능은 보여 준 만큼 배운다 · 미션: 정확도 90%에 이르는 가장 적은 사진 수</p>
+  <h2>사진이 늘수록 잘 맞히지만, 100%에는 이르지 못한다</h2>
+  <div class="cols" style="grid-template-columns:920px 1fr;align-items:center">
+    <svg id="amSvg" viewBox="0 0 920 460" width="920" height="460" aria-label="학습 사진 수에 따른 정확도: 10장 50%, 100장 약 78%, 1천 장 약 89%, 약 1,260장에서 90%, 1만 장 약 94%, 100만 장 약 96.5%"></svg>
+    <div class="lines">
+      <p data-step="1">10장 50% · 100장 약 78%<br>1천 장 약 89%</p>
+      <p data-step="2">90%에 이르는 가장 적은 수 ≈ <b class="blank" data-n="4" data-step="2">1,260</b>장</p>
+      <p data-step="3">100만 장이어도 약 96.5% — 헷갈리는 사진은 늘 있다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면 장면 2의 모형입니다. 가로는 학습 사진 수인데 한 칸마다 10배씩 늘어납니다.</p>
+    <p data-at="1">10장이면 50%, 동전 던지기 수준이에요. 100장이면 78%, 1천 장이면 89%.</p>
+    <p data-at="2">빈칸 4번, 1,260. 약 1,260장에서 처음으로 90%에 이릅니다. 사진을 모으고 이름표를 붙이는 데도 시간이 드니 가장 적은 수가 중요해요.</p>
+    <p data-at="3">100만 장을 보여 줘도 약 96.5%. 100%에 가까워지지만 다 맞히지는 못합니다.</p>
+  </aside>
+</section>
+
+<!-- 6 늘어나는 폭 -->
+<section class="slide soft" id="s-gain" data-title="10배씩 늘릴 때 오르는 폭" data-part="① 보여 준 만큼">
+  <p class="kicker">① 인공지능은 보여 준 만큼 배운다 · 같은 10배, 다른 효과</p>
+  <h2>사진을 10배 늘릴 때마다 오르는 폭이 줄어든다</h2>
+  <svg id="gnSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="사진을 10배씩 늘릴 때 정확도가 오르는 폭: 10에서 100장 약 28%p, 100에서 1천 장 약 11%p, 1천에서 1만 장 약 4.5%p, 1만에서 10만 장 약 1.9%p, 10만에서 100만 장 약 0.7%p"></svg>
+  <p class="cap mt" data-step="2">많을수록 좋지만, 오르는 폭은 점점 <b class="blank" data-n="5" data-step="2">줄어든다</b> → 양만으로는 한계</p>
+  <aside class="script">
+    <p>같은 그래프를 ‘10배 늘릴 때 몇 %p 오르나’로 바꿔 봤습니다.</p>
+    <p data-at="1">10장에서 100장으로 늘리면 28%p나 오르는데, 10만 장에서 100만 장은 겨우 0.7%p입니다.</p>
+    <p data-at="2">빈칸 5번, 줄어든다. 사진을 무작정 더 모으는 것만으로는 한계가 있어요. 그럼 무엇이 더 중요할까요?</p>
+  </aside>
+</section>
+
+<!-- 7 흰 고양이 90% -->
+<section class="slide" id="s-bias" data-title="검은 고양이는 왜 못 알아볼까" data-part="② 데이터의 구성">
+  <p class="kicker">② 데이터의 구성 · 보호소 봉사자의 제보</p>
+  <h2>학습 사진의 90%가 흰 고양이였다</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg id="bsSvg" viewBox="0 0 760 430" width="760" height="430" aria-label="흰 고양이 90%로 학습하면 흰 고양이는 약 95%, 검은 고양이는 약 77%만 알아본다. 기준선 85%"></svg>
+    <div class="lines">
+      <p data-step="1">인터넷에서 모은 사진 대부분이 흰 고양이</p>
+      <p data-step="2">흰 고양이 약 95% · 검은 고양이 약 77% → 기준 85%에 못 미침</p>
+      <p data-step="3">양보다 중요한 것: 데이터의 <b class="blank" data-n="6" data-step="3">구성</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>봉사자가 말합니다. “앱이 우리 보호소 검은 고양이들을 ‘고양이 아님’이라고 해요!”</p>
+    <p data-at="1">알고 보니 학습 사진 대부분이 인터넷에서 모은 흰 고양이 사진이었습니다. 100장 가운데 90장이 흰 고양이였던 셈이에요.</p>
+    <p data-at="2">단원 화면 모형으로는 흰 고양이를 95%, 검은 고양이는 77%만 알아봅니다. 기준인 85%에 못 미치죠.</p>
+    <p data-at="3">빈칸 6번, 구성. 사진이 몇 장이냐보다 어떤 사진으로 채웠느냐가 더 중요했습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 비율을 바꾸면 -->
+<section class="slide" id="s-mix" data-title="흰·검은 고양이 비율 바꾸기" data-part="② 데이터의 구성">
+  <p class="kicker">② 데이터의 구성 · 미션: 두 고양이를 모두 85% 이상</p>
+  <h2>골고루 섞으면 둘 다 알아본다</h2>
+  <div class="cols" style="grid-template-columns:920px 1fr;align-items:center">
+    <svg id="mxSvg" viewBox="0 0 920 450" width="920" height="450" aria-label="학습 사진 중 흰 고양이 비율에 따라 흰 고양이와 검은 고양이를 알아본 비율: 35~65%일 때 둘 다 85% 이상"></svg>
+    <div class="lines">
+      <p data-step="1">흰 고양이를 줄이면 검은 고양이를 더 잘 알아본다</p>
+      <p data-step="2">흰 고양이 비율 <b class="blank" data-n="7" data-step="2">35~65</b>%이면 둘 다 85% 이상</p>
+      <p data-step="3">학습 데이터가 치우쳐 판단까지 치우침 → <b class="blank" data-n="8" data-step="3">데이터 편향</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면 장면 3의 미션입니다. 가로는 학습 사진 가운데 흰 고양이 비율, 세로는 알아본 비율이에요. 주황은 흰 고양이, 남색은 검은 고양이.</p>
+    <p data-at="1">흰 고양이 비율을 줄이면 남색 선이 올라갑니다.</p>
+    <p data-at="2">빈칸 7번, 35~65. 이 범위로 섞으면 두 고양이를 모두 85% 넘게 알아봅니다. 반반이면 둘 다 약 90%예요.</p>
+    <p data-at="3">빈칸 8번, 데이터 편향. 인공지능의 판단은 학습 데이터를 닮습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 고르게 모으기 -->
+<section class="slide soft" id="s-fair" data-title="편향을 줄이려면" data-part="② 데이터의 구성">
+  <p class="kicker">② 데이터의 구성 · 과학자의 눈</p>
+  <h2>털색만이 아니다 — 데이터는 고르게 모아야 한다</h2>
+  <div class="cols c3 tri" style="gap:26px">
+    <div class="card" data-step="1"><h3>🐈‍⬛ 반대로 치우치면</h3><p>검은 고양이로만 채우면 이번에는 흰 고양이를 잘 못 알아본다. 많이 들어 있던 무리만 잘 알아본다.</p></div>
+    <div class="card" data-step="2"><h3>📷 다른 원인도</h3><p>조명, 찍은 각도, 배경, 품종이 한쪽으로 치우쳐도 편향이 생긴다.</p></div>
+    <div class="card red" data-step="3"><h3>👤 실제 사례</h3><p>얼굴 인식 인공지능이 학습 데이터에 적게 들어 있던 피부색의 사람을 더 자주 잘못 알아본다는 연구 결과</p></div>
+  </div>
+  <p class="cap mt" data-step="4">그래서 동아리는 보호소 고양이 사진을 <b class="blank" data-n="9" data-step="4">고르게</b> 섞어 다시 학습시켰다</p>
+  <aside class="script">
+    <p>편향이 어디서 오는지 넓혀 봅니다.</p>
+    <p data-at="1">거꾸로 검은 고양이만 잔뜩 보여 주면 이번엔 흰 고양이를 못 알아봅니다. 어려운 쪽을 많이 배운다고 다 잘하는 게 아니에요.</p>
+    <p data-at="2">털색 말고도 조명, 각도, 배경, 품종이 치우쳐도 편향이 생기고, 무엇 때문에 틀리는지 바로 알기 어려운 경우가 많습니다.</p>
+    <p data-at="3">실제로 얼굴 인식 인공지능에서 이런 연구 결과가 발표되어, 데이터를 고르게 모으는 일이 중요한 과제가 되었습니다.</p>
+    <p data-at="4">빈칸 9번, 고르게. 동아리는 보호소 사진을 골고루 섞어 다시 학습시켰고, 앱은 털색과 상관없이 고양이를 알아보게 되었어요.</p>
+  </aside>
+</section>
+
+<!-- 10 첨단 기술 속 과학 원리 -->
+<section class="slide" id="s-map" data-title="첨단 기술 속 과학 원리" data-part="③ 첨단 기술 속 원리">
+  <p class="kicker">③ 첨단 기술 속 과학 원리 · 뉴스에 나오는 여덟 가지 기술</p>
+  <h2>첨단 기술도 교과서의 과학 원리 위에 서 있다</h2>
+  <div class="cols c4" style="gap:20px">
+    <div class="card blue bucket" data-step="1"><h3>⚡ 물리</h3>
+      <div class="it">라이다 — 레이저 빛이 <b class="blank" data-n="10" data-step="1">반사</b>되어 돌아오는 시간으로 거리</div>
+      <div class="it">VR 헤드셋 — 두 눈에 조금씩 다른 영상</div></div>
+    <div class="card yel bucket" data-step="2"><h3>🧪 화학</h3>
+      <div class="it">리튬 이온 전지 — <b class="blank" data-n="11" data-step="2">산화·환원</b> 반응으로 충전·방전</div>
+      <div class="it">수소 연료 전지 — 수소와 산소가 반응해 물이 되며 전기</div></div>
+    <div class="card green bucket" data-step="3"><h3>🧬 생명과학</h3>
+      <div class="it">유전자 가위 — 특정 <b class="blank" data-n="12" data-step="3">DNA</b> 염기 서열을 찾아 자르고 고친다</div>
+      <div class="it">mRNA 백신 — 세포가 항원 단백질을 만들어 면역을 익힌다</div></div>
+    <div class="card red bucket" data-step="4"><h3>💻 정보</h3>
+      <div class="it">고양이를 알아보는 인공지능 — 데이터에서 <b class="blank" data-n="13" data-step="4">패턴</b>을 찾는 알고리즘</div>
+      <div class="it">동영상 추천 — 많은 사용 기록 분석</div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면 장면 4의 미션입니다. 뉴스에 나오는 첨단 기술 여덟 가지를 바탕 과학 분야로 나눕니다.</p>
+    <p data-at="1">물리입니다. 빈칸 10번, 반사. 자율 주행차의 라이다는 레이저 빛이 반사되어 돌아오는 시간으로 거리를 잽니다.</p>
+    <p data-at="2">화학입니다. 빈칸 11번, 산화·환원. 리튬 이온 전지는 리튬 이온이 두 전극을 오가며 충전·방전돼요.</p>
+    <p data-at="3">생명과학입니다. 빈칸 12번, DNA. 유전자 가위는 DNA 염기의 짝짓기를 이용합니다.</p>
+    <p data-at="4">정보입니다. 빈칸 13번, 패턴. 오늘의 인공지능이 여기 들어갑니다. 자율 주행차처럼 라이다와 인공지능, 여러 분야를 함께 쓰는 기술도 많아요.</p>
+  </aside>
+</section>
+
+<!-- 11 원리·한계·영향 -->
+<section class="slide soft" id="s-limit" data-title="원리와 한계, 그리고 영향" data-part="③ 첨단 기술 속 원리">
+  <p class="kicker">③ 첨단 기술 속 과학 원리 · 결말: 보호소의 새 앱</p>
+  <h2>첨단 기술을 쓸 때 함께 알아야 할 세 가지</h2>
+  <svg viewBox="0 0 1400 300" width="1400" height="300" aria-label="작동 원리, 한계, 영향 세 가지가 이어진 그림과 발표·공유로 퍼뜨리는 흐름">
+    <defs><marker id="lm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <g font-weight="900" text-anchor="middle">
+      <circle cx="220" cy="140" r="115" fill="#d0ebff"/><text x="220" y="130" font-size="30" fill="#1864ab">작동 원리</text><text x="220" y="172" font-size="21" fill="#1864ab" font-weight="700">데이터로 학습</text>
+      <g data-step="1"><circle cx="580" cy="140" r="115" fill="#fff3bf"/><text x="580" y="130" font-size="30" fill="#e67700">한계</text><text x="580" y="172" font-size="21" fill="#e67700" font-weight="700">100%는 없다 · 편향</text></g>
+      <g data-step="2"><circle cx="940" cy="140" r="115" fill="#ffe3e3"/><text x="940" y="130" font-size="30" fill="#c92a2a">영향</text><text x="940" y="172" font-size="21" fill="#c92a2a" font-weight="700">잘못 판정된 쪽의 피해</text></g>
+      <g data-step="3"><rect x="1140" y="80" width="240" height="120" rx="24" fill="#d3f9d8"/><text x="1260" y="132" font-size="26" fill="#2b8a3e">발표·공유</text><text x="1260" y="170" font-size="21" fill="#2b8a3e" font-weight="700">알게 된 것 퍼뜨리기</text></g>
+    </g>
+    <g stroke="#495057" stroke-width="5" marker-end="url(#lm-a)"><path d="M340 140 H455" data-step="1"/><path d="M700 140 H815" data-step="2"/><path d="M1060 140 H1130" data-step="3"/></g>
+    <text x="1390" y="292" font-size="18" fill="#868e96" text-anchor="end">정확도 곡선·판정 기준 85%는 수업용 모형 값</text>
+  </svg>
+  <p class="cap mt" data-step="2">첨단 기술은 작동 원리와 함께 <b class="blank" data-n="14" data-step="2">한계</b>와 영향까지 알고 써야 한다</p>
+  <aside class="script">
+    <p>보호소의 새 앱은 이제 털색과 상관없이 고양이를 알아봅니다. 오늘 배운 것을 세 가지로 묶어 봅니다.</p>
+    <p data-at="1">작동 원리는 데이터로 배우는 것. 그래서 100%는 없고, 데이터가 치우치면 판단도 치우칩니다.</p>
+    <p data-at="2">빈칸 14번, 한계. 잘못 판정된 쪽은 실제로 피해를 볼 수 있으니 영향까지 알아야 해요.</p>
+    <p data-at="3">알게 된 것은 발표하고 공유해 널리 알립니다. 보호소에 보낼 안내문이 그 예예요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 반대로 치우치면?" data-part="③ 첨단 기술 속 원리">
+  <p class="kicker">확인</p>
+  <h2>학습 사진을 거의 검은 고양이로만 채우면?</h2>
+  <div class="card">
+    <p class="q">인공지능이 고양이를 알아보는 모습은 어떻게 될까?</p>
+    <div class="opts">
+      <div class="opt right" data-step="1">㉠ 검은 고양이는 잘 알아보지만, 이번에는 흰 고양이를 잘 못 알아본다</div>
+      <div class="opt wrong" data-step="1">㉡ 검은 고양이가 더 어려우니, 흰 고양이까지 모두 잘 알아본다</div>
+      <div class="opt wrong" data-step="1">㉢ 흰 고양이는 사진이 또렷하니, 비율과 상관없이 늘 잘 알아본다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 동안 생각하게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉠입니다. 인공지능은 학습 데이터에 많이 들어 있던 무리를 잘 알아보고, 적게 들어 있던 무리는 잘 못 알아봅니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>인공지능은 보여 준 만큼, 보여 준 대로 배운다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>기계 학습</b>: 이름표 붙은 학습 데이터에서 특징을 스스로 찾아 배운다</li>
+    <li data-k="2" data-step="2">사진이 늘수록 <b>정확도</b>가 오르지만 10배마다 오르는 폭이 줄고, 100%에는 이르지 못한다</li>
+    <li data-k="3" data-step="3">한쪽으로 치우친 데이터 → 치우친 판단: <b>데이터 편향</b> → 고르게 모은다</li>
+    <li data-k="4" data-step="4">첨단 기술도 물리·화학·생명과학·정보의 <b>원리</b> 위에 있다 · 한계와 영향까지 알고 쓴다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 모형에서 학습 사진을 1만 장에서 10만 장으로 늘리면 정확도는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 약 2%p 오른다</div>
+        <div class="opt wrong" data-step="1">㉡ 약 10배가 된다</div>
+        <div class="opt wrong" data-step="1">㉢ 100%가 된다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 흰 고양이 50%, 검은 고양이 50%로 학습하면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 흰 고양이만 잘 알아본다</div>
+        <div class="opt right" data-step="2">㉡ 둘 다 85% 넘게 알아본다</div>
+        <div class="opt wrong" data-step="2">㉢ 둘 다 잘 못 알아본다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 약 93.9%에서 95.8%, 1.9%p쯤 오릅니다. 10배로 늘려도 조금만 올라요.</p>
+    <p data-at="2">2번은 ㉡. 반반이면 둘 다 약 90%를 알아봅니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「고양이를 못 알아보는 인공지능」</h2>
+  <div class="cols">
+    <div class="card"><h3>사진 수와 비율을 직접 바꿔 보세요</h3><p>정확도 90%에 이르는 가장 적은 사진 수, 두 고양이를 모두 85% 넘게 알아보는 비율, 첨단 기술 여덟 가지 나누기가 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 센서로 문제를 해결하는 프로젝트</h3><p>「방학 동안의 화분」 — 센서와 마이크로컨트롤러로 스스로 물을 주는 장치를 설계합니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 단원 화면 모형: 정확도 = 0.97 − 0.47·e^(−(log₁₀N − 1)/1.1), 털색별 알아본 비율 = 0.95 − 0.22·(1 − 그 털색 비율)² */
+  function acc(l) { return 0.97 - 0.47 * Math.exp(-(l - 1) / 1.1); }
+  function aw(q) { return 0.95 - 0.22 * Math.pow(1 - q, 2); }
+  /* 고양이 얼굴 아이콘 */
+  function cat(x, y, s, fill, stroke) {
+    return "<g transform='translate(" + x + " " + y + ") scale(" + s + ")'><path d='M-30 -8 L-26 -40 L-8 -22 H8 L26 -40 L30 -8 Q34 30 0 32 Q-34 30 -30 -8 Z' fill='" + fill + "' stroke='" + stroke + "' stroke-width='3'/><circle cx='-11' cy='0' r='4' fill='" + (fill === "#212529" ? "#ffd43b" : "#343a40") + "'/><circle cx='11' cy='0' r='4' fill='" + (fill === "#212529" ? "#ffd43b" : "#343a40") + "'/></g>";
+  }
+  function card(x, y, fill, label, lc, step) {
+    return "<g" + (step ? " data-step='" + step + "'" : "") + "><rect x='" + (x - 50) + "' y='" + (y - 60) + "' width='100' height='120' rx='12' fill='#f8f9fa' stroke='#adb5bd' stroke-width='3'/>" + cat(x, y - 8, 1, fill, "#495057") + "<rect x='" + (x - 46) + "' y='" + (y + 30) + "' width='92' height='26' rx='6' fill='" + lc + "'/><text x='" + x + "' y='" + (y + 50) + "' font-size='17' font-weight='900' fill='#fff' text-anchor='middle'>" + label + "</text></g>";
+  }
+
+  /* 표지 */
+  (function () {
+    var h = "<defs><marker id='cv-a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#adb5bd'/></marker></defs>";
+    [[150, 150, "#f8f9fa"], [270, 170, "#f8f9fa"], [190, 300, "#f8f9fa"], [310, 330, "#212529"]].forEach(function (c) { h += card(c[0], c[1], c[2], "고양이", "#2f9e44"); });
+    h += "<path d='M400 250 H560' stroke='#adb5bd' stroke-width='8' marker-end='url(#cv-a)'/>";
+    h += "<rect x='590' y='150' width='200' height='200' rx='28' fill='#364fc7'/><text x='690' y='265' font-size='40' font-weight='900' fill='#fff' text-anchor='middle'>AI</text>";
+    h += "<g data-step='1'><path d='M820 250 H980' stroke='#adb5bd' stroke-width='8' marker-end='url(#cv-a)'/>" + card(1080, 250, "#212529", "아님?", "#e03131") + "<text x='1080' y='360' font-size='26' font-weight='900' fill='#ffa8a8' text-anchor='middle'>검은 고양이를 못 알아본다</text></g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 학습 흐름 */
+  (function () {
+    var h = "<defs><marker id='ln-a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#495057'/></marker></defs>";
+    h += "<g data-step='1'>" + card(90, 110, "#f8f9fa", "고양이", "#2f9e44") + card(210, 110, "#212529", "고양이", "#2f9e44") + "<g><rect x='100' y='190' width='100' height='120' rx='12' fill='#f8f9fa' stroke='#adb5bd' stroke-width='3'/><circle cx='150' cy='240' r='30' fill='#ffa94d'/><text x='150' y='252' font-size='30' text-anchor='middle'>🐶</text><rect x='104' y='280' width='92' height='26' rx='6' fill='#e03131'/><text x='150' y='300' font-size='17' font-weight='900' fill='#fff' text-anchor='middle'>고양이 아님</text></g>";
+    h += "<text x='330' y='170' font-size='22' font-weight='800' fill='#495057'>이름표 붙은 사진</text></g>";
+    h += "<g data-step='2'><path d='M500 160 H600' stroke='#495057' stroke-width='5' marker-end='url(#ln-a)'/><rect x='620' y='60' width='300' height='200' rx='28' fill='#364fc7'/><text x='770' y='130' font-size='28' font-weight='900' fill='#fff' text-anchor='middle'>특징 찾기</text><text x='770' y='176' font-size='21' font-weight='700' fill='#dbe4ff' text-anchor='middle'>뾰족한 귀 · 수염 · 눈 모양…</text><text x='770' y='214' font-size='19' font-weight='700' fill='#dbe4ff' text-anchor='middle'>(사람이 적어 주지 않음)</text></g>";
+    h += "<g data-step='3'><path d='M935 160 H1035' stroke='#495057' stroke-width='5' marker-end='url(#ln-a)'/>" + card(1130, 160, "#ced4da", "?", "#868e96") + "<text x='1290' y='150' font-size='24' font-weight='900' fill='#2f9e44' text-anchor='middle'>처음 보는</text><text x='1290' y='184' font-size='24' font-weight='900' fill='#2f9e44' text-anchor='middle'>사진 → 고양이!</text></g>";
+    $("lnSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 정확도 곡선 (가로 = log₁₀ 사진 수) */
+  (function () {
+    var X0 = 100, X1 = 890, Y0 = 390, Y1 = 30;
+    function X(l) { return X0 + (l - 1) / 5 * (X1 - X0); }
+    function Y(a) { return Y0 - (a - 0.4) / 0.6 * (Y0 - Y1); }
+    var d = "", l;
+    for (l = 1; l <= 6.001; l += 0.05) d += (l === 1 ? "M" : " L") + X(l).toFixed(1) + " " + Y(acc(l)).toFixed(1);
+    var h = "<g font-size='19' fill='#495057'>";
+    [0.4, 0.6, 0.8, 1].forEach(function (a) { h += "<line x1='" + X0 + "' y1='" + Y(a) + "' x2='" + X1 + "' y2='" + Y(a) + "' stroke='#e9ecef' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + (Y(a) + 7) + "' text-anchor='end'>" + Math.round(a * 100) + "%</text>"; });
+    ["10", "100", "1천", "1만", "10만", "100만"].forEach(function (s, i) { h += "<text x='" + X(i + 1) + "' y='" + (Y0 + 30) + "' text-anchor='middle'>" + s + "</text>"; });
+    h += "<text x='" + X1 + "' y='" + (Y0 + 58) + "' text-anchor='end' font-weight='800'>학습 사진 수(장, 한 칸 = 10배) →</text></g>";
+    h += "<line x1='" + X0 + "' y1='" + Y(1) + "' x2='" + X1 + "' y2='" + Y(1) + "' stroke='#868e96' stroke-width='3' stroke-dasharray='10 6'/><text x='" + X1 + "' y='" + (Y(1) - 10) + "' font-size='19' font-weight='800' fill='#868e96' text-anchor='end'>100%</text>";
+    h += "<path d='" + d + "' fill='none' stroke='#1462d8' stroke-width='6'/>";
+    h += "<g data-step='1'>";
+    [1, 2].forEach(function (k) { h += "<circle cx='" + X(k) + "' cy='" + Y(acc(k)) + "' r='9' fill='#1462d8'/><text x='" + (X(k) + 14) + "' y='" + (Y(acc(k)) + 30) + "' font-size='20' font-weight='800' fill='#1462d8'>" + (acc(k) * 100).toFixed(k === 1 ? 0 : 1) + "%</text>"; });
+    h += "</g>";
+    var l90 = Math.log10(1260);
+    h += "<g data-step='2'><line x1='" + X0 + "' y1='" + Y(0.9) + "' x2='" + X1 + "' y2='" + Y(0.9) + "' stroke='#e8590c' stroke-width='3' stroke-dasharray='10 6'/><line x1='" + X(l90) + "' y1='" + Y0 + "' x2='" + X(l90) + "' y2='" + Y(0.9) + "' stroke='#e8590c' stroke-width='3' stroke-dasharray='10 6'/><circle cx='" + X(l90) + "' cy='" + Y(0.9) + "' r='11' fill='#e8590c'/><text x='" + (X(l90) + 16) + "' y='" + (Y(0.9) + 40) + "' font-size='22' font-weight='900' fill='#e8590c'>약 1,260장 → 90%</text></g>";
+    h += "<g data-step='3'><circle cx='" + X(6) + "' cy='" + Y(acc(6)) + "' r='10' fill='#2f9e44'/><text x='" + (X(6) - 14) + "' y='" + (Y(acc(6)) + 36) + "' font-size='21' font-weight='900' fill='#2f9e44' text-anchor='end'>100만 장 약 96.5%</text></g>";
+    h += "<text x='" + X1 + "' y='" + (Y0 - 14) + "' font-size='17' fill='#868e96' text-anchor='end'>수업용으로 단순하게 정한 정확도 곡선(모형)</text>";
+    $("amSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 10배마다 오르는 폭 */
+  (function () {
+    var labs = ["10 → 100", "100 → 1천", "1천 → 1만", "1만 → 10만", "10만 → 100만"], Y0 = 330, K = 9.5;
+    var h = "<line x1='60' y1='" + Y0 + "' x2='1380' y2='" + Y0 + "' stroke='#495057' stroke-width='3'/>";
+    labs.forEach(function (s, i) {
+      var g = (acc(i + 2) - acc(i + 1)) * 100, x = 110 + i * 255, hh = g * K;
+      h += "<g" + (i ? " data-step='1'" : "") + "><rect x='" + x + "' y='" + (Y0 - hh) + "' width='150' height='" + hh + "' rx='10' fill='" + (i ? "#74c0fc" : "#1462d8") + "'/>";
+      h += "<text x='" + (x + 75) + "' y='" + (Y0 - hh - 12) + "' font-size='26' font-weight='900' fill='#161b28' text-anchor='middle'>+" + g.toFixed(1) + "%p</text>";
+      h += "<text x='" + (x + 75) + "' y='" + (Y0 + 34) + "' font-size='22' font-weight='800' fill='#495057' text-anchor='middle'>" + s + "</text></g>";
+    });
+    h += "<text x='1380' y='392' font-size='18' fill='#868e96' text-anchor='end'>정확도가 오른 폭(모형) · 가로 = 사진 수를 10배로 늘린 구간</text>";
+    $("gnSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 흰 90% — 학습 구성 띠 + 알아본 비율 막대 */
+  (function () {
+    var h = "<text x='20' y='34' font-size='22' font-weight='800' fill='#495057'>학습 사진 100장의 구성</text>";
+    for (var i = 0; i < 100; i++) { var c = i % 20, r = Math.floor(i / 20); h += "<rect x='" + (20 + c * 36) + "' y='" + (50 + r * 26) + "' width='32' height='22' rx='5' fill='" + (i < 90 ? "#f1f3f5" : "#212529") + "' stroke='#adb5bd' stroke-width='1.5'/>"; }
+    h += "<g data-step='2'>";
+    var Y0 = 400, Y1 = 210;
+    function Y(v) { return Y0 - (v - 0.5) / 0.5 * (Y0 - Y1); }
+    [["흰 고양이", aw(0.9), "#fab005", 150], ["검은 고양이", aw(0.1), "#364fc7", 420]].forEach(function (b) {
+      h += "<rect x='" + b[3] + "' y='" + Y(b[1]) + "' width='170' height='" + (Y0 - Y(b[1])) + "' rx='10' fill='" + b[2] + "'/><text x='" + (b[3] + 85) + "' y='" + (b[2] === '#fab005' ? Y(b[1]) - 10 : Y(b[1]) + 36) + "' font-size='26' font-weight='900' fill='" + (b[2] === '#fab005' ? '#161b28' : '#fff') + "' text-anchor='middle'>약 " + Math.round(b[1] * 100) + "%</text><text x='" + (b[3] + 85) + "' y='" + (Y0 + 26) + "' font-size='21' font-weight='800' fill='#495057' text-anchor='middle'>" + b[0] + "</text>";
+    });
+    h += "<line x1='100' y1='" + Y(0.85) + "' x2='660' y2='" + Y(0.85) + "' stroke='#e03131' stroke-width='3' stroke-dasharray='10 6'/><text x='668' y='" + (Y(0.85) + 7) + "' font-size='20' font-weight='900' fill='#e03131'>85%</text></g>";
+    h += "<text x='740' y='34' font-size='18' fill='#868e96' text-anchor='end'>흰 90장 · 검은 10장 (모형)</text>";
+    $("bsSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 흰 고양이 비율에 따른 두 곡선 */
+  (function () {
+    var X0 = 100, X1 = 890, Y0 = 380, Y1 = 40;
+    function X(q) { return X0 + q * (X1 - X0); }
+    function Y(v) { return Y0 - (v - 0.7) / 0.3 * (Y0 - Y1); }
+    function curve(f) { var d = "", q; for (q = 0; q <= 1.0001; q += 0.02) d += (q ? " L" : "M") + X(q).toFixed(1) + " " + Y(f(q)).toFixed(1); return d; }
+    var h = "<g font-size='19' fill='#495057'>";
+    [0.7, 0.8, 0.9, 1].forEach(function (v) { h += "<line x1='" + X0 + "' y1='" + Y(v) + "' x2='" + X1 + "' y2='" + Y(v) + "' stroke='#e9ecef' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + (Y(v) + 7) + "' text-anchor='end'>" + Math.round(v * 100) + "%</text>"; });
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (q) { h += "<text x='" + X(q) + "' y='" + (Y0 + 30) + "' text-anchor='middle'>" + Math.round(q * 100) + "%</text>"; });
+    h += "<text x='" + X1 + "' y='" + (Y0 + 58) + "' text-anchor='end' font-weight='800'>학습 사진 중 흰 고양이 비율 →</text></g>";
+    h += "<g data-step='2'><rect x='" + X(0.35) + "' y='" + Y1 + "' width='" + (X(0.65) - X(0.35)) + "' height='" + (Y0 - Y1) + "' fill='#d3f9d8'/></g>";
+    h += "<line x1='" + X0 + "' y1='" + Y(0.85) + "' x2='" + X1 + "' y2='" + Y(0.85) + "' stroke='#e03131' stroke-width='3' stroke-dasharray='10 6'/><text x='" + (X0 + 8) + "' y='" + (Y(0.85) - 10) + "' font-size='19' font-weight='900' fill='#e03131'>기준 85%</text>";
+    h += "<path d='" + curve(aw) + "' fill='none' stroke='#fab005' stroke-width='6'/><text x='" + (X(1) - 10) + "' y='" + (Y(aw(1)) - 14) + "' font-size='21' font-weight='900' fill='#e67700' text-anchor='end'>흰 고양이</text>";
+    h += "<g data-step='1'><path d='" + curve(function (q) { return aw(1 - q); }) + "' fill='none' stroke='#364fc7' stroke-width='6'/><text x='" + (X(0) + 10) + "' y='" + (Y(aw(1)) - 14) + "' font-size='21' font-weight='900' fill='#364fc7'>검은 고양이</text></g>";
+    h += "<circle cx='" + X(0.9) + "' cy='" + Y(aw(0.1)) + "' r='9' fill='#364fc7'/><text x='" + (X(0.9) - 12) + "' y='" + (Y(aw(0.1)) + 32) + "' font-size='19' font-weight='800' fill='#364fc7' text-anchor='end'>흰 90%일 때 약 77%</text>";
+    h += "<g data-step='2'><text x='" + X(0.5) + "' y='" + Y(0.74) + "' font-size='21' font-weight='900' fill='#2b8a3e' text-anchor='middle'>반반 → 둘 다 약 90%</text></g>";
+    $("mxSvg").innerHTML = h;
+  })();
+})();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

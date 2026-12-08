@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 기후변화와 생태계·생활환경 (기후변화와 환경생태 Ⅰ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">기후변화와 환경생태 · Ⅰ 기후와 환경생태의 특성 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 기후변화와 생태계·생활환경</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 서식지 북상</h2>
+  <ul>
+    <li>푸른아시아실잠자리: 남부 지방 → 2019년 이후 경기도에서도 발견 · 붉은가슴울새: 북쪽으로 약 500 km</li>
+    <li>체온을 스스로 조절하지 못하는 곤충은 기온에 따라 살 곳이 정해진다. 살 수 있는 곳의 경계 → <b class="blank" data-n="1">서식 한계선</b></li>
+    <li>단원 화면 모형: 연평균 14.6 ℃ 이상에서 겨울을 남 · 위도 1°마다 연평균 기온 약 <b class="blank" data-n="2">0.8</b> ℃ 낮아짐</li>
+    <li>전체 기온이 0.8 ℃ 오르면 한계선이 위도 약 1°, 약 <b class="blank" data-n="3">111</b> km 북쪽으로 → 지금 북위 35.5°에서 북위 <b class="blank" data-n="4">36.5</b>°로</li>
+    <li>서식 범위가 북쪽으로, <b class="blank" data-n="5">높은</b> 곳으로 옮겨 간다. 꽃 피는 때·알 낳는 때가 달라지는 <b class="blank" data-n="6">생물 계절</b>의 변화(두꺼비의 산란 시기가 빨라짐)</li>
+  </ul>
+
+  <h2>② 기후변화가 미치는 여섯 분야</h2>
+  <table>
+    <tr><th style="width:26%">분야</th><th>사례</th></tr>
+    <tr><td>육상 생태계</td><td>곤충·철새의 서식지 북상</td></tr>
+    <tr><td><b class="blank" data-n="7">해양</b> 생태계</td><td>바닷물 온도가 올라 산호 백화</td></tr>
+    <tr><td><b class="blank" data-n="8">담수</b> 생태계</td><td>강·하천에 사는 종의 분포 변화</td></tr>
+    <tr><td>식량과 농업</td><td>폭우·폭염으로 작물 피해, 가격 급등</td></tr>
+    <tr><td>주거 환경</td><td>짧은 시간 많은 비 → <b class="blank" data-n="9">돌발 홍수</b>, 도시 침수</td></tr>
+    <tr><td>건강과 보건</td><td>폭염 온열 질환 · 매개 곤충의 서식지 확대 → <b class="blank" data-n="10">곤충 매개 감염병</b></td></tr>
+  </table>
+  <ul><li>1912년부터 2020년까지 우리나라 연평균 기온 약 <b class="blank" data-n="11">1.6</b> ℃ 상승</li></ul>
+
+  <h2>③ 대비하는 설계: 해상 도시</h2>
+  <ul>
+    <li>부산은 유엔 해비타트와 함께 <b class="blank" data-n="12">해수면</b> 상승에 대비한 해상 도시를 계획했다.</li>
+    <li>모듈 넓이가 정해져 있어 한 구역(태양광·농장·주거)을 늘리면 다른 구역이 준다 → <b class="blank" data-n="13">맞바꿈</b>. 세 기준을 함께 만족하는 균형을 찾는다.</li>
+    <li>기후변화 대응 = 원인을 줄이는 노력 + 달라진 환경에 대비하는 설계</li>
+  </ul>
+
+  <h2>④ 스스로 확인</h2>
+  <div class="q"><p>1. 실잠자리가 경기도에서 발견되기 시작한 까닭을 ‘기온’과 ‘서식 한계선’을 넣어 쓰세요. <span class="ans">→ 기온이 올라 실잠자리가 겨울을 날 수 있는 서식 한계선이 북쪽으로 옮겨 갔기 때문이다.</span></p><div class="write"></div></div>
+
+<div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「실잠자리가 북쪽으로 온 까닭」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

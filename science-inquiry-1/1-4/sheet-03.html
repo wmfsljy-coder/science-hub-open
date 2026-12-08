@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 관측 자료(빅데이터)를 활용하여 한반도의 기후 변화 경향성 파악하기 (과학탐구실험1 Ⅱ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-03.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험1 · Ⅱ-2 과학 탐구의 과정과 절차 (2) · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 관측 자료(빅데이터)를 활용하여 한반도의 기후 변화 경향성 파악하기</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 긴 기간으로 보기</h2>
+  <ul>
+    <li>짧은 기간(하루·한 해)의 대기 상태 = <b class="blank" data-n="1">날씨</b>, 수십 년의 평균적인 대기 상태 = <b class="blank" data-n="2">기후</b></li>
+    <li>2013~2017년만 고르면 추세선이 10년에 약 −1.6 °C → 10년 이하의 <b class="blank" data-n="3">짧은 구간</b>은 고르는 해에 따라 기울기가 크게 달라진다.</li>
+    <li>원하는 결론에 맞는 구간만 골라 보여 주는 것 = 자료의 <b class="blank" data-n="4">왜곡</b></li>
+    <li>자료 전체의 경향을 나타낸 선 = <b class="blank" data-n="5">추세선</b> → 50년(1974~2023) 전체는 10년에 약 <b class="blank" data-n="6">0.3</b> °C씩 오른다.</li>
+  </ul>
+
+  <h2>② 여러 방법으로 나타내기</h2>
+  <table>
+    <tr><th>10년 구간</th><td>1974~83</td><td>1984~93</td><td>1994~2003</td><td>2004~13</td><td>2014~23</td></tr>
+    <tr><th>평균 기온(°C)</th><td>12.5</td><td>12.6</td><td>12.9</td><td>13.3</td><td>13.6</td></tr>
+  </table>
+  <ul>
+    <li>10년씩 묶어 <b class="blank" data-n="7">평균</b>을 내면 해마다의 들쭉날쭉함이 줄어 차이가 분명해진다 → 2014~23년이 1974~83년보다 약 <b class="blank" data-n="8">1.1</b> °C 높다.</li>
+    <li>기후 줄무늬: 각 해의 기온과 50년 평균(12.98 °C)의 차(<b class="blank" data-n="9">편차</b>)를 색으로 — 파랑은 추운 해, 빨강은 더운 해</li>
+  </ul>
+  <table>
+    <tr><th>방법</th><th>잘 보이는 것</th><th>주의할 점</th></tr>
+    <tr><td>연도별 점과 추세선</td><td>해마다의 값과 전체 기울기</td><td>구간을 고르는 방법</td></tr>
+    <tr><td>10년 평균 막대</td><td>시기 사이의 차이</td><td>세로축이 어디서 시작하는지</td></tr>
+    <tr><td>기후 줄무늬</td><td>한눈에 보이는 경향</td><td>정확한 값, 기준 평균</td></tr>
+  </table>
+
+  <h2>③ 자료의 종류와 소통</h2>
+  <ul>
+    <li>숫자로 잰 자료 = <b class="blank" data-n="10">정량적</b> 자료 (예: 연평균 기온 13.7 °C, 폭염 일수 16일)</li>
+    <li>말·그림·특징으로 나타낸 자료 = <b class="blank" data-n="11">정성적</b> 자료 (예: “귤 대신 망고를 심기 시작했다”는 인터뷰)</li>
+    <li>기후가 변하는지는 충분히 <b class="blank" data-n="12">긴 기간</b>의 자료로 판단하고, 목적에 맞는 방법으로 나타내어 정확하게 <b class="blank" data-n="13">소통</b>한다.</li>
+    <li>(화면의 기온은 예시 자료. 실제로 기상청은 우리나라 연평균 기온이 100여 년 동안 약 1.6 °C 올랐다고 발표했다.)</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 추세선이 10년에 0.3 °C씩 오른다면 50년 동안 약 몇 °C 오를까? &nbsp; 0.3 °C · 1.5 °C · 15 °C <span class="ans">→ 1.5 °C</span></p>
+    <p>2. 기후 변화를 판단하는 방법으로 가장 알맞은 것은? <span class="ans">→ ㉢</span><br>
+      ㉠ 올겨울 가장 추운 날의 기온을 본다 &nbsp; ㉡ 내려가는 5년 구간을 골라 본다 &nbsp; ㉢ 수십 년 자료의 추세와 평균을 본다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>“이번 겨울이 추운데 무슨 온난화?”라는 댓글에 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 답하세요.</p>
+  <div class="write"></div>
+
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「추운 겨울의 반론」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

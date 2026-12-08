@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 미래 사회와 융합과학기술 (융합과학 탐구 Ⅲ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .tech5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 22px; }
+  .tech5 .bk { background: #fff; border-radius: 20px; padding: 18px 18px; border-top: 10px solid var(--line); min-height: 420px; }
+  .tech5 .bk h3 { font-size: 28px; margin: 0 0 10px; letter-spacing: -.03em; line-height: 1.3; }
+  .tech5 .it { font-size: 23px; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; line-height: 1.38; }
+  .tech5 .c1 { border-top-color: var(--blue); } .tech5 .c2 { border-top-color: var(--violet); } .tech5 .c3 { border-top-color: var(--red); }
+  .tech5 .c4 { border-top-color: var(--teal); } .tech5 .c5 { border-top-color: var(--orange); }
+  table.tb { border-collapse: collapse; font-size: 28px; margin-top: 10px; }
+  table.tb td, table.tb th { border: 2px solid var(--line); padding: 10px 22px; text-align: center; }
+  table.tb th { background: var(--soft); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="도시 위를 나는 네 프로펠러 하늘 택시와, 점과 선으로 이루어진 가상의 사람 몸(디지털 쌍둥이)">
+      <g fill="#24304f"><rect x="80" y="330" width="90" height="190"/><rect x="190" y="270" width="70" height="250"/><rect x="280" y="360" width="110" height="160"/><rect x="410" y="300" width="80" height="220"/><rect x="510" y="380" width="120" height="140"/><rect x="650" y="320" width="70" height="200"/></g>
+      <g transform="translate(400,150)">
+        <rect x="-90" y="-26" width="180" height="56" rx="28" fill="#74c0fc"/>
+        <rect x="-40" y="-16" width="70" height="26" rx="10" fill="#0d1530"/>
+        <g stroke="#dbe7ff" stroke-width="5"><line x1="-90" y1="-4" x2="-150" y2="-40"/><line x1="90" y1="-4" x2="150" y2="-40"/></g>
+        <g fill="#dbe7ff"><ellipse cx="-160" cy="-46" rx="56" ry="9"/><ellipse cx="160" cy="-46" rx="56" ry="9"/></g>
+      </g>
+      <g transform="translate(1160,40)" stroke="#63e6be" stroke-width="2" fill="none" opacity=".9">
+        <circle cx="0" cy="50" r="42"/>
+        <path d="M-70 120 L70 120 L60 300 L-60 300 Z"/>
+        <path d="M-70 130 L-120 270 M70 130 L120 270 M-40 300 L-50 460 M40 300 L50 460"/>
+        <path d="M-60 170 H60 M-62 210 H62 M-64 250 H64 M0 120 V300"/>
+      </g>
+      <g fill="#63e6be"><circle cx="1160" cy="160" r="5"/><circle cx="1100" cy="250" r="5"/><circle cx="1220" cy="250" r="5"/><circle cx="1160" cy="290" r="5"/></g>
+      <text x="1590" y="510" font-size="18" fill="#c9d4ee" text-anchor="end">⚠ 상상해서 단순하게 그린 모식도</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅲ 융합과학 탐구의 전망 · 01</p>
+    <h1>미래 사회와 융합과학기술</h1>
+    <p class="sub" data-step="1">2035년의 등굣길 — 미래 기술은 언제 우리 동네에 올까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 미래 기술 박람회의 청소년 해설사가 되어, 하늘 택시가 언제쯤 가능할지 계산하고 디지털 쌍둥이로 약의 양을 정해 봅니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 · 첫 추리 -->
+<section class="slide soft" id="s-hook" data-title="언제 우리 동네에 올까?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>“언제 우리 동네에 오나요?” 가장 과학적인 대답은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>미래 기술 박람회장. 하늘을 나는 택시, 우주에서 부품을 찍어 내는 3D 프린터, 나와 똑같은 가상 신체, 입는 로봇이 전시되어 있다.</p>
+      <p class="mt"><b>관람객 할머니: “학생, 이런 기술이 언제쯤 진짜로 우리 동네에 오는 거요? 그냥 꿈 아니오?”</b></p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 미래는 아무도 모르니 알 수 없다고 답한다</div>
+        <div class="opt">㉡ 바탕 기술이 좋아지는 추세와 가정을 밝혀 예측한다</div>
+        <div class="opt">㉢ 기술은 금방 오니 내년이면 온다고 답한다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 이야기 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 할머니의 물음에 가장 과학적으로 대답하려면 어떻게 해야 할까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>4차 산업혁명</b><span>디지털·바이오·물리 기술의 경계가 허물어지는 기술 혁명</span></div>
+    <div class="card"><b>도심 항공 교통(UAM)</b><span>도심 상공에서 사람과 화물을 나르는 교통 체계</span></div>
+    <div class="card"><b>메디컬 트윈</b><span>내 몸을 가상 공간에 똑같이 만든 디지털 쌍둥이</span></div>
+    <div class="card"><b>기술 추세 예측</b><span>기술이 좋아지는 빠르기로 미래를 내다보기</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 4차 산업혁명 -->
+<section class="slide" id="s-4th" data-title="경계가 허물어지다" data-part="① 융합과학기술">
+  <p class="kicker">① 융합과학기술 · 2016년 세계 경제 포럼</p>
+  <h2>디지털 · 바이오 · 물리학의 경계가 허물어진다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="디지털, 바이오, 물리학 세 원이 겹치는 가운데에 융합과학기술이 생기는 그림">
+    <g opacity=".85">
+      <circle cx="560" cy="150" r="130" fill="#d0ebff" stroke="#1462d8" stroke-width="4"/>
+      <circle cx="760" cy="150" r="130" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="4" data-step="1"/>
+      <circle cx="660" cy="280" r="130" fill="#ffe8cc" stroke="#e8590c" stroke-width="4" data-step="1"/>
+    </g>
+    <g font-size="30" font-weight="900" text-anchor="middle">
+      <text x="500" y="120" fill="#1462d8">디지털</text>
+      <text x="820" y="120" fill="#2b8a3e" data-step="1">바이오</text>
+      <text x="660" y="370" fill="#e8590c" data-step="1">물리</text>
+      <text x="660" y="208" font-size="28" fill="#161b28" data-step="2">융합</text>
+    </g>
+    <g font-size="26" font-weight="800" fill="#161b28" data-step="2">
+      <text x="960" y="110">인공지능 · 사물 인터넷</text>
+      <text x="960" y="160">디지털 쌍둥이 · 3D 프린팅</text>
+      <text x="960" y="210">로봇 · 자율 주행 · 신소재</text>
+    </g>
+    <text x="1395" y="394" font-size="18" fill="#7b8598" text-anchor="end">⚠ 분야의 만남을 단순하게 나타낸 그림</text>
+  </svg>
+  <p class="big center" data-step="2">여러 분야 기술이 한데 섞이는 기술 혁명 = <b class="blank" data-n="1" data-step="2">4차 산업혁명</b></p>
+  <aside class="script">
+    <p>2016년 세계 경제 포럼에서 나온 말입니다. 디지털 기술에서 시작해 봅니다.</p>
+    <p data-at="1">바이오 기술과 물리 기술이 겹쳐집니다.</p>
+    <p data-at="2">빈칸 1번, 4차 산업혁명. 세 분야의 경계가 허물어진 가운데에서 박람회장의 융합과학기술이 생겨납니다.</p>
+  </aside>
+</section>
+
+<!-- 5 다섯 전시관 -->
+<section class="slide" id="s-five" data-title="다섯 전시관" data-part="① 융합과학기술">
+  <p class="kicker">① 융합과학기술 · 안내문 나누기</p>
+  <h2>박람회의 다섯 가지 융합과학기술</h2>
+  <div class="tech5">
+    <div class="bk c1" data-step="1"><h3>🤖 <b class="blank" data-n="2" data-step="1">인공지능</b></h3>
+      <div class="it">인간의 학습·추론·지각 능력을 인공적으로 구현</div>
+      <div class="it">사물 인터넷·로봇·자율 주행차의 두뇌</div></div>
+    <div class="bk c2" data-step="2"><h3>🚀 우주 <b class="blank" data-n="3" data-step="2">3D 프린팅</b></h3>
+      <div class="it">부품을 실어 보내는 비용 문제 → 우주에서 직접 제작</div>
+      <div class="it">천문학·항공 우주 공학과 만남</div></div>
+    <div class="bk c3" data-step="3"><h3>🩺 <b class="blank" data-n="4" data-step="3">메디컬 트윈</b></h3>
+      <div class="it">신체를 가상 공간에 똑같이 구현해 진단</div>
+      <div class="it">신약 임상 시험의 비용·시간을 줄임</div></div>
+    <div class="bk c4" data-step="4"><h3>🚁 <b class="blank" data-n="5" data-step="4">도심 항공 교통</b></h3>
+      <div class="it">도심 상공에서 사람과 화물을 나름</div>
+      <div class="it">충돌 회피·자율 비행 + 전지·모터</div></div>
+    <div class="bk c5" data-step="5"><h3>🦾 <b class="blank" data-n="6" data-step="5">웨어러블 로봇</b></h3>
+      <div class="it">척수 손상 환자의 재활을 도움</div>
+      <div class="it">무거운 물건을 드는 작업자의 몸을 받침</div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 안내문 10개를 다섯 전시관으로 나눠 봤어요. 하나씩 열면서 먼저 학생에게 물어봅니다.</p>
+    <p data-at="1">빈칸 2번, 인공지능. 여러 기술의 두뇌 역할을 합니다.</p>
+    <p data-at="2">빈칸 3번, 3D 프린팅. 지구에서 실어 보내는 대신 우주에서 직접 찍어 냅니다.</p>
+    <p data-at="3">빈칸 4번, 메디컬 트윈. 오늘 후반부에 직접 다뤄 봐요.</p>
+    <p data-at="4">빈칸 5번, 도심 항공 교통. 하늘 택시입니다. 바로 다음 장면에서 언제 올지 계산해요.</p>
+    <p data-at="5">빈칸 6번, 웨어러블 로봇. 의료와 로봇 공학이 만났습니다. 다섯 가지 모두 서로 다른 분야가 만나 생긴 기술이에요.</p>
+  </aside>
+</section>
+
+<!-- 6 같은 비율로 좋아지면 -->
+<section class="slide" id="s-rate" data-title="같은 비율로 좋아지면" data-part="② 추세로 예측하기">
+  <p class="kicker">② 추세로 예측하기 · 하늘 택시의 배터리</p>
+  <h2>해마다 5%씩 좋아지면, 늘어나는 양은?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>UAM 연구원의 가정</h3>
+      <p>하늘 택시가 네 명을 태우려면 배터리가 1 kg에 <b>400 Wh</b>쯤 저장해야 한다.</p>
+      <p class="mt">2025년 배터리는 약 <b>270 Wh/kg</b>.</p>
+    </div>
+    <div class="card">
+      <table class="tb">
+        <tr><th>해</th><th>Wh/kg</th><th>늘어난 양</th></tr>
+        <tr><td>2025</td><td>270</td><td>—</td></tr>
+        <tr data-step="1"><td>2026</td><td>283.5</td><td>+13.5</td></tr>
+        <tr data-step="1"><td>2027</td><td>297.7</td><td>+14.2</td></tr>
+        <tr data-step="1"><td>2028</td><td>312.6</td><td>+14.9</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="big center mt2" data-step="2">늘어난 값에 다시 비율이 곱해져 늘어나는 양이 점점 커진다 = <b class="blank" data-n="7" data-step="2">지수적 증가</b></p>
+  <aside class="script">
+    <p>단원 화면의 질문입니다. 배터리 성능이 해마다 같은 비율로 좋아진다면, 해마다 늘어나는 양은 어떻게 될까요? 같은 양씩일까요?</p>
+    <p data-at="1">5%씩 계산해 보면 13.5, 14.2, 14.9. 늘어나는 양이 조금씩 커집니다. 270에 1.05를 곱하고, 그 값에 또 1.05를 곱하니까요.</p>
+    <p data-at="2">빈칸 7번, 지수적 증가. 같은 비율로 늘면 늘어나는 양 자체가 커집니다.</p>
+  </aside>
+</section>
+
+<!-- 7 400에 닿는 해 -->
+<section class="slide" id="s-reach" data-title="400 Wh/kg에 닿는 해" data-part="② 추세로 예측하기">
+  <p class="kicker">② 추세로 예측하기 · 추세가 조금 느려지면</p>
+  <h2>연 5%와 연 3%, 400 Wh/kg에 처음 닿는 해는?</h2>
+  <svg viewBox="0 0 1400 420" width="1400" height="420" aria-label="2025년 270 Wh/kg에서 연 5%와 연 3%로 좋아질 때의 배터리 성능 그래프. 400 Wh/kg 선에 연 5%는 2034년, 연 3%는 2039년에 처음 닿는다">
+    <line x1="140" y1="360" x2="1300" y2="360" stroke="#161b28" stroke-width="3"/>
+    <line x1="140" y1="360" x2="140" y2="30" stroke="#161b28" stroke-width="3"/>
+    <g font-size="20" fill="#5f6b80" text-anchor="middle"><text x="140" y="388">2025</text><text x="481" y="388">2030</text><text x="822" y="388">2035</text><text x="1164" y="388">2040</text></g>
+    <g font-size="20" fill="#5f6b80" text-anchor="end"><text x="130" y="366">250</text><text x="130" y="126">400</text><text x="130" y="46">450</text></g>
+    <text x="156" y="24" font-size="22" font-weight="800" fill="#161b28">배터리 성능(Wh/kg)</text>
+    <text x="1300" y="414" font-size="22" font-weight="800" fill="#161b28" text-anchor="end">해</text>
+    <line x1="140" y1="120" x2="1300" y2="120" stroke="#d9302c" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="152" y="110" font-size="22" font-weight="900" fill="#d9302c">하늘 택시 목표 400</text>
+    <path id="s7-r5" d="" fill="none" stroke="#1462d8" stroke-width="6" data-step="1"/>
+    <path id="s7-r3" d="" fill="none" stroke="#e8590c" stroke-width="6" data-step="2"/>
+    <g data-step="1"><circle cx="754" cy="90" r="13" fill="none" stroke="#1462d8" stroke-width="4"/><text x="690" y="74" font-size="24" font-weight="900" fill="#1462d8" text-anchor="end">연 5% → 2034년 약 419</text></g>
+    <g data-step="2"><circle cx="1095" cy="107" r="13" fill="none" stroke="#e8590c" stroke-width="4"/><text x="1110" y="170" font-size="24" font-weight="900" fill="#e8590c">연 3% → 2039년 약 408</text></g>
+    <text x="1395" y="24" font-size="18" fill="#7b8598" text-anchor="end">⚠ 해마다 같은 비율로 는다고 가정한 모형</text>
+  </svg>
+  <p class="center" data-step="1">연 5%면 <b class="blank" data-n="8" data-step="1">2034</b>년<span data-step="2">, 연 3%면 <b class="blank" data-n="9" data-step="2">2039</b>년 → 발전 속도가 2%p 느려지면 도착이 5년 늦어진다</span></p>
+  <aside class="script">
+    <p>단원 화면의 미션입니다. 연 5%와 연 3%, 각각 400에 처음 닿는 해를 찾아봅시다.</p>
+    <p data-at="1">빈칸 8번, 2034. 점 하나가 한 해예요. 2033년은 약 399로 400에 아주 조금 못 미치고, 270 곱하기 1.05를 9번 한 2034년에 약 419로 처음 넘습니다.</p>
+    <p data-at="2">빈칸 9번, 2039. 3%면 14년이 걸립니다. 비율이 2%p만 달라져도 도착이 5년 늦어져요.</p>
+  </aside>
+</section>
+
+<!-- 8 예측과 가정 -->
+<section class="slide soft" id="s-assume" data-title="예측은 가정과 함께" data-part="② 추세로 예측하기">
+  <p class="kicker">② 추세로 예측하기 · 예측의 한계</p>
+  <h2>예측은 ‘어떤 조건이면 언제’로 말한다</h2>
+  <div class="cols">
+    <div class="card"><h3>이 계산에 들어간 가정</h3>
+      <p>· 목표 성능 400 Wh/kg (기체 크기 · 사람 수 · 거리 · 안전 기준에 따라 달라짐)</p>
+      <p>· 해마다 같은 비율로 좋아진다</p></div>
+    <div class="card" data-step="1"><h3>실제 기술은</h3>
+      <p>새 재료가 나오면 갑자기 빨라지고, 재료의 한계에 가까우면 느려진다. 연구 투자 · 원료 · 규제에 따라 멈추기도 한다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">예측은 어떤 <b class="blank" data-n="10" data-step="2">가정</b>을 했는지 함께 밝히고, 범위로 말해야 한다</p>
+  <aside class="script">
+    <p>그럼 할머니께 “2034년에 옵니다”라고 답하면 될까요?</p>
+    <p data-at="1">실제 기술은 일정한 비율로 늘지 않아요. 새 재료가 빨라지게도, 한계가 느려지게도 합니다.</p>
+    <p data-at="2">빈칸 10번, 가정. “해마다 3~5%씩 좋아진다면 2034~2039년쯤”처럼 가정과 범위를 함께 말하는 것이 과학적인 예측입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 메디컬 트윈 -->
+<section class="slide" id="s-twin" data-title="같은 약, 다른 농도" data-part="③ 메디컬 트윈">
+  <p class="kicker">③ 메디컬 트윈 · 디지털 쌍둥이로 미리 시험하기</p>
+  <h2>같은 속도로 약을 넣어도 사람마다 농도가 다르다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="같은 시간당 50 mg으로 약을 넣을 때 환자 A의 핏속 농도는 약 25 mg/L, 환자 B는 약 12.5 mg/L에서 일정해지는 그래프. 알맞은 농도 띠는 10~20 mg/L">
+    <rect x="140" y="200" width="1160" height="80" fill="#d3f9d8"/>
+    <text x="1296" y="194" font-size="20" font-weight="800" fill="#2b8a3e" text-anchor="end">알맞은 농도 10~20 mg/L</text>
+    <line x1="140" y1="360" x2="1300" y2="360" stroke="#161b28" stroke-width="3"/>
+    <line x1="140" y1="360" x2="140" y2="40" stroke="#161b28" stroke-width="3"/>
+    <g font-size="20" fill="#5f6b80" text-anchor="end"><text x="130" y="366">0</text><text x="130" y="286">10</text><text x="130" y="206">20</text><text x="130" y="126">30</text><text x="130" y="46">40</text></g>
+    <g font-size="20" fill="#5f6b80" text-anchor="middle"><text x="140" y="388">0</text><text x="527" y="388">8</text><text x="913" y="388">16</text><text x="1300" y="388">24시간</text></g>
+    <text x="156" y="34" font-size="22" font-weight="800" fill="#161b28">핏속 약 농도(mg/L)</text>
+    <path id="s9-a" d="" fill="none" stroke="#d9302c" stroke-width="6" data-step="1"/>
+    <path id="s9-b" d="" fill="none" stroke="#1462d8" stroke-width="6" data-step="2"/>
+    <text x="1290" y="150" font-size="24" font-weight="900" fill="#d9302c" text-anchor="end" data-step="1">환자 A (청소율 2 L/시) → 약 25</text>
+    <text x="1290" y="252" font-size="24" font-weight="900" fill="#1462d8" text-anchor="end" data-step="2">환자 B (청소율 4 L/시) → 약 12.5</text>
+    <text x="1395" y="22" font-size="18" fill="#7b8598" text-anchor="end">⚠ 시간당 50 mg · 오르는 모양은 단순하게 그린 모형</text>
+  </svg>
+  <p class="center" data-step="3">약을 치우는 빠르기 = <b class="blank" data-n="11" data-step="3">청소율</b> · 들어오는 빠르기 = 나가는 빠르기 → <b class="blank" data-n="12" data-step="3">정상 상태</b></p>
+  <aside class="script">
+    <p>메디컬 트윈 연구자의 장면입니다. 같은 투여 속도로 약을 계속 넣으면 농도는 끝없이 오를까요?</p>
+    <p data-at="1">환자 A는 처음에 빠르게 오르다가 점점 천천히 올라 약 25에서 멈춥니다. 알맞은 띠를 넘었어요.</p>
+    <p data-at="2">같은 50 mg을 넣었는데 환자 B는 약 12.5에서 멈춥니다. 띠 안이에요.</p>
+    <p data-at="3">빈칸 11번 청소율, 빈칸 12번 정상 상태. 몸이 약을 치우는 빠르기가 사람마다 다르고, 들어오는 빠르기와 나가는 빠르기가 같아지면 농도가 더 오르지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 맞춤 투여 -->
+<section class="slide" id="s-dose" data-title="환자마다 맞는 양" data-part="③ 메디컬 트윈">
+  <p class="kicker">③ 메디컬 트윈 · 나에게 맞는 치료</p>
+  <h2>안정 농도 = 투여 속도 ÷ 청소율</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>환자 A (청소율 2 L/시)</h3>
+      <p class="formula">10~20 mg/L × 2 L/시</p>
+      <p class="mt">알맞은 투여 속도 = 시간당 <b class="blank" data-n="13" data-step="1">20~40</b> mg</p>
+      <p class="mt small" data-step="1">50 mg이면 50 ÷ 2 = 25 mg/L → 너무 높다</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>환자 B (청소율 4 L/시)</h3>
+      <p class="formula">10~20 mg/L × 4 L/시</p>
+      <p class="mt">알맞은 투여 속도 = 시간당 40~80 mg</p>
+      <p class="mt small">50 mg이면 50 ÷ 4 = 12.5 mg/L → 알맞다</p>
+    </div>
+  </div>
+  <p class="big center mt2" data-step="3">‘모두에게 같은 치료’ → 디지털 쌍둥이로 미리 시험한 ‘나에게 맞는 치료’</p>
+  <aside class="script">
+    <p>농도가 일정해지는 값은 투여 속도를 청소율로 나눈 값이에요. 거꾸로 하면 알맞은 투여 속도를 구할 수 있습니다.</p>
+    <p data-at="1">빈칸 13번, 20~40. 환자 A는 시간당 20에서 40 mg 사이로 넣어야 합니다.</p>
+    <p data-at="2">환자 B는 두 배인 40에서 80 mg. 단원 화면에서 두 환자의 투여 속도를 직접 맞춰 보게 합니다.</p>
+    <p data-at="3">실제 디지털 쌍둥이는 나이, 체중, 함께 먹는 약, 유전자까지 많은 측정 자료로 계속 고쳐 가며 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 추세로 내다보는 미래" data-part="③ 메디컬 트윈">
+  <p class="kicker">사건 파일 ① 해결</p>
+  <h2>꿈이 아니라 ‘추세’로 내다보는 미래</h2>
+  <div class="cols">
+    <div class="card"><h3>예측</h3><p>지금 여러 분야의 기술이 발전하는 추세로 미래 기술을 예측한다. 발전 속도가 조금만 달라져도 도착 시점이 몇 년씩 달라지므로 늘 불확실성이 따른다.</p></div>
+    <div class="card" data-step="1"><h3>융합</h3><p>인공지능, 3D 프린팅, 디지털 쌍둥이, 로봇처럼 서로 다른 분야가 만나 새 융합과학기술이 생긴다.</p></div>
+  </div>
+  <p class="small center mt2" data-step="2">📎 과학자의 눈: 400 Wh/kg 기준, 좋아지는 비율, 청소율과 약 농도 범위는 원리를 보이기 위한 가정이다.</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 할머니께 이제 어떻게 답할 수 있을까요?</p>
+    <p data-at="1">메디컬 트윈처럼 융합 기술은 ‘모두에게 같은’ 것을 ‘나에게 맞는’ 것으로 바꿉니다.</p>
+    <p data-at="2">오늘 쓴 숫자들은 원리를 보이기 위한 가정이라는 점을 짚고 마무리합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 같은 비율의 증가" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>같은 비율로 좋아지면, 해마다 늘어나는 양은?</h2>
+  <div class="card">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 해마다 같은 양씩 늘어난다</div>
+      <div class="opt wrong" data-step="1">㉡ 한계에 가까워지므로 늘어나는 양이 점점 줄어든다</div>
+      <div class="opt right" data-step="1">㉢ 늘어난 값에 다시 비율이 곱해져 해마다 조금씩 더 커진다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉢입니다. 다만 ㉡처럼 실제 기술이 한계에서 느려지기도 하니, 그래서 가정을 밝혀야 한다고 덧붙입니다. 첫 추리 질문으로 돌아가 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>2035년의 등굣길이 남긴 것</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>4차 산업혁명</b>: 디지털·바이오·물리의 경계가 허물어지며 융합과학기술이 생긴다</li>
+    <li data-k="2" data-step="2">인공지능 · 우주 3D 프린팅 · <b>메디컬 트윈</b> · <b>도심 항공 교통</b> · 웨어러블 로봇</li>
+    <li data-k="3" data-step="3"><b>기술 추세 예측</b>: 같은 비율이면 지수적 증가, 연 5% 2034년 · 연 3% 2039년 → 가정과 범위로 말한다</li>
+    <li data-k="4" data-step="4">안정 농도 = 투여 속도 ÷ 청소율 → 디지털 쌍둥이로 나에게 맞는 치료</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 미래 기술은 언제 우리 동네에 올까에 가정을 넣어 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 청소율이 5 L/시인 환자의 농도를 10~20 mg/L에 두려면 시간당 투여량은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 2~4 mg</div>
+        <div class="opt wrong" data-step="1">㉡ 10~20 mg</div>
+        <div class="opt right" data-step="1">㉢ 50~100 mg</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 성능 100인 기술이 해마다 10%씩 좋아지면 2년 뒤 성능은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 120</div>
+        <div class="opt right" data-step="2">㉡ 121</div>
+        <div class="opt wrong" data-step="2">㉢ 200</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. 10~20 mg/L에 5 L/시를 곱하면 시간당 50~100 mg입니다.</p>
+    <p data-at="2">2번은 ㉡. 100 × 1.1 = 110, 110 × 1.1 = 121. 같은 양씩 더한 120이 아니에요.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「2035년의 등굣길」</h2>
+  <div class="cols">
+    <div class="card"><h3>추세와 투여 속도를 직접 맞춰 보세요</h3><p>안내문 10개를 다섯 기술로 나누고, 연 5% · 연 3% 추세로 400 Wh/kg에 닿는 해를 찾고, 두 환자의 알맞은 투여 속도를 찾는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 사막의 딸기, 물만 내뿜는 차</h3><p>난제가 한 분야의 기술만으로 풀리지 않는 까닭은 무엇일까요?</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다. 오늘 칠판에서 본 2034년, 2039년과 20~40 mg을 학생이 직접 슬라이더로 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 배터리 곡선: E = 270 × (1 + r)^(해 − 2025). 가로 2025~2042 → 140~1300, 세로 250~450 Wh/kg → 360~40 (450 넘으면 그리지 않음) */
+  (function () {
+    /* 해마다 한 번씩 계산한 값(점)을 잇는다 — '처음 닿는 해'는 그 해의 점이 400 위로 올라선 해 */
+    function line(id, r) {
+      var p = document.getElementById(id), d = "", g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("data-step", p.getAttribute("data-step"));
+      for (var t = 0; t <= 17; t++) {
+        var E = 270 * Math.pow(1 + r, t);
+        if (E > 450) break;
+        var X = 140 + t * (1160 / 17), Y = 360 - (E - 250) * 1.6;
+        d += (t === 0 ? "M" : "L") + X.toFixed(1) + " " + Y.toFixed(1) + " ";
+        var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", X.toFixed(1)); c.setAttribute("cy", Y.toFixed(1)); c.setAttribute("r", "6"); c.setAttribute("fill", p.getAttribute("stroke"));
+        g.appendChild(c);
+      }
+      p.setAttribute("d", d); p.parentNode.insertBefore(g, p.nextSibling);
+    }
+    line("s7-r5", 0.05); line("s7-r3", 0.03);
+    /* 약 농도: C = (투여 속도 ÷ 청소율) × (1 − e^(−0.25 t)), 모양만 보이는 단순 모형. 가로 0~24시간 → 140~1300, 세로 0~40 mg/L → 360~40 */
+    function conc(id, css) {
+      var p = document.getElementById(id), d = "";
+      for (var i = 0; i <= 120; i++) {
+        var t = i / 5, C = css * (1 - Math.exp(-0.25 * t));
+        var X = 140 + t * (1160 / 24), Y = 360 - C * 8;
+        d += (i === 0 ? "M" : "L") + X.toFixed(1) + " " + Y.toFixed(1) + " ";
+      }
+      p.setAttribute("d", d);
+    }
+    conc("s9-a", 25); conc("s9-b", 12.5);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

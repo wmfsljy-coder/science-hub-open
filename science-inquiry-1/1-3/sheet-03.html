@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 멘델레예프의 주기율표 만들기 · 과학사의 동시 발견 (과학탐구실험1 Ⅰ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-03.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험1 · Ⅰ-2 과학의 본성과 역사 속의 과학 탐구 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 멘델레예프의 주기율표 만들기 · 과학사의 동시 발견</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 규칙 찾기</h2>
+  <ul>
+    <li>원소 카드(Li~Ca, 18장)를 <b class="blank" data-n="1">원자량</b> 순서로 늘어놓고, 한 줄에 <b class="blank" data-n="2">8</b>장씩 끊으면 같은 가족이 세로로 모인다.</li>
+    <li>비슷한 성질이 일정한 간격마다 되풀이되는 것 = <b class="blank" data-n="3">주기성</b></li>
+    <li>성질이 비슷한 원소가 모인 세로줄 = <b class="blank" data-n="4">족</b> (예: 알칼리 금속 Li·Na·K, 할로젠 F·Cl)</li>
+  </ul>
+
+  <h2>② 예측과 검증</h2>
+  <table>
+    <tr><th>규소 아래 빈칸(에카규소)의 이웃</th><th>평균</th></tr>
+    <tr><td>위 Si 28.1 · 아래 Sn 118.7</td><td>(28.1 + 118.7) ÷ 2 = 73.4</td></tr>
+    <tr><td>왼쪽 Ga 69.7 · 오른쪽 As 74.9</td><td>(69.7 + 74.9) ÷ 2 = 72.3</td></tr>
+  </table>
+  <ul>
+    <li>멘델레예프는 빈칸을 <b class="blank" data-n="5">아직 발견되지 않은 원소</b>의 자리로 보고, 1871년 원자량을 약 <b class="blank" data-n="6">72</b>로 예측했다.</li>
+    <li>1886년 빙클러가 찾은 원소 <b class="blank" data-n="7">저마늄</b>의 원자량 72.6 → 예측과 거의 같다.</li>
+    <li>아직 모르는 것을 맞힌 예측이 확인되는 것 = 예측의 <b class="blank" data-n="8">검증</b> → 주기율표가 널리 받아들여졌다.</li>
+    <li>텔루륨(127.6)을 아이오딘(126.9) 앞에 둔 것처럼 원자량 순서를 어긴 칸이 있었다 → 뒤에 원소의 순서는 <b class="blank" data-n="9">원자 번호</b>(양성자 수)로 정한다는 것이 밝혀졌다.</li>
+  </ul>
+
+  <h2>③ 동시 발견</h2>
+  <table>
+    <tr><th>발견</th><th>두 사람</th></tr>
+    <tr><td>주기율표</td><td>멘델레예프(1869) · 마이어(1868년 작성, 1870년 발표)</td></tr>
+    <tr><td>미적분학 · 자연선택설</td><td>뉴턴 · 라이프니츠 / 다윈 · 월리스(1858년 함께 발표)</td></tr>
+    <tr><td>전화기 · 산소</td><td>벨 · 그레이(1876년 같은 날 서류 제출) / 셸레 · 프리스틀리</td></tr>
+  </table>
+  <ul>
+    <li>서로 다른 사람들이 비슷한 때 같은 발견을 하는 것 = <b class="blank" data-n="10">동시 발견</b></li>
+    <li>1860년 <b class="blank" data-n="11">카를스루에 회의</b>에서 원자량을 정하는 방법이 정리되고 자료가 쌓였다.</li>
+    <li>과학 지식은 그 시대의 지식·기술과 <b class="blank" data-n="12">과학자 공동체</b>의 소통 속에서 만들어진다.</li>
+    <li>규칙으로 아직 모르는 것을 <b class="blank" data-n="13">예측</b>하고 확인하며, 새 증거로 고쳐진다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 어떤 빈칸 위 원소의 원자량이 40, 아래 원소가 88이다. 위·아래 평균으로 예측한 빈칸의 원자량은? &nbsp; 48 · 64 · 128 <span class="ans">→ 64</span></p>
+    <p>2. 주기율표가 널리 받아들여진 가장 큰 계기는? <span class="ans">→ ㉡</span><br>
+      ㉠ 표의 모양이 아름다워서 &nbsp; ㉡ 예측한 원소가 실제로 발견되어서 &nbsp; ㉢ 모든 원소가 원자량 순서대로 놓여서</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>멘델레예프와 마이어가 같은 해에 같은 표를 만든 까닭을 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「두 사람의 주기율표」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

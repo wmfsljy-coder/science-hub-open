@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 날씨와 기후 (기후변화와 환경생태 Ⅰ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .sort2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 22px; }
+  .sort2 .bx { background: #fff; border-radius: 22px; padding: 20px 24px; border-top: 12px solid var(--line); min-height: 330px; }
+  .sort2 .bx h3 { font-size: 34px; margin-bottom: 6px; }
+  .sort2 .bx .sb { display: block; font-size: 25px; color: var(--mute); margin-bottom: 14px; line-height: 1.4; }
+  .sort2 .bx .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sort2 .bx .chips span { font-size: 28px; font-weight: 800; padding: 10px 18px; border-radius: 14px; background: var(--soft); }
+  .sort2 .el { border-top-color: var(--blue); } .sort2 .fa { border-top-color: var(--orange); }
+  .curve path.d { stroke-dasharray: 2600; stroke-dashoffset: 2600; transition: stroke-dashoffset 1.6s ease; }
+  .curve.go path.d { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { .curve path.d { transition: none; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="같은 위도의 두 곳: 바닷가 정원의 야자나무와 눈 덮인 대륙 도시">
+      <defs>
+        <linearGradient id="cv-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c7ed6"/><stop offset="1" stop-color="#0b3d6e"/></linearGradient>
+        <linearGradient id="cv-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7f5ff"/><stop offset="1" stop-color="#a5b4c8"/></linearGradient>
+      </defs>
+      <line x1="100" y1="150" x2="1500" y2="150" stroke="#74b6ff" stroke-width="3" stroke-dasharray="12 10"/>
+      <text x="800" y="132" fill="#a5d8ff" font-size="26" font-weight="800" text-anchor="middle">북위 약 50° 부근</text>
+      <rect x="160" y="300" width="520" height="160" rx="20" fill="url(#cv-sea)"/>
+      <rect x="160" y="270" width="300" height="40" rx="12" fill="#c49a6c"/>
+      <g transform="translate(330 270)">
+        <rect x="-6" y="-120" width="12" height="120" fill="#8d6e4a"/>
+        <path d="M0 -120 Q-60 -150 -95 -110 M0 -120 Q60 -150 95 -110 M0 -120 Q-40 -175 -70 -160 M0 -120 Q40 -175 70 -160" stroke="#51cf66" stroke-width="12" fill="none" stroke-linecap="round"/>
+      </g>
+      <text x="420" y="500" fill="#e7f5ff" font-size="28" font-weight="900" text-anchor="middle">콘월 (바닷가)</text>
+      <rect x="920" y="300" width="520" height="160" rx="20" fill="url(#cv-snow)"/>
+      <g fill="#5f6b80"><rect x="980" y="230" width="70" height="80"/><rect x="1070" y="200" width="90" height="110"/><rect x="1180" y="245" width="80" height="65"/><rect x="1280" y="215" width="70" height="95"/></g>
+      <g fill="#ffffff"><circle cx="1000" cy="180" r="5"/><circle cx="1120" cy="160" r="4"/><circle cx="1240" cy="190" r="5"/><circle cx="1330" cy="170" r="4"/><circle cx="1400" cy="210" r="5"/></g>
+      <text x="1180" y="500" fill="#e7f5ff" font-size="28" font-weight="900" text-anchor="middle">하바롭스크 (대륙 안쪽)</text>
+      <text x="1560" y="40" fill="#7b8598" font-size="17" text-anchor="end">⚠ 두 곳의 모습과 거리는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">기후변화와 환경생태 · Ⅰ 기후와 환경생태의 특성 · 01</p>
+    <h1>날씨와 기후</h1>
+    <p class="sub" data-step="1">위도가 비슷한데 왜 이렇게 다를까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 날씨와 기후가 어떻게 다른지, 그리고 기후를 정하는 요인이 무엇인지 봅니다. 학습지 빈칸 번호가 화면 번호와 같으니, 화면에 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="콘월의 야자수" data-part="도입">
+  <p class="kicker">도입 · 여행 사진 한 장</p>
+  <h2>하바롭스크보다 북쪽인데 야자나무가?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>겨울 방학, 영국 남서쪽 끝 <b>콘월</b>의 바닷가 정원. 1월인데 야자나무가 서 있습니다.</p>
+      <table class="ledger mt">
+        <tr><td></td><td class="v">콘월</td><td class="v">하바롭스크</td></tr>
+        <tr><td>위도</td><td class="v">북위 약 50°</td><td class="v">북위 약 48°</td></tr>
+        <tr><td>1월 평균 기온</td><td class="v">약 8 ℃</td><td class="v">약 −20 ℃</td></tr>
+        <tr><td>7월 평균 기온</td><td class="v">약 17 ℃</td><td class="v">약 21 ℃</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>첫 추리</h3>
+      <p>더 북쪽인 콘월에서 한겨울에도 야자나무가 자라는 까닭은 무엇일까요?</p>
+      <p class="mt" data-step="1">“내가 간 날이 마침 따뜻했던 걸까?”</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>표의 숫자를 함께 읽고 첫 추리 질문을 던집니다. 이유를 한 문장으로 말하게 하고, 답은 주지 않습니다.</p>
+    <p data-at="1">서윤이의 말처럼 '그날이 따뜻했다'는 생각도 하나의 가설로 받아 두고 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>날씨와 기후</b><span>순간의 대기 상태와 오랜 기간의 평균</span></div>
+    <div class="card"><b>기후요소</b><span>기후를 나타내는 값</span></div>
+    <div class="card"><b>기후인자</b><span>기후요소에 영향을 주는 요인</span></div>
+    <div class="card"><b>연교차</b><span>한 해 동안의 기온 차이</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 이 네 낱말이 모두 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 날씨와 기후 -->
+<section class="slide" id="s-def" data-title="날씨와 기후는 다르다" data-part="① 날씨와 기후">
+  <p class="kicker">① 날씨와 기후 · 뜻</p>
+  <h2>그날의 날씨, 그곳의 기후</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>☁ 날씨</h3>
+      <p>순간순간 바뀌는 대기 상태 → <b class="blank" data-n="1" data-step="1">날씨</b></p>
+      <p class="mt c-mute">오늘 비, 내일 맑음, 오후에 바람</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>🗺 기후</h3>
+      <p>한 지역의 날씨를 약 <b class="blank" data-n="2" data-step="2">30</b>년 동안 평균한 것</p>
+      <p class="mt c-mute">콘월은 겨울이 포근하다, 하바롭스크는 겨울이 매우 춥다</p>
+    </div>
+  </div>
+  <div class="card yel mt2" data-step="3"><p>서윤이가 겪은 것은 그날의 <b>날씨</b>. 야자나무가 해마다 겨울을 나는 것은 그곳의 <b>기후</b> 덕분입니다.</p></div>
+  <aside class="script">
+    <p>날씨와 기후를 혼동하는 경우가 많아요. 먼저 날씨부터 봅니다.</p>
+    <p data-at="1">빈칸 1번, 날씨. 순간순간 바뀌는 대기 상태입니다.</p>
+    <p data-at="2">빈칸 2번, 30. 기후는 약 30년 동안의 날씨를 평균한 것입니다.</p>
+    <p data-at="3">야자나무는 하루 따뜻하다고 자라지 않지요. 그래서 '그날이 따뜻했다'는 가설은 약합니다.</p>
+  </aside>
+</section>
+
+<!-- 5 평균 기간 -->
+<section class="slide" id="s-avg" data-title="평균 기간을 늘리면" data-part="① 날씨와 기후">
+  <p class="kicker">① 날씨와 기후 · 평균하는 기간을 늘려 가면</p>
+  <h2>짧은 변동부터 사라진다</h2>
+  <svg viewBox="0 0 1400 470" width="1400" height="470" class="curve" aria-label="매일 기온, 몇 달 평균, 1년 이상 평균을 겹쳐 그린 그래프">
+    <line x1="90" y1="400" x2="1350" y2="400" stroke="#161b28" stroke-width="4"/>
+    <line x1="90" y1="40" x2="90" y2="400" stroke="#161b28" stroke-width="4"/>
+    <text x="1350" y="440" font-size="24" fill="#5f6b80" text-anchor="end">시간 (3년)</text>
+    <text x="70" y="60" font-size="24" fill="#5f6b80" text-anchor="end">기온</text>
+    <g font-size="22" fill="#5f6b80" text-anchor="middle"><text x="300" y="430">1년째</text><text x="720" y="430">2년째</text><text x="1140" y="430">3년째</text></g>
+    <path id="av-day" d="M90 240 L110 200 L130 255 L150 215 L170 180 L190 230 L210 160 L230 200 L250 135 L270 175 L290 120 L310 160 L330 110 L350 170 L370 140 L390 195 L410 175 L430 240 L450 220 L470 285 L490 260 L510 310 L530 290 L550 335 L570 300 L590 345 L610 300 L630 330 L650 280 L670 305 L690 250 L710 285 L730 220 L750 250 L770 190 L790 215 L810 150 L830 185 L850 120 L870 160 L890 115 L910 165 L930 135 L950 190 L970 170 L990 235 L1010 220 L1030 280 L1050 265 L1070 320 L1090 300 L1110 345 L1130 305 L1150 335 L1170 290 L1190 310 L1210 255 L1230 285 L1250 225 L1270 245 L1290 190 L1310 210 L1330 160 L1350 180" fill="none" stroke="#adb5bd" stroke-width="3"/>
+    <path class="d" data-step="1" d="M90 220 C210 120 330 110 450 230 S690 340 780 230 S1000 110 1100 240 S1300 300 1350 190" fill="none" stroke="#e8590c" stroke-width="7"/>
+    <path class="d" data-step="2" d="M90 235 L1350 235" fill="none" stroke="#1462d8" stroke-width="8"/>
+    <g font-size="25" font-weight="900">
+      <text x="1120" y="90" fill="#868e96">회색: 매일 기온 (날씨)</text>
+      <text x="1120" y="125" fill="#e8590c" data-step="1">주황: 몇 달 평균</text>
+      <text x="1120" y="160" fill="#1462d8" data-step="2">파랑: 1년 이상 평균</text>
+    </g>
+  </svg>
+  <p data-step="1">몇 달 평균: 하루하루의 들쭉날쭉은 사라지지만 여름·겨울의 <b class="blank" data-n="3" data-step="1">계절</b> 변화는 남는다.</p>
+  <p data-step="2">계절 한 바퀴(약 1년)보다 길게 평균해야 계절 변화까지 지워진다 → 그래서 기후는 긴 기간의 평균.</p>
+  <aside class="script">
+    <p>단원 화면의 10년 치 매일 기온 그래프를 단순하게 그린 것입니다. 회색이 매일 기온, 곧 날씨예요.</p>
+    <p data-at="1">몇 주에서 몇 달로 평균하면 들쭉날쭉은 사라지지만 큰 물결이 남습니다. 빈칸 3번, 계절.</p>
+    <p data-at="2">계절 한 바퀴를 다 넣어 평균하면 거의 평평해집니다. 단원 화면 미션에서 변동 폭이 0.5 ℃ 아래로 내려가는 가장 짧은 기간을 직접 찾게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 6 기후요소와 기후인자 -->
+<section class="slide" id="s-factor" data-title="기후요소와 기후인자" data-part="② 요소와 인자">
+  <p class="kicker">② 기후를 나타내는 값, 기후를 만드는 원인</p>
+  <h2>나타내는 값과 만드는 원인은 다르다</h2>
+  <div class="sort2">
+    <div class="bx el" data-step="1">
+      <h3>📏 <b class="blank" data-n="4" data-step="1">기후요소</b></h3>
+      <span class="sb">기후를 나타내는 물리량</span>
+      <div class="chips"><span>기온</span><span>강수량</span><span>바람</span><span>습도</span></div>
+    </div>
+    <div class="bx fa" data-step="2">
+      <h3>🧭 <b class="blank" data-n="5" data-step="2">기후인자</b></h3>
+      <span class="sb">기후요소에 영향을 주는 요인</span>
+      <div class="chips"><span>위도</span><span>수륙 분포</span><span>해류</span><span>지형</span><span>해발 고도</span></div>
+    </div>
+  </div>
+  <p class="mt" data-step="3">위도가 같아도 <b>다른 기후인자</b>가 다르면 기후가 달라진다.</p>
+  <aside class="script">
+    <p>지리 선생님의 말을 떠올려 봅니다. 기후를 나타내는 값과 기후를 만드는 원인은 달라요.</p>
+    <p data-at="1">빈칸 4번, 기후요소. 기온·강수량처럼 기후를 나타내는 물리량입니다.</p>
+    <p data-at="2">빈칸 5번, 기후인자. 위도·해류처럼 기후요소에 영향을 주는 요인입니다.</p>
+    <p data-at="3">콘월과 하바롭스크는 위도가 비슷해요. 그렇다면 다른 기후인자를 찾아야겠지요.</p>
+  </aside>
+</section>
+
+<!-- 7 연교차와 위도 -->
+<section class="slide" id="s-lat" data-title="위도와 연교차" data-part="③ 기후인자">
+  <p class="kicker">③ 기후인자 · 위도</p>
+  <h2>고위도일수록 여름과 겨울 차이가 크다</h2>
+  <div class="card"><p>연교차 = 가장 따뜻한 달 평균 기온 − 가장 추운 달 평균 기온 → <b class="blank" data-n="6" data-step="1">연교차</b></p></div>
+  <svg viewBox="0 0 1400 330" width="1400" height="330" data-step="2" aria-label="적도와 고위도의 여름·겨울 기온 막대 비교">
+    <g font-size="26" font-weight="900" text-anchor="middle" fill="#161b28"><text x="380" y="310">적도 부근</text><text x="1020" y="310">고위도</text></g>
+    <line x1="120" y1="270" x2="1300" y2="270" stroke="#161b28" stroke-width="3"/>
+    <rect x="290" y="70" width="70" height="200" fill="#e8590c"/><rect x="400" y="85" width="70" height="185" fill="#1462d8"/>
+    <rect x="930" y="100" width="70" height="170" fill="#e8590c"/><rect x="1040" y="240" width="70" height="30" fill="#1462d8"/>
+    <g font-size="22" fill="#5f6b80" text-anchor="middle"><text x="325" y="58">여름</text><text x="435" y="73">겨울</text><text x="965" y="88">여름</text><text x="1075" y="228">겨울</text></g>
+    <path d="M1150 100 L1150 240" stroke="#d9302c" stroke-width="5"/><text x="1170" y="180" font-size="26" font-weight="900" fill="#d9302c">차이 큼</text>
+    <path d="M510 70 L510 85" stroke="#2b8a3e" stroke-width="5"/><text x="530" y="85" font-size="26" font-weight="900" fill="#2b8a3e">차이 작음</text>
+    <text x="1390" y="20" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 막대 길이는 경향만 나타낸 것입니다</text>
+  </svg>
+  <p data-step="3">고위도는 여름·겨울의 태양 고도와 낮 길이 차이가 커서 연교차가 <b class="blank" data-n="7" data-step="3">크다</b>.</p>
+  <aside class="script">
+    <p>먼저 연교차라는 말을 정합니다.</p>
+    <p data-at="1">빈칸 6번, 연교차. 가장 따뜻한 달과 가장 추운 달의 평균 기온 차이입니다.</p>
+    <p data-at="2">적도 부근은 1년 내내 받는 햇빛이 비슷해 여름과 겨울 차이가 작아요.</p>
+    <p data-at="3">빈칸 7번, 크다. 위도는 기온의 높낮이와 계절 차이를 함께 정하는 기후인자입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 수륙 분포 -->
+<section class="slide" id="s-land" data-title="바다와 육지" data-part="③ 기후인자">
+  <p class="kicker">③ 기후인자 · 수륙 분포</p>
+  <h2>바다는 천천히 데워지고 천천히 식는다</h2>
+  <svg viewBox="0 0 1400 300" width="1400" height="300" aria-label="바닷가와 대륙 안쪽의 위치를 나타낸 단면">
+    <defs><linearGradient id="ld-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#1864ab"/></linearGradient></defs>
+    <rect x="60" y="160" width="420" height="110" fill="url(#ld-sea)"/>
+    <path d="M480 160 L1340 160 L1340 270 L480 270 Z" fill="#c49a6c"/>
+    <circle cx="540" cy="140" r="16" fill="#2b8a3e"/><text x="540" y="110" font-size="24" font-weight="900" text-anchor="middle" fill="#161b28">바닷가</text>
+    <circle cx="1200" cy="140" r="16" fill="#5f6b80"/><text x="1200" y="110" font-size="24" font-weight="900" text-anchor="middle" fill="#161b28">대륙 안쪽</text>
+    <text x="270" y="225" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">바다</text>
+    <text x="900" y="225" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">육지</text>
+    <text x="1390" y="295" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 거리와 높이는 실제 비율이 아닙니다</text>
+  </svg>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>바닷가</h3><p>겨울이 덜 춥고 여름이 덜 덥다 → 연교차 작음 → <b class="blank" data-n="8" data-step="1">해양성</b> 기후</p></div>
+    <div class="card" data-step="2"><h3>대륙 안쪽</h3><p>겨울이 매우 춥고 여름이 덥다 → 연교차 큼 → <b class="blank" data-n="9" data-step="2">대륙성</b> 기후</p></div>
+  </div>
+  <aside class="script">
+    <p>바다와 육지가 어떻게 놓여 있는지가 수륙 분포입니다. 바다는 육지보다 천천히 데워지고 천천히 식어요.</p>
+    <p data-at="1">빈칸 8번, 해양성. 바닷가는 연교차가 작은 해양성 기후가 됩니다.</p>
+    <p data-at="2">빈칸 9번, 대륙성. 바다에서 멀리 떨어진 하바롭스크가 여기에 해당합니다.</p>
+  </aside>
+</section>
+
+<!-- 9 해류 -->
+<section class="slide" id="s-current" data-title="해류" data-part="③ 기후인자">
+  <p class="kicker">③ 기후인자 · 해류</p>
+  <h2>따뜻한 해류가 겨울을 데운다</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="대서양을 건너 유럽 서쪽 바닷가로 가는 난류 화살표">
+    <defs><marker id="cu-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+      <marker id="cu-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1c7ed6"/></marker></defs>
+    <rect x="0" y="0" width="1400" height="380" rx="20" fill="#d0ebff"/>
+    <path d="M0 0 L300 0 L330 120 L260 380 L0 380 Z" fill="#c49a6c"/>
+    <path d="M1100 0 L1400 0 L1400 380 L1180 380 L1130 220 Z" fill="#c49a6c"/>
+    <text x="130" y="200" font-size="26" font-weight="900" fill="#fff">북아메리카</text>
+    <text x="1230" y="160" font-size="26" font-weight="900" fill="#fff">유럽</text>
+    <circle cx="1120" cy="200" r="14" fill="#2b8a3e"/><text x="1100" y="160" font-size="26" font-weight="900" fill="#161b28" text-anchor="end">콘월</text>
+    <path data-step="1" d="M340 330 C560 300 800 260 1060 214" fill="none" stroke="#e8590c" stroke-width="12" marker-end="url(#cu-arr)"/>
+    <text data-step="1" x="640" y="362" font-size="26" font-weight="900" fill="#c2410c" text-anchor="middle">멕시코 만류 → 북대서양 난류</text>
+    <path data-step="2" d="M560 40 C470 70 400 110 345 150" fill="none" stroke="#1c7ed6" stroke-width="10" marker-end="url(#cu-arr2)"/>
+    <text data-step="2" x="600" y="70" font-size="24" font-weight="900" fill="#1864ab">한류 (래브라도 해안 쪽)</text>
+    <text x="1070" y="30" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 대륙 모양과 해류의 길은 단순하게 그렸습니다</text>
+  </svg>
+  <p data-step="1">콘월 앞바다로 <b class="blank" data-n="10" data-step="1">난류</b>가 흐르고, 바다에서 부는 바람이 그 온기를 육지로 실어 온다.</p>
+  <p data-step="2">같은 위도라도 <b class="blank" data-n="11" data-step="2">한류</b>가 흐르는 바닷가는 겨울이 훨씬 춥다.</p>
+  <aside class="script">
+    <p>세 번째 기후인자는 해류입니다.</p>
+    <p data-at="1">빈칸 10번, 난류. 멕시코 만류에서 이어지는 북대서양 난류가 콘월의 겨울을 데웁니다. 바다 위를 건너오는 바람도 온기를 실어 와요.</p>
+    <p data-at="2">빈칸 11번, 한류. 같은 위도의 캐나다 래브라도 해안은 찬 해류가 흘러 겨울이 훨씬 춥습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 두 도시 비교 계산 -->
+<section class="slide" id="s-calc" data-title="두 도시의 연교차" data-part="③ 기후인자">
+  <p class="kicker">③ 기후인자 · 두 도시의 연교차 계산</p>
+  <h2>연교차로 두 기후를 비교하면</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>콘월</h3>
+      <p class="formula">17 ℃ − 8 ℃ = <b class="blank" data-n="12" data-step="1">9</b> ℃</p>
+      <p class="mt c-mute" data-step="1">겨울이 포근하고 연교차가 작다</p>
+    </div>
+    <div class="card">
+      <h3>하바롭스크</h3>
+      <p class="formula">21 ℃ − (−20 ℃) = <b class="blank" data-n="13" data-step="2">41</b> ℃</p>
+      <p class="mt c-mute" data-step="2">겨울이 매우 춥고 연교차가 크다</p>
+    </div>
+  </div>
+  <div class="card yel mt2" data-step="3"><p>위도는 비슷해도 <b>해류·수륙 분포</b>라는 기후인자가 달랐다 → 야자나무를 키운 것은 <b>바다와 난류</b>.</p></div>
+  <aside class="script">
+    <p>도입의 표에서 7월 평균 기온과 1월 평균 기온을 가져와 연교차를 계산합니다.</p>
+    <p data-at="1">빈칸 12번, 9. 콘월은 17에서 8을 빼서 약 9 ℃입니다.</p>
+    <p data-at="2">빈칸 13번, 41. 하바롭스크는 21에서 영하 20을 빼니 약 41 ℃. 음수를 빼는 계산을 한 번 짚어 줍니다.</p>
+    <p data-at="3">첫 추리로 돌아갑니다. 그날의 날씨가 아니라 기후, 그 기후를 만든 것은 바다와 난류였습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide soft" id="s-check" data-title="확인: 위도만 보면?" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>이 말은 맞을까?</h2>
+  <div class="card"><p class="q">“위도가 같으면 기후도 같다.”</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 맞다. 기후는 위도로만 정해진다</div>
+      <div class="opt right" data-step="1">㉡ 틀리다. 해류·수륙 분포·지형·고도도 함께 보아야 한다</div>
+      <div class="opt wrong" data-step="1">㉢ 틀리다. 기후는 그날의 날씨로 정해진다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. 위도만 보고 기후를 판단하면 안 된다는 것이 오늘의 핵심 오개념이에요. ㉢은 날씨와 기후를 섞은 말입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">날씨는 순간순간 바뀌는 대기 상태, 기후는 약 30년 동안의 평균이다.</li>
+    <li data-k="2" data-step="1">기온·강수량 같은 기후요소는 위도·수륙 분포·해류 같은 기후인자의 영향을 받는다.</li>
+    <li data-k="3" data-step="2">고위도일수록, 대륙 안쪽일수록 연교차가 크다.</li>
+    <li data-k="4" data-step="3">콘월이 따뜻한 것은 난류와 바다 덕분이다. 위도만 보고 기후를 판단하면 안 된다.</li>
+  </ul>
+  <aside class="script">
+    <p>한 줄씩 열며 학생들에게 먼저 말하게 합니다. 새 빈칸은 없어요.</p>
+    <p data-at="3">부제 질문 '위도가 비슷한데 왜 이렇게 다를까'에 이제 답할 수 있는지 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 기후인자를 모두 고르면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">강수량</div>
+        <div class="opt right" data-step="1">해류</div>
+        <div class="opt right" data-step="1">위도</div>
+        <div class="opt wrong" data-step="1">기온</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 1월 평균 −10 ℃, 7월 평균 25 ℃인 곳의 연교차는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">15 ℃</div>
+        <div class="opt right" data-step="2">35 ℃</div>
+        <div class="opt wrong" data-step="2">25 ℃</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 해류와 위도. 강수량과 기온은 기후를 나타내는 값, 기후요소입니다.</p>
+    <p data-at="2">2번은 25 − (−10) = 35 ℃. 15 ℃를 고른 학생은 음수 빼기를 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「콘월의 야자수」</h2>
+  <div class="cols">
+    <div class="card"><h3>기후를 직접 만들어 보세요</h3><p>평균 기간을 늘려 변동 폭을 비교하고, 위도·바다에서 떨어진 정도·해류를 바꿔 콘월형과 하바롭스크형 기후를 만드는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 기후시스템과 상호작용</h3><p>기후시스템을 이루는 권역들이 서로 주고받는 영향과, 변화를 키우거나 줄이는 되먹임을 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다. 오늘 칠판에서 본 기후인자를 학생이 직접 조절해 봅니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 평균 기간 장면: 단계가 열릴 때 주황·파랑 선이 한 번 그려지고 멈춘다 */
+  Board.on("s-avg", function (step, slide) { slide.querySelector(".curve").classList.toggle("go", step >= 1); });
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

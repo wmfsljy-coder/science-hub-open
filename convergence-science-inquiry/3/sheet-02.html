@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 사회적 난제 해결 (융합과학 탐구 Ⅲ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">융합과학 탐구 · Ⅲ 융합과학 탐구의 전망 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 사회적 난제 해결</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 난제</h2>
+  <ul>
+    <li>기후 변화, 물과 식량 부족, 자원 고갈, 도시의 싱크홀처럼 원인이 여러 겹으로 얽히고 이해관계자가 많아 한 가지 방법으로는 풀리지 않는 문제 = <b class="blank" data-n="1">난제</b></li>
+  </ul>
+
+  <h2>② 스마트팜 — 물이 모자란 땅의 딸기</h2>
+  <ul>
+    <li>IoT 센서 · 빅데이터 · 인공지능 · 농학이 만난 <b class="blank" data-n="2">스마트팜</b>: 흙 속 수분 <b class="blank" data-n="3">센서</b>가 재고 → 기준보다 낮으면 → 물을 준다 → 다시 잰다</li>
+    <li>흙 수분은 기준 아래로 떨어질 때마다 물을 받아 <b class="blank" data-n="4">톱니</b>처럼 오르내린다.</li>
+    <li>센서 값에 따라 장치가 스스로 켜지고 꺼지는 것 = <b class="blank" data-n="5">자동 제어</b></li>
+  </ul>
+  <table>
+    <tr><th style="width:30%">물 주는 기준</th><th>30일 동안 흙 수분 (딸기에 알맞은 30~45%)</th></tr>
+    <tr><td>25%</td><td>최저 21.5% → 말라 버림</td></tr>
+    <tr><td><b class="blank" data-n="6">34~35</b>%</td><td>30.5~44.5% 안에서 오르내림 → 알맞음 (36%부터는 45%를 넘음)</td></tr>
+  </table>
+
+  <h2>③ 수소차 — 연기 대신 물</h2>
+  <ul>
+    <li><b class="blank" data-n="7">수소 연료 전지</b>: 수소와 공기 속 산소가 반응해 전기를 만들고, 배기가스 대신 <b class="blank" data-n="8">물</b>이 나온다. <span class="formula">2H₂ + O₂ → 2H₂O</span></li>
+    <li>서울 → 부산 약 400 km + 여유 10% = <b class="blank" data-n="9">440</b> km → 수소 1 kg에 100 km이면 최소 <b class="blank" data-n="10">4.4</b> kg</li>
+    <li>수소 4 g + 산소 32 g = 물 36 g (질량 보존) → 수소 1 kg이면 물 약 <b class="blank" data-n="11">9</b> kg</li>
+  </ul>
+
+  <h2>④ 난제와 해결 기술</h2>
+  <table>
+    <tr><th style="width:22%">기후 변화</th><td>재생 에너지로 만든 <b class="blank" data-n="12">그린 수소</b> 연료 전지차 · 이산화 탄소 포집 · 저장</td></tr>
+    <tr><th>물 · 식량 부족</th><td>스마트팜 · 바닷물의 소금을 거르는 <b class="blank" data-n="13">해수 담수화</b></td></tr>
+    <tr><th>자원 고갈</th><td>폐배터리에서 리튬 · 니켈을 다시 뽑는 <b class="blank" data-n="14">재활용</b> · 태양광 · 풍력</td></tr>
+    <tr><th>도시 싱크홀</th><td>땅속 레이더로 빈 공간 찾기 · 지하수 수위 센서</td></tr>
+  </table>
+  <ul><li>수소를 무엇으로 만드는지, 센서를 누가 관리하는지처럼 기술 밖의 문제도 함께 토의해야 해결책이 된다.</li></ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 300 km에 여유 10%를 더해 가려면 수소는 몇 kg? (수소 1 kg에 100 km) <span class="ans">→ ㉡ (330 ÷ 100)</span><br>
+      ㉠ 3.0 kg &nbsp; ㉡ 3.3 kg &nbsp; ㉢ 33 kg</p>
+    <p>2. 물 주는 기준을 25%로 두면 어떻게 될까? <span class="ans">→ ㉡</span><br>
+      ㉠ 45%를 넘어 물이 넘친다 &nbsp; ㉡ 30% 아래로 떨어져 말라 버린다 &nbsp; ㉢ 25%에 딱 붙어 일정하다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>난제 하나를 골라, 그 난제를 풀려면 어떤 분야들이 함께 붙어야 하는지 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「사막의 딸기, 물만 내뿜는 차」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 관측 자료(빅데이터)를 활용하여 한반도의 기후 변화 경향성 파악하기 (과학탐구실험1 Ⅱ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .gtab { border-collapse: collapse; font-size: 27px; margin-top: 16px; width: 100%; }
+  .gtab th, .gtab td { border: 3px solid var(--line); padding: 11px 18px; text-align: left; line-height: 1.4; }
+  .gtab th { background: var(--soft); font-weight: 900; white-space: nowrap; }
+  .sort2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; }
+  .sort2 .bk { background: #fff; border-radius: 20px; padding: 18px 20px; border-top: 10px solid var(--line); }
+  .sort2 .bk h3 { font-size: 30px; margin-bottom: 12px; }
+  .sort2 .it { font-size: 26px; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; line-height: 1.35; }
+  .sort2 .n { border-top-color: var(--blue); } .sort2 .l { border-top-color: var(--orange); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cv-svg" viewBox="0 -60 1600 570" aria-label="50년 동안의 연평균 기온을 해마다 색 띠 하나로 나타낸 기후 줄무늬, 왼쪽은 파랑이 많고 오른쪽으로 갈수록 빨강이 많다"></svg>
+  </div>
+  <p class="kicker">과학탐구실험1 · Ⅱ-2 과학 탐구의 과정과 절차 (2) · 03</p>
+  <h1>추운 겨울의 반론</h1>
+  <p class="sub">50년 관측 자료로 한반도 기후 변화를 읽고 전하기</p>
+  <aside class="script">
+    <p>오늘은 학교 신문 과학면 기자가 됩니다. “이번 겨울이 이렇게 추운데 무슨 지구 온난화?”라는 댓글에 자료로 답하는 기사를 써 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="추운 겨울의 댓글" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>기후가 변하고 있는지 판단하려면 무엇을 봐야 할까?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>💬 학교 누리집 댓글</h3>
+      <p>“올겨울 영하 15도 찍었음. 5년 전보다 더 추움. 온난화는 과장된 거 아님?”</p>
+      <p class="mt small">좋아요 100개 넘음</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분이 기자라면?</h3>
+      <p>이 댓글에 답하려면 어떤 자료를 어떻게 봐야 할까?</p>
+      <p class="small mt" data-step="1">짝과 이야기하고 한 문장으로 말해 보세요. 답은 이야기 끝에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>댓글을 읽어 주고, 이 주장에 무엇으로 답할 수 있을지 묻습니다.</p>
+    <p data-at="1">답은 주지 않습니다. ‘오랫동안의 자료’, ‘평균’ 같은 말이 나오면 칠판 구석에 적어 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>추세선</b><span>자료 전체의 오르내림 경향을 나타낸 선</span></div>
+    <div class="card"><b>평균</b><span>여러 값을 더해 개수로 나눈 값</span></div>
+    <div class="card"><b>편차</b><span>평균과 각 값의 차</span></div>
+    <div class="card"><b>정량적·정성적</b><span>숫자로 잰 자료와 말·그림으로 나타낸 자료</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 날씨와 기후 -->
+<section class="slide" id="s-wc" data-title="날씨와 기후" data-part="① 긴 기간으로 보기">
+  <p class="kicker">① 날씨와 기후</p>
+  <h2>한 번의 추운 겨울과 수십 년의 기록</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <h3>🌨️ 어느 하루, 어느 한 해</h3>
+      <p>영하 15 °C를 찍은 올겨울</p>
+      <p class="mt">짧은 기간의 대기 상태 = <b class="blank" data-n="1" data-step="1">날씨</b></p>
+    </div>
+    <div class="card blue" data-step="2">
+      <h3>📊 수십 년의 평균과 경향</h3>
+      <p>50년 동안 같은 자리에서 잰 연평균 기온</p>
+      <p class="mt">오랜 기간의 평균적인 대기 상태 = <b class="blank" data-n="2" data-step="2">기후</b></p>
+    </div>
+  </div>
+  <p class="mt" data-step="2">기후가 변하는지는 한 해가 아니라 수십 년의 자료로 판단한다.</p>
+  <aside class="script">
+    <p>댓글은 한 해의 겨울을 근거로 들었어요.</p>
+    <p data-at="1">빈칸 1번, 날씨. 하루나 한 해의 추위는 날씨입니다.</p>
+    <p data-at="2">빈칸 2번, 기후. 기후는 수십 년의 평균과 경향이에요. 그럼 50년 자료를 펼쳐 봅시다.</p>
+  </aside>
+</section>
+
+<!-- 5 짧은 구간 -->
+<section class="slide" id="s-short" data-title="짧은 구간의 함정" data-part="① 긴 기간으로 보기">
+  <p class="kicker">① 구간을 고르면</p>
+  <h2>5년만 골라 보면 기온이 내려가는 것처럼 보인다</h2>
+  <div class="art">
+    <svg id="s5-svg" viewBox="0 0 1400 380" aria-label="1974년부터 2023년까지 연평균 기온 점 그래프. 2013~2017년 구간만 골라 그은 선은 내려간다"></svg>
+  </div>
+  <p data-step="1">2013~2017년만 보면 추세선이 10년에 약 −1.6 °C → 10년 이하의 <b class="blank" data-n="3" data-step="1">짧은 구간</b>은 고르는 해에 따라 기울기가 크게 달라진다.</p>
+  <p data-step="2">원하는 결론에 맞는 구간만 골라 보여 주는 것 = 자료의 <b class="blank" data-n="4" data-step="2">왜곡</b></p>
+  <aside class="script">
+    <p>1974년부터 2023년까지 50년의 연평균 기온 예시 자료입니다. 실제 기상청 관측값의 흐름을 본떠 만든 값이에요.</p>
+    <p data-at="1">빈칸 3번, 짧은 구간. 2013년부터 2017년만 고르면 내려가는 것처럼 보입니다. 해마다 기온은 자연스럽게 오르내리기 때문이에요.</p>
+    <p data-at="2">빈칸 4번, 왜곡. 댓글처럼 유리한 구간만 고르면 자료가 왜곡됩니다.</p>
+  </aside>
+</section>
+
+<!-- 6 50년 추세 -->
+<section class="slide" id="s-trend" data-title="50년 전체의 추세" data-part="① 긴 기간으로 보기">
+  <p class="kicker">① 50년 전체</p>
+  <h2>50년 전체로 보면 기온은 오르고 있다</h2>
+  <div class="art">
+    <svg id="s6-svg" viewBox="0 0 1400 380" aria-label="1974년부터 2023년까지 연평균 기온 점 그래프와 50년 전체 추세선. 추세선은 오른쪽 위로 올라간다"></svg>
+  </div>
+  <p data-step="1">자료 전체의 경향을 나타낸 선 = <b class="blank" data-n="5" data-step="1">추세선</b></p>
+  <p data-step="2">50년 전체의 추세선은 10년에 약 <b class="blank" data-n="6" data-step="2">0.3</b> °C씩 오른다.</p>
+  <aside class="script">
+    <p>같은 자료에서 구간을 50년 전체로 넓혀 봅니다.</p>
+    <p data-at="1">빈칸 5번, 추세선. 해마다의 오르내림을 넘어 전체 경향을 보여 줍니다.</p>
+    <p data-at="2">빈칸 6번, 0.3. 10년에 약 0.3도씩 오르고 있어요. 긴 구간일수록 해마다의 흔들림에 덜 흔들립니다.</p>
+  </aside>
+</section>
+
+<!-- 7 10년 평균 막대 -->
+<section class="slide" id="s-bars" data-title="10년 평균 막대" data-part="② 여러 방법으로 나타내기">
+  <p class="kicker">② 나타내는 방법 1 · 2</p>
+  <h2>10년씩 묶어 평균을 내면</h2>
+  <div class="art">
+    <svg id="s7-svg" viewBox="0 0 1400 380" aria-label="10년 평균 기온 막대 다섯 개. 1974~83년 12.5도에서 2014~23년 13.6도로 높아진다"></svg>
+  </div>
+  <p data-step="1">10년씩 더해 개수로 나눈 값(<b class="blank" data-n="7" data-step="1">평균</b>)을 내면 해마다의 들쭉날쭉함이 줄어 차이가 분명해진다.</p>
+  <p data-step="2">1974~83년 12.5 °C → 2014~23년 13.6 °C, 약 <b class="blank" data-n="8" data-step="2">1.1</b> °C 높다.</p>
+  <aside class="script">
+    <p>두 번째 방법은 10년 평균 막대입니다.</p>
+    <p data-at="1">빈칸 7번, 평균. 10년씩 묶으면 흔들림이 줄어요.</p>
+    <p data-at="2">빈칸 8번, 1.1. 13.6에서 12.5를 빼면 약 1.1도입니다. 막대 높이 전체가 아니라 차이를 읽어야 한다는 점을 짚어 줍니다. 세로축이 12 °C부터 시작한다는 것도 꼭 말해 주세요.</p>
+  </aside>
+</section>
+
+<!-- 8 기후 줄무늬 -->
+<section class="slide" id="s-stripes" data-title="기후 줄무늬" data-part="② 여러 방법으로 나타내기">
+  <p class="kicker">② 나타내는 방법 3</p>
+  <h2>해마다 색 띠 하나로 — 기후 줄무늬</h2>
+  <div class="art">
+    <svg id="s8-svg" viewBox="0 0 1400 300" aria-label="1974년부터 2023년까지 해마다 색 띠 하나. 50년 평균보다 추운 해는 파랑, 더운 해는 빨강으로 오른쪽으로 갈수록 빨강이 많다"></svg>
+  </div>
+  <p data-step="1">각 해의 기온과 50년 평균의 차 = <b class="blank" data-n="9" data-step="1">편차</b> → 파랑은 평균보다 추운 해, 빨강은 더운 해</p>
+  <p class="small" data-step="2">기후 줄무늬는 2018년 영국의 기후 과학자 에드 호킨스가 처음 만든 표현이다. 기준 평균과 색의 범위에 따라 같은 자료도 더 붉게 보일 수 있으니 기준을 함께 확인한다.</p>
+  <aside class="script">
+    <p>세 번째 방법은 숫자를 하나도 쓰지 않는 그림이에요.</p>
+    <p data-at="1">빈칸 9번, 편차. 평균보다 얼마나 높고 낮은지를 색으로 나타냅니다.</p>
+    <p data-at="2">한눈에 경향이 보이지만, 정확한 값은 읽기 어렵고 기준을 어떻게 잡느냐에 따라 느낌이 달라진다는 점도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 9 세 방법 비교 -->
+<section class="slide" id="s-compare" data-title="세 방법 비교" data-part="② 여러 방법으로 나타내기">
+  <p class="kicker">② 무엇이 잘 보일까</p>
+  <h2>같은 50년 자료, 세 가지 그림</h2>
+  <table class="gtab">
+    <tr><th>방법</th><th>잘 보이는 것</th><th>주의할 점</th></tr>
+    <tr><td>연도별 점과 추세선</td><td>해마다의 값과 전체 기울기</td><td>구간을 고르는 방법</td></tr>
+    <tr data-step="1"><td>10년 평균 막대</td><td>시기 사이의 차이(약 1.1 °C)</td><td>세로축이 어디서 시작하는지</td></tr>
+    <tr data-step="2"><td>기후 줄무늬</td><td>한눈에 보이는 경향</td><td>정확한 값, 기준 평균</td></tr>
+  </table>
+  <p class="mt" data-step="3">기사의 목적에 맞는 방법을 골라 친구들에게 정확하게 전한다.</p>
+  <aside class="script">
+    <p>세 그림을 나란히 비교합니다.</p>
+    <p data-at="1">평균 막대는 시기 차이가 분명하지만 세로축을 잘라 그리면 차이가 과장되어 보여요.</p>
+    <p data-at="2">줄무늬는 한눈에 보이지만 값을 읽을 수 없습니다.</p>
+    <p data-at="3">학교 신문 기사라면 어떤 그림이 좋을지 짧게 물어봅니다.</p>
+  </aside>
+</section>
+
+<!-- 10 정량·정성 -->
+<section class="slide" id="s-data" data-title="정량적 자료와 정성적 자료" data-part="③ 자료와 소통">
+  <p class="kicker">③ 자료의 종류</p>
+  <h2>기사를 쓰려고 모은 자료를 나누면</h2>
+  <div class="sort2">
+    <div class="bk n"><h3>🔢 <b class="blank" data-n="10" data-step="1">정량적</b> 자료 — 숫자로 잰 것</h3>
+      <div class="it">2023년 한반도 연평균 기온 13.7 °C</div>
+      <div class="it">벚꽃 개화일이 50년 동안 약 10일 빨라졌다</div>
+      <div class="it">여름철 폭염 일수 한 해 16일</div></div>
+    <div class="bk l"><h3>💬 <b class="blank" data-n="11" data-step="2">정성적</b> 자료 — 말·그림·특징</h3>
+      <div class="it">할머니의 “예전에는 겨울마다 강이 꽁꽁 얼었다”는 기억</div>
+      <div class="it">제주 농가의 “귤 대신 망고를 심기 시작했다”는 인터뷰</div>
+      <div class="it">사진 속 모래사장이 좁아진 바닷가 마을</div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 여덟 가지 자료 가운데 여섯 가지예요.</p>
+    <p data-at="1">빈칸 10번, 정량적. 숫자로 잰 자료는 비교하고 계산하기 좋습니다. 개화일처럼 날짜를 센 것도 정량적 자료예요.</p>
+    <p data-at="2">빈칸 11번, 정성적. 말이나 사진으로 나타낸 자료는 변화의 모습과 의미를 생생하게 전합니다. 좋은 기사는 둘을 함께 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 11 소통 -->
+<section class="slide soft" id="s-tell" data-title="자료로 답하기" data-part="③ 자료와 소통">
+  <p class="kicker">③ 첫 추리의 답</p>
+  <h2>댓글에 자료로 답하는 기사</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>기사에 담을 것</h3>
+      <p>올겨울 추위는 날씨, 기후는 수십 년의 경향</p>
+      <p class="mt">50년 추세선: 10년에 약 0.3 °C 상승</p>
+      <p class="mt">10년 평균: 약 1.1 °C 상승</p>
+    </div>
+    <div class="card blue" data-step="1">
+      <h3>첫 추리의 답</h3>
+      <p>기후가 변하는지는 충분히 <b class="blank" data-n="12" data-step="1">긴 기간</b>의 자료로 판단한다.</p>
+      <p class="mt" data-step="2">목적에 맞는 방법으로 나타내어 정확하게 <b class="blank" data-n="13" data-step="2">소통</b>한다.</p>
+      <p class="small mt" data-step="2">실제로 기상청은 우리나라 연평균 기온이 지난 100여 년 동안 약 1.6 °C 올랐다고 발표했다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이제 댓글에 답할 준비가 되었습니다.</p>
+    <p data-at="1">빈칸 12번, 긴 기간. 칠판 구석에 적어 둔 학생들의 생각과 견주어 봅니다.</p>
+    <p data-at="2">빈칸 13번, 소통. 오늘 화면의 기온은 예시 자료이고, 실제 기상청 발표는 100여 년 동안 약 1.6도 상승이라는 점도 함께 알려 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>정량적 자료일까, 정성적 자료일까?</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="opts">
+        <div class="opt">1. 서울의 연 강수량 1400 mm</div>
+        <div class="opt">2. “요즘 단풍 색이 칙칙해졌다”는 관찰 기록</div>
+        <div class="opt">3. 10년 평균 기온 13.6 °C</div>
+        <div class="opt">4. 농부가 전한 “모내기 철이 앞당겨졌다”는 이야기</div>
+      </div>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>답</h3>
+      <p>정량적: 1, 3</p>
+      <p>정성적: 2, 4</p>
+      <p class="small mt">숫자로 잰 값인지, 말·그림으로 나타낸 것인지로 가른다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>네 자료를 정량적·정성적으로 나누게 합니다.</p>
+    <p data-at="1">1과 3은 정량적, 2와 4는 정성적 자료입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">한 해의 추위는 날씨, 수십 년의 경향은 기후다.</li>
+    <li data-k="2">짧은 구간은 고르는 해에 따라 추세가 크게 달라지므로 긴 기간을 본다.</li>
+    <li data-k="3">추세선·10년 평균 막대·기후 줄무늬는 같은 자료의 서로 다른 면을 보여 준다.</li>
+    <li data-k="4">정량적·정성적 자료를 함께 써서 목적에 맞게 소통한다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 추세선이 10년에 0.3 °C씩 오른다면 50년 동안 약 몇 °C 오를까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">0.3 °C</div>
+        <div class="opt right" data-step="1">1.5 °C</div>
+        <div class="opt wrong" data-step="1">15 °C</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 기후 변화를 판단하는 방법으로 가장 알맞은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 올겨울 가장 추운 날의 기온을 본다</div>
+        <div class="opt wrong" data-step="2">㉡ 내려가는 5년 구간을 골라 본다</div>
+        <div class="opt right" data-step="2">㉢ 수십 년 자료의 추세와 평균을 본다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 10년의 다섯 배이니 0.3 × 5 = 1.5 °C입니다.</p>
+    <p data-at="2">2번은 ㉢. ㉡은 오늘 본 구간 골라 쓰기의 함정이에요.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「추운 겨울의 반론」</h2>
+  <div class="cols">
+    <div class="card"><h3>구간을 직접 바꿔 보세요</h3><p>내려가는 것처럼 보이는 짧은 구간 찾기, 50년 추세 확인하기, 세 가지 방법으로 나타내기, 여덟 가지 자료 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html?sec=03" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 천연 항생물질과 과학 마술</h3><p>우리 주변에서 세균을 막는 물질을 찾고, 화학 반응으로 마술의 비밀을 풉니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다. 실제 자료 카드에서 창원의 여름·겨울 기온도 함께 보게 하면 좋아요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 그래프 장면들: 단원 화면과 같은 예시 자료(1974~2023 연평균 기온, 실제 관측값의 흐름을 본뜬 값) */
+  (function () {
+    var T = [12.17,12.16,12.68,12.72,12.57,12.28,12.04,13.04,12.73,12.85,12.36,12.39,12.69,12.51,12.6,12.42,13.12,12.51,12.56,12.91,12.33,12.7,12.62,12.58,12.83,13.5,13.08,13.23,12.81,13.13,13.06,13.31,12.92,12.82,13.6,12.98,13.2,13.34,13.77,13.7,13.67,13.92,13.16,13.15,13.42,13.86,14.05,13.24,13.96,13.67];
+    var Y0 = 1974, MEAN = 12.98;
+    function X(y) { return 130 + (y - Y0) * (1210 / 49); }
+    function Yv(t) { return 320 - (t - 11.8) * (280 / 2.4); }
+    function fit(a, b) { var n = b - a + 1, mx = 0, my = 0, i, sx = 0, sxy = 0; for (i = a; i <= b; i++) { mx += i; my += T[i - Y0]; } mx /= n; my /= n; for (i = a; i <= b; i++) { sxy += (i - mx) * (T[i - Y0] - my); sx += (i - mx) * (i - mx); } var s = sxy / sx; return [my - s * mx, s]; }
+    function axes(pre) {
+      var s = "<line x1='120' y1='320' x2='1350' y2='320' stroke='#495057' stroke-width='3'/><line x1='120' y1='30' x2='120' y2='320' stroke='#495057' stroke-width='3'/>";
+      [12, 12.5, 13, 13.5, 14].forEach(function (t) { s += "<text x='110' y='" + (Yv(t) + 7) + "' font-size='20' fill='#495057' text-anchor='end'>" + t.toFixed(1) + "</text><line x1='120' y1='" + Yv(t) + "' x2='1350' y2='" + Yv(t) + "' stroke='#e9ecef' stroke-width='2'/>"; });
+      [1974, 1984, 1994, 2004, 2014, 2023].forEach(function (y) { s += "<text x='" + X(y) + "' y='350' font-size='20' fill='#495057' text-anchor='middle'>" + y + "</text>"; });
+      s += "<text x='20' y='22' font-size='20' font-weight='800' fill='#495057'>연평균 기온(°C)</text>";
+      return s;
+    }
+    function dots(hiA, hiB) { var s = ""; T.forEach(function (t, i) { var y = Y0 + i, hi = hiA && y >= hiA && y <= hiB; s += "<circle cx='" + X(y) + "' cy='" + Yv(t) + "' r='" + (hi ? 9 : 7) + "' fill='" + (hi ? "#e03131" : "#868e96") + "'/>"; }); return s; }
+    function line(a, b, col, w, step) { var f = fit(a, b); return "<line" + (step != null ? " data-step='" + step + "'" : "") + " x1='" + X(a) + "' y1='" + Yv(f[0] + f[1] * a) + "' x2='" + X(b) + "' y2='" + Yv(f[0] + f[1] * b) + "' stroke='" + col + "' stroke-width='" + w + "' stroke-linecap='round'/>"; }
+    var note = "<text x='1350' y='374' font-size='18' fill='#5f6b80' text-anchor='end'>실제 관측값의 흐름을 본뜬 예시 자료</text>";
+    document.getElementById("s5-svg").innerHTML = axes() + "<g data-step='1'><rect x='" + (X(2013) - 16) + "' y='30' width='" + (X(2017) - X(2013) + 32) + "' height='290' fill='#ffe3e3' opacity='.6'/></g>" + dots() + "<g data-step='1'>" + dots(2013, 2017) + line(2013, 2017, "#e03131", 7) + "<text x='" + X(2015) + "' y='60' font-size='24' font-weight='900' fill='#e03131' text-anchor='middle'>2013~2017년만</text></g>" + note;
+    document.getElementById("s6-svg").innerHTML = axes() + dots() + line(1974, 2023, "#1462d8", 7, 1) + "<text data-step='2' x='300' y='70' font-size='28' font-weight='900' fill='#1462d8'>추세선: 10년에 약 +0.3 °C</text>" + note;
+    /* 10년 평균 막대 */
+    var B = [["1974~83", 12.52], ["1984~93", 12.61], ["1994~2003", 12.88], ["2004~13", 13.27], ["2014~23", 13.61]], s7 = "";
+    s7 += "<line x1='120' y1='320' x2='1350' y2='320' stroke='#495057' stroke-width='3'/>";
+    [12, 12.5, 13, 13.5].forEach(function (t) { var yy = 320 - (t - 12) * 160; s7 += "<text x='110' y='" + (yy + 7) + "' font-size='20' fill='#495057' text-anchor='end'>" + t.toFixed(1) + "</text><line x1='120' y1='" + yy + "' x2='1350' y2='" + yy + "' stroke='#e9ecef' stroke-width='2'/>"; });
+    B.forEach(function (b, i) { var x = 190 + i * 235, h = (b[1] - 12) * 160; s7 += "<rect x='" + x + "' y='" + (320 - h) + "' width='150' height='" + h + "' rx='8' fill='" + (i === 0 ? "#74c0fc" : i === 4 ? "#ff8787" : "#ced4da") + "'/><text x='" + (x + 75) + "' y='" + (310 - h) + "' font-size='26' font-weight='900' fill='#161b28' text-anchor='middle'>" + b[1].toFixed(1) + "</text><text x='" + (x + 75) + "' y='352' font-size='22' fill='#495057' text-anchor='middle'>" + b[0] + "</text>"; });
+    s7 += "<g data-step='2'><line x1='265' y1='" + (320 - 0.52 * 160) + "' x2='1220' y2='" + (320 - 0.52 * 160) + "' stroke='#1462d8' stroke-width='3' stroke-dasharray='10 8'/><text x='1250' y='" + (320 - 1.07 * 160) + "' font-size='26' font-weight='900' fill='#1462d8'>+1.1</text></g>";
+    s7 += "<text x='20' y='22' font-size='20' font-weight='800' fill='#495057'>10년 평균 기온(°C) · ⚠ 세로축은 12 °C부터</text>";
+    document.getElementById("s7-svg").innerHTML = s7;
+    /* 기후 줄무늬 */
+    function col(d) { var k = Math.max(-1, Math.min(1, d / 0.9)); if (k < 0) { var a = -k; return "rgb(" + Math.round(255 - 200 * a) + "," + Math.round(255 - 120 * a) + "," + Math.round(255 - 20 * a) + ")"; } return "rgb(" + Math.round(255 - 20 * k) + "," + Math.round(255 - 190 * k) + "," + Math.round(255 - 190 * k) + ")"; }
+    var s8 = "", w = 1240 / 50;
+    T.forEach(function (t, i) { s8 += "<rect x='" + (80 + i * w) + "' y='20' width='" + (w + 0.5) + "' height='220' fill='" + col(t - MEAN) + "'/>"; });
+    s8 += "<text x='80' y='275' font-size='22' fill='#495057'>1974</text><text x='1320' y='275' font-size='22' fill='#495057' text-anchor='end'>2023</text>";
+    s8 += "<text x='700' y='275' font-size='20' fill='#5f6b80' text-anchor='middle'>기준: 50년 평균 12.98 °C · 예시 자료</text>";
+    document.getElementById("s8-svg").innerHTML = s8;
+    /* 표지: 줄무늬만 */
+    var cv = "", cw = 1100 / 50;
+    T.forEach(function (t, i) { cv += "<rect x='" + (250 + i * cw) + "' y='300' width='" + (cw + 0.5) + "' height='170' fill='" + col(t - MEAN) + "'/>"; });
+    cv += "<text x='1400' y='500' font-size='20' fill='#9aa4b5' text-anchor='end'>기후 줄무늬 · 실제 관측의 흐름을 본뜬 예시 자료</text>";
+    document.getElementById("cv-svg").innerHTML = cv;
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

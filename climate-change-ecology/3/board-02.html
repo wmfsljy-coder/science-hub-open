@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 기후 재해 (기후변화와 환경생태 Ⅲ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  #s-kw .kw b { font-size: 30px; white-space: nowrap; }
+  .tl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 24px; }
+  .tl .card b { display: block; font-size: 34px; letter-spacing: -.03em; }
+  .tl .card span { display: block; font-size: 25px; color: var(--mute); line-height: 1.45; margin-top: 8px; }
+  .buckets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 22px; }
+  .bucket { background: #fff; border-radius: 20px; padding: 16px 18px; border-top: 10px solid var(--line); min-height: 330px; }
+  .bucket h3 { font-size: 29px; margin-bottom: 10px; }
+  .bucket .it { font-size: 23px; font-weight: 800; padding: 10px 12px; border-radius: 12px; background: var(--soft); margin-bottom: 8px; line-height: 1.35; }
+  .bucket.d { border-top-color: #e67700; } .bucket.f { border-top-color: var(--red); } .bucket.g { border-top-color: var(--teal); } .bucket.w { border-top-color: var(--blue); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .plan { border-collapse: collapse; margin: 16px auto 0; font-size: 27px; }
+  .plan td, .plan th { border: 3px solid var(--line); padding: 10px 22px; text-align: center; }
+  .plan th { background: var(--soft); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="갈라진 마른 땅, 산불, 물에 잠긴 도시를 한 줄로 이어 그린 블록">
+      <rect x="300" y="300" width="330" height="170" fill="#c9a26b"/>
+      <g stroke="#8d6e4b" stroke-width="4" fill="none"><path d="M330 330 L380 360 L360 400 L410 430"/><path d="M450 320 L470 370 L520 380 L540 440"/><path d="M570 330 L590 380"/></g>
+      <rect x="630" y="300" width="330" height="170" fill="#5c940d"/>
+      <g fill="#ff922b"><path d="M690 300 C680 250 720 230 710 190 C760 230 750 270 740 300 Z"/><path d="M800 300 C790 240 840 220 830 170 C880 220 870 270 860 300 Z"/></g>
+      <rect x="960" y="300" width="330" height="170" fill="#495057"/>
+      <g fill="#868e96"><rect x="990" y="220" width="60" height="80"/><rect x="1070" y="190" width="70" height="110"/><rect x="1160" y="230" width="60" height="70"/></g>
+      <rect x="960" y="270" width="330" height="40" fill="#1c7ed6" opacity=".75"/>
+      <g fill="#ced4da"><ellipse cx="1120" cy="110" rx="140" ry="40"/></g>
+      <g stroke="#74c0fc" stroke-width="5" stroke-linecap="round"><line x1="1040" y1="160" x2="1025" y2="200"/><line x1="1100" y1="165" x2="1085" y2="205"/><line x1="1160" y1="160" x2="1145" y2="200"/><line x1="1220" y1="165" x2="1205" y2="205"/></g>
+      <g font-size="24" font-weight="800" text-anchor="middle" fill="#e7f5ff"><text x="465" y="500">가뭄·사막화</text><text x="795" y="500">대형 산불</text><text x="1125" y="500">홍수</text></g>
+      <text x="1560" y="510" fill="#7b8598" font-size="17" text-anchor="end">⚠ 세 재해를 한 그림에 모아 그렸습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">기후변화와 환경생태 · Ⅲ 기후위기에 대응하는 우리의 노력 · 02</p>
+    <h1>기후 재해</h1>
+    <p class="sub" data-step="1">같은 비, 다른 재해</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 방재 연구원이 되어 사막화·대형 산불·가뭄·홍수를 함께 다룹니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">‘같은 비’인데 왜 ‘다른 재해’가 생기는지가 오늘의 수수께끼입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="같은 비, 다른 재해" data-part="도입">
+  <p class="kicker">도입 · 연구원의 첫 추리</p>
+  <h2>비는 그대로인데 가뭄도 홍수도 늘어나는 까닭은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>“이상하지 않나요? 한 해 동안 내리는 비의 양은 크게 달라지지 않았는데, <b>가뭄과 홍수가 모두</b> 늘었어요.”</p>
+      <p class="mt">방재 연구소장이 낸 수수께끼입니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 첫 추리</h3>
+      <div class="opts">
+        <div class="opt">㉠ 측정이 잘못되었다</div>
+        <div class="opt">㉡ 비 내리는 방식이 바뀌어서</div>
+        <div class="opt">㉢ 가뭄과 홍수는 따로 생긴다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 손을 들고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>소장의 수수께끼를 읽어 주고 첫 추리를 받습니다. 답은 말하지 않습니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 칠판에 적어 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>사막화</b><span>메마른 땅이 점점 사막처럼 바뀌는 것</span></div>
+    <div class="card"><b>대형 산불</b><span>넓은 숲을 태우는 걷잡을 수 없는 불</span></div>
+    <div class="card"><b>가뭄과 홍수</b><span>비가 너무 적거나 한꺼번에 많이 오는 재해</span></div>
+    <div class="card"><b>스펀지 도시</b><span>빗물이 스며들고 머물게 설계한 도시</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 사건 -->
+<section class="slide" id="s-case" data-title="말라붙은 땅과 쏟아진 비" data-part="① 같은 비, 다른 재해">
+  <p class="kicker">① 같은 비, 다른 재해 · 사건 파일</p>
+  <h2>타고, 마르고, 잠기는 지구</h2>
+  <div class="tl">
+    <div class="card" data-step="1"><b>🔥 2023 · <b class="blank" data-n="1" data-step="1" style="display:inline-block;font-size:34px">캐나다</b></b><span>관측 이래 가장 넓은 숲이 산불에 탐. 연기가 미국 동부 하늘까지 덮음</span></div>
+    <div class="card" data-step="2"><b>🌊 같은 해 여름</b><span>다른 곳에서는 짧은 시간에 쏟아진 폭우로 도시가 잠김</span></div>
+    <div class="card" data-step="3"><b>🏜️ 사헬 지대</b><span>사하라 남쪽. 가뭄과 과도한 방목이 겹쳐 사막이 넓어짐</span></div>
+  </div>
+  <p class="big center" style="margin-top:44px" data-step="3">메마른 땅이 점점 사막처럼 바뀌는 것 → <b class="blank" data-n="2" data-step="3">사막화</b></p>
+  <aside class="script">
+    <p>세 장면을 차례로 엽니다.</p>
+    <p data-at="1">빈칸 1번, 캐나다. 관측 이래 가장 넓은 숲이 탔습니다.</p>
+    <p data-at="2">같은 해, 다른 곳은 물에 잠겼어요. 불과 물이 동시에.</p>
+    <p data-at="3">빈칸 2번, 사막화. 가뭄에 사람의 방목이 겹쳤다는 점도 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 7% -->
+<section class="slide" id="s-cc" data-title="더워진 공기의 수증기" data-part="① 같은 비, 다른 재해">
+  <p class="kicker">① 같은 비, 다른 재해 · 출발점</p>
+  <h2>기온이 오르면 대기가 품는 수증기가 늘어난다</h2>
+  <p class="big center mt2" data-step="1">기온 1 ℃ 상승당 대기가 품는 수증기량 약 <b class="blank" data-n="3" data-step="1">7</b> % 증가</p>
+  <p class="center" data-step="1">(클라우지우스-클라페이롱 관계)</p>
+  <div class="cols mt2">
+    <div class="card" data-step="2"><h3>☀️ 비가 오지 않을 때</h3><p>땅과 식물에서 물이 더 많이 증발해 메마른 날이 길어진다</p></div>
+    <div class="card" data-step="3"><h3>🌧️ 비가 올 때</h3><p>더워진 공기가 품었던 수증기가 한꺼번에 비로 쏟아진다</p></div>
+  </div>
+  <aside class="script">
+    <p>Ⅱ단원에서 배운 원리를 다시 꺼냅니다.</p>
+    <p data-at="1">빈칸 3번, 1 ℃에 약 7%. 공기가 물을 더 많이 품을 수 있게 됩니다.</p>
+    <p data-at="2">비가 안 올 때는 더 많이 증발시켜 땅을 말리고,</p>
+    <p data-at="3">비가 올 때는 모아 둔 물을 한꺼번에 쏟습니다. 같은 원리가 두 얼굴로 나타나요.</p>
+  </aside>
+</section>
+
+<!-- 6 몰려 내리는 비 -->
+<section class="slide" id="s-rain" data-title="몰려 내리는 비" data-part="① 같은 비, 다른 재해">
+  <p class="kicker">① 같은 비, 다른 재해 · 1년의 비</p>
+  <h2>같은 양의 비가 더 적은 날에 몰려 내린다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="기온 상승 전에는 약한 비가 고르게, 상승 뒤에는 비 오는 날이 줄고 센 비가 몰려 내리는 막대 그림">
+      <g font-size="24" font-weight="800">
+        <text x="40" y="30" fill="#1864ab">지금: 비가 고르게</text>
+        <line x1="40" y1="250" x2="660" y2="250" stroke="#495057" stroke-width="3"/>
+        <g fill="#4dabf7"><rect x="60" y="200" width="22" height="50"/><rect x="110" y="210" width="22" height="40"/><rect x="170" y="190" width="22" height="60"/><rect x="230" y="205" width="22" height="45"/><rect x="290" y="195" width="22" height="55"/><rect x="350" y="210" width="22" height="40"/><rect x="410" y="200" width="22" height="50"/><rect x="470" y="190" width="22" height="60"/><rect x="530" y="205" width="22" height="45"/><rect x="590" y="200" width="22" height="50"/></g>
+        <g data-step="1">
+          <text x="740" y="30" fill="#c92a2a">기온 상승 뒤: 몰려서</text>
+          <line x1="740" y1="250" x2="1360" y2="250" stroke="#495057" stroke-width="3"/>
+          <g fill="#1971c2"><rect x="830" y="110" width="26" height="140"/><rect x="1060" y="70" width="26" height="180"/><rect x="1250" y="130" width="26" height="120"/><rect x="960" y="225" width="22" height="25"/></g>
+          <g fill="#ffd8a8" opacity=".8"><rect x="870" y="250" width="170" height="16"/><rect x="1100" y="250" width="140" height="16"/></g>
+          <text x="955" y="295" font-size="22" fill="#e8590c" text-anchor="middle">비 없는 날이 길어짐</text>
+          <text x="1060" y="56" font-size="22" fill="#1971c2" text-anchor="middle">센 비</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <p class="big center" data-step="2">센 비는 더 세지고 약한 비는 줄어 → <b class="blank" data-n="4" data-step="2">극한 강수</b>가 늘어난다</p>
+  <p class="note">⚠ 막대 하나 = 비 온 하루, 모양만 보이는 모식도입니다. 실제로는 지역에 따라 연 강수량 자체가 늘거나 줄기도 합니다.</p>
+  <aside class="script">
+    <p>단원 화면에서 1년 치 비를 다시 그렸던 장면입니다. 왼쪽은 지금, 오른쪽은 기온이 오른 뒤예요.</p>
+    <p data-at="1">막대 수, 곧 비 오는 날이 줄었습니다. 대신 몇 개가 아주 높아졌어요. 막대 높이를 다 더하면 비슷합니다.</p>
+    <p data-at="2">빈칸 4번, 극한 강수. 첫 추리 ㉡ ‘비가 내리는 방식이 바뀌었다’를 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 7 확인 -->
+<section class="slide" id="s-check1" data-title="비 오는 날의 수" data-part="① 같은 비, 다른 재해">
+  <p class="kicker">① 같은 비, 다른 재해 · 확인</p>
+  <h2>기온을 올리면 1년 동안 비가 내리는 날의 수는?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">① 수증기가 많아지니 비 오는 날도 늘어난다</div>
+    <div class="opt right" data-step="1">② 줄어든다</div>
+    <div class="opt wrong" data-step="1">③ 연 강수량이 거의 같으니 비 오는 날 수도 같다</div>
+  </div>
+  <p class="why mt" data-step="2">같은 양의 비가 더 적은 날에 몰려 내립니다. ‘총량이 같다’와 ‘내리는 방식이 같다’는 다른 말입니다.</p>
+  <aside class="script">
+    <p>30초 동안 짝과 이야기하게 한 뒤 번호를 손가락으로 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①은 수증기가 늘면 비도 자주 온다고 생각한 답입니다.</p>
+    <p data-at="2">총량과 방식을 구분하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 두 얼굴 -->
+<section class="slide soft" id="s-both" data-title="가뭄과 홍수가 함께" data-part="① 같은 비, 다른 재해">
+  <p class="kicker">① 같은 비, 다른 재해 · 수수께끼 풀이</p>
+  <h2>비 없는 날과 몰아치는 비가 각각 재해를 부른다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>☀️ 비 없는 날이 길어지면</h3><p>토양과 식생이 말라 가뭄·사막화, 그리고 <b class="blank" data-n="5" data-step="1">대형 산불</b> 위험이 커진다</p></div>
+    <div class="card" data-step="2"><h3>🌧️ 마른 땅에 폭우가 오면</h3><p>물을 머금지 못해 그대로 흘러 <b class="blank" data-n="6" data-step="2">홍수</b>가 된다</p></div>
+  </div>
+  <aside class="script">
+    <p>수수께끼의 답을 정리합니다.</p>
+    <p data-at="1">빈칸 5번, 대형 산불. 마른 숲은 불쏘시개입니다.</p>
+    <p data-at="2">빈칸 6번, 홍수. 바싹 마른 땅은 오히려 물을 잘 빨아들이지 못하고, 빗물이 그대로 흘러갑니다.</p>
+  </aside>
+</section>
+
+<!-- 9 대응 방안 -->
+<section class="slide" id="s-sort" data-title="재해마다 다른 대응" data-part="② 재해마다 다른 대응">
+  <p class="kicker">② 재해마다 다른 대응 · 짝짓기</p>
+  <h2>원인에 맞춰 대응도 달라진다</h2>
+  <div class="buckets">
+    <div class="bucket d" data-step="1"><h3>🏜️ 사막화</h3><div class="it"><b class="blank" data-n="7" data-step="1" style="display:inline-block;font-size:23px">방풍림</b> 띠 만들기</div><div class="it">방목을 조절</div></div>
+    <div class="bucket f" data-step="2"><h3>🔥 대형 산불</h3><div class="it">나무 없는 띠 = <b class="blank" data-n="8" data-step="2" style="display:inline-block;font-size:23px">방화선</b></div><div class="it">위성·카메라로 불씨 조기 감시</div></div>
+    <div class="bucket g" data-step="3"><h3>💧 가뭄</h3><div class="it">빗물을 모아 재이용</div><div class="it">물을 적게 쓰는 방울 관개</div></div>
+    <div class="bucket w" data-step="3"><h3>🌊 홍수</h3><div class="it">투수성 포장·녹지</div><div class="it">하천 옆 저류지</div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 대응 방안 8가지를 네 칸으로 나눴지요.</p>
+    <p data-at="1">빈칸 7번, 방풍림. 모래바람을 막고 흙을 붙잡습니다. 과도한 방목을 줄이는 것도 사막화 대응이에요.</p>
+    <p data-at="2">빈칸 8번, 방화선. 불이 번지는 길을 끊습니다. 일찍 찾아 끄는 감시도 중요합니다.</p>
+    <p data-at="3">가뭄은 물을 아끼고 모아 두는 쪽, 홍수는 넘치는 물을 스며들게 하거나 담아 두는 쪽입니다. 저류지가 헷갈리면 ‘아껴 쓰는가, 담아 두는가’로 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 스펀지 도시 -->
+<section class="slide" id="s-sponge" data-title="스펀지 도시" data-part="③ 스펀지 도시">
+  <p class="kicker">③ 스펀지 도시 · 비를 머금는 도시</p>
+  <h2>콘크리트 도시를 스펀지처럼</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="투수성 포장과 녹지로 빗물이 땅에 스며들고, 땅속 빗물 저류조가 빗물을 잠시 담아 하수관으로 흘러드는 물이 줄어드는 단면">
+      <defs><marker id="sp-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker></defs>
+      <rect x="200" y="140" width="1000" height="30" fill="#868e96"/>
+      <g data-step="1"><rect x="260" y="140" width="260" height="30" fill="#82c91e"/><rect x="760" y="140" width="200" height="30" fill="#a9e34b"/>
+        <path d="M390 100 L390 220" stroke="#1971c2" stroke-width="6" marker-end="url(#sp-ar)"/><path d="M860 100 L860 220" stroke="#1971c2" stroke-width="6" marker-end="url(#sp-ar)"/>
+        <text x="390" y="90" font-size="24" font-weight="800" fill="#2b8a3e" text-anchor="middle">녹지</text><text x="860" y="90" font-size="24" font-weight="800" fill="#2b8a3e" text-anchor="middle">투수성 포장</text></g>
+      <rect x="200" y="170" width="1000" height="150" fill="#d9b48f" opacity=".7"/>
+      <g data-step="2"><rect x="560" y="210" width="160" height="90" rx="10" fill="#74c0fc" stroke="#1864ab" stroke-width="4"/><text x="640" y="262" font-size="24" font-weight="800" fill="#0b3d6e" text-anchor="middle">빗물 저류조</text></g>
+      <g><rect x="1060" y="270" width="140" height="30" fill="#495057"/><text x="1130" y="252" font-size="22" font-weight="800" fill="#343a40" text-anchor="middle">하수관</text></g>
+      <text x="1390" y="40" font-size="18" fill="#868e96" text-anchor="end">⚠ 땅속 깊이와 시설 크기는 단순하게 그렸습니다</text>
+    </svg>
+  </div>
+  <p class="center" data-step="1">비가 땅에 스며들게 하는 <b class="blank" data-n="9" data-step="1">투수성</b> 포장·녹지를 늘린다</p>
+  <p class="center" data-step="2">빗물을 잠시 담아 두는 빗물 <b class="blank" data-n="10" data-step="2">저류조</b>를 짓는다</p>
+  <aside class="script">
+    <p>콘크리트 도시는 빗물이 스며들 곳이 없어 모든 비가 하수관으로 몰립니다.</p>
+    <p data-at="1">빈칸 9번, 투수성. 물이 통하는 포장과 녹지로 비를 땅에 스며들게 합니다.</p>
+    <p data-at="2">빈칸 10번, 저류조. 한꺼번에 쏟아진 비를 잠시 담아 두었다가 천천히 내보냅니다. 도시가 스펀지처럼 비를 머금는 거예요.</p>
+  </aside>
+</section>
+
+<!-- 11 설계 계산 -->
+<section class="slide soft" id="s-design" data-title="예산 안의 설계" data-part="③ 스펀지 도시">
+  <p class="kicker">③ 스펀지 도시 · 설계 미션</p>
+  <h2>100 mm 폭우, 흘러드는 물을 50 mm 이하로</h2>
+  <p class="center">모형: 흘러드는 물 = 100 × (1 − 0.8 × 투수 비율) − 저류조 용량<br>비용 = 투수 비율(%) + 1.5 × 저류조 용량(mm) · 예산 70</p>
+  <table class="plan">
+    <tr><th>설계</th><th>흘러드는 물</th><th>비용</th><th>판정</th></tr>
+    <tr data-step="1"><td>저류조만 50 mm</td><td>50 mm</td><td>75</td><td>❌ 예산 초과</td></tr>
+    <tr data-step="2"><td>투수 50% + 저류조 10 mm</td><td><b class="blank" data-n="11" data-step="2">50</b> mm</td><td><b class="blank" data-n="12" data-step="2">65</b></td><td>✅ 통과</td></tr>
+  </table>
+  <p class="big center" style="margin-top:36px" data-step="3">한 가지 시설만이 아니라 <span class="c-orange">여러 방법을 함께</span> 써야 적은 비용으로 막을 수 있다</p>
+  <p class="note">흡수율(투수 면적의 80%)과 비용은 원리를 보이기 위한 가상의 값입니다.</p>
+  <aside class="script">
+    <p>단원 화면의 설계 미션을 칠판에서 한 번 계산해 봅니다. 다른 조합은 학생이 직접 찾게 남겨 둡니다.</p>
+    <p data-at="1">저류조만 지으면 50 mm를 담아야 하고, 비용이 1.5 × 50 = 75로 예산을 넘습니다.</p>
+    <p data-at="2">투수 50%면 100 × (1 − 0.4) = 60 mm가 흘러들고, 저류조 10 mm를 빼면 빈칸 11번 50 mm. 비용은 50 + 15 = 빈칸 12번 65.</p>
+    <p data-at="3">두 방법을 함께 쓰는 것이 핵심입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리 · 방재 보고서</p>
+  <h2>더워진 공기는 비를 모았다가 한꺼번에 쏟는다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">기온이 1 ℃ 오를 때마다 대기가 품는 수증기는 약 7% 늘어난다.</li>
+    <li data-k="2" data-step="2">같은 양의 비가 더 적은 날에 몰려 내려, 비 없는 날에는 가뭄·사막화·대형 산불이, 비가 올 때는 홍수가 늘어난다.</li>
+    <li data-k="3" data-step="3">대응은 재해마다 다르다: 사막화는 방풍림·방목 조절, 산불은 방화선·조기 감시, 가뭄은 빗물 재이용·방울 관개, 홍수는 투수성 포장·저류지.</li>
+    <li data-k="4" data-step="4">스펀지 도시는 투수성 포장·녹지와 빗물 저류조를 함께 써서 폭우를 머금는다.</li>
+  </ul>
+  <aside class="script">
+    <p>한 줄씩 열며 학생이 먼저 말하게 합니다.</p>
+    <p data-at="1">출발점.</p>
+    <p data-at="2">수수께끼의 답.</p>
+    <p data-at="3">재해별 대응.</p>
+    <p data-at="4">스펀지 도시.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 하천 옆에 물이 넘쳐도 되는 저류지를 두는 것은 어떤 재해 대응일까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 가뭄</div>
+        <div class="opt right" data-step="1">㉡ 홍수</div>
+        <div class="opt wrong" data-step="1">㉢ 사막화</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 투수 비율 0%에 저류조 30 mm이면 흘러드는 물은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 30 mm</div>
+        <div class="opt right" data-step="2">㉡ 70 mm</div>
+        <div class="opt wrong" data-step="2">㉢ 100 mm</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 넘치는 물을 담아 두는 시설입니다.</p>
+    <p data-at="2">2번은 ㉡. 100 × 1 − 30 = 70 mm, 아직 목표 50 mm를 넘습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「같은 비, 다른 재해」</h2>
+  <div class="cols">
+    <div class="card"><h3>비와 도시를 직접 설계해 보세요</h3><p>연 강수량은 그대로인데 하루 최대 강수가 30% 이상 세지는 기온 찾기, 대응 방안 8가지 분류, 예산 70 안의 스펀지 도시 설계 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 저울 위의 탄소</h3><p>내보내는 탄소와 흡수하는 탄소를 저울에 올려 탄소중립을 따져 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 데이터의 이해와 활용 (융합과학 탐구 Ⅰ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+  .three .t { background: #fff; border-radius: 22px; padding: 20px 24px; border-top: 12px solid var(--line); }
+  .three .t h3 { font-size: 32px; margin: 0 0 6px; letter-spacing: -.03em; }
+  .three .t .sb { font-size: 22px; color: var(--mute); display: block; margin-bottom: 10px; }
+  .three .t .st { font-size: 24px; font-weight: 700; padding: 9px 14px; border-radius: 12px; background: var(--soft); margin-top: 10px; line-height: 1.38; }
+  .three .raw { border-top-color: var(--orange); } .three .pro { border-top-color: var(--blue); } .three .big { border-top-color: var(--violet); }
+  .flow { display: flex; align-items: stretch; gap: 14px; margin-top: 26px; }
+  .flow .fb { flex: 1; background: #fff; border-radius: 20px; padding: 18px 20px; border-left: 10px solid var(--line); }
+  .flow .fb b { display: block; font-size: 30px; margin-bottom: 6px; }
+  .flow .fb span { font-size: 24px; line-height: 1.42; color: var(--mute); display: block; }
+  .flow .ar { align-self: center; font-size: 44px; color: var(--dim); font-weight: 900; }
+  .flow .f1 { border-left-color: var(--orange); } .flow .f2 { border-left-color: var(--violet); } .flow .f3 { border-left-color: var(--green); } .flow .f4 { border-left-color: var(--blue); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="병원 장부와 두 병동의 사망률 막대">
+      <defs><linearGradient id="cv3-book" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6ecd2"/><stop offset="1" stop-color="#e2cfa4"/></linearGradient></defs>
+      <rect x="300" y="60" width="460" height="400" rx="18" fill="url(#cv3-book)"/>
+      <g stroke="#b89b62" stroke-width="2"><line x1="330" y1="150" x2="730" y2="150"/><line x1="330" y1="210" x2="730" y2="210"/><line x1="330" y1="270" x2="730" y2="270"/><line x1="330" y1="330" x2="730" y2="330"/><line x1="330" y1="390" x2="730" y2="390"/></g>
+      <g font-size="28" font-weight="800" fill="#5c4413"><text x="340" y="120">빈 종합 병원 · 1846</text><text x="340" y="190">제1병동  출산 4010 · 사망 459</text><text x="340" y="250">제2병동  출산 3754 · 사망 105</text></g>
+      <rect x="1000" y="120" width="120" height="340" rx="10" fill="#e03131"/>
+      <rect x="1200" y="377" width="120" height="83" rx="10" fill="#4dabf7"/>
+      <g font-size="26" font-weight="900" fill="#fff" text-anchor="middle"><text x="1060" y="100">제1병동</text><text x="1260" y="357">제2병동</text></g>
+      <text x="1560" y="510" fill="#7b8598" font-size="18" text-anchor="end">⚠ 장부 모습은 꾸민 것 · 숫자는 제멜바이스(1861)의 기록</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅰ 융합과학 탐구의 이해 · 03</p>
+    <h1>데이터의 이해와 활용</h1>
+    <p class="sub" data-step="1">장부의 숫자는 어떻게 지식이 되었을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 1840년대 오스트리아 빈의 병원 장부에서 시작합니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="왜 제1병동에서만?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>제1병동에서만 산모가 많이 죽는 까닭으로 가장 그럴듯한 가설은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>1846년 빈 종합 병원 산부인과. <b>제1병동</b>은 의사와 의대생이, <b>제2병동</b>은 조산사가 맡았습니다.</p>
+      <p class="mt">그런데 제1병동에서 출산한 산모가 산욕열로 훨씬 많이 죽었습니다. 산모들은 제1병동에 가지 않게 해 달라고 애원했습니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 가설은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 제1병동에 산모가 더 많아서</div>
+        <div class="opt">㉡ 아기를 받는 사람의 손에 무언가가 있어서</div>
+        <div class="opt">㉢ 제1병동의 공기가 나빠서</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 데이터로 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 같은 병원인데 왜 한 병동에서만 산모가 많이 죽었을까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(5,1fr)">
+    <div class="card"><b>데이터 원자료</b><span>가공하지 않은 최초의 측정 자료</span></div>
+    <div class="card"><b>가공된 데이터</b><span>목적에 맞게 처리한 데이터</span></div>
+    <div class="card"><b>빅데이터</b><span>양·속도·다양성이 엄청난 데이터</span></div>
+    <div class="card"><b>표본 크기</b><span>몇 번 재었나, 몇 개를 모았나</span></div>
+    <div class="card"><b>큰 수의 법칙</b><span>많이 모을수록 평균이 참값에 가까워진다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 다섯 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 두 병동 -->
+<section class="slide" id="s-wards" data-title="두 병동의 수수께끼" data-part="① 원자료와 가공">
+  <p class="kicker">① 두 병동의 수수께끼 · 1846년 빈 종합 병원</p>
+  <h2>두 병동의 차이는 누가 아기를 받느냐뿐</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="해부실에서 나온 의사가 제1병동으로 가고, 조산사는 제2병동을 맡는 배치도">
+    <defs><marker id="wd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker></defs>
+    <rect x="40" y="120" width="300" height="200" rx="18" fill="#495057"/>
+    <text x="190" y="230" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">해부실</text>
+    <rect x="560" y="40" width="380" height="150" rx="18" fill="#ffe3e3" stroke="#e03131" stroke-width="4"/>
+    <text x="750" y="104" font-size="30" font-weight="900" fill="#c92a2a" text-anchor="middle">제1병동</text>
+    <text x="750" y="148" font-size="24" font-weight="800" fill="#5f6b80" text-anchor="middle">의사 · 의대생</text>
+    <rect x="560" y="230" width="380" height="150" rx="18" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="4"/>
+    <text x="750" y="294" font-size="30" font-weight="900" fill="#1864ab" text-anchor="middle">제2병동</text>
+    <text x="750" y="338" font-size="24" font-weight="800" fill="#5f6b80" text-anchor="middle">조산사</text>
+    <g data-step="1">
+      <path d="M340 180 Q450 120 550 115" fill="none" stroke="#d9302c" stroke-width="6" stroke-dasharray="14 10" marker-end="url(#wd-arr)"/>
+      <text x="440" y="100" font-size="24" font-weight="900" fill="#d9302c" text-anchor="middle">아침마다</text>
+    </g>
+    <g data-step="2" font-size="26" font-weight="800">
+      <text x="990" y="104" fill="#c92a2a">산욕열 사망 많음</text>
+      <text x="990" y="304" fill="#1864ab">산욕열 사망 적음</text>
+    </g>
+    <text x="1395" y="396" font-size="18" fill="#7b8598" text-anchor="end">⚠ 병원 배치는 이해를 돕기 위해 꾸민 것</text>
+  </svg>
+  <p class="big" data-step="1">의사와 의대생은 아침마다 시신을 <b class="blank" data-n="1" data-step="1">해부</b>한 뒤, 손을 제대로 씻지 않고 병동으로 왔다</p>
+  <aside class="script">
+    <p>젊은 의사 제멜바이스가 두 병동을 살핍니다. 차이는 누가 아기를 받느냐뿐이었어요.</p>
+    <p data-at="1">빈칸 1번, 해부. 의사와 의대생은 아침마다 해부실에서 곧장 병동으로 왔습니다.</p>
+    <p data-at="2">그런데 이것이 정말 원인인지는 아직 짐작일 뿐입니다. 숫자로 확인해야 해요.</p>
+  </aside>
+</section>
+
+<!-- 5 원자료 -->
+<section class="slide" id="s-raw" data-title="장부의 원자료" data-part="① 원자료와 가공">
+  <p class="kicker">① 원자료와 가공 · 1846년 병원 장부</p>
+  <h2>장부에 적힌 그대로 비교하면</h2>
+  <div class="cols" style="grid-template-columns: 1fr 640px; align-items:center">
+    <table class="ledger">
+      <tr><td>1846년</td><td class="v">출산 수</td><td class="v">사망자 수</td></tr>
+      <tr><td>제1병동 (의사·의대생)</td><td class="v">4,010</td><td class="v">459</td></tr>
+      <tr><td>제2병동 (조산사)</td><td class="v">3,754</td><td class="v">105</td></tr>
+    </table>
+    <svg viewBox="0 0 640 380" width="640" height="380" aria-label="1846년 사망자 수 막대: 제1병동 459명, 제2병동 105명">
+      <line x1="60" y1="330" x2="620" y2="330" stroke="#161b28" stroke-width="4"/>
+      <rect x="140" y="54.6" width="140" height="275.4" rx="8" fill="#e03131"/>
+      <rect x="400" y="267" width="140" height="63" rx="8" fill="#4dabf7"/>
+      <g font-size="26" font-weight="900" text-anchor="middle"><text x="210" y="42" fill="#c92a2a">459명</text><text x="470" y="255" fill="#1864ab">105명</text>
+      <text x="210" y="366" fill="#161b28">제1병동</text><text x="470" y="366" fill="#161b28">제2병동</text></g>
+    </svg>
+  </div>
+  <p class="big mt" data-step="1">처음 기록된 그대로의 숫자 → 데이터 <b class="blank" data-n="2" data-step="1">원자료</b></p>
+  <p data-step="2">그런데 두 병동은 출산 수가 다르다 → 사망자 수만으로는 공정하게 견줄 수 없다</p>
+  <aside class="script">
+    <p>제멜바이스는 병원 장부를 펼쳤습니다. 해마다 출산 수와 사망자 수가 적혀 있어요.</p>
+    <p data-at="1">빈칸 2번, 원자료. 가공하지 않은 최초의 기록, 1차 데이터입니다.</p>
+    <p data-at="2">제1병동이 출산이 더 많으니 사망자도 많을 뿐 아닐까요? 이렇게 반문하는 학생이 있으면 좋습니다. 다음 장면에서 확인합니다.</p>
+  </aside>
+</section>
+
+<!-- 6 사망률로 가공 -->
+<section class="slide" id="s-rate" data-title="출산 100건당 사망률" data-part="① 원자료와 가공">
+  <p class="kicker">① 원자료와 가공 · 비율로 바꾸기</p>
+  <h2>출산 100건당 사망률로 가공하면</h2>
+  <p class="formula">사망률(%) = 사망자 수 ÷ 출산 수 × 100</p>
+  <p class="formula" data-step="1">제1병동 = 459 ÷ 4,010 × 100 ≈ <b class="blank" data-n="3" data-step="1">11.4</b> %</p>
+  <p class="formula" data-step="2">제2병동 = 105 ÷ 3,754 × 100 ≈ 2.8 %</p>
+  <svg viewBox="0 0 1400 120" width="1400" height="120" data-step="2" aria-label="사망률 막대: 제1병동 11.4%, 제2병동 2.8%">
+    <rect x="160" y="14" width="1140" height="40" rx="8" fill="#e03131"/><text x="140" y="44" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="end">제1병동</text>
+    <rect x="160" y="70" width="280" height="40" rx="8" fill="#4dabf7"/><text x="140" y="100" font-size="24" font-weight="900" fill="#1864ab" text-anchor="end">제2병동</text>
+    <text x="460" y="100" font-size="24" font-weight="900" fill="#161b28">약 4배 차이</text>
+  </svg>
+  <p class="big center" data-step="3">목적에 맞게 처리한 데이터 → <b class="blank" data-n="4" data-step="3">가공된 데이터</b> · 비율로 보아도 4배가 넘는다</p>
+  <aside class="script">
+    <p>제멜바이스의 말입니다. 병동마다 출산 수가 다르니 출산 100건당 사망률로 가공해야 공정하게 비교할 수 있다.</p>
+    <p data-at="1">빈칸 3번, 약 11.4%.</p>
+    <p data-at="2">제2병동은 약 2.8%. 비율로 바꿔도 제1병동이 4배가 넘습니다. 병동의 크기로는 설명되지 않아요.</p>
+    <p data-at="3">빈칸 4번, 가공된 데이터. 원자료에 계산을 한 번 더 해서 비교할 수 있게 만들었습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 손 씻기 뒤 -->
+<section class="slide" id="s-after" data-title="손 씻기 뒤, 1848년" data-part="② 가설과 검증">
+  <p class="kicker">② 가설과 검증 · 1847년 5월부터 염소 용액 손 씻기</p>
+  <h2>손을 씻게 하자, 1848년에는</h2>
+  <table class="ledger">
+    <tr><td>1848년</td><td class="v">출산 수</td><td class="v">사망자 수</td><td class="v">사망률</td></tr>
+    <tr><td>제1병동</td><td class="v">3,556</td><td class="v">45</td><td class="v" data-step="1">약 <b class="blank" data-n="5" data-step="1">1.3</b> %</td></tr>
+    <tr><td>제2병동</td><td class="v">3,219</td><td class="v">43</td><td class="v" data-step="1">약 1.3 %</td></tr>
+  </table>
+  <svg viewBox="0 0 1400 150" width="1400" height="150" data-step="2" aria-label="제1병동 사망률이 1846년 11.4%에서 1848년 1.3%로 떨어진 비교 막대">
+    <text x="140" y="44" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="end">1846</text>
+    <rect x="160" y="14" width="1140" height="40" rx="8" fill="#e03131" opacity=".45"/><text x="1290" y="44" font-size="24" font-weight="900" fill="#fff" text-anchor="end">11.4%</text>
+    <text x="140" y="104" font-size="24" font-weight="900" fill="#2b8a3e" text-anchor="end">1848</text>
+    <rect x="160" y="74" width="127" height="40" rx="8" fill="#2b8a3e"/><text x="300" y="104" font-size="24" font-weight="900" fill="#2b8a3e">1.3%</text>
+    <text x="160" y="144" font-size="21" font-weight="800" fill="#5f6b80">제1병동 출산 100건당 사망률</text>
+  </svg>
+  <p class="big center" data-step="2">원인으로 짐작한 것을 없애자(<b class="blank" data-n="6" data-step="2">손 씻기</b>) 두 병동의 차이가 사라졌다</p>
+  <aside class="script">
+    <p>제멜바이스는 1847년 5월부터 의사와 의대생이 염소 용액으로 손을 씻게 했습니다. 1848년 장부를 봅시다.</p>
+    <p data-at="1">제1병동 45 ÷ 3,556 × 100, 빈칸 5번, 약 1.3%. 제2병동도 약 1.3%로 거의 같아졌어요.</p>
+    <p data-at="2">빈칸 6번, 손 씻기. 1846년의 11.4%가 1.3%로 떨어졌습니다. 이 숫자는 실제 기록입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 탐구 단계 속 데이터 -->
+<section class="slide soft" id="s-stage" data-title="데이터가 한 일" data-part="② 가설과 검증">
+  <p class="kicker">② 가설과 검증 · 탐구 단계마다 데이터가 하는 일</p>
+  <h2>같은 장부가 단계마다 다른 일을 했다</h2>
+  <div class="flow">
+    <div class="fb f1"><b>문제 인식</b><span>1846년 사망률로 두 병동의 차이를 드러냄</span></div>
+    <div class="ar" data-step="1">→</div>
+    <div class="fb f2" data-step="1"><b><b class="blank" data-n="7" data-step="1" style="display:inline-block;font-size:30px">가설</b></b><span>해부 뒤 손에 묻은 무언가가 원인</span></div>
+    <div class="ar" data-step="2">→</div>
+    <div class="fb f3" data-step="2"><b><b class="blank" data-n="8" data-step="2" style="display:inline-block;font-size:30px">검증</b></b><span>손 씻기 뒤 1848년 사망률이 크게 떨어짐</span></div>
+    <div class="ar" data-step="3">→</div>
+    <div class="fb f4" data-step="3"><b>일반화</b><span>데이터가 많을수록 결론을 더 믿을 수 있다</span></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면의 물음입니다. 1846년과 1848년의 자료는 탐구에서 각각 무슨 역할을 했을까요?</p>
+    <p data-at="1">1846년 자료로 문제를 알아채고 빈칸 7번, 가설을 세웠습니다.</p>
+    <p data-at="2">1848년 자료는 그 가설을 시험한 결과, 빈칸 8번, 검증입니다.</p>
+    <p data-at="3">데이터는 탐구의 모든 단계에서 근거가 됩니다. 다만 실제 표에는 1833~1858년이 있고 해마다 크게 오르내려서, 한두 해만 보고 결론 내리기는 어렵다는 점도 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 데이터의 종류 -->
+<section class="slide" id="s-kinds" data-title="데이터의 종류 가르기" data-part="③ 데이터의 종류">
+  <p class="kicker">③ 데이터의 종류 · 오늘의 역학 연구자</p>
+  <h2>데이터 사례 아홉 개를 세 종류로</h2>
+  <div class="three">
+    <div class="t raw"><h3>데이터 원자료</h3><span class="sb">가공하지 않은 최초의 측정 자료(1차 데이터)</span>
+      <div data-step="1"><div class="st">제멜바이스 장부의 출산 수·사망자 수</div><div class="st">온도계로 직접 잰 처리 전 기온 기록</div><div class="st">측정기가 그대로 기록한 최초의 값</div></div></div>
+    <div class="t pro"><h3>가공된 데이터</h3><span class="sb">목적에 맞게 처리한 데이터</span>
+      <div data-step="2"><div class="st">병동별 출산 100건당 사망률</div><div class="st">설문 응답을 평균·그래프로 정리한 결과</div><div class="st">이상값을 제거하고 단위를 맞춘 표</div></div></div>
+    <div class="t big"><h3><b class="blank" data-n="9" data-step="3">빅데이터</b></h3><span class="sb">방대한 양 · 빠른 속도 · 다양성</span>
+      <div data-step="3"><div class="st">수백만 명의 스마트폰 위치를 실시간으로 모은 교통 자료</div><div class="st">여러 병원의 진료 기록으로 감염병 확산 추적</div><div class="st">전 세계 관측소·위성이 매시간 보내는 날씨 자료</div></div></div>
+  </div>
+  <aside class="script">
+    <p>지금은 병원 수천 곳의 기록을 모아 감염병을 추적합니다. 데이터 사례를 세 종류로 나눠 봅시다.</p>
+    <p data-at="1">처음 기록된 그대로의 자료는 원자료.</p>
+    <p data-at="2">계산·정리를 거친 것은 가공된 데이터.</p>
+    <p data-at="3">빈칸 9번, 빅데이터. 양·속도·다양성이 모두 커서 사람이 다 볼 수 없는 규모의 패턴을 드러냅니다.</p>
+  </aside>
+</section>
+
+<!-- 10 표본 크기 -->
+<section class="slide" id="s-n" data-title="몇 번을 재야 믿을까" data-part="③ 데이터의 종류">
+  <p class="kicker">③ 표본 크기 · 참값 20, 한 번 잴 때의 오차 σ = 6</p>
+  <h2>평균이 벗어날 수 있는 정도 = σ ÷ √n</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="측정 횟수 n에 따른 표준 오차 그래프: n이 1일 때 6, 4일 때 3, 36일 때 1">
+    <rect x="120" y="20" width="1160" height="300" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="108" y="328">0</text><text x="108" y="228">2</text><text x="108" y="128">4</text><text x="108" y="28">6</text></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="120" y="350">0</text><text x="410" y="350">10</text><text x="700" y="350">20</text><text x="990" y="350">30</text><text x="1280" y="350">40</text></g>
+    <text x="700" y="390" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">측정 횟수 n</text>
+    <text x="34" y="170" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 34 170)">표준 오차</text>
+    <line x1="120" y1="270" x2="1280" y2="270" stroke="#2b8a3e" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="1270" y="262" font-size="22" font-weight="900" fill="#2b8a3e" text-anchor="end">1</text>
+    <path id="n-curve" fill="none" stroke="#1462d8" stroke-width="6" d=""/>
+    <g data-step="1"><circle cx="149" cy="20" r="11" fill="#d9302c"/><circle cx="236" cy="170" r="11" fill="#d9302c"/>
+      <text x="170" y="60" font-size="24" font-weight="900" fill="#d9302c">n = 1 → 6</text><text x="258" y="166" font-size="24" font-weight="900" fill="#d9302c">n = 4 → 3</text></g>
+    <g data-step="2"><circle cx="1164" cy="270" r="13" fill="#2b8a3e"/><text x="1164" y="240" font-size="24" font-weight="900" fill="#2b8a3e" text-anchor="middle">n = 36 → 1</text></g>
+  </svg>
+  <p class="big" data-step="1">측정 횟수를 4배로 늘리면 표준 오차는 <b class="blank" data-n="10" data-step="1">절반</b>으로 준다</p>
+  <p class="big" data-step="2">σ = 6일 때 표준 오차가 1 이하가 되는 가장 적은 횟수: <b class="blank" data-n="11" data-step="2">36</b> 번</p>
+  <aside class="script">
+    <p>측정에는 늘 오차가 섞입니다. 참값이 20인 양을 한 번 잴 때 오차가 σ = 6인 기구로 여러 번 재고 평균을 냅니다. 평균이 참값에서 벗어날 수 있는 정도, 표준 오차는 σ ÷ √n입니다.</p>
+    <p data-at="1">한 번 재면 6, 4번 재면 6 ÷ 2 = 3. 빈칸 10번, 절반. 4분의 1이 아니라 절반이라는 점을 강조합니다.</p>
+    <p data-at="2">6 ÷ √n ≤ 1이려면 √n ≥ 6, 빈칸 11번, 36번. 횟수를 늘릴수록 줄어드는 폭은 점점 작아집니다.</p>
+  </aside>
+</section>
+
+<!-- 11 큰 수의 법칙과 한계 -->
+<section class="slide soft" id="s-lln" data-title="큰 수의 법칙과 그 한계" data-part="③ 데이터의 종류">
+  <p class="kicker">③ 표본 크기 · 많이 모으면 무엇이 좋아지나</p>
+  <h2>많이 잴수록 평균은 참값에 다가간다</h2>
+  <div class="cols">
+    <div class="card"><h3>줄어드는 오차</h3><p>잴 때마다 위아래로 흩어지는 우연한 오차는 서로 상쇄된다 → 표본이 클수록 평균이 참값에 가까워진다</p>
+      <p class="big mt" data-step="1">→ <b class="blank" data-n="12" data-step="1">큰 수의 법칙</b></p></div>
+    <div class="card red" data-step="2"><h3>줄지 않는 오차</h3><p>저울의 영점이 틀어진 것처럼 늘 한쪽으로 치우치는 오차(계통 오차)는 아무리 여러 번 재어 평균을 내도 줄지 않는다</p></div>
+  </div>
+  <aside class="script">
+    <p>데이터가 많을수록 결론을 더 믿을 수 있는 까닭입니다.</p>
+    <p data-at="1">빈칸 12번, 큰 수의 법칙. 제멜바이스도 한 해가 아니라 여러 해의 장부가 있었기에 결론을 믿을 수 있었습니다.</p>
+    <p data-at="2">하지만 한쪽으로 치우친 오차는 여러 번 재도 줄지 않습니다. 지난 시간 학교 앞 설문처럼 치우친 표본도 같은 문제를 가집니다.</p>
+  </aside>
+</section>
+
+<!-- 12 결말 -->
+<section class="slide" id="s-end" data-title="결말 — 데이터가 바꾼 것" data-part="③ 데이터의 종류">
+  <p class="kicker">결말 · 과학자의 눈</p>
+  <h2>장부의 숫자가 ‘손 씻기’라는 지식을 만들었다</h2>
+  <div class="cols">
+    <div class="card"><h3>데이터가 한 일</h3><p>원자료를 사망률로 가공해 차이를 드러내고(문제 인식), 가설을 세우고, 손 씻기 뒤의 데이터로 검증했다</p></div>
+    <div class="card yel" data-step="1"><h3>그런데 당시에는…</h3><p>세균이 병을 일으킨다는 사실이 밝혀지기 전이라 ‘시체의 입자’라고만 설명했고, 의사들에게 받아들여지지 않았다</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">데이터가 옳아도 설명의 틀, 곧 <b class="blank" data-n="13" data-step="2">이론</b>이 함께 있어야 지식이 널리 인정된다</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 데이터는 탐구의 모든 단계에서 근거가 되었습니다.</p>
+    <p data-at="1">그런데 제멜바이스의 주장은 당시 받아들여지지 않았어요. 왜 그랬을지 잠깐 물어봅니다.</p>
+    <p data-at="2">빈칸 13번, 이론. 데이터와 설명의 틀이 함께 있어야 한다는 교훈입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 데이터의 종류" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>‘장부의 숫자로 계산한 병동별 출산 100건당 사망률’은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 데이터 원자료</div>
+    <div class="opt right" data-step="1">㉡ 가공된 데이터</div>
+    <div class="opt wrong" data-step="1">㉢ 빅데이터</div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. 원자료에 계산을 한 번 더 했으니 가공된 데이터예요. 첫 추리로 돌아가 처음 가설이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>장부의 숫자는 이렇게 지식이 되었다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">장부의 <b>원자료</b>(사망자 수)를 사망률로 <b>가공</b>하자 제1병동 11.4% vs 제2병동 2.8%</li>
+    <li data-k="2" data-step="2">손 씻기 뒤 1848년 약 1.3% → 1846년 자료는 <b>가설</b>, 1848년 자료는 <b>검증</b>의 근거</li>
+    <li data-k="3" data-step="3">데이터는 원자료 · 가공된 데이터 · <b>빅데이터</b>(양·속도·다양성)로 나눈다</li>
+    <li data-k="4" data-step="4">표준 오차 σ/√n: 4배 재면 <b>절반</b>, 많이 잴수록 평균이 참값에 다가간다(<b>큰 수의 법칙</b>)</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 장부의 숫자는 어떻게 지식이 되었을까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 출산 2,000건 중 50명이 사망했다면 출산 100건당 사망률은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 0.25%</div>
+        <div class="opt right" data-step="1">㉡ 2.5%</div>
+        <div class="opt wrong" data-step="1">㉢ 25%</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. σ = 6인 측정을 9번 하면 표준 오차는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 2</div>
+        <div class="opt wrong" data-step="2">㉡ 3</div>
+        <div class="opt wrong" data-step="2">㉢ 0.67</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 50 ÷ 2,000 × 100 = 2.5%, ㉡.</p>
+    <p data-at="2">2번은 6 ÷ √9 = 6 ÷ 3 = 2, ㉠. 0.67은 9로 나눈 잘못된 값입니다.</p>
+  </aside>
+</section>
+
+<!-- 16 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「빈 병원의 두 병동」</h2>
+  <div class="cols">
+    <div class="card"><h3>장부와 측정을 직접 다뤄 보세요</h3><p>원자료를 사망률로 바꿔 두 해를 비교하고, 데이터 사례 9개를 나누고, 표준 오차가 1 이하가 되는 가장 적은 측정 횟수를 찾는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 기울어진 건물의 경보</h3><p>수평계를 IoT 센서로 바꾸면 무엇이 달라질까요? 디지털 탐구 도구를 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 표준 오차 곡선: σ = 6, 표준 오차 = 6 ÷ √n (단원 화면과 같은 식) */
+  (function () {
+    var p = document.getElementById("n-curve"), d = "";
+    for (var n = 1; n <= 40; n += 0.25) {
+      var se = 6 / Math.sqrt(n), X = 120 + n * 29, Y = 320 - se * 50;
+      d += (n === 1 ? "M" : "L") + X.toFixed(1) + " " + Y.toFixed(1) + " ";
+    }
+    p.setAttribute("d", d);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

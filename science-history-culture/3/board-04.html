@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 과학기술과 사회적 문제 · 집단적 의사결정 (과학의 역사와 문화 Ⅲ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 18px; }
+  .tri .bx { background: #fff; border-radius: 20px; padding: 18px 22px; border-top: 10px solid var(--line); }
+  .tri .bx h3 { font-size: 31px; margin-bottom: 8px; }
+  .tri .bx p { font-size: 25px; color: var(--mute); line-height: 1.45; }
+  .tri .a { border-top-color: #1462d8; } .tri .b { border-top-color: #2b8a3e; } .tri .c { border-top-color: #e8590c; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="마을 뒷산의 풍력 발전기와 찬반 현수막이 걸린 마을 회관">
+      <path d="M0 440 C300 300 600 260 900 330 C1100 380 1300 300 1600 330 L1600 520 L0 520 Z" fill="#2f4a3a"/>
+      <g transform="translate(760 300)">
+        <rect x="-6" y="-200" width="12" height="200" fill="#dee2e6"/>
+        <circle cx="0" cy="-200" r="12" fill="#f1f3f5"/>
+        <path d="M0 -200 L-10 -330 L6 -205 Z" fill="#f1f3f5"/>
+        <path d="M0 -200 L118 -138 L4 -192 Z" fill="#f1f3f5"/>
+        <path d="M0 -200 L-112 -142 L-8 -194 Z" fill="#f1f3f5"/>
+      </g>
+      <rect x="1100" y="380" width="260" height="100" fill="#868e96"/>
+      <rect x="1060" y="330" width="160" height="40" rx="6" fill="#51cf66"/><text x="1140" y="358" fill="#0b3d1a" font-size="20" font-weight="900" text-anchor="middle">찬성</text>
+      <rect x="1240" y="330" width="160" height="40" rx="6" fill="#ff8787"/><text x="1320" y="358" fill="#5c0b0b" font-size="20" font-weight="900" text-anchor="middle">반대</text>
+      <text x="1560" y="40" fill="#7b8598" font-size="17" text-anchor="end">⚠ 발전기와 마을 사이의 거리는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학의 역사와 문화 · Ⅲ 과학과 인류의 미래 · 04 과학기술과 사회적 문제</p>
+    <h1>집단적 의사결정</h1>
+    <p class="sub" data-step="1">사실은 과학이 알려 주는데, 결론은 누가 정할까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 과학기술을 둘러싼 사회적 문제를 시민이 함께 정하는 방법을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="현수막 두 장" data-part="도입">
+  <p class="kicker">도입 · 마을 뒷산에 풍력 발전기를 세우자는 계획</p>
+  <h2>“깨끗한 전기, 마을 소득!” vs “소음과 경관 훼손 반대!”</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>군청은 주민 토론회를 열기로 하고, 진행을 과학 동아리에 부탁했다.</p>
+      <p class="mt" data-step="1">🧓 이장님: “전문가 말을 들어 보면 되는 거 아닌가? 아니면 그냥 투표로 빨리 정하든가.”</p>
+    </div>
+    <div class="card yel">
+      <h3>첫 추리</h3>
+      <p>과학기술과 관련된 마을의 문제를 정할 때 가장 알맞은 방법은 무엇일까요?</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 현수막을 읽어 줍니다.</p>
+    <p data-at="1">이장님의 두 가지 방법도 하나의 의견으로 받아 두고, 첫 추리 질문을 던집니다. 이유를 한 문장으로 말하게 하고, 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>집단적 의사결정</b><span>여러 사람이 함께 결정하는 것</span></div>
+    <div class="card"><b>공론화</b><span>시민이 정보를 바탕으로 토론해 의견을 모으는 과정</span></div>
+    <div class="card"><b>숙의</b><span>다른 의견도 들으며 깊이 따져 보는 토론</span></div>
+    <div class="card"><b>집단 극화</b><span>비슷한 의견끼리 모여 생각이 더 한쪽으로 쏠리는 것</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 소음 사실 확인 -->
+<section class="slide" id="s-noise" data-title="먼저 사실부터" data-part="① 사실 확인">
+  <p class="kicker">① 토론에 앞서 사실 확인 · 환경 공학자의 자료</p>
+  <h2>발전기 소리는 멀어질수록 약해진다</h2>
+  <div class="cols">
+    <div class="card">
+      <table class="ledger">
+        <tr><td>발전기 소리의 힘(음향 파워 레벨)</td><td class="v">107 dB(A)</td></tr>
+        <tr><td>소리의 대부분</td><td class="v">날개가 바람을 가르는 소리</td></tr>
+        <tr data-step="1"><td>밤에 잠을 방해하지 않는 집 앞 소음</td><td class="v"><b class="blank" data-n="1" data-step="1">45</b> dB 이하</td></tr>
+      </table>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>왜 약해질까</h3>
+      <p>소리가 사방으로 <b class="blank" data-n="2" data-step="2">퍼지면서</b> 점점 넓은 면적에 나뉘어 약해진다.</p>
+      <p class="mt c-mute" style="font-size:22px">단원 화면 모형: 집 앞 소음 = 107 − 20 log(거리) − 11</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>토론에 앞서 사실을 확인합니다. 숫자는 이야기에서 정한 수업용 값입니다.</p>
+    <p data-at="1">빈칸 1번, 45. 이야기에서 정한 밤 기준입니다. 실제 기준은 나라와 지역, 낮과 밤에 따라 다릅니다.</p>
+    <p data-at="2">빈칸 2번, 퍼지면서.</p>
+  </aside>
+</section>
+
+<!-- 5 거리별 소음 -->
+<section class="slide" id="s-dist" data-title="거리에 따른 소음" data-part="① 사실 확인">
+  <p class="kicker">① 단원 화면 모형으로 계산한 집 앞 소음</p>
+  <h2>가까울 때는 빨리, 멀수록 천천히 줄어든다</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="발전기와 집 사이 거리 50, 100, 150, 200미터에서의 소음 막대">
+    <line x1="160" y1="320" x2="1240" y2="320" stroke="#161b28" stroke-width="4"/>
+    <line x1="160" y1="20" x2="160" y2="320" stroke="#161b28" stroke-width="4"/>
+    <g font-size="22" fill="#5f6b80" text-anchor="end"><text x="150" y="326">40</text><text x="150" y="176">55</text><text x="150" y="26">70 dB</text></g>
+    <line x1="160" y1="270" x2="1240" y2="270" stroke="#d9302c" stroke-width="4" stroke-dasharray="12 8"/>
+    <text x="1250" y="278" font-size="22" font-weight="900" fill="#d9302c">45 dB</text>
+    <g fill="#5f3dc4">
+      <rect x="250" y="100" width="140" height="220"/>
+      <rect x="500" y="160" width="140" height="160"/>
+      <rect x="750" y="195" width="140" height="125"/>
+      <rect x="1000" y="220" width="140" height="100"/>
+    </g>
+    <g font-size="26" font-weight="900" fill="#161b28" text-anchor="middle"><text x="320" y="88">약 62</text><text x="570" y="148">약 56</text><text x="820" y="183">약 52.5</text><text x="1070" y="208">약 50</text></g>
+    <g font-size="24" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="320" y="356">50 m</text><text x="570" y="356">100 m</text><text x="820" y="356">150 m</text><text x="1070" y="356">200 m</text></g>
+    <text x="1390" y="376" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 바람·지형·배경 소음을 뺀 단순 모형</text>
+  </svg>
+  <p data-step="1">50 → 100 m에서 약 6 dB, 100 → 150 m에서는 약 3.5 dB 줄어든다 → 멀어질수록 <b class="blank" data-n="3" data-step="1">천천히</b> 줄어든다.</p>
+  <p class="c-mute" data-step="2">45 dB 이하가 되는 가장 가까운 거리는? → 단원 화면에서 직접 찾기</p>
+  <aside class="script">
+    <p>단원 화면 모형의 식으로 거리별 소음을 계산했습니다. 50 m에서는 약 62 dB입니다.</p>
+    <p data-at="1">빈칸 3번, 천천히. '10 m마다 늘 같은 dB씩 준다'거나 '어느 거리에서 뚝 끊긴다'는 생각을 짚어 줍니다.</p>
+    <p data-at="2">기준을 통과하는 거리는 학생들이 직접 찾게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 6 사실과 가치 -->
+<section class="slide soft" id="s-value" data-title="사실은 과학이, 선택은 우리가" data-part="② 사실과 선택">
+  <p class="kicker">② 사실을 알아도 결론은 저절로 나지 않는다</p>
+  <h2>무엇을 더 중요하게 볼까</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>🔬 과학이 알려 주는 것</h3>
+      <p>몇 m에서 몇 dB인가, 전기를 얼마나 만드는가</p>
+    </div>
+    <div class="card" data-step="1">
+      <h3>⚖️ 함께 정해야 하는 것</h3>
+      <p>전기 요금·소음·경관·마을 소득 가운데 무엇을 더 중요하게 볼지 → <b class="blank" data-n="4" data-step="1">가치</b> 판단</p>
+    </div>
+  </div>
+  <p class="mt" data-step="2">여러 사람이 정확한 정보를 바탕으로 함께 결정 → <b class="blank" data-n="5" data-step="2">집단적 의사결정</b></p>
+  <aside class="script">
+    <p>사실 확인은 토론의 출발점일 뿐 결론은 아닙니다.</p>
+    <p data-at="1">빈칸 4번, 가치. 무엇을 더 중요하게 보는지는 사람마다 다릅니다.</p>
+    <p data-at="2">빈칸 5번, 집단적 의사결정. 이장님이 말한 '전문가에게 맡기기'만으로는 풀리지 않는 까닭입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 숙의 vs 끼리끼리 -->
+<section class="slide" id="s-deli" data-title="토론 방식에 따라" data-part="③ 토론 실험">
+  <p class="kicker">③ 주민 120명의 의견, 두 가지 진행 방식</p>
+  <h2>누구의 말을 듣는가가 결과를 바꾼다</h2>
+  <svg viewBox="0 0 1400 330" width="1400" height="330" aria-label="숙의 뒤에는 의견이 가운데로 모이고, 끼리끼리 토론 뒤에는 양 끝으로 갈라지는 분포">
+    <g font-size="26" font-weight="900" text-anchor="middle"><text x="350" y="30" fill="#2b8a3e">숙의 — 다른 의견도 듣는다</text><text x="1050" y="30" fill="#e8590c">끼리끼리 — 비슷한 의견만 듣는다</text></g>
+    <g stroke="#161b28" stroke-width="3"><line x1="80" y1="270" x2="620" y2="270"/><line x1="780" y1="270" x2="1320" y2="270"/></g>
+    <g font-size="20" fill="#5f6b80" text-anchor="middle"><text x="90" y="300">반대 끝</text><text x="610" y="300">찬성 끝</text><text x="790" y="300">반대 끝</text><text x="1310" y="300">찬성 끝</text></g>
+    <path d="M80 268 C200 250 250 120 350 110 C450 120 500 250 620 268" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="5" data-step="1"/>
+    <path d="M780 268 C800 150 840 110 880 150 C930 220 1000 262 1050 262 C1100 262 1170 220 1220 150 C1260 110 1300 150 1320 268" fill="#ffe8cc" stroke="#e8590c" stroke-width="5" data-step="2"/>
+    <text x="1390" y="326" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 단순한 의견 모형의 경향을 나타낸 모양</text>
+  </svg>
+  <p data-step="1">다른 의견도 들으며 깊이 따져 보는 토론 → <b class="blank" data-n="6" data-step="1">숙의</b>: 결론을 하나로 만들지 않아도 서로의 거리를 <b class="blank" data-n="7" data-step="1">좁힌다</b>.</p>
+  <aside class="script">
+    <p>단원 화면 모형에서는 라운드마다 각자 다섯 사람의 의견을 듣고 그쪽으로 조금 움직입니다.</p>
+    <p data-at="1">빈칸 6번, 숙의. 빈칸 7번, 좁힌다. 모두가 같은 의견이 되는 것이 아니라 극단에 선 사람이 줄어듭니다.</p>
+    <p data-at="2">비슷한 의견만 들으면 오히려 양 끝으로 갈라집니다. 다음 장면에서 이름을 붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 집단 극화 -->
+<section class="slide" id="s-polar" data-title="집단 극화" data-part="③ 토론 실험">
+  <p class="kicker">③ 끼리끼리 토론의 결과</p>
+  <h2>비슷한 의견만 들으면 더 한쪽으로</h2>
+  <div class="cols">
+    <div class="card">
+      <p>자신과 크게 다른 의견은 아예 듣지 않고, 자기 쪽으로 조금 더 밀린다.</p>
+      <p class="mt" data-step="1">비슷한 의견끼리 모여 생각이 더 한쪽으로 쏠리는 현상 → <b class="blank" data-n="8" data-step="1">집단 극화</b></p>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>주의</h3>
+      <p>단원 화면 모의실험은 ‘비슷한 의견만 들으면 생각이 조금씩 강해진다’고 가정한 모형이다. 실제로 극화가 얼마나 일어나는지는 상황과 연구에 따라 다르다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>끼리끼리 토론에서는 다른 의견을 듣지 않습니다.</p>
+    <p data-at="1">빈칸 8번, 집단 극화.</p>
+    <p data-at="2">모형의 가정과 한계를 함께 짚어 줍니다. 두 방식을 10회씩 돌려 극단 인원을 비교하는 것은 단원 화면 미션입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 세 가지 방식 -->
+<section class="slide" id="s-ways" data-title="함께 정한 사례" data-part="④ 의사결정 방식">
+  <p class="kicker">④ 시민이 과학기술 문제를 함께 정한 방식</p>
+  <h2>방식은 여러 가지다</h2>
+  <div class="tri">
+    <div class="bx a" data-step="1"><h3>👥 시민참여단 <b class="blank" data-n="9" data-step="1">공론화</b></h3><p>2017년 신고리 5·6호기: 시민참여단 471명이 합숙 토론 뒤 건설 재개(59.5 %)를 권고</p></div>
+    <div class="bx b" data-step="2"><h3>🏛️ <b class="blank" data-n="10" data-step="2">합의 회의</b></h3><p>1987년 덴마크: 시민 패널이 유전자 기술에 대해 전문가에게 묻고 보고서를 썼다</p></div>
+    <div class="bx c" data-step="3"><h3>🗳️ 국민·주민 <b class="blank" data-n="11" data-step="3">투표</b></h3><p>2017년 스위스: 새 원자력 발전소 건설 금지 법안 58.2 %로 통과</p></div>
+  </div>
+  <aside class="script">
+    <p>실제로 과학기술 문제를 시민이 함께 정한 방식들입니다.</p>
+    <p data-at="1">빈칸 9번, 공론화. 대표성을 갖춘 수백 명이 자료를 읽고 숙의합니다.</p>
+    <p data-at="2">빈칸 10번, 합의 회의. 십여 명의 시민이 질문을 직접 정해 전문가에게 묻습니다.</p>
+    <p data-at="3">빈칸 11번, 투표. 모든 유권자의 뜻을 한 번에 확인할 수 있지만 충분한 토론이 부족해지기 쉽습니다. 나머지 사례 카드는 단원 화면에서 나누게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 10 공통 열쇠 -->
+<section class="slide soft" id="s-key" data-title="함께 푸는 열쇠" data-part="④ 의사결정 방식">
+  <p class="kicker">④ 방식은 달라도</p>
+  <h2>과학기술 문제를 함께 푸는 두 열쇠</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>🔑 정확한 <b class="blank" data-n="12" data-step="1">정보</b></h3><p>사실 확인은 과학이 돕는다(소음·발전량·위험).</p></div>
+    <div class="card" data-step="2"><h3>🔑 다양한 시민의 <b class="blank" data-n="13" data-step="2">참여</b></h3><p>무엇을 더 중요하게 볼지는 함께 정한다.</p></div>
+  </div>
+  <aside class="script">
+    <p>세 방식 모두에 공통으로 필요한 것을 정리합니다.</p>
+    <p data-at="1">빈칸 12번, 정보.</p>
+    <p data-at="2">빈칸 13번, 참여. 과학기술에 대한 시민의 이해와 균형 있는 가치 판단이 함께 필요합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 전문가에게 맡기면?" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>“전문가가 사실을 다 알려 주면 결론도 저절로 정해진다.” 맞을까?</h2>
+  <div class="card">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 맞다. 과학적 사실이 곧 결론이다</div>
+      <div class="opt right" data-step="1">㉡ 틀리다. 무엇을 더 중요하게 볼지는 가치 판단이라 함께 정해야 한다</div>
+      <div class="opt wrong" data-step="1">㉢ 틀리다. 과학적 사실은 토론에 필요 없다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. ㉢처럼 사실을 버려서도 안 됩니다. 사실은 출발점, 선택은 함께.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">과학은 사실(몇 m에서 몇 dB인지)을 알려 주지만, 무엇을 더 중요하게 볼지는 가치 판단이다.</li>
+    <li data-k="2" data-step="1">그래서 과학기술을 둘러싼 사회적 문제는 집단적 의사결정으로 함께 정한다.</li>
+    <li data-k="3" data-step="2">다른 의견도 듣는 숙의는 거리를 좁히고, 비슷한 의견만 들으면 집단 극화가 일어날 수 있다.</li>
+    <li data-k="4" data-step="3">공론화·합의 회의·투표 모두 정확한 정보와 다양한 시민의 참여가 열쇠다.</li>
+  </ul>
+  <aside class="script">
+    <p>한 줄씩 열며 학생들에게 먼저 말하게 합니다. 새 빈칸은 없어요.</p>
+    <p data-at="3">부제 질문 '결론은 누가 정할까'에 이제 답할 수 있는지 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 비슷한 의견끼리만 토론해 생각이 더 한쪽으로 쏠리는 현상은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">숙의</div>
+        <div class="opt right" data-step="1">집단 극화</div>
+        <div class="opt wrong" data-step="1">공론화</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 2017년 신고리 5·6호기 건설 재개 여부를 권고한 방식은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">시민참여단 공론화</div>
+        <div class="opt wrong" data-step="2">국민 투표</div>
+        <div class="opt wrong" data-step="2">전문가 단독 결정</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 집단 극화.</p>
+    <p data-at="2">2번은 시민참여단 공론화. 471명이 합숙 토론을 했습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·마무리 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 단원 마무리" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「풍력 발전기가 들어온다면」</h2>
+  <div class="cols">
+    <div class="card"><h3>토론 진행자가 되어 보세요</h3><p>소음이 45 dB 이하가 되는 가장 가까운 거리를 찾고, 두 진행 방식으로 토론을 돌려 극단에 선 사람의 수를 비교하고, 사례 카드 9장을 세 방식으로 나누는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>단원 마무리 · Ⅲ 과학과 인류의 미래</h3><p>수준별 문제와 정리하기 탭에서 과학 문화, 과학과 음악, 가상현실, 집단적 의사결정까지 단원 전체를 정리합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다. 시간이 되면 실제 학교 문제 하나를 골라 짧은 숙의 토론을 해 봅니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 극한 기상 현상과 미래의 기후 (기후변화와 환경생태 Ⅱ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .rec { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
+  .rec .card b { display: block; font-size: 44px; letter-spacing: -.03em; }
+  .rec .card span { display: block; font-size: 26px; color: var(--mute); line-height: 1.45; margin-top: 8px; }
+  .five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 24px; }
+  .five .card { text-align: center; padding: 22px 12px; }
+  .five .card .ic { font-size: 60px; display: block; }
+  .five .card b { display: block; font-size: 30px; margin-top: 8px; }
+  .five .card span { display: block; font-size: 22px; color: var(--mute); line-height: 1.4; margin-top: 6px; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 24px; }
+  .vs .card h3 { font-size: 32px; margin-bottom: 10px; }
+  .vs .card p { font-size: 27px; line-height: 1.5; }
+  .vs .bad { border-top: 12px solid var(--red); } .vs .good { border-top: 12px solid var(--green); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-kw .kw b { font-size: 29px; white-space: nowrap; }
+  .curve { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="도시 위로 쏟아지는 비구름과 2100년 예보 화면">
+      <defs>
+        <linearGradient id="cv2-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#868e96"/><stop offset="1" stop-color="#343a40"/></linearGradient>
+      </defs>
+      <ellipse cx="620" cy="120" rx="260" ry="80" fill="url(#cv2-cloud)"/>
+      <ellipse cx="800" cy="110" rx="220" ry="90" fill="url(#cv2-cloud)"/>
+      <ellipse cx="960" cy="130" rx="200" ry="70" fill="url(#cv2-cloud)"/>
+      <g stroke="#74c0fc" stroke-width="5" stroke-linecap="round">
+        <line x1="520" y1="210" x2="500" y2="270"/><line x1="600" y1="215" x2="580" y2="275"/><line x1="680" y1="210" x2="660" y2="270"/>
+        <line x1="760" y1="215" x2="740" y2="275"/><line x1="840" y1="210" x2="820" y2="270"/><line x1="920" y1="215" x2="900" y2="275"/><line x1="1000" y1="210" x2="980" y2="270"/>
+      </g>
+      <g fill="#495057"><rect x="470" y="330" width="90" height="150"/><rect x="580" y="290" width="110" height="190"/><rect x="710" y="350" width="80" height="130"/><rect x="810" y="300" width="120" height="180"/><rect x="950" y="340" width="90" height="140"/></g>
+      <rect x="440" y="440" width="640" height="40" fill="#1c7ed6" opacity=".7"/>
+      <rect x="1180" y="150" width="260" height="170" rx="16" fill="#1f2a44" stroke="#74c0fc" stroke-width="4"/>
+      <text x="1310" y="215" fill="#ffd43b" font-size="34" font-weight="900" text-anchor="middle">2100</text>
+      <text x="1310" y="265" fill="#e7f5ff" font-size="24" font-weight="800" text-anchor="middle">일기 예보</text>
+      <text x="1560" y="510" fill="#7b8598" font-size="17" text-anchor="end">⚠ 건물 높이와 구름 크기는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">기후변화와 환경생태 · Ⅱ 기후위기와 환경생태 변화 · 02</p>
+    <h1>극한 기상 현상과 미래의 기후</h1>
+    <p class="sub" data-step="1">더워지는데 왜 비는 더 세게 올까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 기상 캐스터가 되어 2100년의 일기 예보를 준비합니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 물음을 칠판 한쪽에 적어 두고, 수업 끝 방송 원고에서 답하겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="왜 비가 더 셀까?" data-part="도입">
+  <p class="kicker">도입 · 시청자 질문</p>
+  <h2>기온이 오르면 왜 폭우가 더 세질까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>“캐스터님, 시청자들이 물어요. <b>더워지는데 왜 비는 더 세게 오나요?</b> 방송 전에 답을 정해 두세요.”</p>
+      <p class="mt">더위와 폭우, 서로 반대처럼 보이는 두 현상을 하나의 원리로 설명해 봅시다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 첫 추리</h3>
+      <div class="opts">
+        <div class="opt">㉠ 바닷물이 말라서</div>
+        <div class="opt">㉡ 수증기를 더 품어서</div>
+        <div class="opt">㉢ 서로 관계가 없다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 손을 들고, 까닭을 한 문장으로 말해 보세요. 답은 그래프로 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>PD의 질문을 읽어 주고 첫 추리를 받습니다. 답은 말하지 않습니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 칠판에 적어 둡니다. 수업 끝에 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(5,1fr)">
+    <div class="card"><b>극한 기상 현상</b><span>폭염·집중 호우·태풍처럼 평소 범위를 크게 벗어난 날씨</span></div>
+    <div class="card"><b>포화 수증기량</b><span>공기가 품을 수 있는 최대 수증기의 양</span></div>
+    <div class="card"><b>잠열</b><span>수증기가 응결할 때 내놓는 열</span></div>
+    <div class="card"><b>SSP 시나리오</b><span>사회·경제 변화를 가정한 미래 기후 경로</span></div>
+    <div class="card"><b>자연 선택</b><span>유리한 형질을 가진 개체가 살아남는 것</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 다섯 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 기록 -->
+<section class="slide" id="s-record" data-title="깨진 기록" data-part="① 더워진 공기와 큰비">
+  <p class="kicker">① 더워진 공기와 큰비 · 사건 파일</p>
+  <h2>80년 만에 깨진 비 기록, 가장 더웠던 여름</h2>
+  <div class="rec">
+    <div class="card" data-step="1"><b>시간당 <b class="blank" data-n="1" data-step="1" style="display:inline-block;font-size:44px">141.5</b> mm</b><span>2022년 8월 서울의 시간당 최대 강수량. 1942년 기록 118.6 mm를 80년 만에 넘었다.</span></div>
+    <div class="card" data-step="2"><b>25.6 ℃</b><span>2024년 여름(6~8월) 전국 평균 기온. 1973년 관측 이래 가장 높았다(기상청).</span></div>
+  </div>
+  <p class="big center" style="margin-top:44px" data-step="3">하수관이 감당하지 못한 빗물은 반지하·지하 주차장 같은 <span class="c-orange">낮은 곳</span>으로 몰린다</p>
+  <aside class="script">
+    <p>두 기록을 차례로 엽니다.</p>
+    <p data-at="1">빈칸 1번, 시간당 141.5 mm. 80년 묵은 기록이 깨졌어요.</p>
+    <p data-at="2">2년 뒤에는 관측 이래 가장 더운 여름. 더위와 폭우가 함께 기록을 갈아 치웁니다.</p>
+    <p data-at="3">센 비는 사람이 사는 곳의 가장 낮은 곳에 피해를 남깁니다.</p>
+  </aside>
+</section>
+
+<!-- 5 포화 수증기량 -->
+<section class="slide" id="s-sat" data-title="공기 한 통의 수증기" data-part="① 더워진 공기와 큰비">
+  <p class="kicker">① 더워진 공기와 큰비 · 공기가 품는 물</p>
+  <h2>기온이 오를수록 공기가 품는 수증기는</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 400" aria-label="기온에 따라 위로 휘며 가파르게 늘어나는 포화 수증기량 곡선">
+      <defs><marker id="sat-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+      <line x1="140" y1="350" x2="1000" y2="350" stroke="#495057" stroke-width="4" marker-end="url(#sat-ar)"/>
+      <line x1="140" y1="370" x2="140" y2="30" stroke="#495057" stroke-width="4" marker-end="url(#sat-ar)"/>
+      <text x="1000" y="390" font-size="24" text-anchor="end" fill="#495057">기온 →</text>
+      <text x="156" y="40" font-size="24" fill="#495057">포화 수증기량</text>
+      <path class="curve" data-step="1" d="M140 340 C400 330 620 290 780 210 C860 170 930 110 980 50" stroke="#1971c2"/>
+      <g data-step="2" stroke-width="4">
+        <line x1="420" y1="327" x2="500" y2="327" stroke="#e8590c"/><line x1="500" y1="327" x2="500" y2="314" stroke="#e8590c"/>
+        <line x1="820" y1="188" x2="900" y2="188" stroke="#e8590c"/><line x1="900" y1="188" x2="900" y2="126" stroke="#e8590c"/>
+        <text x="515" y="315" font-size="22" font-weight="800" fill="#e8590c">조금 늘어남</text>
+        <text x="610" y="150" font-size="22" font-weight="800" fill="#e8590c">같은 1 ℃에 훨씬 많이</text>
+      </g>
+      <g font-size="26" font-weight="800">
+        <text x="1060" y="120" fill="#1971c2">위로 휜 곡선</text>
+        <text x="1060" y="170" fill="#495057" font-size="22" font-weight="600">더운 공기일수록</text>
+        <text x="1060" y="202" fill="#495057" font-size="22" font-weight="600">1 ℃마다 늘어나는 양이 크다</text>
+      </g>
+    </svg>
+  </div>
+  <p class="big center" data-step="1">공기가 품을 수 있는 최대 수증기의 양 → <b class="blank" data-n="2" data-step="1">포화 수증기량</b></p>
+  <p class="big center" data-step="3">기온이 1 ℃ 오를 때마다 약 <b class="blank" data-n="3" data-step="3">7</b> % 늘어난다</p>
+  <p class="note">그래프는 모양만 보이는 모식도입니다. 실제 비의 세기는 공기가 올라가는 힘과 비구름이 머무는 시간에도 달려 있습니다.</p>
+  <aside class="script">
+    <p>이야기에서 기온 슬라이더를 올렸던 장면입니다. 같은 1 ℃를 올리면 늘어나는 양이 같을까요?</p>
+    <p data-at="1">곡선이 위로 휩니다. 빈칸 2번, 포화 수증기량.</p>
+    <p data-at="2">차가울 때 1 ℃와 더울 때 1 ℃를 비교해 봅시다. 더운 쪽이 훨씬 많이 늘어요.</p>
+    <p data-at="3">빈칸 3번, 1 ℃마다 약 7%. 그래서 더워진 공기는 수증기를 더 많이 품었다가 한꺼번에 쏟아낼 수 있습니다. 첫 추리 ㉡을 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 6 잠열 -->
+<section class="slide" id="s-latent" data-title="수증기는 태풍의 연료" data-part="① 더워진 공기와 큰비">
+  <p class="kicker">① 더워진 공기와 큰비 · 숨은 열</p>
+  <h2>수증기가 구름이 될 때 나오는 열</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 380" aria-label="따뜻한 바다에서 증발한 수증기가 올라가 응결하며 열을 내놓고 태풍을 키우는 흐름">
+      <defs><marker id="lat-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+        <marker id="lat-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker></defs>
+      <rect x="60" y="300" width="1280" height="70" fill="#1c7ed6"/>
+      <text x="200" y="345" font-size="26" font-weight="800" fill="#fff">따뜻한 바다</text>
+      <g data-step="1"><path d="M300 290 C300 230 330 200 360 160" stroke="#1971c2" stroke-width="6" fill="none" stroke-dasharray="10 8" marker-end="url(#lat-ar2)"/>
+        <text x="380" y="240" font-size="26" font-weight="800" fill="#1971c2">증발한 수증기가 올라감</text></g>
+      <g data-step="2"><ellipse cx="560" cy="110" rx="170" ry="60" fill="#ced4da"/><text x="560" y="120" font-size="26" font-weight="800" fill="#343a40" text-anchor="middle">응결 → 구름</text>
+        <path d="M740 110 L880 110" stroke="#e8590c" stroke-width="8" marker-end="url(#lat-ar)"/><text x="810" y="90" font-size="24" font-weight="800" fill="#e8590c" text-anchor="middle">열</text></g>
+      <g data-step="3"><circle cx="1070" cy="170" r="110" fill="none" stroke="#495057" stroke-width="6" stroke-dasharray="30 14"/><circle cx="1070" cy="170" r="22" fill="#495057"/>
+        <text x="1070" y="40" font-size="26" font-weight="800" fill="#343a40" text-anchor="middle">🌀 태풍이 강해진다</text></g>
+    </svg>
+  </div>
+  <p class="big center" data-step="2">수증기가 응결할 때 나오는 열 → <b class="blank" data-n="4" data-step="2">잠열</b></p>
+  <p class="big center" data-step="3">수증기가 많을수록 큰비의 재료와 태풍의 에너지가 늘어난다</p>
+  <aside class="script">
+    <p>수증기는 비의 재료이면서 에너지 창고이기도 합니다.</p>
+    <p data-at="1">따뜻한 바다에서 수증기가 올라갑니다.</p>
+    <p data-at="2">올라간 수증기가 응결해 구름이 될 때 열을 내놓아요. 빈칸 4번, 잠열.</p>
+    <p data-at="3">이 열이 태풍을 키웁니다. 더 따뜻한 바다, 더 많은 수증기는 더 센 태풍으로 이어질 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 7 극한 기상 다섯 -->
+<section class="slide" id="s-five" data-title="극한 기상 현상 다섯 가지" data-part="① 더워진 공기와 큰비">
+  <p class="kicker">① 더워진 공기와 큰비 · 기상 제보 분류</p>
+  <h2>온난화가 부추기는 <b class="blank" data-n="5" data-step="1">극한 기상 현상</b></h2>
+  <div class="five">
+    <div class="card" data-step="2"><span class="ic">🥵</span><b>열파(폭염)</b><span>2024년 여름 관측 이래 최고 기온</span></div>
+    <div class="card" data-step="2"><span class="ic">🌧️</span><b>집중 호우</b><span>짧은 시간에 쏟아지는 큰비</span></div>
+    <div class="card" data-step="2"><span class="ic">🌀</span><b>슈퍼 태풍</b><span>잠열을 연료로 강해진 태풍</span></div>
+    <div class="card" data-step="2"><span class="ic">🏜️</span><b>메가 가뭄</b><span>10년~수십 년 이어지는 가뭄</span></div>
+    <div class="card" data-step="3"><span class="ic">❄️</span><b>한파·폭설</b><span>더워지는데도 생기는 추위</span></div>
+  </div>
+  <p class="big center" style="margin-top:52px" data-step="3">북극이 더워져 <b class="blank" data-n="6" data-step="3">제트 기류</b>가 약해지면 북극의 찬 공기가 중위도로 내려온다</p>
+  <aside class="script">
+    <p>이야기에서 기상 제보 10건을 다섯 칸으로 나눴지요.</p>
+    <p data-at="1">빈칸 5번, 극한 기상 현상. 평소 범위를 크게 벗어난 날씨입니다.</p>
+    <p data-at="2">폭염, 집중 호우, 슈퍼 태풍, 메가 가뭄. 가뭄은 기온이 올라 흙이 빨리 마르면서 깊어져요.</p>
+    <p data-at="3">마지막이 역설입니다. 지구가 더워지는데 한파? 빈칸 6번, 제트 기류가 약해지면 북극의 찬 공기가 우리 쪽으로 내려올 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 확인 -->
+<section class="slide" id="s-check1" data-title="같은 1 ℃라도" data-part="① 더워진 공기와 큰비">
+  <p class="kicker">① 더워진 공기와 큰비 · 확인</p>
+  <h2>25 ℃에서 1 ℃씩 똑같이 올리면 포화 수증기량은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt right" data-step="1">① 기온이 높을수록 1 ℃마다 늘어나는 양이 더 커진다</div>
+    <div class="opt wrong" data-step="1">② 담길 수 있는 양이 정해져 있어 기온과 상관없다</div>
+    <div class="opt wrong" data-step="1">③ 처음엔 많이 늘다가 점점 덜 늘어난다</div>
+  </div>
+  <p class="why mt" data-step="2">포화 수증기량은 위로 휜 곡선을 그립니다. 같은 1 ℃가 올라도 더운 공기일수록 수증기를 더 많이 품을 수 있습니다.</p>
+  <aside class="script">
+    <p>30초 동안 짝과 이야기하게 한 뒤 번호를 손가락으로 들게 합니다.</p>
+    <p data-at="1">정답은 ①. ③은 곡선을 거꾸로 휜 모양으로 생각한 것입니다.</p>
+    <p data-at="2">그래서 이미 더운 여름에 기온이 더 오르면 비의 재료가 훨씬 많아집니다.</p>
+  </aside>
+</section>
+
+<!-- 9 앵무새 부리 -->
+<section class="slide" id="s-beak" data-title="더워진 숲의 앵무" data-part="② 생물의 변화">
+  <p class="kicker">② 생물의 변화 · 부리의 비밀</p>
+  <h2>세대를 거듭하며 커진 앵무새의 부리</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 360" aria-label="세대가 지나며 부리 길이 분포가 큰 쪽으로 옮겨 가는 그래프">
+      <defs><marker id="bk-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+      <line x1="120" y1="300" x2="1000" y2="300" stroke="#495057" stroke-width="4" marker-end="url(#bk-ar)"/>
+      <text x="1000" y="340" font-size="24" text-anchor="end" fill="#495057">부리 길이 →</text>
+      <text x="130" y="40" font-size="24" fill="#495057">개체 수</text>
+      <path d="M160 298 C300 296 340 90 450 90 C560 90 600 296 740 298" fill="#a5d8ff" fill-opacity=".6" stroke="#1971c2" stroke-width="4"/>
+      <text x="450" y="70" font-size="24" font-weight="800" fill="#1971c2" text-anchor="middle">처음 무리</text>
+      <g data-step="1"><path d="M220 298 C360 296 400 90 510 90 C620 90 660 296 800 298" fill="#ffc9c9" fill-opacity=".6" stroke="#e03131" stroke-width="4"/>
+        <text x="640" y="70" font-size="24" font-weight="800" fill="#e03131" text-anchor="middle">여러 세대 뒤</text>
+        <path d="M450 160 L500 160" stroke="#e03131" stroke-width="5" marker-end="url(#bk-ar)"/></g>
+      <g font-size="24" font-weight="800">
+        <text x="1050" y="120" fill="#343a40">🦜 큰 부리</text>
+        <text x="1050" y="160" fill="#495057" font-size="22" font-weight="600">몸의 열을 내보내기 유리</text>
+        <text x="1050" y="230" fill="#343a40" data-step="2">평균이 커짐</text>
+      </g>
+    </svg>
+  </div>
+  <p class="big center" data-step="2">호주의 몇몇 앵무새 종: 1870년대 이후 부리가 약 <b class="blank" data-n="7" data-step="2">4~10</b> % 커졌다는 연구</p>
+  <p class="note">분포 그림은 원리만 보이는 모식도입니다. 실제 부리 변화의 원인은 연구가 계속되고 있습니다.</p>
+  <aside class="script">
+    <p>기후가 바뀌면 생물의 모습도 달라질 수 있습니다. 이야기에서 세대를 넘겨 봤지요.</p>
+    <p data-at="1">세대를 거듭하자 무리 전체의 분포가 큰 부리 쪽으로 옮겨 갑니다.</p>
+    <p data-at="2">빈칸 7번, 약 4~10%. 다만 원인에 대해서는 연구자들 사이에 의견이 갈린다는 점도 말해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 10 오개념 -->
+<section class="slide soft" id="s-select" data-title="더위가 키운 걸까" data-part="② 생물의 변화">
+  <p class="kicker">② 생물의 변화 · 오개념 바로잡기</p>
+  <h2>더위가 부리를 키웠을까, 큰 부리가 살아남았을까</h2>
+  <div class="vs">
+    <div class="card bad" data-step="1"><h3>✗ 스스로 키웠다</h3><p>“더워지자 열을 식히려고 부리를 키웠고, 그것이 자손에게 전해졌다.” → <b class="blank" data-n="8" data-step="1">용불용설</b> 식 설명이라 옳지 않다</p></div>
+    <div class="card good" data-step="2"><h3>✓ 살아남았다</h3><p>무리 안에는 원래 부리 크기가 제각각인 개체가 섞여 있고, 부리 크기는 부모에게서 물려받는다. 더운 환경에서는 큰 부리 개체가 더 많이 살아남아 자손을 남긴다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">유리한 형질을 가진 개체가 살아남는 것 → <b class="blank" data-n="9" data-step="3">자연 선택</b></p>
+  <aside class="script">
+    <p>가장 많이 틀리는 곳입니다. 두 설명을 나란히 봅니다.</p>
+    <p data-at="1">빈칸 8번, 용불용설. 개체가 살면서 바뀐 모습은 자손에게 전해지지 않습니다.</p>
+    <p data-at="2">원래 있던 차이 가운데 유리한 쪽이 더 많이 남는 것이에요.</p>
+    <p data-at="3">빈칸 9번, 자연 선택. 다만 변화가 너무 빠르면 적응하지 못하고 서식지를 잃는 생물도 많다는 점을 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 SSP -->
+<section class="slide" id="s-ssp" data-title="2100년의 예보" data-part="③ 2100년의 예보">
+  <p class="kicker">③ 2100년의 예보 · 시나리오를 고르다</p>
+  <h2>미래 기후는 우리가 얼마나 줄이느냐에 달렸다</h2>
+  <p class="center" data-step="1">인구·경제·기술·정책의 변화를 가정해 미래를 다섯 갈래로 나눈 경로 → <b class="blank" data-n="10" data-step="1">SSP</b> 시나리오</p>
+  <div class="art" style="margin-top:10px">
+    <svg viewBox="0 0 1400 300" aria-label="탄소 감축 최대와 최악의 경로에서 2100년 우리 바다의 수온과 해수면 비교">
+      <g font-weight="800">
+        <g data-step="2">
+          <rect x="120" y="60" width="520" height="200" rx="20" fill="#d3f9d8" stroke="#2f9e44" stroke-width="5"/>
+          <text x="380" y="110" font-size="30" fill="#2b8a3e" text-anchor="middle">탄소 감축 최대</text>
+          <text x="380" y="170" font-size="28" fill="#343a40" text-anchor="middle">해수 온도 +2.07 ℃</text>
+          <text x="380" y="220" font-size="28" fill="#343a40" text-anchor="middle">해수면 +0.72 m</text>
+        </g>
+        <g data-step="3">
+          <rect x="760" y="60" width="520" height="200" rx="20" fill="#ffe3e3" stroke="#e03131" stroke-width="5"/>
+          <text x="1020" y="110" font-size="30" fill="#c92a2a" text-anchor="middle">최악의 경로 (SSP5-8.5)</text>
+          <text x="1020" y="170" font-size="28" fill="#343a40" text-anchor="middle">해수 온도 +4.93 ℃</text>
+          <text x="1020" y="220" font-size="28" fill="#343a40" text-anchor="middle">해수면 +1.1 m</text>
+        </g>
+      </g>
+      <text x="1390" y="295" font-size="18" fill="#868e96" text-anchor="end">우리나라 주변 바다 전망 · 2100년</text>
+    </svg>
+  </div>
+  <p class="big center" data-step="3">미션: 우리 바다의 해수면 상승을 0.8 m 미만으로 묶는 경로를 찾아라</p>
+  <p class="note">두 끝값은 우리나라 주변 바다 전망 자료 기준이라 IPCC 세계 평균 범위와 다를 수 있습니다.</p>
+  <aside class="script">
+    <p>특집 방송 ‘2100년의 일기 예보’입니다.</p>
+    <p data-at="1">빈칸 10번, SSP 시나리오. 사회가 어떻게 바뀌느냐에 따라 기후가 달라지는 여러 갈래의 길이에요.</p>
+    <p data-at="2">탄소를 최대로 줄이면 해수 온도 +2.07 ℃, 해수면 +0.72 m.</p>
+    <p data-at="3">최악의 경로에서는 +4.93 ℃, +1.1 m. 단원 화면에서 0.8 m 미만으로 묶는 감축 노력을 직접 찾게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 완화와 적응 -->
+<section class="slide" id="s-adapt" data-title="줄여도 바다는 오른다" data-part="③ 2100년의 예보">
+  <p class="kicker">③ 2100년의 예보 · 두 가지 대응</p>
+  <h2>탄소를 최대로 줄여도 바다는 지금보다 오른다</h2>
+  <p class="center">이미 쌓인 온실 기체와 데워진 바다 때문에 해수면은 2100년 뒤에도 한동안 오른다</p>
+  <div class="vs">
+    <div class="card good" data-step="1"><h3>🏭 → 🌱 <b class="blank" data-n="11" data-step="1">완화</b></h3><p>온실 기체 배출을 줄여 기온 상승과 해수면 상승을 작게 만든다</p></div>
+    <div class="card" style="border-top:12px solid var(--blue)" data-step="2"><h3>🧱 <b class="blank" data-n="12" data-step="2">적응</b></h3><p>이미 닥친 변화와 오르는 바다에 대비한다</p></div>
+  </div>
+  <aside class="script">
+    <p>감축 노력을 최대로 하면 바다가 지금 높이로 돌아갈까요? 아닙니다. 덜 오를 뿐 여전히 오릅니다.</p>
+    <p data-at="1">빈칸 11번, 완화. 원인을 줄이는 대응입니다.</p>
+    <p data-at="2">빈칸 12번, 적응. 이미 닥친 변화에 대비하는 대응입니다. 둘 다 필요해요.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리 · 방송 원고</p>
+  <h2>“더 많이 품고, 더 세게 쏟아냅니다”</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">기온이 1 ℃ 오를 때마다 포화 수증기량은 약 7% 늘어나, 큰비의 재료와 태풍의 에너지(잠열)가 많아진다.</li>
+    <li data-k="2" data-step="2">온난화는 폭염뿐 아니라 집중 호우, 슈퍼 태풍, 메가 가뭄, 한파 같은 극한 기상 현상을 부추긴다.</li>
+    <li data-k="3" data-step="3">생물은 유리한 형질을 가진 개체가 살아남는 자연 선택으로 바뀌기도 하지만, 변화가 너무 빠르면 서식지를 잃는다.</li>
+    <li data-k="4" data-step="4">2100년의 모습은 SSP 경로에 따라 크게 갈리며, 배출을 줄이는 완화와 대비하는 적응이 함께 필요하다.</li>
+  </ul>
+  <aside class="script">
+    <p>방송 원고를 한 줄씩 열며 학생이 먼저 말하게 합니다.</p>
+    <p data-at="1">첫 추리 질문에 대한 답입니다.</p>
+    <p data-at="2">극한 기상 현상 다섯 가지.</p>
+    <p data-at="3">스스로 키운 것이 아니라 살아남은 것.</p>
+    <p data-at="4">완화와 적응.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 수증기가 응결할 때 나와 태풍의 에너지가 되는 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 복사열</div>
+        <div class="opt right" data-step="1">㉡ 잠열</div>
+        <div class="opt wrong" data-step="1">㉢ 지열</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 앵무새 부리가 커진 까닭을 자연 선택으로 바르게 말한 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 더위에 맞춰 스스로 부리를 키웠다</div>
+        <div class="opt right" data-step="2">㉡ 큰 부리 개체가 더 많이 살아남아 자손을 남겼다</div>
+        <div class="opt wrong" data-step="2">㉢ 부리를 많이 써서 커졌다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡ 잠열입니다.</p>
+    <p data-at="2">2번은 ㉡. ㉠과 ㉢은 모두 용불용설 식 설명입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「2100년의 일기 예보」</h2>
+  <div class="cols">
+    <div class="card"><h3>슬라이더로 예보를 준비하세요</h3><p>포화 수증기량이 12~16% 늘어나는 기온 찾기, 기상 제보 10건 분류, 다섯 세대 부리 관찰, 해수면 0.8 m 미만 경로 찾기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 39만 봉군이 사라진 겨울</h3><p>꽃 피는 시기가 당겨지면 꿀벌과 곤충에게 무슨 일이 생기는지 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

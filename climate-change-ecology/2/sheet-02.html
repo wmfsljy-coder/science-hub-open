@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 극한 기상 현상과 미래의 기후 (기후변화와 환경생태 Ⅱ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">기후변화와 환경생태 · Ⅱ 기후위기와 환경생태 변화 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 극한 기상 현상과 미래의 기후</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 더워진 공기와 큰비</h2>
+  <ul>
+    <li>2022년 8월 서울 시간당 최대 강수량 <b class="blank" data-n="1">141.5</b> mm (1942년 기록 118.6 mm를 80년 만에 넘음) · 2024년 여름 전국 평균 기온 25.6 ℃ (1973년 관측 이래 최고)</li>
+    <li>공기가 품을 수 있는 최대 수증기의 양 → <b class="blank" data-n="2">포화 수증기량</b> : 기온이 오를수록 위로 휜 곡선을 그리며 늘어난다.</li>
+    <li>기온이 1 ℃ 오를 때마다 포화 수증기량은 약 <b class="blank" data-n="3">7</b> % 늘어난다 → 비구름이 짧은 시간에 더 많은 비를 내린다.</li>
+    <li>수증기가 응결할 때 나오는 열 → <b class="blank" data-n="4">잠열</b> : 태풍의 에너지가 된다.</li>
+  </ul>
+  <table>
+    <tr><th colspan="5">온난화가 부추기는 <b class="blank" data-n="5">극한 기상 현상</b></th></tr>
+    <tr><td>열파(폭염)</td><td>집중 호우</td><td>슈퍼 태풍</td><td>메가 가뭄</td><td>한파·폭설</td></tr>
+  </table>
+  <ul>
+    <li>한파의 역설: 북극이 더워져 <b class="blank" data-n="6">제트 기류</b>가 약해지면 북극의 찬 공기가 중위도로 내려온다.</li>
+  </ul>
+
+  <h2>② 생물의 변화</h2>
+  <ul>
+    <li>호주의 몇몇 앵무새 종: 1870년대 이후 부리가 약 <b class="blank" data-n="7">4~10</b> % 커졌다는 연구 (큰 부리는 몸의 열을 내보내기 유리)</li>
+    <li>✗ “더워지자 스스로 부리를 키워 자손에게 전했다” → <b class="blank" data-n="8">용불용설</b> 식 설명으로 옳지 않다.</li>
+    <li>✓ 원래 부리 크기가 제각각인 개체 가운데 큰 부리 개체가 더 많이 살아남아 자손을 남겼다 → <b class="blank" data-n="9">자연 선택</b></li>
+  </ul>
+
+  <h2>③ 2100년의 예보</h2>
+  <ul>
+    <li>인구·경제·기술·정책의 변화를 가정해 미래를 다섯 갈래로 나눈 경로 → <b class="blank" data-n="10">SSP</b> 시나리오</li>
+  </ul>
+  <table>
+    <tr><th>2100년 우리나라 주변 바다</th><th>해수 온도</th><th>해수면</th></tr>
+    <tr><td>탄소 감축 최대</td><td>+2.07 ℃</td><td>+0.72 m</td></tr>
+    <tr><td>최악의 경로(SSP5-8.5)</td><td>+4.93 ℃</td><td>+1.1 m</td></tr>
+  </table>
+  <ul>
+    <li>탄소를 최대로 줄여도 해수면은 2100년 뒤에도 한동안 오른다 → 배출을 줄이는 <b class="blank" data-n="11">완화</b> + 변화에 대비하는 <b class="blank" data-n="12">적응</b></li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 수증기가 응결할 때 나와 태풍의 에너지가 되는 것은? <span class="ans">→ ㉡</span> &nbsp; ㉠ 복사열 &nbsp; ㉡ 잠열 &nbsp; ㉢ 지열</p>
+    <p>2. 앵무새 부리가 커진 까닭을 자연 선택으로 바르게 말한 것은? <span class="ans">→ ㉡</span><br>
+      ㉠ 더위에 맞춰 스스로 부리를 키웠다 &nbsp; ㉡ 큰 부리 개체가 더 많이 살아남아 자손을 남겼다 &nbsp; ㉢ 부리를 많이 써서 커졌다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>시청자 질문 ‘더워지는데 왜 비는 더 세게 오나요?’에 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 답하세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「2100년의 일기 예보」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

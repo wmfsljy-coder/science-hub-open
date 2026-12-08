@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 프로젝트 · 스마트 온실 설계하기 (과학탐구실험2 Ⅱ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<style>/* 이 학습지는 내용이 많아 A4 한 장에 맞게 줄 간격을 조금 줄인다 */ p, li { line-height: 1.74; } td, th { padding: 3px 8px; line-height: 1.5; } h2 { margin: 9px 0 4px; } .write { height: 46px; }</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험2 · Ⅱ-2 미래 사회와 첨단 과학 탐구 (2) · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 스마트 온실 설계하기</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 스마트 온실의 구조</h2>
+  <ul>
+    <li>온도·빛·흙 수분을 잰다 → <b class="blank" data-n="1">입력</b> · 기준값과 비교해 정한다 → <b class="blank" data-n="2">판단</b> · 창·LED·펌프를 움직인다 → <b class="blank" data-n="3">출력</b></li>
+    <li>장치를 켜고 끄는 경계 값 → <b class="blank" data-n="4">기준값</b> · 그 근거는 딸기가 자라기 좋은 조건이라는 <b class="blank" data-n="5">과학 지식</b></li>
+    <li>딸기(모형): 28 °C를 넘으면 힘듦 · 흐린 날 빛이 모자람 · 흙 수분 30% 아래면 목마름</li>
+  </ul>
+
+  <h2>② 규칙 설계 — 여섯 가지 상황</h2>
+  <table>
+    <tr><th style="width:26%">장치 (규칙)</th><th>해야 할 일이 갈리는 두 값</th><th>처음 기준</th><th>통과하는 기준</th></tr>
+    <tr><td>창문 (온도 &gt; 기준 → 열기)</td><td>29 °C 열기 · 24 °C 닫기</td><td>32 °C ✗</td><td><b class="blank" data-n="7">24~28</b> °C</td></tr>
+    <tr><td>LED (밝기 &lt; 기준 → 켜기)</td><td>3,000 lux 켜기 · 15,000 lux 끄기</td><td>1,000 lux ✗</td><td>4,000~15,000 lux</td></tr>
+    <tr><td>펌프 (수분 &lt; 기준 → 켜기)</td><td>25% 켜기 · 45% 끄기</td><td>15% ✗</td><td><b class="blank" data-n="8">30~45</b>%</td></tr>
+  </table>
+  <ul>
+    <li>자동 장치는 센서 값을 기준값과 <b class="blank" data-n="6">비교</b>해 켜고 끈다 → 기준이 맞지 않으면 필요할 때 켜지지 않는다</li>
+  </ul>
+
+  <h2>③ 센서가 고장 나면</h2>
+  <ul>
+    <li>온도 센서가 20 °C에서 멈춤 → 실제 온실은 한낮 <b class="blank" data-n="9">38</b> °C인데 창문이 열리지 않았다</li>
+    <li>① 온도 센서 두 개 비교: 6시 12분쯤 알아챔 ✓ · ② 3시간 안 변하면 경고: 9시에야 ✗ · ③ 정오에 무조건 열기: 쓸데없이 열림 ✗</li>
+    <li>고장에 대비해 작물을 지키는 장치 → <b class="blank" data-n="10">안전장치</b> (실제로는 여러 겹)</li>
+    <li>부품 나누기: 재는 부품 <b class="blank" data-n="11">센서</b> · 판단하는 <b class="blank" data-n="12">마이크로컨트롤러</b>와 기준 프로그램 · 움직이는 <b class="blank" data-n="13">작동기</b>(창문 모터·펌프·LED)</li>
+  </ul>
+
+  <h2>④ 발표와 확산</h2>
+  <ul>
+    <li>마을 농가 모임에서 설계를 발표 → 이웃 온실 세 곳이 따라 만들기로 → 설계의 <b class="blank" data-n="14">확산</b></li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 창문 여는 기준을 26 °C로 정하면, 29 °C 한낮과 24 °C 아침에 창문은? <span class="ans">→ ㉡</span> &nbsp; ㉠ 둘 다 연다 &nbsp; ㉡ 29 °C에서만 연다 &nbsp; ㉢ 둘 다 열지 않는다</p>
+    <p>2. 다음 중 ‘출력’에 해당하는 부품은? <span class="ans">→ ㉢</span> &nbsp; ㉠ 토양 수분 센서 &nbsp; ㉡ 마이크로컨트롤러 &nbsp; ㉢ 창문을 여닫는 모터</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>스마트 온실에 안전장치가 꼭 필요한 까닭을 ‘센서’와 ‘기준값’이라는 말을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「겨울 딸기 온실」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

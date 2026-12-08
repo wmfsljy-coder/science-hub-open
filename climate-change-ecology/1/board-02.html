@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 기후시스템과 상호작용 (기후변화와 환경생태 Ⅰ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .grow rect.g { transition: height 1.2s ease, y 1.2s ease; }
+  @media (prefers-reduced-motion: reduce) { .grow rect.g { transition: none; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="녹아 쪼개지는 북극 해빙과 드러난 짙은 바다">
+      <defs>
+        <linearGradient id="cv2-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1864ab"/><stop offset="1" stop-color="#0b2a4a"/></linearGradient>
+        <linearGradient id="cv2-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c5d8ea"/></linearGradient>
+      </defs>
+      <rect x="120" y="260" width="1360" height="200" rx="24" fill="url(#cv2-sea)"/>
+      <path d="M160 270 L520 262 L560 300 L470 330 L180 320 Z" fill="url(#cv2-ice)"/>
+      <path d="M600 280 L820 272 L800 320 L640 318 Z" fill="url(#cv2-ice)"/>
+      <path d="M900 290 L990 285 L980 312 L910 310 Z" fill="url(#cv2-ice)"/>
+      <path d="M1080 300 L1120 298 L1115 312 L1085 311 Z" fill="url(#cv2-ice)"/>
+      <circle cx="1350" cy="110" r="52" fill="#ffd43b"/>
+      <g stroke="#ffd43b" stroke-width="6" stroke-linecap="round">
+        <line x1="1300" y1="160" x2="360" y2="270"/><line x1="1310" y1="170" x2="940" y2="290"/>
+      </g>
+      <path d="M360 270 L300 150" stroke="#ffe066" stroke-width="5" stroke-dasharray="10 8"/>
+      <text x="300" y="130" fill="#fff3bf" font-size="24" font-weight="800" text-anchor="middle">반사</text>
+      <text x="1000" y="360" fill="#a5d8ff" font-size="24" font-weight="800" text-anchor="middle">흡수</text>
+      <text x="1560" y="512" fill="#7b8598" font-size="17" text-anchor="end">⚠ 얼음 두께와 햇빛 화살표는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">기후변화와 환경생태 · Ⅰ 기후와 환경생태의 특성 · 02</p>
+    <h1>기후시스템과 상호작용</h1>
+    <p class="sub" data-step="1">왜 북극만 유독 빨리 더워질까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 기후시스템이 무엇인지, 그 안에서 원인과 결과가 서로를 키우거나 누그러뜨리는 되먹임을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="줄어드는 해빙" data-part="도입">
+  <p class="kicker">도입 · 위성이 본 북극</p>
+  <h2>9월 북극 해빙, 절반 아래로</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 330" width="760" height="330" aria-label="1979년과 2012년 9월 북극 해빙 면적 막대">
+        <line x1="60" y1="280" x2="720" y2="280" stroke="#161b28" stroke-width="3"/>
+        <rect x="150" y="60" width="160" height="220" fill="#74c0fc"/>
+        <rect x="450" y="173" width="160" height="107" fill="#74c0fc" data-step="1"/>
+        <text x="230" y="45" font-size="28" font-weight="900" text-anchor="middle" fill="#161b28">약 700만 km²</text>
+        <text x="530" y="158" font-size="28" font-weight="900" text-anchor="middle" fill="#d9302c" data-step="1">약 340만 km²</text>
+        <text x="230" y="315" font-size="26" font-weight="800" text-anchor="middle" fill="#5f6b80">1979년 9월</text>
+        <text x="530" y="315" font-size="26" font-weight="800" text-anchor="middle" fill="#5f6b80">2012년 9월</text>
+      </svg>
+      <p class="mt" data-step="2">북극 기온은 지구 평균보다 거의 <b>4배</b> 빠르게 올랐다는 연구도 있다.</p>
+    </div>
+    <div class="card yel">
+      <h3>첫 추리</h3>
+      <p>같은 지구인데 북극이 지구 평균보다 훨씬 빠르게 더워지는 까닭으로 가장 그럴듯한 것은?</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>위성 관측이 시작된 1979년 9월의 해빙 면적부터 봅니다.</p>
+    <p data-at="1">2012년 9월에는 관측 사상 최저, 절반 아래로 줄었습니다.</p>
+    <p data-at="2">첫 추리 질문을 던지고 이유를 한 문장으로 말하게 합니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>기후시스템</b><span>다섯 권역이 주고받는 하나의 시스템</span></div>
+    <div class="card"><b>반사율(알베도)</b><span>표면이 햇빛을 반사하는 비율</span></div>
+    <div class="card"><b>양의 되먹임</b><span>결과가 처음 원인을 키운다</span></div>
+    <div class="card"><b>음의 되먹임</b><span>결과가 처음 원인을 누그러뜨린다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 기후시스템 -->
+<section class="slide" id="s-sys" data-title="기후시스템의 다섯 권역" data-part="① 기후시스템">
+  <p class="kicker">① 기후시스템 · 다섯 권역</p>
+  <h2>다섯 권역이 에너지와 물질을 주고받는다</h2>
+  <svg viewBox="0 0 1400 440" width="1400" height="440" aria-label="가운데 기후시스템을 둘러싼 기권, 수권, 지권, 빙권, 생물권">
+    <defs><marker id="sy-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5f6b80"/></marker></defs>
+    <circle cx="700" cy="220" r="110" fill="#e7f5ff" stroke="#1462d8" stroke-width="5"/>
+    <text x="700" y="232" font-size="34" font-weight="900" text-anchor="middle" fill="#1462d8" data-step="1">기후시스템</text>
+    <g font-size="30" font-weight="900" text-anchor="middle">
+      <circle cx="320" cy="90" r="72" fill="#d0ebff"/><text x="320" y="100" fill="#1864ab">기권</text>
+      <circle cx="1080" cy="90" r="72" fill="#a5d8ff"/><text x="1080" y="100" fill="#0b3d6e">수권</text>
+      <circle cx="250" cy="340" r="72" fill="#e9d8c4"/><text x="250" y="350" fill="#7a4a1d">지권</text>
+      <circle cx="1150" cy="340" r="72" fill="#f1f3f5" stroke="#adb5bd" stroke-width="3"/><text x="1150" y="350" fill="#495057" data-step="2">빙권</text>
+    </g>
+    <g stroke="#5f6b80" stroke-width="4" fill="none" marker-end="url(#sy-arr)" marker-start="url(#sy-arr)">
+      <line x1="385" y1="120" x2="600" y2="180"/><line x1="1015" y1="120" x2="800" y2="180"/>
+      <line x1="315" y1="315" x2="595" y2="255"/><line x1="1085" y1="315" x2="805" y2="255"/>
+    </g>
+    <g data-step="3">
+      <rect x="560" y="355" width="280" height="70" rx="35" fill="#d3f9d8"/>
+      <text x="700" y="400" font-size="30" font-weight="900" text-anchor="middle" fill="#2b8a3e">생물권</text>
+      <line x1="700" y1="352" x2="700" y2="335" stroke="#5f6b80" stroke-width="4" marker-end="url(#sy-arr)" marker-start="url(#sy-arr)"/>
+    </g>
+  </svg>
+  <p>기권·수권·지권·빙권·생물권이 에너지와 물질을 주고받는 하나의 시스템 → <b class="blank" data-n="1" data-step="1">기후시스템</b></p>
+  <p data-step="2">바다 얼음·빙하·눈처럼 얼어 있는 물 → <b class="blank" data-n="2" data-step="2">빙권</b> &nbsp;<span class="c-mute" data-step="3">· 생물이 사는 곳 → 생물권</span></p>
+  <aside class="script">
+    <p>기후는 대기 혼자 만들지 않아요. 다섯 권역이 에너지와 물질을 주고받습니다.</p>
+    <p data-at="1">빈칸 1번, 기후시스템.</p>
+    <p data-at="2">빈칸 2번, 빙권. 오늘 이야기의 주인공 해빙이 여기에 속합니다.</p>
+    <p data-at="3">생물권도 이 시스템의 한 부분입니다. 수업 뒤쪽에서 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 반사율 -->
+<section class="slide" id="s-albedo" data-title="반사율(알베도)" data-part="② 반사율">
+  <p class="kicker">② 얼음은 거울, 바다는 흡수판</p>
+  <h2>같은 햇빛 100을 받아도</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="해빙은 햇빛의 60을, 바다는 6을 반사한다">
+    <defs><marker id="al-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59f00"/></marker></defs>
+    <rect x="100" y="270" width="520" height="70" fill="#e7f5ff" stroke="#a5d8ff" stroke-width="3"/>
+    <rect x="780" y="270" width="520" height="70" fill="#1864ab"/>
+    <text x="360" y="315" font-size="30" font-weight="900" text-anchor="middle" fill="#1864ab">해빙</text>
+    <text x="1040" y="315" font-size="30" font-weight="900" text-anchor="middle" fill="#fff">바다</text>
+    <g stroke="#f59f00" stroke-width="10" fill="none" marker-end="url(#al-arr)">
+      <line x1="230" y1="40" x2="330" y2="262"/><line x1="910" y1="40" x2="1010" y2="262"/>
+    </g>
+    <text x="200" y="34" font-size="26" font-weight="900" fill="#e8590c">햇빛 100</text>
+    <text x="880" y="34" font-size="26" font-weight="900" fill="#e8590c">햇빛 100</text>
+    <g data-step="2" stroke="#f59f00" stroke-width="18" fill="none" marker-end="url(#al-arr)"><line x1="390" y1="262" x2="490" y2="60"/></g>
+    <text data-step="2" x="520" y="90" font-size="30" font-weight="900" fill="#e8590c">반사 약 60</text>
+    <g data-step="3" stroke="#f59f00" stroke-width="3" fill="none" marker-end="url(#al-arr)"><line x1="1070" y1="262" x2="1170" y2="160"/></g>
+    <text data-step="3" x="1190" y="160" font-size="30" font-weight="900" fill="#e8590c">반사 약 6</text>
+    <text x="1390" y="372" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 단원 화면 모형의 값 · 화살표 굵기는 크기 비교용</text>
+  </svg>
+  <p data-step="1">표면이 햇빛을 반사하는 비율 → <b class="blank" data-n="3" data-step="1">반사율</b>(알베도)</p>
+  <p data-step="2">해빙의 반사율 약 <b class="blank" data-n="4" data-step="2">60</b> %, 드러난 바다의 반사율 약 <b class="blank" data-n="5" data-step="3">6</b> %</p>
+  <aside class="script">
+    <p>두 표면에 같은 햇빛 100이 들어옵니다.</p>
+    <p data-at="1">빈칸 3번, 반사율. 알베도라고도 합니다.</p>
+    <p data-at="2">빈칸 4번, 60. 얼음은 들어온 햇빛의 약 60 %를 되돌려 보냅니다.</p>
+    <p data-at="3">빈칸 5번, 6. 짙은 바다는 약 6 %만 반사하고 나머지를 흡수합니다.</p>
+  </aside>
+</section>
+
+<!-- 6 해빙 면적과 흡수 -->
+<section class="slide" id="s-absorb" data-title="얼음이 줄면 흡수가 는다" data-part="② 반사율">
+  <p class="kicker">② 해빙 면적에 따라 북극해가 흡수하는 햇빛</p>
+  <h2>얼음이 줄면 흡수가 는다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" class="grow" aria-label="1979년과 2012년 북극해가 흡수하는 햇빛 비율 막대">
+    <line x1="160" y1="340" x2="1240" y2="340" stroke="#161b28" stroke-width="3"/>
+    <g font-size="22" fill="#5f6b80" text-anchor="end"><text x="150" y="346">0 %</text><text x="150" y="96">100 %</text></g>
+    <line x1="160" y1="90" x2="1240" y2="90" stroke="#e8edf4" stroke-width="2"/>
+    <rect class="g" x="330" y="172.5" width="200" height="167.5" fill="#f08c00"/>
+    <rect class="g" x="830" y="137.8" width="200" height="202.2" fill="#d9480f" data-step="1"/>
+    <text x="430" y="160" font-size="32" font-weight="900" text-anchor="middle" fill="#161b28">약 67 %</text>
+    <text x="930" y="125" font-size="32" font-weight="900" text-anchor="middle" fill="#d9302c" data-step="1">약 81 %</text>
+    <text x="430" y="378" font-size="26" font-weight="800" text-anchor="middle" fill="#5f6b80">1979년 9월 (해빙 700만 km²)</text>
+    <text x="930" y="378" font-size="26" font-weight="800" text-anchor="middle" fill="#5f6b80">2012년 9월 (해빙 340만 km²)</text>
+    <text x="1390" y="24" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 단원 화면 모형으로 셈한 값 (북극해 1,400만 km², 구름·계절 뺌)</text>
+  </svg>
+  <p data-step="1">2012년 9월 북극해가 흡수하는 햇빛 약 <b class="blank" data-n="6" data-step="1">81</b> % → 같은 햇빛을 받아도 흡수하는 에너지가 늘어난다.</p>
+  <aside class="script">
+    <p>단원 화면 모형으로 북극해 전체가 흡수하는 비율을 셈해 봅니다. 1979년은 약 67 %입니다.</p>
+    <p data-at="1">빈칸 6번, 81. 해빙이 340만 km²로 줄면 약 81 %를 흡수합니다. 단원 화면 미션에서 두 해의 면적을 직접 만들어 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 양의 되먹임 -->
+<section class="slide" id="s-pos" data-title="양의 되먹임" data-part="③ 되먹임">
+  <p class="kicker">③ 되먹임 · 결과가 원인을 키운다</p>
+  <h2>녹은 얼음이 더 녹게 만든다</h2>
+  <svg viewBox="0 0 1400 420" width="1400" height="420" aria-label="기온 상승, 해빙 감소, 반사율 감소, 흡수 증가가 다시 기온 상승으로 이어지는 고리">
+    <defs><marker id="po-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker></defs>
+    <g font-size="28" font-weight="900" text-anchor="middle">
+      <rect x="560" y="20" width="280" height="76" rx="38" fill="#ffe3e3"/><text x="700" y="68" fill="#c92a2a">기온 상승</text>
+      <rect x="1000" y="170" width="300" height="76" rx="38" fill="#e7f5ff" data-step="1"/><text x="1150" y="218" fill="#1864ab" data-step="1">해빙 감소</text>
+      <rect x="560" y="320" width="280" height="76" rx="38" fill="#e7f5ff" data-step="2"/><text x="700" y="368" fill="#1864ab" data-step="2">반사율 감소</text>
+      <rect x="100" y="170" width="300" height="76" rx="38" fill="#fff4e6" data-step="3"/><text x="250" y="218" fill="#d9480f" data-step="3">흡수 증가</text>
+    </g>
+    <g stroke="#d9302c" stroke-width="6" fill="none" marker-end="url(#po-arr)">
+      <path d="M850 70 Q1050 80 1130 162" data-step="1"/>
+      <path d="M1130 254 Q1060 340 850 356" data-step="2"/>
+      <path d="M550 356 Q330 340 270 254" data-step="3"/>
+      <path d="M270 162 Q340 80 550 66" data-step="4"/>
+    </g>
+  </svg>
+  <p data-step="4">결과(기온 상승)가 처음 원인을 다시 키우는 고리 → <b class="blank" data-n="7" data-step="4">양의 되먹임</b> &nbsp;<span class="c-mute">예: 해빙-반사율, 수증기</span></p>
+  <aside class="script">
+    <p>고리를 한 칸씩 이어 봅니다. 출발은 기온 상승입니다.</p>
+    <p data-at="1">기온이 오르면 해빙이 줄고,</p>
+    <p data-at="2">반사율이 높은 얼음 대신 바다가 드러나 반사율이 떨어지고,</p>
+    <p data-at="3">그만큼 햇빛을 더 흡수합니다.</p>
+    <p data-at="4">그 열이 다시 기온을 올립니다. 빈칸 7번, 양의 되먹임. 첫 추리의 답이 여기 있어요. 이 고리가 북극에서 특히 강합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 음의 되먹임 -->
+<section class="slide" id="s-neg" data-title="음의 되먹임" data-part="③ 되먹임">
+  <p class="kicker">③ 되먹임 · 결과가 원인을 누그러뜨린다</p>
+  <h2>구름이 늘면 오름이 줄어든다</h2>
+  <svg viewBox="0 0 1400 300" width="1400" height="300" aria-label="기온 상승, 낮은 구름 증가, 햇빛 반사 증가, 기온 상승 누그러짐의 흐름">
+    <defs><marker id="ne-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker></defs>
+    <g font-size="27" font-weight="900" text-anchor="middle">
+      <rect x="20" y="110" width="280" height="80" rx="40" fill="#ffe3e3"/><text x="160" y="160" fill="#c92a2a">기온 상승</text>
+      <rect x="380" y="110" width="280" height="80" rx="40" fill="#f1f3f5" data-step="1"/><text x="520" y="160" fill="#495057" data-step="1">낮은 구름 증가</text>
+      <rect x="740" y="110" width="280" height="80" rx="40" fill="#fff9db" data-step="2"/><text x="880" y="160" fill="#e67700" data-step="2">햇빛 반사 증가</text>
+      <rect x="1100" y="110" width="280" height="80" rx="40" fill="#e7f5ff" data-step="3"/><text x="1240" y="160" fill="#1462d8" data-step="3">오름이 누그러짐</text>
+    </g>
+    <g stroke="#1462d8" stroke-width="6" marker-end="url(#ne-arr)">
+      <line x1="305" y1="150" x2="372" y2="150" data-step="1"/><line x1="665" y1="150" x2="732" y2="150" data-step="2"/><line x1="1025" y1="150" x2="1092" y2="150" data-step="3"/>
+    </g>
+    <text x="700" y="270" font-size="24" fill="#5f6b80" text-anchor="middle" data-step="3">⚠ 기온을 처음보다 더 낮추는 것이 아니라 오르는 폭을 줄이는 것</text>
+  </svg>
+  <p data-step="3">결과가 처음 원인을 누그러뜨리는 고리 → <b class="blank" data-n="8" data-step="3">음의 되먹임</b> &nbsp;<span class="c-mute">예: 낮은 구름, 식물 광합성</span></p>
+  <aside class="script">
+    <p>이번에는 반대 방향의 고리입니다.</p>
+    <p data-at="1">기온이 오르면 수증기가 늘어 낮은 구름이 늘 수 있고,</p>
+    <p data-at="2">낮은 구름은 햇빛을 반사합니다.</p>
+    <p data-at="3">빈칸 8번, 음의 되먹임. 기온을 처음보다 더 낮춘다고 오해하기 쉬워요. 오르는 폭을 줄이는 것입니다. 음의 되먹임은 기후시스템이 한쪽으로 치닫지 않게 붙잡아 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 9 되먹임 크기 -->
+<section class="slide" id="s-gain" data-title="되먹임은 얼마나 키울까" data-part="③ 되먹임">
+  <p class="kicker">③ 되먹임 · 처음 1 ℃가 바퀴마다 어떻게 될까</p>
+  <h2>커지지만 끝없이 커지지는 않는다</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>수증기 고리 하나 (+0.30)</h3>
+      <p class="formula">1 + 0.3 + 0.09 + 0.027 + …</p>
+      <p class="formula" data-step="1">≈ 약 <b class="blank" data-n="9" data-step="1">1.43</b> ℃</p>
+      <svg viewBox="0 0 600 150" width="600" height="150" data-step="1" aria-label="바퀴마다 덧붙는 기온이 줄어드는 막대">
+        <g fill="#e8590c"><rect x="20" y="40" width="150" height="40"/><rect x="170" y="40" width="45" height="40" opacity=".8"/><rect x="215" y="40" width="14" height="40" opacity=".6"/><rect x="229" y="40" width="4" height="40" opacity=".5"/></g>
+        <line x1="234" y1="20" x2="234" y2="100" stroke="#161b28" stroke-width="3" stroke-dasharray="6 5"/>
+        <text x="20" y="125" font-size="20" fill="#5f6b80">처음 1 ℃</text><text x="240" y="125" font-size="20" fill="#5f6b80">약 1.43 ℃에 가까워짐</text>
+      </svg>
+    </div>
+    <div class="card" data-step="2">
+      <h3>낮은 구름 + 식물 광합성 (−0.10 − 0.05)</h3>
+      <p class="formula">1 − 0.15 + 0.0225 − …</p>
+      <p class="formula">≈ 약 <b class="blank" data-n="10" data-step="2">0.87</b> ℃</p>
+      <p class="mt c-mute">처음 1 ℃보다 작게 누그러진다</p>
+    </div>
+  </div>
+  <p class="mt" data-step="2" style="font-size:24px">계산: 최종 기온 상승 = 1 ÷ (1 − 고리 세기의 합) · 고리 세기는 단원 화면 조립대의 수업용 값</p>
+  <aside class="script">
+    <p>단원 화면 조립대의 수증기 고리는 한 바퀴에 앞 변화의 0.3배를 더합니다. 1, 0.3, 0.09처럼 덧붙는 양이 점점 줄어요.</p>
+    <p data-at="1">빈칸 9번, 1.43. 1 ÷ 0.7을 계산하면 약 1.43 ℃입니다. 양의 되먹임이라도 세기가 1보다 작으면 한없이 커지지 않습니다.</p>
+    <p data-at="2">빈칸 10번, 0.87. 음의 고리 두 개를 켜면 세기 합이 −0.15, 1 ÷ 1.15 ≈ 0.87 ℃입니다. 처음 1 ℃를 2배로 키우는 조합은 단원 화면 미션으로 남겨 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 10 생물권과 다른 권역 -->
+<section class="slide" id="s-bio" data-title="생물권이 손잡는 권역" data-part="④ 권역 간 상호작용">
+  <p class="kicker">④ 권역 간 상호작용 · 생물권</p>
+  <h2>생물권은 어느 권역과 주고받을까</h2>
+  <table class="ledger" style="width:1400px">
+    <tr><td>숲의 식물이 광합성으로 이산화 탄소를 흡수한다 · 증산 작용으로 수증기를 내보낸다</td><td class="v"><b class="blank" data-n="11" data-step="1">기권</b></td></tr>
+    <tr data-step="2"><td>식물의 뿌리가 암석을 부수어 토양을 만든다</td><td class="v"><b class="blank" data-n="12" data-step="2">지권</b></td></tr>
+    <tr data-step="3"><td>산호가 바닷물 성분으로 골격을 만든다</td><td class="v"><b class="blank" data-n="13" data-step="3">수권</b></td></tr>
+  </table>
+  <div class="card yel mt2" data-step="4"><p>되먹임 고리 속에도 생물이 숨어 있다: 식물 광합성은 이산화 탄소를 흡수하는 <b>음의 되먹임</b>.</p></div>
+  <aside class="script">
+    <p>생물권도 기후시스템의 한 권역입니다. 상대 권역을 맞혀 봅니다.</p>
+    <p data-at="1">빈칸 11번, 기권. 광합성은 대기의 기체 조성을, 증산은 대기의 수증기를 바꿉니다.</p>
+    <p data-at="2">빈칸 12번, 지권. 뿌리의 풍화가 암석과 토양을 바꿉니다.</p>
+    <p data-at="3">빈칸 13번, 수권. 산호는 바닷물에서 물질을 얻습니다.</p>
+    <p data-at="4">아까 음의 되먹임 예로 든 식물 광합성이 바로 생물권과 기권의 상호작용이에요.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide soft" id="s-check" data-title="확인: 음의 되먹임" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>음의 되먹임에 대한 말로 옳은 것은?</h2>
+  <div class="card">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 음의 되먹임은 기온을 처음보다 더 낮춘다</div>
+      <div class="opt right" data-step="1">㉡ 음의 되먹임은 처음 변화의 폭을 줄여 기후시스템을 붙잡아 준다</div>
+      <div class="opt wrong" data-step="1">㉢ 음의 되먹임은 처음 변화를 계속 키운다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. ㉠은 오늘의 오개념, ㉢은 양의 되먹임에 대한 설명입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">기후시스템은 기권·수권·지권·빙권·생물권이 에너지와 물질을 주고받는 하나의 시스템이다.</li>
+    <li data-k="2" data-step="1">해빙은 반사율이 높고 바다는 낮다. 해빙이 줄면 북극해가 흡수하는 햇빛이 는다.</li>
+    <li data-k="3" data-step="2">결과가 원인을 키우면 양의 되먹임, 누그러뜨리면 음의 되먹임이다.</li>
+    <li data-k="4" data-step="3">해빙-반사율 양의 되먹임이 강해서 북극이 지구 평균보다 빠르게 더워진다.</li>
+  </ul>
+  <aside class="script">
+    <p>한 줄씩 열며 학생들에게 먼저 말하게 합니다. 새 빈칸은 없어요.</p>
+    <p data-at="3">부제 질문 '왜 북극만 유독 빨리 더워질까'에 이제 답할 수 있는지 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 양의 되먹임을 모두 고르면?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">영구 동토층이 녹아 메테인이 나와 기온이 더 오른다</div>
+        <div class="opt wrong" data-step="1">광합성이 활발해져 이산화 탄소 흡수가 는다</div>
+        <div class="opt right" data-step="1">늘어난 수증기가 지구 복사를 더 흡수한다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 해빙이 녹아 바다가 드러나면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">반사율이 높아진다</div>
+        <div class="opt right" data-step="2">흡수하는 햇빛이 늘어난다</div>
+        <div class="opt wrong" data-step="2">흡수와 반사가 그대로다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 메테인과 수증기. 광합성은 음의 되먹임입니다.</p>
+    <p data-at="2">2번은 흡수 증가. 반사율 6 %인 바다가 드러나기 때문입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「녹는 얼음, 짙어지는 구름」</h2>
+  <div class="cols">
+    <div class="card"><h3>되먹임 고리를 조립해 보세요</h3><p>두 해의 해빙 면적을 만들어 흡수량을 비교하고, 처음 1 ℃를 2배로 키우는 조합과 누그러뜨리는 조합을 찾고, 관측 보고와 생물권의 일을 나누는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 기후변화와 생태계·생활환경</h3><p>남부 지방에 살던 실잠자리가 왜 북쪽에서 발견되는지, 기후변화가 생태계와 생활에 미친 일을 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

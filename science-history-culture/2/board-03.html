@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 감염병과 과학 (과학의 역사와 문화 Ⅱ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .tl5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 18px; }
+  .tl5 .ev { background: #fff; border-radius: 20px; padding: 18px 18px; border-top: 10px solid var(--line); min-height: 330px; }
+  .tl5 .ev .yr { font-size: 30px; font-weight: 900; letter-spacing: -.03em; }
+  .tl5 .ev h3 { font-size: 27px; margin: 6px 0 12px; letter-spacing: -.03em; }
+  .tl5 .ev p { font-size: 26px; line-height: 1.45; margin: 0; }
+  .tl5 .e1 { border-top-color: #495057; } .tl5 .e2 { border-top-color: var(--blue); } .tl5 .e3 { border-top-color: var(--orange); } .tl5 .e4 { border-top-color: var(--red); } .tl5 .e5 { border-top-color: var(--green); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="옛 런던 거리 지도 위에 사망자 집을 뜻하는 점들이 한 펌프 둘레에 몰려 있는 모습">
+      <g class="gwrap">
+        <rect x="300" y="40" width="1000" height="430" rx="16" fill="#efe6d2"/>
+        <g stroke="#c9b99a" stroke-width="16" fill="none">
+          <line x1="300" y1="170" x2="1300" y2="170"/><line x1="300" y1="340" x2="1300" y2="340"/>
+          <line x1="520" y1="40" x2="520" y2="470"/><line x1="800" y1="40" x2="800" y2="470"/><line x1="1080" y1="40" x2="1080" y2="470"/>
+        </g>
+        <g id="cv-dead" fill="#212529"></g>
+        <g fill="#1462d8"><circle cx="420" cy="100" r="13"/><circle cx="1180" cy="420" r="13"/><circle cx="1220" cy="90" r="13"/></g>
+        <circle cx="790" cy="250" r="16" fill="#e03131" stroke="#fff" stroke-width="4"/>
+      </g>
+      <g data-step="1">
+        <circle cx="790" cy="250" r="120" fill="none" stroke="#e03131" stroke-width="5" stroke-dasharray="14 10"/>
+        <text x="790" y="114" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="middle">점이 몰린 곳의 펌프</text>
+      </g>
+      <text x="1560" y="510" fill="#9aa4b5" font-size="18" text-anchor="end">⚠ 스노의 지도를 본떠 단순하게 만든 그림 · 점은 수업용</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학의 역사와 문화 · Ⅱ 변화하는 과학과 세계 · 03</p>
+    <h1>감염병과 과학</h1>
+    <p class="sub" data-step="1">지도 위의 점 하나가 도시를 구할 수 있을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 1854년 런던의 의사가 되어 콜레라의 원인을 찾고, 오늘날 방역 분석가가 되어 백신 접종률을 계산합니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">검은 점 하나하나가 사망자가 나온 집입니다. 이 지도로 무엇을 알아낼 수 있을지 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="병은 무엇을 타고 오나" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>병이 무엇을 통해 퍼지는지 밝히려면 먼저 무엇을 해야 할까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p><b>1854년 8월 말, 런던 소호</b> 열흘 사이에 500명 넘게 콜레라로 숨졌다.</p>
+      <p class="mt">사람들은 썩은 공기, 곧 ‘나쁜 기운’이 병을 옮긴다고 믿었다. 세균이 병을 일으킨다는 사실은 아직 널리 받아들여지지 않았다.</p>
+      <p class="small mt">의사 존 스노: “병은 공기가 아니라 무언가를 통해 몸속으로 들어온다고 생각하네. 그걸 어떻게 증명하지?”</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 가장 심하게 아픈 환자 한 명을 아주 자세히 진찰한다</div>
+        <div class="opt">㉡ 환자가 생긴 장소와 시간 자료를 모아 공통점을 찾는다</div>
+        <div class="opt">㉢ 많은 사람이 믿는 설명(나쁜 공기)을 그대로 따른다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 오늘 수업 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 병이 무엇을 통해 퍼지는지 밝히려면 무엇부터 해야 할까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>감염병</b><span>병원체가 사람에게서 사람으로 옮아 퍼지는 병</span></div>
+    <div class="card"><b>역학 조사</b><span>환자 자료의 분포로 병의 원인과 경로를 찾는 조사</span></div>
+    <div class="card"><b>R0</b><span>감염자 한 명이 평균 몇 명에게 옮기는지 나타낸 수</span></div>
+    <div class="card"><b>집단 면역</b><span>면역 인구가 충분해 면역 없는 사람까지 보호받는 상태</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 소호의 우물 -->
+<section class="slide" id="s-well" data-title="1854년 소호의 펌프 우물" data-part="① 지도 위의 점">
+  <p class="kicker">① 지도 위의 점 · 1854년 런던 소호</p>
+  <h2>펌프 우물 바로 곁에 오물 구덩이가 있었다</h2>
+  <svg viewBox="0 0 1400 370" width="1400" height="370" aria-label="땅 단면. 지상에는 물을 긷는 펌프와 집, 땅속에는 펌프의 우물과 가까운 오물 구덩이가 있고 오물이 흙을 지나 우물로 스며든다">
+    <defs><marker id="wl-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8f5f2a"/></marker></defs>
+    <rect x="40" y="20" width="1320" height="110" fill="#e7f5ff"/>
+    <rect x="40" y="130" width="1320" height="220" fill="#d9c3a0"/>
+    <line x1="40" y1="130" x2="1360" y2="130" stroke="#8f7a5a" stroke-width="6"/>
+    <g>
+      <rect x="560" y="50" width="34" height="80" rx="6" fill="#495057"/><path d="M594 70 L650 56" stroke="#495057" stroke-width="10" stroke-linecap="round"/>
+      <text x="577" y="38" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">펌프</text>
+      <rect x="555" y="130" width="44" height="200" fill="#a5d8ff" stroke="#495057" stroke-width="4"/>
+      <text x="577" y="356" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">우물</text>
+    </g>
+    <g><rect x="180" y="60" width="220" height="70" fill="#ced4da"/><polygon points="170,60 290,20 410,60" fill="#868e96"/><text x="290" y="108" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">집</text></g>
+    <g data-step="1">
+      <rect x="760" y="140" width="200" height="110" rx="14" fill="#8f5f2a"/>
+      <text x="860" y="204" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">오물 구덩이</text>
+      <path d="M760 220 Q700 250 610 260" fill="none" stroke="#8f5f2a" stroke-width="7" stroke-dasharray="12 8" marker-end="url(#wl-arr)"/>
+      <path d="M760 180 Q690 190 610 200" fill="none" stroke="#8f5f2a" stroke-width="7" stroke-dasharray="12 8" marker-end="url(#wl-arr)"/>
+      <text x="1020" y="300" font-size="24" font-weight="900" fill="#8f5f2a">흙을 지나 우물로 스며든다</text>
+    </g>
+    <text x="1355" y="14" font-size="18" fill="#7b8598" text-anchor="end" dominant-baseline="hanging">⚠ 땅속 단면은 과장해서 그린 그림</text>
+  </svg>
+  <p class="big">당시 믿음: 나쁜 공기, 곧 <b class="blank" data-n="1" data-step="1">미아스마</b>가 병을 옮긴다</p>
+  <p class="big" data-step="1">뒤에 밝혀진 사실: 브로드 거리 우물은 가까운 오물 구덩이에서 스며든 물로 오염되었다</p>
+  <aside class="script">
+    <p>소호 사람들은 브로드 거리의 펌프에서 마실 물을 길었습니다. 당시 사람들은 병이 무엇으로 퍼진다고 믿었을까요?</p>
+    <p data-at="1">빈칸 1번, 미아스마. 썩은 공기, 나쁜 기운이 병을 옮긴다고 믿었어요. 그런데 뒤에 이 우물이 바로 곁의 오물 구덩이에서 스며든 물로 오염되었다는 사실이 밝혀졌습니다. 스노가 그 전에 어떤 자료로 범인을 좁혀 갔는지 따라가 봅시다.</p>
+  </aside>
+</section>
+
+<!-- 5 사망자 지도 -->
+<section class="slide" id="s-map" data-title="사망자 집을 지도에 찍었다" data-part="① 지도 위의 점">
+  <p class="kicker">① 지도 위의 점 · 존 스노의 방법</p>
+  <h2>사망자 집마다 가장 가까운 펌프를 따져 세었다</h2>
+  <div class="cols" style="grid-template-columns: 820px 1fr; align-items:center">
+    <svg viewBox="0 0 820 440" width="820" height="440" aria-label="거리 지도 위에 펌프 A, B, C, D와 사망자 점. 점 대부분이 펌프 A 둘레에 몰려 있다">
+      <rect x="0" y="0" width="820" height="440" rx="18" fill="#f4ecdc"/>
+      <g stroke="#d8c8a8" stroke-width="14" fill="none"><line x1="0" y1="140" x2="820" y2="140"/><line x1="0" y1="320" x2="820" y2="320"/><line x1="250" y1="0" x2="250" y2="440"/><line x1="560" y1="0" x2="560" y2="440"/></g>
+      <g id="mp-dead" fill="#212529"></g>
+      <g font-size="26" font-weight="900" text-anchor="middle">
+        <circle cx="410" cy="230" r="20" fill="#e03131" stroke="#fff" stroke-width="4"/><text x="410" y="239" fill="#fff">A</text>
+        <circle cx="140" cy="100" r="20" fill="#1462d8" stroke="#fff" stroke-width="4"/><text x="140" y="109" fill="#fff">B</text>
+        <circle cx="660" cy="370" r="20" fill="#1462d8" stroke="#fff" stroke-width="4"/><text x="660" y="379" fill="#fff">C</text>
+        <circle cx="720" cy="80" r="20" fill="#1462d8" stroke="#fff" stroke-width="4"/><text x="720" y="89" fill="#fff">D</text>
+      </g>
+      <g data-step="2"><circle cx="410" cy="230" r="150" fill="none" stroke="#e03131" stroke-width="5" stroke-dasharray="14 10"/></g>
+      <text x="810" y="430" font-size="18" fill="#7b8598" text-anchor="end">⚠ 점과 펌프 위치는 수업용으로 만든 것</text>
+    </svg>
+    <div>
+      <p class="big" data-step="1">사망자가 나온 집을 <b class="blank" data-n="2" data-step="1">지도</b>에 점으로 찍었다</p>
+      <p class="big" data-step="2">점이 몰린 곳: <b class="blank" data-n="3" data-step="2">브로드 거리</b> 펌프(A)</p>
+      <p class="big" data-step="3">원인은 공기가 아니라 <b class="blank" data-n="4" data-step="3">오염된 물</b> → 펌프 손잡이를 떼어 냈다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>존 스노의 말입니다. 동네 사람들은 가장 가까운 공동 펌프에서 물을 길었어요.</p>
+    <p data-at="1">빈칸 2번, 지도. 사망자가 나온 집을 지도에 점으로 찍었습니다.</p>
+    <p data-at="2">빈칸 3번, 브로드 거리. 집마다 가장 가까운 펌프를 따져 세면 A, 브로드 거리 펌프 둘레에 사망자가 몰려 있습니다.</p>
+    <p data-at="3">빈칸 4번, 오염된 물. 나쁜 공기라면 펌프와 상관없이 퍼졌겠지요. 스노는 펌프 손잡이를 떼어 내자고 했습니다. 실제로는 사람들이 길을 따라 걸었고 습관도 달라서 거리만으로 다 설명되지는 않았다는 점도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 6 역학 조사 -->
+<section class="slide soft" id="s-epi" data-title="역학 조사의 시작" data-part="① 지도 위의 점">
+  <p class="kicker">① 지도 위의 점 · 스노의 방법이 가진 의미</p>
+  <h2>자료의 분포로 원인을 좁혀 갔다</h2>
+  <svg viewBox="0 0 1400 250" width="1400" height="250" aria-label="자료 모으기, 지도에 표시하기, 공통점 찾기, 원인 가설과 조치로 이어지는 흐름">
+    <defs><marker id="ep-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <g font-size="25" font-weight="900" text-anchor="middle">
+      <rect x="20" y="60" width="290" height="120" rx="20" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="3"/><text x="165" y="114" fill="#1864ab">환자 자료 모으기</text><text x="165" y="150" font-size="21" fill="#161b28">누가 · 어디서 · 언제</text>
+      <line x1="315" y1="120" x2="365" y2="120" stroke="#495057" stroke-width="6" marker-end="url(#ep-arr)"/>
+      <g data-step="1"><rect x="375" y="60" width="290" height="120" rx="20" fill="#fff4e6" stroke="#e8590c" stroke-width="3"/><text x="520" y="114" fill="#d9480f">지도에 표시하기</text><text x="520" y="150" font-size="21" fill="#161b28">공간 분포를 본다</text>
+      <line x1="670" y1="120" x2="720" y2="120" stroke="#495057" stroke-width="6" marker-end="url(#ep-arr)"/></g>
+      <g data-step="2"><rect x="730" y="60" width="290" height="120" rx="20" fill="#f3f0ff" stroke="#7048e8" stroke-width="3"/><text x="875" y="114" fill="#5f3dc4">공통점 찾기</text><text x="875" y="150" font-size="21" fill="#161b28">같은 펌프의 물</text>
+      <line x1="1025" y1="120" x2="1075" y2="120" stroke="#495057" stroke-width="6" marker-end="url(#ep-arr)"/></g>
+      <g data-step="3"><rect x="1085" y="60" width="295" height="120" rx="20" fill="#ebfbee" stroke="#2f9e44" stroke-width="3"/><text x="1232" y="114" fill="#2b8a3e">원인 가설 · 조치</text><text x="1232" y="150" font-size="21" fill="#161b28">손잡이를 뗀다</text></g>
+    </g>
+  </svg>
+  <p class="big" data-step="3">환자 자료의 분포로 병의 원인과 경로를 찾는 <b class="blank" data-n="5" data-step="3">역학 조사</b>의 시작으로 꼽힌다</p>
+  <p class="small" data-step="4">손잡이를 뗐을 때는 유행이 이미 줄고 있어서 조치의 효과는 의견이 갈린다 — 그래도 ‘오염된 물’이라는 분석은 본보기가 되었다</p>
+  <aside class="script">
+    <p>스노의 방법을 단계로 나눠 봅시다. 첫 추리 질문과 이어집니다.</p>
+    <p data-at="1">점을 지도에 찍자 공간 분포가 보였고,</p>
+    <p data-at="2">사망자들이 같은 펌프의 물을 마셨다는 공통점이 드러났습니다.</p>
+    <p data-at="3">빈칸 5번, 역학 조사. 자료의 분포로 원인과 경로를 찾는 방법이 이렇게 시작되었습니다. 첫 추리에서 ㉡을 고른 학생이 스노와 같은 생각을 했어요.</p>
+    <p data-at="4">다만 손잡이를 뗐을 때는 사망자가 이미 줄고 있었기 때문에, 그 조치가 얼마나 기여했는지는 의견이 갈린다는 점도 정직하게 알려 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 7 R0 -->
+<section class="slide" id="s-r0" data-title="한 명이 몇 명에게 옮기나" data-part="② 집단 면역">
+  <p class="kicker">② 집단 면역 · 오늘날 방역 당국의 분석</p>
+  <h2>감염자 한 명이 평균 몇 명에게 옮기는가</h2>
+  <svg viewBox="0 0 1400 300" width="1400" height="300" aria-label="R0가 2.5일 때 감염자가 1명, 약 2.5명, 약 6명, 약 16명으로 늘어나는 모습과, 면역 비율이 60%이면 실제로 옮기는 수가 1.0이 되는 계산">
+    <g font-size="24" font-weight="900" text-anchor="middle" fill="#161b28">
+      <circle cx="120" cy="150" r="34" fill="#e03131"/><text x="120" y="232">1명</text>
+      <g data-step="1"><circle cx="330" cy="100" r="26" fill="#ff8787"/><circle cx="330" cy="200" r="26" fill="#ff8787"/><circle cx="380" cy="150" r="16" fill="#ff8787"/><text x="340" y="262">약 2.5명</text></g>
+      <g data-step="2" id="r0-g2" fill="#ffa8a8"></g><text data-step="2" x="580" y="262">약 6명</text>
+      <g data-step="3" id="r0-g3" fill="#ffc9c9"></g><text data-step="3" x="860" y="262">약 16명</text>
+    </g>
+    <g data-step="4">
+      <rect x="1000" y="40" width="380" height="220" rx="20" fill="#ebfbee" stroke="#2f9e44" stroke-width="3"/>
+      <text x="1190" y="84" font-size="24" font-weight="900" fill="#2b8a3e" text-anchor="middle">인구의 60%가 면역이면</text>
+      <text x="1190" y="140" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">2.5 × (1 − 0.6)</text>
+      <text x="1190" y="190" font-size="30" font-weight="900" fill="#d9302c" text-anchor="middle">= 1.0</text>
+      <text x="1190" y="236" font-size="21" font-weight="800" fill="#161b28" text-anchor="middle">더는 늘지 않는다</text>
+    </g>
+    <text x="10" y="24" font-size="18" fill="#7b8598">⚠ 사람들이 고르게 섞여 만나고 면역이 완벽하다고 본 단순 모형</text>
+  </svg>
+  <p class="big" data-step="1">감염자 한 명이 평균 몇 명에게 옮기는지: <b class="blank" data-n="6" data-step="1">기초감염재생산수</b>(R0) — COVID-19 초기 R0 ≈ 2.5</p>
+  <p class="big" data-step="4">실제로 옮기는 수 = R0 × (면역 없는 사람의 비율) → 이 값이 <b class="blank" data-n="7" data-step="4">1</b> 이하이면 유행이 번지지 못한다</p>
+  <aside class="script">
+    <p>이제 오늘날 방역 당국의 분석가가 됩니다.</p>
+    <p data-at="1">빈칸 6번, 기초감염재생산수, 줄여서 R0. 감염자 한 명이 평균 몇 명에게 옮기는지를 나타냅니다. COVID-19 초기는 약 2.5였어요.</p>
+    <p data-at="2">다음 세대에는 약 6명,</p>
+    <p data-at="3">그다음에는 약 16명. 아무도 면역이 없으면 이렇게 불어납니다.</p>
+    <p data-at="4">빈칸 7번, 1. 인구의 일부가 면역을 가지면 실제로 옮기는 수는 R0에 면역 없는 사람의 비율을 곱한 값으로 줄어요. 60%가 면역이면 2.5 × 0.4 = 1.0. 1 이하가 되면 유행은 더 번지지 못합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 문턱 그래프 -->
+<section class="slide" id="s-herd" data-title="필요한 면역 비율 = 1 − 1/R0" data-part="② 집단 면역">
+  <p class="kicker">② 집단 면역 · 두 감염병 비교</p>
+  <h2>잘 퍼지는 감염병일수록 문턱이 높다</h2>
+  <svg viewBox="0 0 1400 440" width="1400" height="440" aria-label="R0에 따라 유행을 멈추는 데 필요한 면역 비율 곡선. R0 2.5에서 60%, R0 9에서 약 89%">
+    <rect x="160" y="40" width="1080" height="320" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g stroke="#e2e8f0" stroke-width="2"><line x1="160" y1="120" x2="1240" y2="120"/><line x1="160" y1="200" x2="1240" y2="200"/><line x1="160" y1="280" x2="1240" y2="280"/></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="148" y="368">0%</text><text x="148" y="288">25%</text><text x="148" y="208">50%</text><text x="148" y="128">75%</text><text x="148" y="48">100%</text></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="160" y="392">1</text><text x="400" y="392">3</text><text x="640" y="392">5</text><text x="880" y="392">7</text><text x="1120" y="392">9</text></g>
+    <text x="700" y="430" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">기초감염재생산수 R0</text>
+    <text x="50" y="200" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 50 200)">필요한 면역 비율</text>
+    <path id="hd-curve" fill="none" stroke="#2f9e44" stroke-width="6" d=""/>
+    <g data-step="1">
+      <circle cx="340" cy="168" r="13" fill="#1462d8"/>
+      <line x1="340" y1="168" x2="340" y2="360" stroke="#1462d8" stroke-width="3" stroke-dasharray="8 6"/>
+      <rect x="360" y="190" width="330" height="56" rx="14" fill="#1462d8"/>
+      <text x="525" y="227" font-size="23" font-weight="900" fill="#fff" text-anchor="middle">R0 ≈ 2.5 → 60%</text>
+    </g>
+    <g data-step="2">
+      <circle cx="1120" cy="75.6" r="13" fill="#d9302c"/>
+      <line x1="1120" y1="75.6" x2="1120" y2="360" stroke="#d9302c" stroke-width="3" stroke-dasharray="8 6"/>
+      <rect x="760" y="116" width="340" height="56" rx="14" fill="#d9302c"/>
+      <text x="930" y="153" font-size="23" font-weight="900" fill="#fff" text-anchor="middle">R0 ≈ 9 → 약 89%</text>
+    </g>
+    <text x="1395" y="436" font-size="18" fill="#7b8598" text-anchor="end">⚠ 실제 접종률은 백신 효과·접촉 방식에 따라 다름</text>
+  </svg>
+  <p class="big" data-step="1">필요한 면역 비율 = 1 − 1/R0 · COVID-19 초기(R0 ≈ 2.5) → <b class="blank" data-n="8" data-step="1">60</b> %</p>
+  <p class="big" data-step="2">오미크론(R0 ≈ 9) → 약 <b class="blank" data-n="9" data-step="2">89</b> % 이상 → 면역 없는 사람까지 보호받는 <b class="blank" data-n="10" data-step="3">집단 면역</b></p>
+  <aside class="script">
+    <p>단원 화면의 미션입니다. 실제로 옮기는 수를 1로 만드는 면역 비율은 1 − 1/R0로 계산됩니다. 전파력이 더 센 감염병은 문턱이 어떨지 먼저 묻습니다.</p>
+    <p data-at="1">빈칸 8번, 60. R0가 2.5이면 1 − 0.4 = 0.6, 인구의 60%가 면역이어야 합니다.</p>
+    <p data-at="2">빈칸 9번, 89. R0가 9이면 1 − 1/9 ≈ 0.89. 잘 퍼지는 감염병일수록 훨씬 많은 사람이 면역을 가져야 해요.</p>
+    <p data-at="3">빈칸 10번, 집단 면역. 이 문턱을 넘으면 면역이 없는 사람까지 함께 보호받습니다. 실제로는 백신 효과가 100%가 아니고 면역이 약해지기도 하며, R0 추정도 연구마다 다르다는 점을 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 연표 -->
+<section class="slide" id="s-time" data-title="감염병이 남긴 것" data-part="③ 감염병과 사회">
+  <p class="kicker">③ 감염병과 사회 · 일어난 순서대로</p>
+  <h2>감염병은 사회를 흔들고, 과학과 제도를 바꿨다</h2>
+  <div class="tl5">
+    <div class="ev e1" data-step="1"><div class="yr">14세기</div><h3>흑사병</h3><p><b class="blank" data-n="11" data-step="1">격리와 검역</b>이 자리 잡다</p></div>
+    <div class="ev e2" data-step="2"><div class="yr">1854년</div><h3>런던 콜레라</h3><p>역학 조사가 시작되고 상하수도가 정비되다</p></div>
+    <div class="ev e3" data-step="3"><div class="yr">1918년</div><h3>스페인 독감</h3><p>바이러스학과 국제 보건 협력이 자라다</p></div>
+    <div class="ev e4" data-step="4"><div class="yr">1980년대</div><h3>HIV/AIDS</h3><p>항바이러스제 개발, 낙인·인권 문제가 떠오르다</p></div>
+    <div class="ev e5" data-step="5"><div class="yr">2020년</div><h3>COVID-19</h3><p><b class="blank" data-n="12" data-step="5">mRNA 백신</b>이 1년 안에 보급되고 필수 노동자의 안전이 쟁점이 되다</p></div>
+  </div>
+  <aside class="script">
+    <p>의학 박물관 연구원의 부탁입니다. 다섯 감염병을 일어난 순서대로 놓으면서, 그 뒤에 무엇이 바뀌었는지 봅니다. 칸을 열기 전에 학생에게 먼저 묻습니다.</p>
+    <p data-at="1">빈칸 11번, 격리와 검역. 흑사병은 격리와 검역 제도를 남겼습니다.</p>
+    <p data-at="2">오늘 본 런던 콜레라는 역학 조사의 시작이자 상하수도 정비의 계기가 되었어요.</p>
+    <p data-at="3">스페인 독감은 바이러스학과 국제 보건 협력을,</p>
+    <p data-at="4">HIV/AIDS는 항바이러스제와 함께 낙인과 인권에 대한 성찰을 남겼습니다.</p>
+    <p data-at="5">빈칸 12번, mRNA 백신. COVID-19 때 1년 안에 보급되었고, 필수 노동자의 안전이 사회 쟁점이 되었습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 손잡이 하나가 바꾼 것" data-part="③ 감염병과 사회">
+  <p class="kicker">결말 · 손잡이 하나가 바꾼 것</p>
+  <h2>감염병을 수로 이해하는 과학이 방역의 근거가 된다</h2>
+  <div class="cols">
+    <div class="card"><h3>1854년</h3><p>사망자 분포를 지도에 표시해 오염된 우물을 찾았다 — 역학 조사의 본보기</p></div>
+    <div class="card" data-step="1"><h3>오늘날</h3><p>R0와 집단 면역처럼 감염병을 수로 이해하는 과학이 접종 목표와 방역 정책의 근거가 된다</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">감염병은 과학 문제이면서 동시에 <b class="blank" data-n="13" data-step="2">사회 문제</b></p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 펌프 손잡이 하나에서 시작된 방법이 오늘날의 방역까지 이어집니다.</p>
+    <p data-at="1">과학은 사회 문제를 푸는 근거를 줍니다.</p>
+    <p data-at="2">빈칸 13번, 사회 문제. 감염병은 격리, 인권, 노동자의 안전처럼 사회 전체가 함께 풀어야 하는 문제이기도 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 원인을 밝히려면" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>병이 무엇을 통해 퍼지는지 밝히려면 먼저 무엇을 해야 할까?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 가장 심하게 아픈 환자 한 명을 아주 자세히 진찰한다</div>
+    <div class="opt right" data-step="1">㉡ 환자가 생긴 장소와 시간 자료를 모아 공통점을 찾는다</div>
+    <div class="opt wrong" data-step="1">㉢ 많은 사람이 믿는 설명(나쁜 공기)을 그대로 따른다</div>
+  </div>
+  <p class="big mt2" data-step="1">정답 ㉡ — 스노는 사망자 분포에서 같은 펌프라는 공통점을 찾았다</p>
+  <aside class="script">
+    <p>첫 추리 질문으로 돌아왔습니다. 손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉡입니다. 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>지도 위의 점에서 집단 면역까지</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">1854년 사람들은 <b>미아스마</b>를 믿었지만, 스노는 사망자를 <b>지도</b>에 찍어 <b>브로드 거리</b> 펌프의 <b>오염된 물</b>을 찾았다</li>
+    <li data-k="2" data-step="2">자료의 분포로 원인을 찾는 <b>역학 조사</b>의 시작</li>
+    <li data-k="3" data-step="3"><b>기초감염재생산수</b>(R0) × 면역 없는 비율 ≤ <b>1</b> → 필요한 면역 비율 1 − 1/R0: R0 2.5 → <b>60</b>%, R0 9 → 약 <b>89</b>% (<b>집단 면역</b>)</li>
+    <li data-k="4" data-step="4">흑사병 <b>격리와 검역</b> … COVID-19 <b>mRNA 백신</b> → 감염병은 과학 문제이자 <b>사회 문제</b></li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 지도 위의 점 하나가 도시를 구할 수 있을까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. R0가 4인 감염병의 유행을 멈추려면 인구의 최소 몇 %가 면역을 가져야 할까? (단순 모형)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 25%</div>
+        <div class="opt right" data-step="1">㉡ 75%</div>
+        <div class="opt wrong" data-step="1">㉢ 100%가 아니면 막을 수 없다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 존 스노가 콜레라의 원인을 좁혀 간 방법은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 현미경으로 콜레라균을 찾아냈다</div>
+        <div class="opt right" data-step="2">㉡ 사망자 분포를 지도에 표시해 공통된 펌프를 찾았다</div>
+        <div class="opt wrong" data-step="2">㉢ 나쁜 냄새가 나는 곳을 찾아 공기를 바꿨다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 1 − 1/4 = 0.75, 75%입니다. 4 × 0.25 = 1로 검산해 보게 합니다.</p>
+    <p data-at="2">2번은 ㉡. 자료의 공간 분포로 원인을 좁힌 역학 조사였습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「보이지 않는 적과의 싸움」</h2>
+  <div class="cols">
+    <div class="card"><h3>펌프와 접종률을 직접 찾아보세요</h3><p>사망자가 몰린 펌프의 손잡이를 떼어 내고, 두 감염병의 유행을 멈추는 면역 비율을 찾고, 다섯 감염병을 시간 순서대로 놓는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 경부선 400 km</h3><p>교통수단의 발달은 사회를 어떻게 바꾸었고, 20세기 과학기술은 어떤 빛과 그림자를 남겼을까요?</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다. 오늘 칠판에서 본 값을 학생이 직접 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var ns = "http://www.w3.org/2000/svg";
+    function dot(g, x, y, r) { var e = document.createElementNS(ns, "circle"); e.setAttribute("cx", x.toFixed(1)); e.setAttribute("cy", y.toFixed(1)); e.setAttribute("r", r); g.appendChild(e); }
+    /* 고정된 의사 난수(수업용 점 배치) */
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    function cluster(g, cx, cy, n, spread, r) { for (var i = 0; i < n; i++) { var a = rnd() * 6.2832, d = Math.sqrt(rnd()) * spread; dot(g, cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.8, r); } }
+    var cv = document.getElementById("cv-dead"); cluster(cv, 790, 250, 70, 150, 6); cluster(cv, 420, 100, 4, 60, 6); cluster(cv, 1180, 420, 3, 50, 6); cluster(cv, 1220, 90, 3, 50, 6);
+    var mp = document.getElementById("mp-dead"); cluster(mp, 410, 230, 60, 140, 6); cluster(mp, 140, 100, 4, 60, 6); cluster(mp, 660, 370, 3, 50, 6); cluster(mp, 720, 80, 3, 50, 6);
+    /* R0 = 2.5 세대 그림: 둘째 세대 6명, 셋째 세대 16명 */
+    function gen(id, cx, n, r, cols) { var g = document.getElementById(id), rows = Math.ceil(n / cols); for (var i = 0; i < n; i++) dot(g, cx + (i % cols - (cols - 1) / 2) * (r * 2.4), 150 + (Math.floor(i / cols) - (rows - 1) / 2) * (r * 2.4), r); }
+    gen("r0-g2", 580, 6, 20, 2); gen("r0-g3", 860, 16, 14, 4);
+    /* 필요한 면역 비율 1 − 1/R0: X = 160 + (R0 − 1) × 120, Y = 360 − 비율 × 320 */
+    var d = ""; for (var k = 0; k <= 90; k++) { var R = 1 + k * 0.1, v = 1 - 1 / R; d += (k ? "L" : "M") + (160 + (R - 1) * 120).toFixed(1) + " " + (360 - v * 320).toFixed(1) + " "; }
+    document.getElementById("hd-curve").setAttribute("d", d);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

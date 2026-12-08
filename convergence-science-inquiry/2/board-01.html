@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 문제 발견과 방법 설계 (융합과학 탐구 Ⅱ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 20px; }
+  .two .t { background: #fff; border-radius: 22px; padding: 20px 24px; border-top: 12px solid var(--line); }
+  .two .t h3 { font-size: 32px; margin: 0 0 8px; letter-spacing: -.03em; }
+  .two .t .st { font-size: 25px; font-weight: 700; padding: 9px 14px; border-radius: 12px; background: var(--soft); margin-top: 10px; line-height: 1.38; }
+  .two .ok { border-top-color: var(--green); } .two .no { border-top-color: var(--red); }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin-top: 26px; }
+  .flow .fb { flex: 1; background: #fff; border-radius: 18px; padding: 16px 14px; border-top: 10px solid var(--blue); text-align: center; }
+  .flow .fb b { display: block; font-size: 28px; margin-bottom: 6px; }
+  .flow .fb span { font-size: 22px; line-height: 1.4; color: var(--mute); display: block; }
+  .flow .ar { align-self: center; font-size: 36px; color: var(--dim); font-weight: 900; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="1층이 기둥만 선 필로티 빌라와 그 아래로 지나가는 찬 바람">
+      <defs><linearGradient id="cv21-wall" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e3dccd"/><stop offset="1" stop-color="#b9b1a2"/></linearGradient>
+        <marker id="cv21-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#74c0fc"/></marker></defs>
+      <rect x="560" y="60" width="480" height="270" fill="url(#cv21-wall)"/>
+      <g fill="#5c6b8a"><rect x="600" y="90" width="80" height="60"/><rect x="760" y="90" width="80" height="60"/><rect x="920" y="90" width="80" height="60"/>
+        <rect x="600" y="210" width="80" height="60" fill="#ffd8a8"/><rect x="760" y="210" width="80" height="60" fill="#ffd8a8"/><rect x="920" y="210" width="80" height="60" fill="#ffd8a8"/></g>
+      <text x="1060" y="250" font-size="26" font-weight="900" fill="#ffd8a8">2층</text>
+      <g fill="#8a8476"><rect x="570" y="330" width="34" height="140"/><rect x="783" y="330" width="34" height="140"/><rect x="996" y="330" width="34" height="140"/></g>
+      <rect x="520" y="470" width="560" height="10" fill="#495057"/>
+      <g stroke="#74c0fc" stroke-width="5" fill="none" marker-end="url(#cv21-arr)"><path d="M380 380 Q600 360 1200 380"/><path d="M380 430 Q700 450 1200 420"/></g>
+      <text x="370" y="410" font-size="26" font-weight="900" fill="#74c0fc" text-anchor="end">찬 바람</text>
+      <text x="1560" y="510" fill="#7b8598" font-size="18" text-anchor="end">⚠ 건물을 단순하게 그린 그림입니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅱ 융합과학 탐구의 과정 · 01</p>
+    <h1>문제 발견과 방법 설계</h1>
+    <p class="sub" data-step="1">“추운 것 같다”를 어떻게 탐구 문제로 바꿀까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 필로티 빌라 2층에 사는 친구의 불평에서 탐구 문제를 찾고 방법을 설계합니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="필로티 2층은 왜 추울까?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>필로티 2층이 유난히 추운 까닭으로 가장 그럴듯한 것은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>학교 옆 필로티 빌라 2층에 사는 친구 도윤이: “겨울이면 바닥이 얼음장 같아. 3층 이모네는 괜찮대.”</p>
+      <p class="mt">필로티 건물은 1층을 벽 없이 기둥만 세워 주차장으로 씁니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 2층이라 햇빛이 덜 들어서</div>
+        <div class="opt">㉡ 바닥 아래가 데워진 방이 아니라 바깥 공기라서</div>
+        <div class="opt">㉢ 도윤이가 추위를 잘 타서</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 데이터와 실험으로 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 같은 건물인데 왜 2층만 유난히 추울까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(5,1fr)">
+    <div class="card"><b>공공 데이터</b><span>기관이 공개한 데이터 (예: 기상청 기온)</span></div>
+    <div class="card"><b>데이터 가공</b><span>오류를 걸러 내고 비교할 수 있게 정리하기</span></div>
+    <div class="card"><b>가설연역법</b><span>가설에서 예측을 끌어내 실험으로 검증</span></div>
+    <div class="card"><b>모형</b><span>복잡한 실제를 단순화한 대상</span></div>
+    <div class="card"><b>변인 통제</b><span>한 변인만 다르게, 나머지는 같게</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 다섯 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 민원과 데이터 -->
+<section class="slide" id="s-data" data-title="2층 주민의 민원" data-part="① 데이터 가공">
+  <p class="kicker">① 데이터 가공 · 느낌을 데이터로</p>
+  <h2>두 가지 데이터를 모았다</h2>
+  <div class="two">
+    <div class="t ok"><h3>🌡️ 직접 잰 데이터</h3>
+      <div class="st">도윤이 방에 온도 기록계를 하루(24시간) 동안 둠</div>
+      <div class="st">한 시간마다 실내 기온 24개</div></div>
+    <div class="t ok" data-step="1"><h3>🏛️ 기관이 공개한 데이터</h3>
+      <div class="st">같은 날 기상청 자료로 바깥 기온을 내려받음</div>
+      <div class="st">누구나 내려받아 쓸 수 있다</div></div>
+  </div>
+  <p class="big center mt2" data-step="2">기관이 누구나 쓸 수 있게 공개한 데이터 → <b class="blank" data-n="1" data-step="2">공공 데이터</b></p>
+  <aside class="script">
+    <p>동아리 부장의 말입니다. 느낌만으로는 탐구가 안 된다, 데이터로 문제를 다듬어 보자. 먼저 도윤이 방에 온도 기록계를 하루 동안 두었어요.</p>
+    <p data-at="1">같은 날 기상청 자료로 바깥 기온도 내려받았습니다.</p>
+    <p data-at="2">빈칸 1번, 공공 데이터. 직접 잰 데이터와 공공 데이터를 합치면 ‘바깥이 추운 밤에 실내가 얼마나 따라 내려가나’를 물을 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 이상값 -->
+<section class="slide" id="s-out" data-title="튀는 값 걸러 내기" data-part="① 데이터 가공">
+  <p class="kicker">① 데이터 가공 · 기록계가 두 번 오작동했다</p>
+  <h2>말도 안 되는 값을 어떤 기준으로 지울까</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="하루 24시간 실내 기온: 12.5~19.4 ℃ 사이 값 22개와 오작동 값 −40 ℃(7시), 85 ℃(15시)">
+    <rect x="120" y="20" width="1160" height="300" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="108" y="28">90 ℃</text><text x="108" y="128">45 ℃</text><text x="108" y="228">0 ℃</text><text x="108" y="328">−45 ℃</text></g>
+    <line x1="120" y1="220" x2="1280" y2="220" stroke="#adb5bd" stroke-width="2"/>
+    <g data-step="2"><rect x="120" y="177.8" width="1160" height="16" fill="#2b8a3e" opacity=".22"/></g>
+    <g id="ot-pts"></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="120" y="350">0시</text><text x="422.6" y="350">6시</text><text x="725.2" y="350">12시</text><text x="1027.8" y="350">18시</text><text x="1280" y="350">23시</text></g>
+    <g font-size="24" font-weight="900" fill="#d9302c"><text x="500" y="318">−40 ℃</text><text x="900" y="48">85 ℃</text></g>
+    <text x="1395" y="376" font-size="18" fill="#7b8598" text-anchor="end">⚠ 수업용으로 만든 가상의 기록</text>
+  </svg>
+  <p class="big" data-step="1">기준: 가운데 값인 <b class="blank" data-n="2" data-step="1">중앙값</b>(16.0 ℃)에서 너무 멀리 벗어난 값을 지운다</p>
+  <p class="big" data-step="2">±3 ℃면 진짜 값 5개도 지워진다 → 중앙값 ± <b class="blank" data-n="3" data-step="2">3.5</b> ℃ 이상이어야 진짜 22개가 모두 남는다</p>
+  <aside class="script">
+    <p>하루 24개의 기록 가운데 두 개가 이상합니다. 아침 7시 영하 40도, 오후 3시 85도. 기록계 오작동이에요.</p>
+    <p data-at="1">빈칸 2번, 중앙값. 값을 크기순으로 늘어놓은 가운데 값 16.0도를 기준으로 삼습니다. 평균은 튀는 값 하나에도 크게 흔들리지만 중앙값은 잘 흔들리지 않아요.</p>
+    <p data-at="2">기준을 ±3도로 너무 좁히면 새벽의 12.5도, 오후의 19.4도 같은 진짜 값까지 지워집니다. 진짜 값 가운데 중앙값에서 가장 먼 것이 3.5도 떨어져 있으니, 빈칸 3번, 3.5도 이상이어야 합니다. 그렇다고 너무 넓히면 오류가 남아요.</p>
+  </aside>
+</section>
+
+<!-- 6 가공 결과 -->
+<section class="slide soft" id="s-proc" data-title="가공한 데이터로 묻기" data-part="① 데이터 가공">
+  <p class="kicker">① 데이터 가공 · 걸러 낸 뒤 바깥 기온과 비교</p>
+  <h2>막연한 불편이 숫자가 되었다</h2>
+  <table class="ledger">
+    <tr><td>실내 평균 (오작동 값 2개 제거, 22개)</td><td class="v">약 15.9 ℃</td></tr>
+    <tr><td>바깥 평균 (기상청 자료 꼴, 24개)</td><td class="v">약 −2.0 ℃</td></tr>
+    <tr data-step="1"><td>실내가 바깥보다</td><td class="v">약 17.9 ℃ 높음</td></tr>
+  </table>
+  <p class="big mt2" data-step="2">오류를 걸러 내고 두 자료를 합쳐 비교할 수 있게 만드는 일 → <b class="blank" data-n="4" data-step="2">데이터 가공</b></p>
+  <p data-step="2">→ 이제 물을 수 있다: “바깥이 추운 밤에 2층 실내 온도는 얼마나 따라 내려가나?”</p>
+  <aside class="script">
+    <p>오작동 값을 지우고 남은 22개로 실내 평균을 구하면 약 15.9도, 바깥 평균은 약 영하 2도입니다.</p>
+    <p data-at="1">실내가 약 17.9도 높습니다.</p>
+    <p data-at="2">빈칸 4번, 데이터 가공. 걸러 내고 합쳐서, 측정할 수 있는 질문이 생겼습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 가설 -->
+<section class="slide" id="s-hyp" data-title="검증할 수 있는 가설" data-part="② 가설과 설계">
+  <p class="kicker">② 가설과 설계 · 동아리가 쓴 문장 가르기</p>
+  <h2>검증할 수 있는 가설인가</h2>
+  <div class="two">
+    <div class="t ok"><h3>검증할 수 있는 가설</h3>
+      <div data-step="1"><div class="st">바닥 아래가 비어 있는 방은 막힌 방보다 밤사이 온도가 더 많이 내려간다</div><div class="st">바닥에 단열재를 깔면 밤사이 온도 하강이 줄어든다</div></div></div>
+    <div class="t no"><h3>가설로 쓰기 어려운 문장</h3>
+      <div data-step="2"><div class="st">필로티 건물은 나쁜 건물이다 (가치 판단)</div><div class="st">2층은 왠지 춥다 (무엇이 무엇에 영향을 주는지 없음)</div></div></div>
+  </div>
+  <p class="big center mt" data-step="3">바꾸는 것 = <b class="blank" data-n="5" data-step="3">조작 변인</b>(바닥 아래 공간) → 달라지는지 보는 것 = <b class="blank" data-n="6" data-step="3">종속 변인</b>(실내 온도 변화)</p>
+  <aside class="script">
+    <p>지도 선생님의 말입니다. 가설은 검증할 수 있어야 하고, 바꾸는 것과 재는 것의 관계가 드러나야 한다. 단원 화면에서 문장 8개를 나눴지요.</p>
+    <p data-at="1">이 두 문장은 무엇을 바꾸고 무엇을 잴지 분명합니다.</p>
+    <p data-at="2">이 두 문장은 가치 판단이거나 막연해서 실험으로 확인할 수 없어요.</p>
+    <p data-at="3">빈칸 5번, 조작 변인. 빈칸 6번, 종속 변인. 좋은 가설은 ‘무엇을 바꾸면 무엇이 어떻게 달라진다’로 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 8 가설연역법 -->
+<section class="slide soft" id="s-hd" data-title="가설에서 예측으로" data-part="② 가설과 설계">
+  <p class="kicker">② 가설과 설계 · 탐구의 흐름</p>
+  <h2>가설에서 예측을 끌어내 실험으로 확인한다</h2>
+  <div class="flow">
+    <div class="fb"><b>관찰</b><span>2층 바닥이 얼음장</span></div><div class="ar">→</div>
+    <div class="fb" data-step="1"><b>문제</b><span>바닥 아래 공간이 실내 온도에 영향을 줄까?</span></div><div class="ar" data-step="1">→</div>
+    <div class="fb" data-step="2"><b>가설</b><span>바닥 아래가 비면 더 빨리 식는다</span></div><div class="ar" data-step="2">→</div>
+    <div class="fb" data-step="3"><b>예측</b><span>빈 상자가 막힌 상자보다 더 내려갈 것</span></div><div class="ar" data-step="3">→</div>
+    <div class="fb" data-step="4"><b>실험 · 결론</b><span>모형으로 확인</span></div>
+  </div>
+  <p class="big center mt2" data-step="4">가설에서 예측을 끌어내(연역) 실험으로 검증하는 방법 → <b class="blank" data-n="7" data-step="4">가설연역법</b></p>
+  <aside class="script">
+    <p>도윤이의 불평에서 시작한 탐구를 한 줄로 이어 봅니다.</p>
+    <p data-at="1">관찰에서 문제를 세우고,</p>
+    <p data-at="2">문제에 대한 잠정적인 답, 가설을 세웁니다.</p>
+    <p data-at="3">가설이 맞다면 어떤 결과가 나와야 하는지 예측을 끌어냅니다.</p>
+    <p data-at="4">그리고 실험으로 확인합니다. 빈칸 7번, 가설연역법.</p>
+  </aside>
+</section>
+
+<!-- 9 모형 설계 -->
+<section class="slide" id="s-design" data-title="공정한 비교 설계" data-part="② 가설과 설계">
+  <p class="kicker">② 가설과 설계 · 진짜 건물 대신 상자 모형 A와 B</p>
+  <h2>바닥 아래 공간만 다르게, 나머지는 같게</h2>
+  <table class="ledger">
+    <tr><td>변인</td><td class="v">상자 A</td><td class="v">상자 B</td></tr>
+    <tr><td><b>바닥 아래 공간</b></td><td class="v">막힘</td><td class="v c-red">비어 있음(기둥)</td></tr>
+    <tr data-step="1"><td>벽 두께</td><td class="v">같게</td><td class="v">같게</td></tr>
+    <tr data-step="1"><td>창문 크기</td><td class="v">같게</td><td class="v">같게</td></tr>
+    <tr data-step="1"><td>처음 온도</td><td class="v">20 ℃</td><td class="v">20 ℃</td></tr>
+    <tr data-step="1"><td>상자 재료</td><td class="v">같게</td><td class="v">같게</td></tr>
+  </table>
+  <p class="big mt" data-step="2">한 변인만 다르게 하고 나머지를 같게 → <b class="blank" data-n="8" data-step="2">변인 통제</b> · 실제를 단순화한 <b class="blank" data-n="9" data-step="2">모형</b>으로 안전하고 빠르게</p>
+  <aside class="script">
+    <p>진짜 건물로는 실험할 수 없으니 상자 모형 두 개를 만듭니다. B는 기둥 위에 올려 바닥 아래를 비웁니다.</p>
+    <p data-at="1">벽 두께, 창문 크기, 처음 온도, 재료까지 다르면 결과가 무엇 때문인지 알 수 없어요. 모두 같게 둡니다.</p>
+    <p data-at="2">빈칸 8번, 변인 통제. 빈칸 9번, 모형. 한 변인만 다르게 한 설계여야 결과를 그 변인 탓으로 돌릴 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 10 결과 그래프 -->
+<section class="slide" id="s-cool" data-title="밤새 식혀 보기" data-part="③ 모형 실험">
+  <p class="kicker">③ 모형 실험 · 바깥 −3 ℃에서 12시간</p>
+  <h2>둘 다 식지만, 바닥 아래가 빈 상자가 더 빨리</h2>
+  <svg viewBox="0 0 1400 420" width="1400" height="420" aria-label="두 상자의 온도 변화: 20 ℃에서 출발해 12시간 뒤 막힌 상자 A는 약 2.1 ℃, 빈 상자 B는 약 −0.9 ℃">
+    <rect x="120" y="20" width="1160" height="340" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="108" y="28">20 ℃</text><text x="108" y="167">10 ℃</text><text x="108" y="306">0 ℃</text></g>
+    <line x1="120" y1="347.7" x2="1280" y2="347.7" stroke="#1c7ed6" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="1270" y="338" font-size="22" font-weight="900" fill="#1c7ed6" text-anchor="end">바깥 −3 ℃</text>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="120" y="386">0시간</text><text x="506.7" y="386">4시간</text><text x="893.3" y="386">8시간</text><text x="1280" y="386">12시간</text></g>
+    <path id="cl-a" fill="none" stroke="#e8590c" stroke-width="6" d=""/>
+    <path id="cl-b" fill="none" stroke="#7048e8" stroke-width="6" d="" data-step="1"/>
+    <text x="1265" y="110" font-size="24" font-weight="900" fill="#e8590c" text-anchor="end">A 막힘 → 약 2.1 ℃</text>
+    <text x="1265" y="150" font-size="24" font-weight="900" fill="#7048e8" text-anchor="end" data-step="1">B 비어 있음 → 약 −0.9 ℃</text>
+    <text x="1395" y="416" font-size="18" fill="#7b8598" text-anchor="end">⚠ 냉각 빠르기는 원리를 보이기 위해 만든 값</text>
+  </svg>
+  <p class="big" data-step="2">둘레와의 <b class="blank" data-n="10" data-step="2">온도 차</b>가 클수록 빨리 식는다 · 12시간 뒤 B는 약 <b class="blank" data-n="11" data-step="2">−0.9</b> ℃</p>
+  <aside class="script">
+    <p>두 상자를 20도에서 출발해 바깥 영하 3도에 밤새 12시간 둡니다. 먼저 예측: 어떻게 될까요? 주황이 막힌 상자 A입니다.</p>
+    <p data-at="1">보라색이 바닥 아래가 빈 상자 B입니다. 둘 다 바깥 기온 쪽으로 식지만 B가 더 빨리 식어요. 바닥 아래로 찬 공기가 드나들면 열이 빠져나갈 면이 하나 더 생깁니다.</p>
+    <p data-at="2">빈칸 10번, 온도 차. 처음에는 빨리, 바깥 기온에 가까워질수록 천천히 식지요. 빈칸 11번, 12시간 뒤 B는 약 영하 0.9도, A는 약 2.1도입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 모형의 한계 -->
+<section class="slide soft" id="s-limit" data-title="모형의 결론을 옮길 때" data-part="③ 모형 실험">
+  <p class="kicker">③ 모형 실험 · 과학자의 눈</p>
+  <h2>상자의 온도 차를 그대로 건물에 옮길 수 있을까</h2>
+  <div class="cols">
+    <div class="card"><h3>작은 물체는 더 빨리 식는다</h3><p>작은 상자는 부피에 비해 <b class="blank" data-n="12" data-step="1">겉넓이</b>가 넓어 열이 빨리 빠져나간다</p></div>
+    <div class="card" data-step="2"><h3>실제 건물에는 더 많은 요인</h3><p>바람의 세기, 햇빛, 난방, 옆집과 맞닿은 벽, 바닥 단열재 두께가 함께 작용한다</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">모형으로 원리(방향)를 확인하고, 크기·재료의 차이를 따져 실제에 적용한다</p>
+  <aside class="script">
+    <p>모형 실험의 결론, 바닥 아래가 비면 더 빨리 식는다는 방향은 믿을 수 있습니다. 그런데 숫자까지 옮겨도 될까요?</p>
+    <p data-at="1">빈칸 12번, 겉넓이. 작은 상자는 부피에 비해 겉넓이가 넓어 실제 건물보다 훨씬 빨리 식습니다.</p>
+    <p data-at="2">실제 건물에는 바람, 햇빛, 난방, 단열재 같은 요인이 더 있습니다. 모형은 실제를 단순화한 것임을 잊지 않게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 결말 -->
+<section class="slide" id="s-end" data-title="결말 — 탐구 계획서" data-part="③ 모형 실험">
+  <p class="kicker">결말 · 탐구 계획서</p>
+  <h2>“추운 것 같다”가 “바닥 아래가 비면 더 빨리 식는다”로</h2>
+  <div class="flow">
+    <div class="fb"><b>데이터 가공</b><span>오류 걸러 내기 + 공공 데이터와 합치기</span></div><div class="ar">→</div>
+    <div class="fb"><b>가설</b><span>조작 변인과 종속 변인의 관계</span></div><div class="ar">→</div>
+    <div class="fb"><b>모형 설계</b><span>한 변인만 다르게</span></div>
+  </div>
+  <p class="big center mt2" data-step="1">막연한 불편이 측정할 수 있는 <b class="blank" data-n="13" data-step="1">탐구 문제</b>가 되었다</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 동아리는 이 흐름으로 탐구 계획서를 썼습니다.</p>
+    <p data-at="1">빈칸 13번, 탐구 문제. 표지의 질문에 대한 답입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 공정한 설계" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>바닥 아래 공간의 영향을 알아보는 공정한 설계는?</h2>
+  <div class="opts" style="max-width:1300px">
+    <div class="opt wrong" data-step="1">㉠ B만 바닥 아래를 비우고 창문도 크게 만든다</div>
+    <div class="opt right" data-step="1">㉡ B만 바닥 아래를 비우고 나머지는 A와 모두 같게 한다</div>
+    <div class="opt wrong" data-step="1">㉢ B만 바닥 아래를 비우고 처음 온도를 23 ℃로 높인다</div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. ㉠㉢은 두 가지가 동시에 달라서 결과를 바닥 아래 공간 탓으로 돌릴 수 없어요. 첫 추리로 돌아가 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>느낌을 탐구 문제로 바꾸는 길</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">직접 잰 데이터 + <b>공공 데이터</b>, <b>중앙값</b>에서 너무 먼 오류를 걸러 내는 <b>데이터 가공</b></li>
+    <li data-k="2" data-step="2">가설은 <b>조작 변인</b>과 <b>종속 변인</b>의 관계로 → 예측을 끌어내 검증하는 <b>가설연역법</b></li>
+    <li data-k="3" data-step="3">한 변인만 다르게 한 <b>변인 통제</b>, 실제를 단순화한 <b>모형</b> 실험: 빈 상자가 더 빨리 식는다</li>
+    <li data-k="4" data-step="4">작은 모형은 <b>겉넓이</b> 때문에 더 빨리 식는다 → 숫자를 그대로 옮기지 않는다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, “추운 것 같다”를 어떻게 탐구 문제로 바꿀까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 값 10, 11, 12, 13, 90의 평균과 중앙값은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 평균 27.2 · 중앙값 12</div>
+        <div class="opt wrong" data-step="1">㉡ 평균 12 · 중앙값 27.2</div>
+        <div class="opt wrong" data-step="1">㉢ 둘 다 12</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. ‘단열재를 깔면 밤사이 온도 하강이 줄어든다’의 조작 변인은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 단열재 유무</div>
+        <div class="opt wrong" data-step="2">㉡ 밤사이 온도 하강</div>
+        <div class="opt wrong" data-step="2">㉢ 바깥 기온</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 합 136 ÷ 5 = 27.2. 튀는 값 90 하나 때문에 평균은 크게 흔들리지만 중앙값은 12 그대로입니다.</p>
+    <p data-at="2">2번은 ㉠. 바꾸는 것이 조작 변인, 온도 하강은 종속 변인입니다.</p>
+  </aside>
+</section>
+
+<!-- 16 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「필로티 2층은 왜 추울까」</h2>
+  <div class="cols">
+    <div class="card"><h3>데이터와 모형을 직접 다뤄 보세요</h3><p>오작동 값 2개만 지우는 기준 찾기, 문장 8개를 가설과 아닌 것으로 나누기, 바닥 아래 공간만 다른 공정한 실험 설계 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 커피 필터 낙하 실험</h3><p>센서로 데이터를 모으고 알맞은 그래프로 나타내 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script>
+  /* 하루 실내 기온(단원 화면과 같은 식): 16 + 3.5 cos(2π(h − 15)/24), 7시 −40 ℃ · 15시 85 ℃는 오작동 */
+  (function () {
+    var NS = "http://www.w3.org/2000/svg", g = document.getElementById("ot-pts");
+    var X = function (h) { return 120 + h * (1160 / 23); }, Y = function (t) { return 220 - t * (100 / 45); };
+    for (var h = 0; h < 24; h++) {
+      var t = Math.round((16 + 3.5 * Math.cos(2 * Math.PI * (h - 15) / 24)) * 10) / 10, bad = false;
+      if (h === 7) { t = -40; bad = true; } if (h === 15) { t = 85; bad = true; }
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", X(h).toFixed(1)); c.setAttribute("cy", Y(t).toFixed(1)); c.setAttribute("r", bad ? 12 : 8); c.setAttribute("fill", bad ? "#d9302c" : "#1462d8");
+      g.appendChild(c);
+    }
+  })();
+  /* 냉각 곡선(단원 화면과 같은 식): T = −3 + (20 + 3) e^(−t/τ), 막힌 상자 τ = 8 시간, 빈 상자 τ = 5 시간 */
+  (function () {
+    function path(tau) { var d = ""; for (var t = 0; t <= 12.0001; t += 0.1) { var T = -3 + 23 * Math.exp(-t / tau); d += (t ? "L" : "M") + (120 + t * (1160 / 12)).toFixed(1) + " " + (306 - T * 13.9).toFixed(1) + " "; } return d; }
+    document.getElementById("cl-a").setAttribute("d", path(8));
+    document.getElementById("cl-b").setAttribute("d", path(5));
+  })();
+</script>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

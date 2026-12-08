@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 가설과 모형의 검증 (융합과학 탐구 Ⅱ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">융합과학 탐구 · Ⅱ 융합과학 탐구의 과정 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 가설과 모형의 검증</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 평균과 표준 편차 — 학교 자기장 지도</h2>
+  <ul><li>가설: “과학실은 실험 기구가 많아서 자기장이 더 셀 것이다.” 한 번씩 잰 첫 결과: 교실 55 μT, 과학실 68 μT → 같은 자리도 잴 때마다 값이 다르므로 한두 번으로는 결론을 낼 수 없다.</li></ul>
+  <table>
+    <tr><th></th><th>1회</th><th>2회</th><th>3회</th><th>4회</th><th>5회</th><th>평균</th><th>표준 편차</th></tr>
+    <tr><td>앱 A</td><td>50</td><td>51</td><td>49</td><td>50</td><td>50</td><td>50</td><td>약 0.7</td></tr>
+    <tr><td>앱 B</td><td>45</td><td>55</td><td>48</td><td>52</td><td>50</td><td>50</td><td>약 3.8</td></tr>
+  </table>
+  <ul>
+    <li>데이터의 중심 → <b class="blank" data-n="1">평균</b> · 값이 평균 둘레에 퍼진 정도 → <b class="blank" data-n="2">표준 편차</b> ((n − 1)로 나눈 표본 표준 편차)</li>
+    <li>평균이 같아도 퍼짐이 작은 앱 <b class="blank" data-n="3">A</b> 가 더 믿을 만하다. 앱 B로 한 번 잰 45는 흔히 나올 수 있는 값이다.</li>
+  </ul>
+
+  <h2>② 측정 횟수와 오차 막대</h2>
+  <ul>
+    <li>평균이 참값에서 벗어날 수 있는 정도 → <b class="blank" data-n="4">표준 오차</b> = 표준 편차 ÷ <b class="blank" data-n="5">√n</b></li>
+    <li>많이 재면 측정값의 표준 편차는 거의 <b class="blank" data-n="6">그대로</b>이고, 평균의 오차 막대만 짧아진다.</li>
+    <li>장소별 표준 편차: 교실 4 · 과학실 5 · 복도 4.5 · 운동장 6 μT → 네 장소 모두 표준 오차 1 μT 이하가 되는 가장 적은 횟수: <b class="blank" data-n="7">36</b> 번 (6 ÷ √36 = 1)</li>
+  </ul>
+
+  <h2>③ 가설 검증 — 평균 ± 2 × 표준 오차 막대</h2>
+  <ul>
+    <li>평균 위의 <b class="blank" data-n="8">오차 막대</b>가 겹치지 않으면 → 차이가 우연이 아니라고 말할 근거가 생긴다.</li>
+    <li>교실·과학실: 3번(53.9 vs 63.8)은 겹침 → <b class="blank" data-n="9">5</b> 번(55.8 vs 65.1)에서 처음 떨어짐 → “과학실 > 교실” 지지</li>
+    <li>운동장·과학실: 100번 재도 62.5 ± 1.2 vs 63.6 ± 1.0 겹침 → 결론 <b class="blank" data-n="10">보류</b> (겹친다 ≠ 같다)</li>
+    <li>두 평균의 차이가 오차보다 충분히 클 때에만 가설이 데이터로 <b class="blank" data-n="11">지지</b>된다. 실제 연구는 t 검정 같은 <b class="blank" data-n="12">통계 검정</b>으로 판단한다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 표준 편차 5인 측정을 25번 하면 평균의 표준 오차는? <span class="ans">→ ㉡ 1</span> &nbsp; ㉠ 0.2 &nbsp; ㉡ 1 &nbsp; ㉢ 5</p>
+    <p>2. 두 장소의 ‘평균 ± 2 × 표준 오차’ 막대가 겹친다면? <span class="ans">→ ㉡</span><br>
+      ㉠ 두 장소의 값은 같다 &nbsp; ㉡ 차이가 있다고 말할 근거가 부족하다 &nbsp; ㉢ 측정이 잘못되었다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>평균만 보고 결론을 내리면 왜 속을 수 있는지, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「학교 자기장 지도」 (장소별 값은 수업용)</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

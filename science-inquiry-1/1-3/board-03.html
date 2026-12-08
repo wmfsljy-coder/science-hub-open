@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 멘델레예프의 주기율표 만들기 · 과학사의 동시 발견 (과학탐구실험1 Ⅰ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .gtab { border-collapse: collapse; font-size: 28px; margin-top: 16px; width: 100%; }
+  .gtab th, .gtab td { border: 3px solid var(--line); padding: 12px 20px; text-align: left; line-height: 1.4; }
+  .gtab th { background: var(--soft); font-weight: 900; white-space: nowrap; }
+  .gtab td.c { text-align: center; }
+  #s-cards .lay8 { transition: opacity .6s ease; }
+  #s-cards .lay6 { transition: opacity .6s ease; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 570" aria-label="원소 카드가 줄지어 놓여 있고 한 칸이 물음표로 비어 있다">
+      <g font-size="30" font-weight="900" text-anchor="middle" fill="#fff">
+        <rect x="470" y="330" width="100" height="120" rx="12" fill="#29a36a"/><text x="520" y="400">C</text>
+        <rect x="590" y="330" width="100" height="120" rx="12" fill="#29a36a"/><text x="640" y="400">Si</text>
+        <rect x="710" y="330" width="100" height="120" rx="12" fill="none" stroke="#ffd43b" stroke-width="5" stroke-dasharray="12 8"/><text x="760" y="404" fill="#ffd43b" font-size="48">?</text>
+        <rect x="830" y="330" width="100" height="120" rx="12" fill="#29a36a"/><text x="880" y="400">Sn</text>
+        <rect x="950" y="330" width="100" height="120" rx="12" fill="#29a36a"/><text x="1000" y="400">Pb</text>
+      </g>
+      <text x="1400" y="505" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 카드 배열은 설명을 위해 단순하게 그렸다</text>
+    </svg>
+  </div>
+  <p class="kicker">과학탐구실험1 · Ⅰ-2 과학의 본성과 역사 속의 과학 탐구 · 03</p>
+  <h1>두 사람의 주기율표</h1>
+  <p class="sub">서로 모르는 두 과학자가 같은 표를 만든 까닭</p>
+  <aside class="script">
+    <p>오늘은 1869년으로 갑니다. 원소 카드를 늘어놓아 규칙을 찾고, 빈칸에 들어갈 원소를 예측해 보고, 과학사의 동시 발견을 비교합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="같은 해, 같은 표" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>서로 모르는 두 과학자가 같은 해에 거의 같은 표를 만든 까닭은?</h2>
+  <div class="cols">
+    <div class="card">
+      <p><b>1869년 3월</b> 러시아의 멘델레예프가 원소를 늘어놓은 표를 발표했다.</p>
+      <p class="mt"><b>1868년</b> 독일의 로타어 마이어도 거의 같은 표를 만들어 두었고, 1870년에 발표했다.</p>
+      <p class="mt">두 사람은 서로의 연구를 몰랐다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <p>우연일까, 아니면 까닭이 있을까?</p>
+      <p class="small mt" data-step="1">짝과 이야기하고 한 문장으로 말해 보세요. 답은 이야기 끝에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 사람이 서로 몰랐다는 점을 강조하고 까닭을 묻습니다.</p>
+    <p data-at="1">두세 명의 생각을 듣고 답은 주지 않습니다. ‘우연’, ‘베꼈다’, ‘때가 되었다’ 같은 말을 칠판 구석에 적어 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>주기성</b><span>비슷한 성질이 일정한 간격마다 되풀이되는 것</span></div>
+    <div class="card"><b>원자량</b><span>원자의 상대적인 질량</span></div>
+    <div class="card"><b>예측과 검증</b><span>아직 모르는 것을 맞히고 확인하는 것</span></div>
+    <div class="card"><b>동시 발견</b><span>서로 다른 사람이 비슷한 때 같은 발견을 하는 것</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 카드 늘어놓기 -->
+<section class="slide" id="s-cards" data-title="카드를 몇 장씩 끊을까" data-part="① 규칙 찾기">
+  <p class="kicker">① 규칙 찾기</p>
+  <h2>원소 카드 18장, 한 줄에 몇 장씩 놓을까?</h2>
+  <div class="art">
+    <svg id="s4-svg" viewBox="0 0 1400 400" aria-label="원소 카드를 한 줄에 6장씩 놓으면 같은 색이 흩어지고, 8장씩 놓으면 같은 색이 세로줄로 모인다"></svg>
+  </div>
+  <p data-step="1">원소를 <b class="blank" data-n="1" data-step="1">원자량</b> 순서로 늘어놓고, 한 줄에 <b class="blank" data-n="2" data-step="2">8</b>장씩 끊으면 같은 색(같은 가족)이 세로로 모인다.</p>
+  <aside class="script">
+    <p>Li부터 Ca까지 18장의 카드입니다. 같은 색은 성질이 비슷한 가족이에요. 지금은 6장씩 끊었더니 색이 흩어져 있습니다.</p>
+    <p data-at="1">빈칸 1번, 원자량. 멘델레예프는 원자량 순서로 카드를 놓았어요.</p>
+    <p data-at="2">빈칸 2번, 8. 8장씩 끊자 같은 색이 세로줄마다 모였습니다. 아르곤과 칼륨은 원자량 순서가 뒤바뀌어 있지만 성질에 맞게 놓았다는 점은 뒤에서 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 주기성 -->
+<section class="slide" id="s-period" data-title="주기성과 족" data-part="① 규칙 찾기">
+  <p class="kicker">① 규칙 찾기</p>
+  <h2>성질이 일정한 간격마다 되풀이된다</h2>
+  <div class="cols">
+    <div class="card">
+      <table class="gtab">
+        <tr><th>가족</th><th>세로로 모인 원소</th></tr>
+        <tr><td>알칼리 금속</td><td>Li · Na · K</td></tr>
+        <tr><td>탄소족</td><td>C · Si</td></tr>
+        <tr><td>할로젠</td><td>F · Cl</td></tr>
+        <tr><td>비활성 기체</td><td>Ne · Ar</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <p data-step="1">비슷한 성질이 일정한 간격마다 되풀이되는 것 = <b class="blank" data-n="3" data-step="1">주기성</b></p>
+      <p class="mt" data-step="2">성질이 비슷한 원소가 모인 세로줄 = <b class="blank" data-n="4" data-step="2">족</b></p>
+      <p class="small mt" data-step="2">비활성 기체는 1890년대에 발견되어 1869년의 표에는 없었다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>8장씩 끊었을 때 세로로 모인 가족들입니다.</p>
+    <p data-at="1">빈칸 3번, 주기성. 성질이 8칸마다 되풀이되었어요.</p>
+    <p data-at="2">빈칸 4번, 족. 같은 세로줄을 족이라고 부릅니다. 비활성 기체는 뒤에 더해졌다는 것도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 6 에카규소 예측 -->
+<section class="slide" id="s-eka" data-title="빈칸의 원소를 예측하다" data-part="② 예측과 검증">
+  <p class="kicker">② 예측과 검증</p>
+  <h2>규소 아래 빈칸, 원자량은 얼마일까?</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 400" aria-label="규소 아래 빈칸을 둘러싼 이웃 원소의 원자량: 위 규소 28.1, 아래 주석 118.7, 왼쪽 갈륨 69.7, 오른쪽 비소 74.9">
+      <g font-weight="900" text-anchor="middle">
+        <rect x="100" y="20" width="170" height="110" rx="14" fill="#e9ecef"/><text x="185" y="70" font-size="34" fill="#495057">Al</text><text x="185" y="108" font-size="26" fill="#495057">27.0</text>
+        <rect x="290" y="20" width="170" height="110" rx="14" fill="#29a36a"/><text x="375" y="70" font-size="34" fill="#fff">Si</text><text x="375" y="108" font-size="26" fill="#fff">28.1</text>
+        <rect x="480" y="20" width="170" height="110" rx="14" fill="#e9ecef"/><text x="565" y="70" font-size="34" fill="#495057">P</text><text x="565" y="108" font-size="26" fill="#495057">31.0</text>
+        <rect x="100" y="145" width="170" height="110" rx="14" fill="#f1f3f5" stroke="#1462d8" stroke-width="4"/><text x="185" y="195" font-size="34" fill="#161b28">Ga</text><text x="185" y="233" font-size="26" fill="#161b28">69.7</text>
+        <rect x="290" y="145" width="170" height="110" rx="14" fill="#fff3bf" stroke="#f59f00" stroke-width="5" stroke-dasharray="12 8"/><text x="375" y="195" font-size="28" fill="#b35c00">에카규소</text><text x="375" y="235" font-size="34" fill="#b35c00">?</text>
+        <rect x="480" y="145" width="170" height="110" rx="14" fill="#f1f3f5" stroke="#1462d8" stroke-width="4"/><text x="565" y="195" font-size="34" fill="#161b28">As</text><text x="565" y="233" font-size="26" fill="#161b28">74.9</text>
+        <rect x="100" y="270" width="170" height="110" rx="14" fill="#e9ecef"/><text x="185" y="320" font-size="34" fill="#495057">In</text><text x="185" y="358" font-size="26" fill="#495057">114.8</text>
+        <rect x="290" y="270" width="170" height="110" rx="14" fill="#29a36a"/><text x="375" y="320" font-size="34" fill="#fff">Sn</text><text x="375" y="358" font-size="26" fill="#fff">118.7</text>
+        <rect x="480" y="270" width="170" height="110" rx="14" fill="#e9ecef"/><text x="565" y="320" font-size="34" fill="#495057">Sb</text><text x="565" y="358" font-size="26" fill="#495057">121.8</text>
+      </g>
+      <g font-size="30" font-weight="800" fill="#161b28">
+        <text x="740" y="110" data-step="1">위·아래 평균: (28.1 + 118.7) ÷ 2 = 73.4</text>
+        <text x="740" y="190" data-step="2">왼·오른쪽 평균: (69.7 + 74.9) ÷ 2 = 72.3</text>
+        <text x="740" y="290" data-step="3" fill="#1462d8">→ 약 72 근처로 예측</text>
+      </g>
+      <text x="1400" y="30" font-size="18" fill="#5f6b80" text-anchor="end">원자량은 오늘날 값을 수업용으로 줄여 적었다</text>
+    </svg>
+  </div>
+  <p data-step="3">멘델레예프는 빈칸을 <b class="blank" data-n="5" data-step="3">아직 발견되지 않은 원소</b>의 자리로 보고, 1871년 원자량을 약 <b class="blank" data-n="6" data-step="3">72</b>로 예측했다.</p>
+  <aside class="script">
+    <p>규소 아래 칸이 비어 있습니다. 멘델레예프는 이것을 에카규소라고 불렀어요. 이웃의 원자량으로 예측해 봅시다.</p>
+    <p data-at="1">위와 아래를 평균하면 73.4.</p>
+    <p data-at="2">왼쪽과 오른쪽을 평균하면 72.3.</p>
+    <p data-at="3">빈칸 5번, 아직 발견되지 않은 원소. 빈칸 6번, 72. 당시 갈륨도 빈칸이었지만 여기서는 오늘날 값으로 했다는 점을 말해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 7 검증 -->
+<section class="slide" id="s-verify" data-title="예측이 맞았다" data-part="② 예측과 검증">
+  <p class="kicker">② 예측과 검증</p>
+  <h2>15년 뒤, 빈칸의 원소가 발견되다</h2>
+  <div class="cols">
+    <div class="card">
+      <table class="gtab">
+        <tr><th></th><th>원자량</th></tr>
+        <tr><td>1871년 멘델레예프의 예측</td><td class="c">약 72</td></tr>
+        <tr data-step="1"><td>1886년 발견된 원소</td><td class="c"><b>72.6</b></td></tr>
+      </table>
+      <p class="mt" data-step="1">1886년 독일의 빙클러가 찾은 새 원소 = <b class="blank" data-n="7" data-step="1">저마늄</b> (예전 이름 게르마늄)</p>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>예측이 맞자</h3>
+      <p>갈륨(1875), 저마늄(1886)이 예측대로 발견되면서 주기율표가 널리 받아들여졌다.</p>
+      <p class="mt">아직 모르는 것을 맞힌 예측이 확인되는 것 = 예측의 <b class="blank" data-n="8" data-step="2">검증</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>예측은 맞았을까요?</p>
+    <p data-at="1">빈칸 7번, 저마늄. 원자량 72.6으로 예측과 거의 같았어요.</p>
+    <p data-at="2">빈칸 8번, 검증. 아직 발견되지 않은 것을 맞힌 예측은 이론을 믿을 강력한 증거가 됩니다. 마이어보다 멘델레예프가 더 널리 알려진 까닭이기도 해요.</p>
+  </aside>
+</section>
+
+<!-- 8 원자량과 원자 번호 -->
+<section class="slide" id="s-number" data-title="원자량 순서를 어긴 칸" data-part="② 예측과 검증">
+  <p class="kicker">② 규칙에서 벗어난 칸</p>
+  <h2>원자량이 더 큰데 앞에 놓인 원소</h2>
+  <div class="cols">
+    <div class="card">
+      <table class="gtab">
+        <tr><th>앞에 놓인 원소</th><th>뒤에 놓인 원소</th></tr>
+        <tr><td>텔루륨 127.6</td><td>아이오딘 126.9</td></tr>
+        <tr><td>아르곤 39.9</td><td>칼륨 39.1</td></tr>
+      </table>
+      <p class="mt">원자량 순서를 따르면 성질이 맞지 않아, 성질에 맞게 놓았다.</p>
+    </div>
+    <div class="card blue" data-step="1">
+      <h3>뒤에 밝혀진 것</h3>
+      <p>원소의 순서를 정하는 것은 원자량이 아니라 <b class="blank" data-n="9" data-step="1">원자 번호</b>(양성자 수)다.</p>
+      <p class="mt">이론은 새 증거를 만나 고쳐지며 발전한다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>멘델레예프는 원자량 순서를 따르지 않은 칸도 있었어요. 텔루륨을 아이오딘 앞에 두었습니다.</p>
+    <p data-at="1">빈칸 9번, 원자 번호. 뒤에 순서를 정하는 진짜 기준이 원자 번호라는 것이 밝혀졌습니다. 과학 지식은 고쳐지며 발전한다는 점을 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 9 동시 발견 사례 -->
+<section class="slide" id="s-cases" data-title="동시 발견 네 가지" data-part="③ 동시 발견">
+  <p class="kicker">③ 과학사의 동시 발견</p>
+  <h2>주기율표만 그런 것이 아니다</h2>
+  <table class="gtab">
+    <tr><th>발견</th><th>한 사람</th><th>다른 사람</th><th>그때</th></tr>
+    <tr><td>미적분학</td><td>뉴턴 (영국)</td><td>라이프니츠 (독일)</td><td>1660~1680년대</td></tr>
+    <tr data-step="1"><td>자연선택설</td><td>다윈 (영국)</td><td>월리스 (영국)</td><td>1858년 함께 발표</td></tr>
+    <tr data-step="1"><td>전화기</td><td>벨 (미국)</td><td>그레이 (미국)</td><td>1876년 2월 14일 같은 날 서류 제출</td></tr>
+    <tr data-step="1"><td>산소</td><td>셸레 (스웨덴)</td><td>프리스틀리 (영국)</td><td>1771년 / 1774년</td></tr>
+  </table>
+  <p class="mt2" data-step="2">서로 다른 사람들이 비슷한 때 같은 발견을 하는 것 = <b class="blank" data-n="10" data-step="2">동시 발견</b></p>
+  <aside class="script">
+    <p>미적분은 뉴턴과 라이프니츠가 각자 완성했어요. 지금도 라이프니츠의 기호를 씁니다.</p>
+    <p data-at="1">자연선택설, 전화기, 산소도 비슷한 때 두 사람이 따로 발견했습니다. 누가 먼저인지 오래 논쟁이 된 경우도 많았어요.</p>
+    <p data-at="2">빈칸 10번, 동시 발견.</p>
+  </aside>
+</section>
+
+<!-- 10 왜 동시에 -->
+<section class="slide soft" id="s-why" data-title="왜 동시에 발견될까" data-part="③ 동시 발견">
+  <p class="kicker">③ 첫 추리의 답</p>
+  <h2>시대가 무르익으면 발견은 여러 곳에서</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 230" aria-label="1860년 회의에서 원자량 정하는 방법 정리, 원소 자료 축적, 두 과학자가 각자 표를 만드는 흐름">
+      <defs><marker id="w10-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5f6b80"/></marker></defs>
+      <g font-size="28" font-weight="900" text-anchor="middle">
+        <rect x="10" y="60" width="380" height="110" rx="20" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="200" y="108">1860 원자량 정하는</text><text x="200" y="146">방법 정리</text>
+        <rect x="500" y="60" width="380" height="110" rx="20" fill="#e6fcf5" stroke="#0ca678" stroke-width="4"/><text x="690" y="108">원소 자료가</text><text x="690" y="146">쌓임</text>
+        <g data-step="1"><rect x="990" y="20" width="400" height="80" rx="20" fill="#fff3bf" stroke="#f59f00" stroke-width="4"/><text x="1190" y="72">멘델레예프의 표</text>
+        <rect x="990" y="130" width="400" height="80" rx="20" fill="#fff3bf" stroke="#f59f00" stroke-width="4"/><text x="1190" y="182">마이어의 표</text></g>
+      </g>
+      <line x1="394" y1="115" x2="492" y2="115" stroke="#5f6b80" stroke-width="5" marker-end="url(#w10-ar)"/>
+      <g data-step="1" stroke="#5f6b80" stroke-width="5"><line x1="884" y1="110" x2="982" y2="62" marker-end="url(#w10-ar)"/><line x1="884" y1="120" x2="982" y2="168" marker-end="url(#w10-ar)"/></g>
+    </svg>
+  </div>
+  <p>1860년 <b class="blank" data-n="11" data-step="1">카를스루에 회의</b>에서 원자량을 정하는 방법이 정리되고 자료가 쌓이자, 여러 과학자가 같은 문제를 풀 준비가 되었다.</p>
+  <p data-step="2">과학 지식은 한 천재의 번뜩임이 아니라 그 시대의 지식·기술과 <b class="blank" data-n="12" data-step="2">과학자 공동체</b>의 소통 속에서 만들어진다.</p>
+  <aside class="script">
+    <p>두 사람이 같은 해에 같은 표를 만든 것은 우연이 아니었어요.</p>
+    <p data-at="1">빈칸 11번, 카를스루에 회의. 원자량을 정하는 방법이 정리되어 모두가 비교할 수 있는 자료가 생겼습니다.</p>
+    <p data-at="2">빈칸 12번, 과학자 공동체. 칠판 구석에 적어 둔 학생들의 첫 생각과 견주어 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 11 과학의 본성 -->
+<section class="slide" id="s-nature" data-title="이야기에서 찾은 과학의 본성" data-part="③ 동시 발견">
+  <p class="kicker">③ 과학의 본성</p>
+  <h2>주기율표 이야기에서 찾은 과학의 모습</h2>
+  <div class="cols">
+    <div class="card"><h3>🔁 규칙을 찾는다</h3><p>자료를 늘어놓아 되풀이되는 규칙(주기성)을 찾는다.</p></div>
+    <div class="card" data-step="1"><h3>🎯 맞는지 시험한다</h3><p>규칙으로 아직 모르는 것을 <b class="blank" data-n="13" data-step="1">예측</b>하고, 발견으로 확인한다.</p></div>
+  </div>
+  <div class="cols mt" data-step="2">
+    <div class="card"><h3>✏️ 고쳐진다</h3><p>원자량 → 원자 번호처럼 새 증거로 고쳐진다.</p></div>
+    <div class="card"><h3>🤝 함께 만든다</h3><p>쌓인 자료와 공동체 속에서 여러 곳에서 발견된다.</p></div>
+  </div>
+  <aside class="script">
+    <p>오늘 이야기를 과학의 본성 네 가지로 묶어 봅니다.</p>
+    <p data-at="1">빈칸 13번, 예측. 시험할 수 있는 예측을 한다는 것이 과학의 중요한 특징이에요.</p>
+    <p data-at="2">그리고 과학 지식은 고쳐지고, 함께 만들어집니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>옳은 문장에 손을 드세요</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="opts">
+        <div class="opt">1. 멘델레예프는 빈칸을 남기지 않고 모든 원소를 채웠다</div>
+        <div class="opt">2. 저마늄의 발견은 멘델레예프의 예측을 검증했다</div>
+        <div class="opt">3. 오늘날 원소의 순서는 원자 번호로 정한다</div>
+        <div class="opt">4. 동시 발견은 대부분 한 사람이 베낀 것이다</div>
+      </div>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>답: 2, 3</h3>
+      <p>1 → 빈칸을 남기고 새 원소를 예측했다.</p>
+      <p>4 → 쌓인 지식과 공동체 속에서 각자 발견했다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>네 문장을 차례로 읽고 옳다고 생각하면 손을 들게 합니다.</p>
+    <p data-at="1">2와 3이 옳습니다. 1과 4는 무엇이 틀렸는지 학생에게 먼저 말하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">원소를 원자량 순으로 8장씩 끊으면 성질이 되풀이된다(주기성).</li>
+    <li data-k="2">멘델레예프는 빈칸의 원소를 예측했고, 저마늄(72.6)의 발견으로 검증되었다.</li>
+    <li data-k="3">원소의 순서는 뒤에 원자량이 아니라 원자 번호로 고쳐졌다.</li>
+    <li data-k="4">동시 발견은 쌓인 지식과 과학자 공동체 속에서 일어난다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 어떤 빈칸 위 원소의 원자량이 40, 아래 원소가 88이다. 위·아래 평균으로 예측한 빈칸의 원자량은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">48</div>
+        <div class="opt right" data-step="1">64</div>
+        <div class="opt wrong" data-step="1">128</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 주기율표가 널리 받아들여진 가장 큰 계기는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 표의 모양이 아름다워서</div>
+        <div class="opt right" data-step="2">㉡ 예측한 원소가 실제로 발견되어서</div>
+        <div class="opt wrong" data-step="2">㉢ 모든 원소가 원자량 순서대로 놓여서</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 (40 + 88) ÷ 2 = 64. 48은 두 값의 차이를 고른 경우예요.</p>
+    <p data-at="2">2번은 ㉡. ㉢은 텔루륨과 아이오딘처럼 순서를 어긴 칸이 있으니 틀립니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「두 사람의 주기율표」</h2>
+  <div class="cols">
+    <div class="card"><h3>카드를 직접 늘어놓아 보세요</h3><p>가족이 세로로 서는 줄 길이 찾기, 에카규소 원자량 예측하기, 동시 발견 사례 네 가지 살펴보기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html?sec=03" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 단원 · 귀납과 파스퇴르의 실험</h3><p>여러 관찰에서 규칙을 끌어내고, 공정한 실험으로 오래된 생각을 시험합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 카드 장면: 0단계 6장씩(색이 흩어짐) → 2단계 8장씩(같은 색이 세로로). 한 번 바뀌고 멈춘다 */
+  (function () {
+    var EL = ["Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca"];
+    var COL = ["#e4572e","#f3a712","#8aa63c","#29a36a","#1f8fbf","#3a5fb0","#9b5de5","#d6589b"];
+    function lay(w, cls, step) {
+      var s = "<g class='" + cls + "'" + (step != null ? " data-step='" + step + "'" : "") + (cls === "lay6" ? " data-hide='2'" : "") + ">";
+      var cw = 130, ch = 96, gap = 14, x0 = (1400 - (w * cw + (w - 1) * gap)) / 2;
+      EL.forEach(function (e, i) {
+        var r = Math.floor(i / w), c = i % w, x = x0 + c * (cw + gap), y = 20 + r * (ch + gap);
+        s += "<rect x='" + x + "' y='" + y + "' width='" + cw + "' height='" + ch + "' rx='12' fill='" + COL[i % 8] + "'/>";
+        s += "<text x='" + (x + cw / 2) + "' y='" + (y + 62) + "' font-size='38' font-weight='900' fill='#fff' text-anchor='middle'>" + e + "</text>";
+      });
+      return s + "</g>";
+    }
+    document.getElementById("s4-svg").innerHTML = lay(6, "lay6", null) + lay(8, "lay8", 2);
+  })();
+  Board.on("s-cards", function (step, slide) { var six = slide.querySelector(".lay6"); if (six) six.style.opacity = step >= 2 ? 0 : 1; });
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

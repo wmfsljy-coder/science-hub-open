@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 우리 곁의 과학 (과학탐구실험2 Ⅰ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt, #s-hook .opt { font-size: 26px; padding: 14px 22px; }
+  #s-real .lines p { font-size: 27px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 29px; margin: 0 0 12px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 12px 24px; }
+  table.tb { border-collapse: collapse; font-size: 27px; margin-top: 14px; }
+  table.tb td, table.tb th { border: 2px solid #c9d1dd; padding: 8px 18px; text-align: center; }
+  table.tb th { background: #eef2f8; }
+  .bucket h3 { font-size: 30px; margin-bottom: 10px; }
+  .bucket .it { font-size: 25px; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: #fff; margin-bottom: 8px; line-height: 1.4; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="비행기 창가 좌석에서 헤드폰을 쓴 모습과, 소음 파동과 반대 모양의 파동이 만나 평평해지는 그림">
+      <defs>
+        <linearGradient id="cv-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#d0ebff"/></linearGradient>
+      </defs>
+      <rect x="120" y="60" width="300" height="400" rx="150" fill="#2b3245" stroke="#495063" stroke-width="10"/>
+      <rect x="150" y="92" width="240" height="336" rx="120" fill="url(#cv-sky)"/>
+      <path d="M170 360 q60 -40 120 -10 q50 25 100 -5 v70 h-220z" fill="#ffffff" opacity=".85"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M640 330 q120 -230 240 0" stroke="#ced4da" stroke-width="22"/>
+        <rect x="598" y="300" width="74" height="120" rx="30" fill="#495063" stroke="#ced4da" stroke-width="6"/>
+        <rect x="848" y="300" width="74" height="120" rx="30" fill="#495063" stroke="#ced4da" stroke-width="6"/>
+      </g>
+      <path id="cv-noise" d="" fill="none" stroke="#74c0fc" stroke-width="7"/>
+      <path id="cv-anti" d="" fill="none" stroke="#ffa94d" stroke-width="7" data-step="1"/>
+      <path id="cv-sum" d="" fill="none" stroke="#b2f2bb" stroke-width="8" data-step="1"/>
+      <text x="1060" y="96" fill="#74c0fc" font-size="24" font-weight="800">소음</text>
+      <text x="1060" y="236" fill="#ffa94d" font-size="24" font-weight="800" data-step="1">헤드폰이 만든 소리</text>
+      <text x="1060" y="376" fill="#b2f2bb" font-size="24" font-weight="800" data-step="1">귀에 남는 소리</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학탐구실험2 · Ⅰ-1 생활 속의 과학 탐구 (1) · 01</p>
+    <h1>우리 곁의 과학</h1>
+    <p class="sub" data-step="1">비행기 안의 고요 — 소리로 소리를 지우는 헤드폰</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 수학여행 비행기 안에서 시작합니다. 노이즈 캔슬링 헤드폰 하나로 생활 속 기술 뒤에 숨은 과학 원리를 찾아봅니다.</p>
+    <p data-at="1">파란 소음에 주황 소리를 더하면 초록처럼 평평해집니다. 왜 그런지가 오늘의 이야기예요.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="헤드폰은 어떻게 소음을 줄일까?" data-part="도입">
+  <p class="kicker">도입 · 제주로 가는 비행기</p>
+  <h2>음악을 틀지 않았는데 엔진 소리가 줄었다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>친구가 건넨 헤드폰의 노이즈 캔슬링 단추를 누르자 낮은 ‘웅—’ 소리가 확 줄었습니다. 헤드폰 바깥에는 작은 <b>마이크</b>가 달려 있습니다.</p>
+      <p class="big mt">마이크로 들은 소음으로 어떻게 소음을 줄일까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 더 큰 소리로 소음을 덮는다</div>
+        <div class="opt">㉡ 마이크가 소음을 빨아들인다</div>
+        <div class="opt">㉢ 소음을 바탕으로 새 소리를 만들어 함께 들려준다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>헤드폰을 써 본 경험을 먼저 묻습니다. 음악 없이도 조용해지는 것이 신기하지 않나요?</p>
+    <p data-at="1">손을 들게 하고 까닭을 한 문장씩 듣습니다. 답은 주지 않습니다. 오늘 끝에 다시 고르게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>파동</b><span>소리는 공기의 떨림이 퍼져 나가는 파동</span></div>
+    <div class="card"><b>위상</b><span>파동이 어느 단계(마루·골)에 있는지</span></div>
+    <div class="card"><b>간섭</b><span>두 파동이 만나 커지거나 작아지는 현상</span></div>
+    <div class="card"><b>처리 지연</b><span>헤드폰이 소리를 만드는 데 걸리는 시간</span></div>
+    <div class="card"><b>원리 지도</b><span>생활 속 기술을 과학 원리로 나누기</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 소리는 파동 -->
+<section class="slide" id="s-wave" data-title="소리는 파동" data-part="① 소리로 소리를">
+  <p class="kicker">① 소리로 소리를 지우기 · 먼저 소리를 그림으로</p>
+  <h2>소리는 공기의 떨림이 퍼져 나가는 파동이다</h2>
+  <svg id="wvSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="한 파동의 마루와 골, 진폭, 그리고 진동수가 다른 두 파동의 비교"></svg>
+  <div class="cols mt" style="gap:30px">
+    <p class="cap" data-step="1">마루·골의 높이 차이의 절반 = <b class="blank" data-n="1" data-step="1">진폭</b> → 클수록 큰 소리</p>
+    <p class="cap" data-step="2">1초에 떨리는 횟수 = <b class="blank" data-n="2" data-step="2">진동수</b>(Hz) → 클수록 높은 소리</p>
+  </div>
+  <aside class="script">
+    <p>소리는 공기가 앞뒤로 떨리는 것이 퍼져 나가는 파동입니다. 그림의 위로 솟은 곳이 마루, 아래로 꺼진 곳이 골이에요.</p>
+    <p data-at="1">빈칸 1번, 진폭. 떨림의 크기입니다. 진폭이 크면 큰 소리예요.</p>
+    <p data-at="2">빈칸 2번, 진동수. 1초에 몇 번 떨리는지, 단위는 헤르츠입니다. 엔진의 ‘웅—’은 진동수가 낮은 소리, 말소리 속 ‘ㅅ, ㅊ’ 같은 자음은 진동수가 높은 소리예요.</p>
+  </aside>
+</section>
+
+<!-- 5 헤드폰 속 -->
+<section class="slide" id="s-parts" data-title="헤드폰 속 부품" data-part="① 소리로 소리를">
+  <p class="kicker">① 소리로 소리를 지우기 · 귀덮개를 반으로 잘라 보면</p>
+  <h2>마이크로 듣고, 새 소리를 만들어, 함께 들려준다</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg id="ptSvg" viewBox="0 0 820 470" width="760" height="436" aria-label="귀덮개 단면: 바깥 마이크, 회로판, 스피커, 귀가 차례로 있고 소음과 새 소리가 귀 앞에서 만난다">
+      <defs>
+        <marker id="pt-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker>
+        <marker id="pt-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+      </defs>
+      <path d="M300 40 h260 a90 90 0 0 1 90 90 v210 a90 90 0 0 1 -90 90 h-260 z" fill="#dee2e6" stroke="#495057" stroke-width="5"/>
+      <path d="M300 40 v390" stroke="#495057" stroke-width="5"/>
+      <rect x="640" y="150" width="70" height="170" rx="30" fill="#ffc9c9" stroke="#c92a2a" stroke-width="4"/>
+      <text x="675" y="350" font-size="20" font-weight="800" fill="#c92a2a" text-anchor="middle">귀</text>
+      <g data-step="1">
+        <circle cx="285" cy="110" r="22" fill="#1462d8"/>
+        <text x="200" y="70" font-size="22" font-weight="800" fill="#1462d8" text-anchor="middle">바깥 마이크</text>
+        <path id="pt-noise" d="" fill="none" stroke="#1c7ed6" stroke-width="5"/>
+        <text x="20" y="250" font-size="20" font-weight="800" fill="#1c7ed6">엔진 소음</text>
+      </g>
+      <g data-step="2">
+        <rect x="360" y="90" width="150" height="80" rx="10" fill="#2f9e44"/>
+        <text x="435" y="138" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">회로</text>
+        <path d="M308 110 H355" stroke="#495057" stroke-width="5" marker-end="url(#pt-a)"/>
+        <path d="M435 172 V215" stroke="#495057" stroke-width="5" marker-end="url(#pt-a)"/>
+        <path d="M400 225 h70 l40 -40 v180 l-40 -40 h-70 z" fill="#495057"/>
+        <text x="435" y="400" font-size="22" font-weight="800" fill="#495057" text-anchor="middle">스피커</text>
+      </g>
+      <g data-step="3">
+        <path id="pt-anti" d="" fill="none" stroke="#e8590c" stroke-width="5" stroke-dasharray="10 6" marker-end="url(#pt-o)"/>
+        <text x="575" y="200" font-size="20" font-weight="800" fill="#e8590c" text-anchor="middle">새 소리</text>
+      </g>
+      <text x="810" y="462" font-size="18" fill="#868e96" text-anchor="end">⚠ 부품 크기와 자리는 단순하게 그렸습니다</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">① 바깥 마이크가 엔진 소음을 듣는다</p>
+      <p data-step="2">② 회로가 새 소리의 <b class="blank" data-n="3" data-step="2">위상</b>과 세기를 정한다</p>
+      <p data-step="3">③ 스피커 소리가 귀 앞에서 소음과 만난다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>음향 엔지니어의 설명을 따라 귀덮개 속을 봅니다.</p>
+    <p data-at="1">바깥에 달린 마이크가 들어오는 엔진 소음을 먼저 듣습니다.</p>
+    <p data-at="2">회로가 그 소음을 보고 새 소리를 만듭니다. 빈칸 3번, 위상. 파동이 마루인지 골인지, 어느 단계에 있는지를 말해요. 회로는 위상과 세기를 조절합니다.</p>
+    <p data-at="3">스피커가 낸 새 소리가 귀 바로 앞에서 소음과 겹칩니다. 겹치면 무슨 일이 생길까요?</p>
+  </aside>
+</section>
+
+<!-- 6 두 파동이 겹치면 -->
+<section class="slide" id="s-sup" data-title="두 파동이 겹치면" data-part="① 소리로 소리를">
+  <p class="kicker">① 소리로 소리를 지우기 · 같은 세기의 두 소리가 겹칠 때</p>
+  <h2>위상이 같으면 커지고, 반대면 사라진다</h2>
+  <p class="cap" data-step="1">두 파동이 만나면 각 지점의 변위(높낮이)가 더해진다 → <b class="blank" data-n="4" data-step="1">중첩</b></p>
+  <div class="cols mt" style="gap:30px">
+    <div class="card" data-step="2">
+      <svg id="supA" viewBox="0 0 620 330" width="620" height="330" aria-label="위상이 같은 두 파동을 더하면 진폭이 두 배인 파동이 된다"></svg>
+      <p class="cap">위상차 0° → 마루와 마루가 만나 2배 → <b class="blank" data-n="5" data-step="2">보강 간섭</b></p>
+    </div>
+    <div class="card" data-step="3">
+      <svg id="supB" viewBox="0 0 620 330" width="620" height="330" aria-label="위상이 반대인 두 파동을 더하면 평평한 선이 된다"></svg>
+      <p class="cap">위상차 180° → 마루와 골이 만나 0 → <b class="blank" data-n="6" data-step="3">상쇄 간섭</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세기가 같은 두 소리를 겹쳐 봅니다.</p>
+    <p data-at="1">빈칸 4번, 중첩. 겹치는 자리마다 높낮이가 그냥 더해집니다.</p>
+    <p data-at="2">마루와 마루, 골과 골이 만나면 두 배가 됩니다. 빈칸 5번, 보강 간섭. 소리가 커져요.</p>
+    <p data-at="3">마루와 골이 만나면 서로 깎아 냅니다. 빈칸 6번, 상쇄 간섭. 노이즈 캔슬링은 바로 이것을 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 7 위상차와 남는 소리 -->
+<section class="slide" id="s-phase" data-title="위상차와 남는 소리" data-part="① 소리로 소리를">
+  <p class="kicker">① 소리로 소리를 지우기 · 미션: 귀에 남는 소리를 소음의 10% 이하로</p>
+  <h2>위상을 뒤집고 세기를 맞춰야 거의 사라진다</h2>
+  <svg id="phSvg" viewBox="0 0 1400 440" width="1400" height="440" aria-label="위상차 0도에서 360도까지 귀에 남는 소리의 크기: 세기가 같으면 180도에서 0, 세기가 절반이면 180도에서도 50%가 남는다"></svg>
+  <p class="cap" data-step="3">10% 이하 조건: 위상차 <b class="blank" data-n="7" data-step="3">180°</b>(반대), <b class="blank" data-n="8" data-step="3">세기</b>는 소음과 같게</p>
+  <aside class="script">
+    <p>단원 화면 장면 2의 미션입니다. 가로는 위상차, 세로는 귀에 남는 소리가 소음의 몇 %인지예요.</p>
+    <p data-at="1">만든 소리의 세기가 소음의 절반이면, 위상을 아무리 돌려도 가장 작을 때 50%가 남습니다.</p>
+    <p data-at="2">세기를 소음과 같게 하면 위상차 0°에서는 200%, 두 배로 커지고, 180°에서는 0%가 됩니다.</p>
+    <p data-at="3">빈칸 7번, 180°. 빈칸 8번, 세기. 위상은 반대로, 세기는 같게. 둘 다 맞아야 소음을 10% 아래로 줄일 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 8 처리 지연 -->
+<section class="slide soft" id="s-lag" data-title="소리를 만드는 데 걸리는 시간" data-part="② 말소리는 왜">
+  <p class="kicker">② 말소리는 왜 들릴까 · “엔진 소리는 안 들리는데 안내 방송은 들려”</p>
+  <h2>같은 0.1 ms 늦어도, 높은 소리는 더 많이 어긋난다</h2>
+  <svg id="lgSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="0.1 밀리초 늦게 만든 반대 소리: 200헤르츠 소리에서는 주기의 50분의 1만 어긋나고, 1250헤르츠 소리에서는 8분의 1이 어긋난다"></svg>
+  <div class="row mt" style="gap:40px">
+    <p class="cap" data-step="1" style="margin:0">마이크로 듣고 새 소리를 내기까지 0.1 ms → <b class="blank" data-n="9" data-step="1">처리 지연</b></p>
+    <span class="fml" data-step="3">위상 어긋남 = 360° × 진동수 × 지연</span>
+  </div>
+  <aside class="script">
+    <p>헤드폰이 소리를 듣고 반대 소리를 내기까지는 아주 짧은 시간이 걸립니다. 단원 화면에서는 0.1 ms, 1만분의 1초로 정했어요.</p>
+    <p data-at="1">빈칸 9번, 처리 지연. 파란 소음과 주황 반대 소리 사이의 작은 틈이 그 시간입니다. 200 Hz 소리에서는 한 주기 5 ms 가운데 0.1 ms, 겨우 50분의 1이라 거의 딱 맞습니다.</p>
+    <p data-at="2">1,250 Hz 소리는 한 주기가 0.8 ms라서 같은 0.1 ms가 주기의 8분의 1, 45°나 됩니다.</p>
+    <p data-at="3">식으로 쓰면 위상 어긋남은 360° 곱하기 진동수 곱하기 지연. 200 Hz는 7.2°, 1,250 Hz는 45°입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 진동수와 남는 소리 -->
+<section class="slide" id="s-freq" data-title="진동수와 남는 소리" data-part="② 말소리는 왜">
+  <p class="kicker">② 말소리는 왜 들릴까 · 미션: 소음을 절반 이상 줄이는 가장 높은 진동수</p>
+  <h2>진동수가 높을수록 덜 지워진다</h2>
+  <div class="cols" style="grid-template-columns:900px 1fr;align-items:center">
+    <svg id="fqSvg" viewBox="0 0 900 460" width="900" height="460" aria-label="처리 지연 0.1 밀리초일 때 진동수에 따라 귀에 남는 소리: 200헤르츠 약 13%, 800헤르츠 약 50%, 1667헤르츠 100%, 2000헤르츠 약 118%"></svg>
+    <div>
+      <table class="tb">
+        <tr><th>진동수</th><th>어긋남</th><th>남는 소리</th></tr>
+        <tr><td>200 Hz</td><td>7.2°</td><td>약 13%</td></tr>
+        <tr data-step="1"><td>800 Hz</td><td>28.8°</td><td>약 50%</td></tr>
+        <tr data-step="2"><td>1,250 Hz</td><td>45°</td><td>약 77%</td></tr>
+        <tr data-step="2"><td>2,000 Hz</td><td>72°</td><td>약 118%</td></tr>
+      </table>
+      <p class="cap mt" data-step="1">한계 진동수 ≈ <b class="blank" data-n="10" data-step="1">800</b> Hz</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면 장면 3의 그래프입니다. 가로는 소음의 진동수, 세로는 귀에 남는 소리예요. 200 Hz에서는 13%쯤만 남습니다.</p>
+    <p data-at="1">빈칸 10번, 800. 처리 지연이 0.1 ms이면 800 Hz쯤에서 남는 소리가 절반이 됩니다. 그보다 높으면 절반도 못 지워요.</p>
+    <p data-at="2">약 1,670 Hz를 넘으면 오히려 100%보다 커집니다. 늦게 나온 반대 소리가 소음을 보태는 쪽이 된 거예요.</p>
+  </aside>
+</section>
+
+<!-- 10 낮은 소리와 높은 소리 -->
+<section class="slide soft" id="s-real" data-title="엔진 소리는 지우고 말소리는 남는다" data-part="② 말소리는 왜">
+  <p class="kicker">② 말소리는 왜 들릴까 · 실제 헤드폰은 두 방법을 함께 쓴다</p>
+  <h2>낮은 소리는 지우고, 높은 소리는 막는다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;align-items:center">
+    <svg id="rlSvg" viewBox="0 0 640 430" width="640" height="430" aria-label="귀덮개 단면: 낮은 소리는 스피커의 반대 소리로 지우고, 높은 소리는 귀덮개 쿠션이 막는다">
+      <defs>
+        <marker id="rl-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1c7ed6"/></marker>
+        <marker id="rl-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c2255c"/></marker>
+      </defs>
+      <path d="M300 40 h180 a80 80 0 0 1 80 80 v190 a80 80 0 0 1 -80 80 h-180 z" fill="#e9ecef" stroke="#495057" stroke-width="5"/>
+      <path d="M300 40 v350" stroke="#495057" stroke-width="5"/>
+      <rect x="282" y="40" width="22" height="350" fill="#868e96" data-step="3"/>
+      <text x="293" y="420" font-size="20" font-weight="800" fill="#495057" text-anchor="middle" data-step="3">쿠션(차음)</text>
+      <rect x="500" y="140" width="60" height="150" rx="26" fill="#ffc9c9" stroke="#c92a2a" stroke-width="4"/>
+      <g data-step="1">
+        <path id="rl-low" d="" fill="none" stroke="#1c7ed6" stroke-width="5"/>
+        <text x="20" y="110" font-size="21" font-weight="800" fill="#1c7ed6">낮은 엔진 소리</text>
+        <text x="420" y="110" font-size="20" font-weight="800" fill="#2f9e44" text-anchor="middle">상쇄 간섭</text>
+      </g>
+      <g data-step="2">
+        <path id="rl-high" d="" fill="none" stroke="#c2255c" stroke-width="4"/>
+        <text x="20" y="300" font-size="21" font-weight="800" fill="#c2255c">높은 소리(자음)</text>
+      </g>
+      <text x="630" y="22" font-size="18" fill="#868e96" text-anchor="end">⚠ 파동 길이는 실제 비율이 아닙니다</text>
+    </svg>
+    <div class="lines">
+      <p data-step="1">엔진의 ‘웅—’: 진동수가 낮다 → 반대 소리로 잘 지운다</p>
+      <p data-step="2">말소리 속 자음: 진동수가 <b class="blank" data-n="11" data-step="2">높은</b> 성분 → 덜 지워져 안내 방송이 들린다</p>
+      <p data-step="3">그래서 높은 소리는 귀덮개·이어팁으로 막는다 → <b class="blank" data-n="12" data-step="3">차음</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>이제 친구의 질문에 답할 수 있습니다.</p>
+    <p data-at="1">엔진 소리는 진동수가 낮아서 처리 지연이 있어도 위상이 거의 안 어긋나요. 그래서 잘 지워집니다.</p>
+    <p data-at="2">빈칸 11번, 높은. 말소리, 특히 자음에는 진동수가 높은 성분이 많아 덜 지워집니다. 안내 방송이 들리는 까닭이에요.</p>
+    <p data-at="3">빈칸 12번, 차음. 실제 헤드폰은 높은 소리를 귀덮개와 이어팁으로 막고, 낮은 소리는 상쇄 간섭으로 줄이는 두 방법을 함께 씁니다. 0.1 ms와 ‘절반 이상’ 기준은 원리를 보이려고 단순하게 정한 값이라는 것도 말해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 11 생활 속 과학 원리 지도 -->
+<section class="slide" id="s-map" data-title="생활 속 과학 원리 지도" data-part="③ 원리 지도">
+  <p class="kicker">③ 생활 속 과학 원리 지도 · 영화·건축·요리·스포츠·미디어</p>
+  <h2>여러 기술 뒤에 몇 가지 원리가 되풀이된다</h2>
+  <svg viewBox="0 0 1400 120" width="1400" height="120" aria-label="영화, 건축, 요리, 스포츠, 미디어 다섯 분야의 기술이 세 가지 과학 원리로 모인다">
+    <defs><marker id="mp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <g font-size="24" font-weight="800" text-anchor="middle" fill="#161b28"><rect x="10" y="10" width="220" height="50" rx="25" fill="#e7f5ff"/><text x="120" y="44">🎬 영화</text><rect x="250" y="10" width="220" height="50" rx="25" fill="#e7f5ff"/><text x="360" y="44">🎧 미디어·생활</text><rect x="490" y="10" width="220" height="50" rx="25" fill="#e7f5ff"/><text x="600" y="44">🏠 건축</text><rect x="730" y="10" width="220" height="50" rx="25" fill="#e7f5ff"/><text x="840" y="44">🍱 요리</text><rect x="1090" y="10" width="220" height="50" rx="25" fill="#e7f5ff"/><text x="1200" y="44">⚽ 스포츠·안전</text></g>
+    <g stroke="#495057" stroke-width="4" marker-end="url(#mp-a)"><path d="M120 64 L225 108"/><path d="M360 64 L225 108"/><path d="M600 64 L700 108"/><path d="M840 64 L700 108"/><path d="M1200 64 L1175 108"/></g>
+  </svg>
+  <div class="cols c3" style="gap:26px">
+    <div class="card blue bucket" data-step="1"><h3>🌊 파동 — 소리·빛·전파</h3>
+      <div class="it">🎧 노이즈 캔슬링 — 소리의 상쇄 간섭</div>
+      <div class="it">📡 GPS — 위성 전파가 닿는 시간 차</div>
+      <div class="it">🎬 3D 안경 — 양쪽 눈에 <b class="blank" data-n="13" data-step="1">편광</b> 방향이 다른 빛</div></div>
+    <div class="card red bucket" data-step="2"><h3>🔥 열의 이동</h3>
+      <div class="it">🍱 보냉 도시락통 — 진공층이 <b class="blank" data-n="14" data-step="2">전도·대류</b>를 막는다</div>
+      <div class="it">🏠 이중창 — 유리 사이 공기층</div>
+      <div class="it">🥩 수비드 — 일정한 온도의 물로 열을 고르게</div></div>
+    <div class="card green bucket" data-step="3"><h3>⚙️ 힘과 운동</h3>
+      <div class="it">🚗 에어백 — 부딪히는 시간을 늘려 힘을 줄인다</div>
+      <div class="it">⚽ 바나나킥 — 회전하는 공이 받는 옆 힘</div></div>
+  </div>
+  <aside class="script">
+    <p>여행 뒤 과학 시간, 다섯 분야에서 모은 기술 카드 여덟 장을 원리에 따라 나눕니다. 단원 화면 장면 4의 미션이에요.</p>
+    <p data-at="1">파동 묶음입니다. 노이즈 캔슬링, GPS, 3D 안경. 빈칸 13번, 편광. 3D 안경은 양쪽 눈에 진동 방향이 다른 빛만 들어가게 합니다.</p>
+    <p data-at="2">열의 이동 묶음입니다. 빈칸 14번, 전도·대류. 보냉 도시락통의 진공층은 열이 전해지는 길을 막습니다.</p>
+    <p data-at="3">힘과 운동 묶음입니다. 원리를 알면 처음 보는 기술도 무엇을 잘하고 무엇을 못하는지 설명할 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 처리 지연과 진동수" data-part="③ 원리 지도">
+  <p class="kicker">확인</p>
+  <h2>반대 소리를 만드는 데 늘 0.1 ms가 걸린다면?</h2>
+  <div class="card">
+    <p class="q">소음의 진동수가 높아질수록 소음이 줄어드는 정도는?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 진동수와 상관없이 똑같이 줄어든다</div>
+      <div class="opt wrong" data-step="1">㉡ 진동수가 높을수록 더 많이 줄어든다</div>
+      <div class="opt right" data-step="1">㉢ 진동수가 높을수록 덜 줄어든다(아주 높으면 오히려 커지기도 한다)</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 동안 생각하게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉢입니다. 같은 시간만큼 늦어도 진동수가 높은 소리일수록 주기가 짧아 위상이 더 많이 어긋나기 때문이에요.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>반대 모양의 파동을 더하면 사라진다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">소리는 <b>파동</b>: 진폭이 크면 큰 소리, 진동수가 크면 높은 소리</li>
+    <li data-k="2" data-step="2">두 파동이 겹치면 변위가 더해진다(중첩) → 위상이 같으면 <b>보강 간섭</b>, 반대면 <b>상쇄 간섭</b></li>
+    <li data-k="3" data-step="3">노이즈 캔슬링: 같은 세기·반대 위상(180°)의 소리를 더한다 · <b>처리 지연</b> 때문에 높은 소리는 덜 지워진다</li>
+    <li data-k="4" data-step="4">생활 속 기술은 파동·열의 이동·힘과 운동 같은 몇 가지 <b>원리</b>로 설명할 수 있다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉢이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 세기가 같은 두 소리의 위상차가 0°일 때 귀에 남는 소리는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 사라진다(0%)</div>
+        <div class="opt wrong" data-step="1">㉡ 원래 소음과 같다(100%)</div>
+        <div class="opt right" data-step="1">㉢ 두 배로 커진다(200%)</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 처리 지연 0.1 ms일 때 400 Hz 소음의 위상 어긋남은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 4°</div>
+        <div class="opt right" data-step="2">㉡ 14.4°</div>
+        <div class="opt wrong" data-step="2">㉢ 40°</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. 마루와 마루가 만나는 보강 간섭이라 두 배가 됩니다.</p>
+    <p data-at="2">2번은 ㉡. 360° 곱하기 400 곱하기 0.0001초, 14.4°입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「비행기 안의 고요」</h2>
+  <div class="cols">
+    <div class="card"><h3>위상과 세기를 직접 돌려 보세요</h3><p>소음을 10% 아래로 줄이기, 절반 이상 줄이는 가장 높은 진동수 찾기, 생활 속 기술 카드 여덟 장 나누기가 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 문제에서 결론까지</h3><p>「목이 따가운 교실」 — 건조한 교실 문제를 가설과 실험으로 풀어 가는 과학적 문제 해결 과정을 따라갑니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* 사인파 경로: x0~x1 구간, 중심 cy, 진폭 amp(px), 주기 per(px), 위상 ph(도) */
+  function wave(x0, x1, cy, amp, per, ph) {
+    var d = "", x, p = (ph || 0) * Math.PI / 180;
+    for (x = x0; x <= x1; x += 3) d += (x === x0 ? "M" : " L") + x.toFixed(1) + " " + (cy - amp * Math.sin(2 * Math.PI * (x - x0) / per + p)).toFixed(1);
+    return d;
+  }
+  function $(id) { return document.getElementById(id); }
+
+  /* 표지: 소음 + 반대 소리 = 평평 */
+  $("cv-noise").setAttribute("d", wave(1060, 1540, 140, 34, 160, 0));
+  $("cv-anti").setAttribute("d", wave(1060, 1540, 280, 34, 160, 180));
+  $("cv-sum").setAttribute("d", "M1060 420 L1540 420");
+
+  /* 장면 4: 마루·골·진폭, 진동수 비교 */
+  (function () {
+    var h = "<defs><marker id='wv-a' viewBox='0 0 10 10' refX='5' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 Z' fill='#e8590c'/></marker></defs>";
+    h += "<line x1='40' y1='110' x2='660' y2='110' stroke='#ced4da' stroke-width='2' stroke-dasharray='8 6'/>";
+    h += "<path d='" + wave(40, 660, 110, 80, 310, 0) + "' fill='none' stroke='#1c7ed6' stroke-width='6'/>";
+    h += "<text x='117' y='18' font-size='22' font-weight='800' fill='#1c7ed6' text-anchor='middle'>마루</text><text x='272' y='222' font-size='22' font-weight='800' fill='#1c7ed6' text-anchor='middle'>골</text>";
+    h += "<g data-step='1'><line x1='117' y1='106' x2='117' y2='36' stroke='#e8590c' stroke-width='4' marker-start='url(#wv-a)' marker-end='url(#wv-a)'/><text x='128' y='100' font-size='22' font-weight='800' fill='#e8590c'>진폭</text></g>";
+    h += "<g data-step='2'>";
+    h += "<text x='740' y='40' font-size='24' font-weight='800' fill='#495057'>낮은 소리 (진동수 작다)</text>";
+    h += "<path d='" + wave(740, 1360, 110, 50, 310, 0) + "' fill='none' stroke='#2f9e44' stroke-width='5'/>";
+    h += "<text x='740' y='250' font-size='24' font-weight='800' fill='#495057'>높은 소리 (진동수 크다)</text>";
+    h += "<path d='" + wave(740, 1360, 320, 50, 78, 0) + "' fill='none' stroke='#c2255c' stroke-width='5'/>";
+    h += "</g>";
+    h += "<text x='1390' y='395' font-size='18' fill='#868e96' text-anchor='end'>가로 = 시간 · 같은 시간 동안 떨리는 횟수를 비교</text>";
+    $("wvSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 귀덮개 단면의 파동 */
+  $("pt-noise").setAttribute("d", wave(20, 262, 160, 18, 60, 0));
+  $("pt-anti").setAttribute("d", wave(515, 625, 250, 18, 60, 180));
+
+  /* 장면 6: 같은 위상 / 반대 위상 */
+  function sup(id, opp) {
+    var h = "", L = 120, R = 600, per = 160;
+    var rows = [["소음", "#1c7ed6", 0, 55], [opp ? "반대 위상" : "같은 위상", "#e8590c", opp ? 180 : 0, 55]];
+    rows.forEach(function (r, i) {
+      var cy = 50 + i * 95;
+      h += "<text x='10' y='" + (cy + 8) + "' font-size='20' font-weight='800' fill='" + r[1] + "'>" + r[0] + "</text>";
+      h += "<line x1='" + L + "' y1='" + cy + "' x2='" + R + "' y2='" + cy + "' stroke='#dee2e6' stroke-width='2'/>";
+      h += "<path d='" + wave(L, R, cy, 34, per, r[2]) + "' fill='none' stroke='" + r[1] + "' stroke-width='5'/>";
+    });
+    var cy = 250;
+    h += "<text x='10' y='" + (cy + 8) + "' font-size='20' font-weight='900' fill='#5f3dc4'>합</text>";
+    h += "<line x1='" + L + "' y1='" + cy + "' x2='" + R + "' y2='" + cy + "' stroke='#dee2e6' stroke-width='2'/>";
+    h += opp ? "<path d='M" + L + " " + cy + " L" + R + " " + cy + "' stroke='#5f3dc4' stroke-width='7'/>" : "<path d='" + wave(L, R, cy, 68, per, 0) + "' fill='none' stroke='#5f3dc4' stroke-width='6'/>";
+    h += "<text x='" + R + "' y='325' font-size='18' fill='#868e96' text-anchor='end'>" + (opp ? "마루 + 골 = 0" : "마루 + 마루 = 2배") + "</text>";
+    $(id).innerHTML = h;
+  }
+  sup("supA", false); sup("supB", true);
+
+  /* 장면 7: 위상차에 따른 남는 소리 R = √(1 + a² + 2a·cosφ) (단원 화면 모형) */
+  (function () {
+    var X0 = 120, X1 = 1340, Y0 = 380, Y1 = 30;
+    function X(p) { return X0 + p / 360 * (X1 - X0); }
+    function Y(r) { return Y0 - r / 2 * (Y0 - Y1); }
+    function R(a, p) { return Math.sqrt(1 + a * a + 2 * a * Math.cos(p * Math.PI / 180)); }
+    function curve(a) { var d = "", p; for (p = 0; p <= 360; p += 2) d += (p ? " L" : "M") + X(p).toFixed(1) + " " + Y(R(a, p)).toFixed(1); return d; }
+    var h = "<g font-size='20' fill='#495057'>";
+    [0, 0.5, 1, 1.5, 2].forEach(function (r) { h += "<line x1='" + X0 + "' y1='" + Y(r) + "' x2='" + X1 + "' y2='" + Y(r) + "' stroke='#e9ecef' stroke-width='2'/><text x='" + (X0 - 12) + "' y='" + (Y(r) + 7) + "' text-anchor='end'>" + Math.round(r * 100) + "%</text>"; });
+    [0, 90, 180, 270, 360].forEach(function (p) { h += "<text x='" + X(p) + "' y='" + (Y0 + 32) + "' text-anchor='middle'>" + p + "°</text>"; });
+    h += "<text x='" + X1 + "' y='" + (Y0 + 58) + "' text-anchor='end' font-weight='800'>위상차 →</text></g>";
+    h += "<line x1='" + X0 + "' y1='" + Y(1) + "' x2='" + X1 + "' y2='" + Y(1) + "' stroke='#868e96' stroke-width='3' stroke-dasharray='10 6'/><text x='" + (X0 + 10) + "' y='" + (Y(1) - 10) + "' font-size='19' fill='#868e96' font-weight='800'>헤드폰을 안 켰을 때(100%)</text>";
+    h += "<g data-step='1'><path d='" + curve(0.5) + "' fill='none' stroke='#fab005' stroke-width='5'/><text x='" + (X(180) - 80) + "' y='" + (Y(0.5) + 44) + "' font-size='21' font-weight='800' fill='#e67700' text-anchor='end'>세기 0.5 → 가장 작아도 50%</text></g>";
+    h += "<g data-step='2'><path d='" + curve(1) + "' fill='none' stroke='#1462d8' stroke-width='6'/><text x='" + X(70) + "' y='" + (Y(2) + 20) + "' font-size='21' font-weight='800' fill='#1462d8'>세기 1(같게) → 0°에서 200%</text></g>";
+    h += "<g data-step='3'><rect x='" + X0 + "' y='" + Y(0.1) + "' width='" + (X1 - X0) + "' height='" + (Y(0) - Y(0.1)) + "' fill='#2f9e44' opacity='.18'/><circle cx='" + X(180) + "' cy='" + Y(0) + "' r='12' fill='#2f9e44'/><text x='" + (X1 - 10) + "' y='" + (Y(0) - 24) + "' font-size='21' font-weight='900' fill='#2f9e44' text-anchor='end'>초록 띠 = 10% 이하</text></g>";
+    $("phSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 0.1 ms 늦은 반대 소리 — 시간 창 0~5 ms 를 1200 px 로 (0.1 ms = 24 px) */
+  (function () {
+    var L = 160, Wd = 1200, msPx = Wd / 5, lag = 0.1 * msPx;
+    function strip(cy, f, step, name, note) {
+      var per = 1000 / f * msPx, h = "<g data-step='" + step + "'>";
+      h += "<text x='10' y='" + (cy - 50) + "' font-size='22' font-weight='900' fill='#161b28'>" + name + "</text>";
+      h += "<line x1='" + L + "' y1='" + cy + "' x2='" + (L + Wd) + "' y2='" + cy + "' stroke='#dee2e6' stroke-width='2'/>";
+      h += "<path d='" + wave(L, L + Wd, cy, 42, per, 0) + "' fill='none' stroke='#1c7ed6' stroke-width='4'/>";
+      h += "<path d='" + wave(L + lag, L + Wd, cy, 42, per, 180) + "' fill='none' stroke='#e8590c' stroke-width='4' stroke-dasharray='9 5'/>";
+      h += "<text x='" + (L + Wd) + "' y='" + (cy - 52) + "' font-size='21' font-weight='800' fill='#c2255c' text-anchor='end'>" + note + "</text>";
+      return h + "</g>";
+    }
+    var h = "<rect x='" + L + "' y='20' width='" + lag + "' height='340' fill='#fab005' opacity='.35' data-step='1'/>";
+    h += "<text x='" + (L + lag + 8) + "' y='40' font-size='20' font-weight='800' fill='#e67700' data-step='1'>0.1 ms</text>";
+    h += strip(130, 200, 1, "200 Hz", "주기 5 ms 의 1/50 → 7.2°");
+    h += strip(300, 1250, 2, "1,250 Hz", "주기 0.8 ms 의 1/8 → 45°");
+    h += "<text x='1390' y='375' font-size='18' fill='#868e96' text-anchor='end'>파랑 = 소음 · 주황 점선 = 0.1 ms 늦게 나온 반대 소리 · 가로 0~5 ms</text>";
+    $("lgSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 진동수에 따른 남는 소리 = 2·sin(어긋남/2), 어긋남 = 360°·f·0.0001 s (단원 화면 모형) */
+  (function () {
+    var X0 = 100, X1 = 870, Y0 = 400, Y1 = 30;
+    function X(f) { return X0 + f / 2000 * (X1 - X0); }
+    function Y(r) { return Y0 - r / 1.3 * (Y0 - Y1); }
+    function R(f) { return 2 * Math.sin(360 * f * 0.0001 / 2 * Math.PI / 180); }
+    var d = "", f;
+    for (f = 0; f <= 2000; f += 10) d += (f ? " L" : "M") + X(f).toFixed(1) + " " + Y(R(f)).toFixed(1);
+    var h = "<g font-size='19' fill='#495057'>";
+    [0, 0.5, 1].forEach(function (r) { h += "<line x1='" + X0 + "' y1='" + Y(r) + "' x2='" + X1 + "' y2='" + Y(r) + "' stroke='#e9ecef' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + (Y(r) + 7) + "' text-anchor='end'>" + Math.round(r * 100) + "%</text>"; });
+    [0, 500, 1000, 1500, 2000].forEach(function (q) { h += "<text x='" + X(q) + "' y='" + (Y0 + 30) + "' text-anchor='middle'>" + q.toLocaleString("en-US") + "</text>"; });
+    h += "<text x='" + X1 + "' y='" + (Y0 + 56) + "' text-anchor='end' font-weight='800'>소음의 진동수 (Hz) →</text>";
+    h += "<text x='" + X0 + "' y='" + (Y1 - 8) + "' font-weight='800'>귀에 남는 소리</text></g>";
+    h += "<path d='" + d + "' fill='none' stroke='#1462d8' stroke-width='6'/>";
+    h += "<circle cx='" + X(200) + "' cy='" + Y(R(200)) + "' r='9' fill='#1462d8'/>";
+    h += "<g data-step='1'><line x1='" + X0 + "' y1='" + Y(0.5) + "' x2='" + X1 + "' y2='" + Y(0.5) + "' stroke='#e8590c' stroke-width='3' stroke-dasharray='10 6'/><line x1='" + X(800) + "' y1='" + Y(0) + "' x2='" + X(800) + "' y2='" + Y(0.5) + "' stroke='#e8590c' stroke-width='3' stroke-dasharray='10 6'/><circle cx='" + X(800) + "' cy='" + Y(R(800)) + "' r='11' fill='#e8590c'/><text x='" + (X(800) + 16) + "' y='" + (Y(0.5) + 34) + "' font-size='22' font-weight='900' fill='#e8590c'>약 800 Hz에서 절반</text></g>";
+    h += "<g data-step='2'><line x1='" + X(1667) + "' y1='" + Y(0) + "' x2='" + X(1667) + "' y2='" + Y(1) + "' stroke='#c2255c' stroke-width='3' stroke-dasharray='10 6'/><circle cx='" + X(1667) + "' cy='" + Y(1) + "' r='10' fill='#c2255c'/><text x='" + (X(1667) - 14) + "' y='" + (Y(1) - 18) + "' font-size='20' font-weight='800' fill='#c2255c' text-anchor='end'>약 1,670 Hz 넘으면 100% 넘음</text></g>";
+    h += "<text x='" + X1 + "' y='18' font-size='18' fill='#868e96' text-anchor='end'>처리 지연 0.1 ms · 세기는 같게 둔 단순 모형</text>";
+    $("fqSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 낮은 소리(지움) · 높은 소리(쿠션이 막음) */
+  $("rl-low").setAttribute("d", wave(20, 500, 160, 26, 200, 0));
+  $("rl-high").setAttribute("d", wave(20, 278, 260, 16, 34, 0));
+})();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

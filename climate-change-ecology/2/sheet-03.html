@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 개화 시기와 곤충의 개체 수 (기후변화와 환경생태 Ⅱ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">기후변화와 환경생태 · Ⅱ 기후위기와 환경생태 변화 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 개화 시기와 곤충의 개체 수</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 사라진 꿀벌</h2>
+  <ul>
+    <li>2021년 말~2022년 초 겨울, 월동 중이던 꿀벌 약 <b class="blank" data-n="1">39만</b> 봉군이 사라지거나 죽었다(농림축산식품부).</li>
+    <li>지역별 피해율: 전라남도 <b class="blank" data-n="2">43.0</b> % · 충청북도 19.7% · 제주도 15.1% · 경상남도 11.1%</li>
+  </ul>
+
+  <h2>② 빨라진 봄</h2>
+  <ul>
+    <li>1980년대와 비교해 최근 30년 동안 개나리·진달래·벚나무의 개화 시기가 지역마다 최대 <b class="blank" data-n="3">11</b> 일 빨라졌다.</li>
+    <li>21세기 말 벚꽃 개화 전망(기상청, 1991~2020년 대비): 저탄소 시나리오 10일, 고탄소 시나리오 <b class="blank" data-n="4">25</b> 일 빨라짐</li>
+  </ul>
+  <table>
+    <tr><th>모형(봄 기온 1 ℃ 상승마다)</th><th>빨라지는 날수</th></tr>
+    <tr><td>꽃의 개화일</td><td>8일</td></tr>
+    <tr><td>곤충의 활동 시작일</td><td>3일</td></tr>
+    <tr><td>둘 사이의 간격</td><td>1 ℃에 <b class="blank" data-n="5">5</b> 일씩 벌어짐 → +2 ℃면 10일(꽃이 피어 있는 기간 약 10일을 넘으면 만나지 못함)</td></tr>
+  </table>
+  <ul>
+    <li>식물과 곤충의 반응 빠르기가 달라 맞물리던 시기가 어긋나는 것 → <b class="blank" data-n="6">생태계 엇박자</b> (생물 계절의 불일치)</li>
+  </ul>
+
+  <h2>③ 따뜻한 겨울의 덫</h2>
+  <ul>
+    <li>벌통 안에서 뭉쳐 몸의 열로 겨울을 나던 꿀벌이 이상 고온에 일찍 밖으로 나감 → 꽃이 없어 먹이를 못 구함 → 갑작스러운 추위에 돌아오지 못함 (겨울을 나는 <b class="blank" data-n="7">월동</b> 중 피해)</li>
+    <li>기후변화와 관련된 원인: 겨울 이상 고온, 개화·활동 시기 어긋남, 폭염·폭우로 꽃꿀 부족 / 다른 원인: <b class="blank" data-n="8">꿀벌응애</b> 같은 기생충, 바이러스 병, 농약</li>
+    <li>곤충이 꽃가루를 옮겨 열매를 맺게 하는 것 → <b class="blank" data-n="9">꽃가루받이</b>(수분)</li>
+    <li>세계 주요 농작물의 약 <b class="blank" data-n="10">75</b> %는 꽃가루 매개자에 어느 정도 기댄다.</li>
+    <li>생활 영향: 꿀벌이 줄면 <b class="blank" data-n="11">인공 수분</b> 이 필요 · 이른 개화 뒤 <b class="blank" data-n="12">냉해</b> · 꽃가루 알레르기 시기가 빨라짐</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 모형에서 개화는 1 ℃에 8일, 곤충은 3일 빨라진다. 봄 기온이 2 ℃ 오르면 둘의 간격은? <span class="ans">→ ㉡</span> &nbsp; ㉠ 5일 &nbsp; ㉡ 10일 &nbsp; ㉢ 22일</p>
+    <p>2. 기후변화와 관련된 꿀벌 감소 원인이 <u>아닌</u> 것은? <span class="ans">→ ㉢</span> &nbsp; ㉠ 겨울 이상 고온 &nbsp; ㉡ 개화와 활동 시기 어긋남 &nbsp; ㉢ 꿀벌응애 같은 기생충</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>‘꽃의 시간표와 꿀벌의 시간표가 어긋나면’ 무슨 일이 생기는지 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「39만 봉군이 사라진 겨울」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

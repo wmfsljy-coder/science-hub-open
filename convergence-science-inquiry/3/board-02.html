@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 사회적 난제 해결 (융합과학 탐구 Ⅲ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .prob4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 22px; }
+  .prob4 .bk { background: #fff; border-radius: 20px; padding: 18px 20px; border-top: 10px solid var(--line); min-height: 380px; }
+  .prob4 .bk h3 { font-size: 30px; margin: 0 0 12px; letter-spacing: -.03em; }
+  .prob4 .it { font-size: 24px; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; line-height: 1.4; }
+  .prob4 .c1 { border-top-color: var(--red); } .prob4 .c2 { border-top-color: var(--teal); } .prob4 .c3 { border-top-color: var(--orange); } .prob4 .c4 { border-top-color: var(--violet); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="왼쪽에는 수분 센서가 꽂힌 화분의 딸기, 오른쪽에는 배기구에서 물방울이 떨어지는 수소차">
+      <g transform="translate(330,90)">
+        <path d="M-120 230 L120 230 L95 380 L-95 380 Z" fill="#8a5a33"/>
+        <rect x="-130" y="214" width="260" height="24" rx="8" fill="#a87b42"/>
+        <g stroke="#51cf66" stroke-width="8" fill="none"><path d="M0 214 Q -10 120 -60 70"/><path d="M0 214 Q 20 110 70 60"/><path d="M0 214 Q 0 130 0 40"/></g>
+        <g fill="#40c057"><ellipse cx="-70" cy="62" rx="40" ry="20"/><ellipse cx="80" cy="52" rx="40" ry="20"/><ellipse cx="0" cy="30" rx="34" ry="18"/></g>
+        <g fill="#fa5252"><path d="M-40 140 q 22 -6 26 18 q -6 30 -26 36 q -20 -6 -26 -36 q 4 -24 26 -18z"/><path d="M48 120 q 20 -6 24 16 q -6 28 -24 32 q -18 -4 -24 -32 q 4 -22 24 -16z"/></g>
+        <rect x="90" y="150" width="14" height="120" rx="4" fill="#74c0fc"/><circle cx="97" cy="146" r="12" fill="#1462d8"/>
+      </g>
+      <g transform="translate(1060,250)">
+        <path d="M-230 90 L-210 30 Q -170 -40 -60 -50 L 90 -50 Q 170 -40 210 30 L 230 90 Z" fill="#dbe7ff"/>
+        <rect x="-240" y="80" width="480" height="40" rx="18" fill="#adc4e8"/>
+        <path d="M-140 -40 L -70 -40 L -60 20 L -170 20 Z" fill="#74c0fc"/><path d="M-40 -40 L 70 -40 L 110 20 L -40 20 Z" fill="#74c0fc"/>
+        <circle cx="-140" cy="124" r="40" fill="#24304f"/><circle cx="150" cy="124" r="40" fill="#24304f"/>
+        <rect x="236" y="100" width="34" height="12" rx="4" fill="#8ea2c8"/>
+        <g fill="#4dabf7"><path d="M280 128 q 8 14 0 22 q -8 -8 0 -22z"/><path d="M294 160 q 8 14 0 22 q -8 -8 0 -22z"/></g>
+        <text x="0" y="12" font-size="34" font-weight="900" fill="#1c3f73" text-anchor="middle">H₂</text>
+      </g>
+      <text x="1590" y="510" font-size="18" fill="#c9d4ee" text-anchor="end">⚠ 단순하게 그린 모식도</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅲ 융합과학 탐구의 전망 · 02</p>
+    <h1>사회적 난제 해결</h1>
+    <p class="sub" data-step="1">사막의 딸기, 물만 내뿜는 차 — 얽힌 문제는 어떻게 풀까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 청소년 난제 해결 포럼의 토론자가 되어, 스마트팜의 물 주기 규칙과 수소차의 연료를 직접 계산합니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 · 첫 추리 -->
+<section class="slide soft" id="s-hook" data-title="왜 한 기술로는 안 될까?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>난제는 왜 한 분야의 기술만으로 풀리지 않을까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>기후 변화, 물과 식량 부족, 자원 고갈, 도시의 싱크홀.</p>
+      <p class="mt">청소년 포럼의 첫 주제는 <b>‘물이 부족한 곳에서 식량을 어떻게 키울까’</b>이다.</p>
+      <p class="mt"><b>사회자: “토론자 여러분, 난제는 왜 한 분야의 기술만으로 풀리지 않을까요?”</b></p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 아직 그 분야 기술이 덜 발달해서</div>
+        <div class="opt">㉡ 원인이 여러 겹으로 얽히고 이해관계자가 많아서</div>
+        <div class="opt">㉢ 난제는 원래 풀 수 없는 문제라서</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 이야기 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 사회자의 물음에 토론자로서 답해 봅시다.</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>난제</b><span>원인이 얽히고 이해관계자가 많아 한 방법으로 풀리지 않는 문제</span></div>
+    <div class="card"><b>스마트팜</b><span>센서와 데이터로 물과 양분을 조절하는 농장</span></div>
+    <div class="card"><b>수소 연료 전지</b><span>수소와 산소가 반응해 전기를 만드는 장치</span></div>
+    <div class="card"><b>싱크홀</b><span>땅속 빈 공간 때문에 땅이 갑자기 꺼지는 현상</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 난제란 -->
+<section class="slide" id="s-wicked" data-title="난제란 무엇인가" data-part="① 난제">
+  <p class="kicker">① 난제 · 얽힌 문제</p>
+  <h2>원인이 여러 겹이고, 이해관계자가 많다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="가운데 얽힌 원인 매듭을 둘러싼 네 가지 난제: 기후 변화, 물과 식량 부족, 자원 고갈, 도시 싱크홀">
+    <g stroke="#adb5bd" stroke-width="4" fill="none">
+      <path d="M560 200 C 620 120, 780 280, 840 200 C 780 120, 620 280, 560 200 Z"/>
+      <path d="M620 150 C 700 260, 700 140, 780 250"/><path d="M620 250 C 700 140, 700 260, 780 150"/>
+    </g>
+    <text x="700" y="330" font-size="24" font-weight="800" fill="#5f6b80" text-anchor="middle">얽힌 원인 · 많은 이해관계자</text>
+    <g font-size="28" font-weight="900" text-anchor="middle">
+      <g data-step="1"><rect x="80" y="60" width="330" height="90" rx="18" fill="#ffe3e3" stroke="#e03131" stroke-width="4"/><text x="245" y="116" fill="#c92a2a">🌡️ 기후 변화</text></g>
+      <g data-step="1"><rect x="990" y="60" width="330" height="90" rx="18" fill="#e6fcf5" stroke="#0ca678" stroke-width="4"/><text x="1155" y="116" fill="#087f5b">🌾 물·식량 부족</text></g>
+      <g data-step="1"><rect x="80" y="250" width="330" height="90" rx="18" fill="#fff4e6" stroke="#e8590c" stroke-width="4"/><text x="245" y="306" fill="#d9480f">⛏️ 자원 고갈</text></g>
+      <g data-step="1"><rect x="990" y="250" width="330" height="90" rx="18" fill="#f3f0ff" stroke="#7048e8" stroke-width="4"/><text x="1155" y="306" fill="#5f3dc4">🕳️ 도시 싱크홀</text></g>
+    </g>
+    <g stroke="#ced4da" stroke-width="3" stroke-dasharray="6 6" data-step="1"><line x1="410" y1="105" x2="580" y2="170"/><line x1="990" y1="105" x2="820" y2="170"/><line x1="410" y1="295" x2="580" y2="230"/><line x1="990" y1="295" x2="820" y2="230"/></g>
+  </svg>
+  <p class="big center" data-step="2">한 가지 방법으로는 풀리지 않는 문제 = <b class="blank" data-n="1" data-step="2">난제</b> → 여러 분야의 기술을 엮어야 한다</p>
+  <aside class="script">
+    <p>인류가 겪는 큰 문제들을 떠올려 봅시다. 원인이 하나일까요?</p>
+    <p data-at="1">기후 변화, 물과 식량 부족, 자원 고갈, 도시의 싱크홀. 원인이 여러 겹으로 얽혀 있고 관련된 사람과 집단도 많습니다.</p>
+    <p data-at="2">빈칸 1번, 난제. 그래서 한 분야의 기술만으로는 풀리지 않아요. 오늘은 두 가지 난제를 직접 계산하며 풀어 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 스마트팜의 고리 -->
+<section class="slide" id="s-farm" data-title="스마트팜의 자동 고리" data-part="② 스마트팜">
+  <p class="kicker">② 스마트팜 · 물이 모자란 땅의 딸기</p>
+  <h2>재고, 판단하고, 물을 주고, 다시 잰다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="흙 수분 센서가 재고, 기준과 비교해 판단하고, 물을 주면 흙 수분이 올라가고, 다시 센서가 재는 자동 고리">
+    <defs><marker id="s5-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <g font-size="28" font-weight="900" text-anchor="middle">
+      <rect x="560" y="20" width="280" height="100" rx="20" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="700" y="64" fill="#1462d8">① 흙 수분</text><text x="700" y="102" fill="#1462d8">센서가 잰다</text>
+      <g data-step="1"><rect x="980" y="150" width="300" height="100" rx="20" fill="#fff8db" stroke="#f08c00" stroke-width="4"/><text x="1130" y="194" fill="#e67700">② 기준보다</text><text x="1130" y="232" fill="#e67700">낮은가?</text></g>
+      <g data-step="2"><rect x="560" y="280" width="280" height="100" rx="20" fill="#e6fcf5" stroke="#0ca678" stroke-width="4"/><text x="700" y="324" fill="#087f5b">③ 물을 준다</text><text x="700" y="362" font-size="24" fill="#087f5b">(낮을 때만)</text></g>
+      <g data-step="3"><rect x="120" y="150" width="300" height="100" rx="20" fill="#f3f0ff" stroke="#7048e8" stroke-width="4"/><text x="270" y="194" fill="#5f3dc4">④ 흙 수분이</text><text x="270" y="232" fill="#5f3dc4">오른다</text></g>
+    </g>
+    <g stroke="#161b28" stroke-width="5" fill="none">
+      <path d="M850 80 Q 1000 80 1080 140" marker-end="url(#s5-ar)" data-step="1"/>
+      <path d="M1080 260 Q 1000 330 850 330" marker-end="url(#s5-ar)" data-step="2"/>
+      <path d="M550 330 Q 400 330 320 260" marker-end="url(#s5-ar)" data-step="3"/>
+      <path d="M320 140 Q 400 80 550 80" marker-end="url(#s5-ar)" data-step="3"/>
+    </g>
+    <text x="1395" y="394" font-size="18" fill="#7b8598" text-anchor="end">⚠ 단계를 단순하게 줄인 흐름도</text>
+  </svg>
+  <p class="center" data-step="3">IoT 센서 · 빅데이터 · 인공지능 · 농학이 만난 <b class="blank" data-n="2" data-step="3">스마트팜</b> — 흙 속 수분 <b class="blank" data-n="3" data-step="3">센서</b>가 고리의 출발점</p>
+  <aside class="script">
+    <p>스마트팜 농부의 장면입니다. 딸기는 흙 수분 30~45%에서 잘 자라요. 사람이 매일 흙을 만져 보는 대신 어떻게 할까요?</p>
+    <p data-at="1">흙 속 센서가 수분을 재고, 정해 둔 기준보다 낮은지 판단합니다.</p>
+    <p data-at="2">낮을 때만 물을 줘요.</p>
+    <p data-at="3">빈칸 2번 스마트팜, 빈칸 3번 센서. 물을 주면 수분이 오르고, 센서가 다시 잽니다. 이 고리가 끝없이 돌아요.</p>
+  </aside>
+</section>
+
+<!-- 6 톱니 모양 -->
+<section class="slide" id="s-saw" data-title="물 주는 기준 정하기" data-part="② 스마트팜">
+  <p class="kicker">② 스마트팜 · 30일 동안의 흙 수분</p>
+  <h2>기준을 몇 %로 정해야 30~45%를 지킬까</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="30일 동안 흙 수분 그래프. 물 주는 기준 25%이면 수분이 30% 아래로 떨어지고, 기준 34%이면 30~45% 띠 안에서 톱니처럼 오르내린다">
+    <rect x="140" y="86" width="1160" height="137" fill="#d3f9d8"/>
+    <text x="1296" y="80" font-size="20" font-weight="800" fill="#2b8a3e" text-anchor="end">딸기에 알맞은 30~45%</text>
+    <line x1="140" y1="360" x2="1300" y2="360" stroke="#161b28" stroke-width="3"/>
+    <line x1="140" y1="360" x2="140" y2="30" stroke="#161b28" stroke-width="3"/>
+    <g font-size="20" fill="#5f6b80" text-anchor="end"><text x="130" y="320">20</text><text x="130" y="229">30</text><text x="130" y="92">45</text></g>
+    <g font-size="20" fill="#5f6b80" text-anchor="middle"><text x="140" y="388">0일</text><text x="527" y="388">10</text><text x="913" y="388">20</text><text x="1300" y="388">30일</text></g>
+    <text x="156" y="26" font-size="22" font-weight="800" fill="#161b28">흙 수분(%)</text>
+    <path id="s6-t25" d="" fill="none" stroke="#adb5bd" stroke-width="5" data-step="1"/>
+    <path id="s6-t34" d="" fill="none" stroke="#1462d8" stroke-width="6" data-step="2"/>
+    <text x="760" y="340" font-size="24" font-weight="900" fill="#868e96" data-step="1">기준 25% → 최저 21.5% (말라 버림)</text>
+    <text x="152" y="340" font-size="24" font-weight="900" fill="#1462d8" data-step="2">기준 34% → 30.5~43.5%</text>
+    <text x="1395" y="22" font-size="18" fill="#7b8598" text-anchor="end">⚠ 하루 3.5%p 마르고, 물 한 번에 10%p 오른다고 둔 모형</text>
+  </svg>
+  <p class="center" data-step="2"><b class="blank" data-n="4" data-step="2">톱니</b> 모양으로 오르내림 · 센서 값으로 스스로 켜고 끄는 <b class="blank" data-n="5" data-step="2">자동 제어</b> · 알맞은 기준 <b class="blank" data-n="6" data-step="2">34~35</b>%</p>
+  <aside class="script">
+    <p>단원 화면의 미션입니다. 물 주는 기준을 하나 정해 두면 30일 동안 흙 수분은 어떤 모양으로 변할까요? 기준값에 딱 붙어 있을까요?</p>
+    <p data-at="1">기준을 25%로 두면, 물을 주기 전에 21.5%까지 떨어져 딸기가 말라 버립니다.</p>
+    <p data-at="2">빈칸 4번 톱니, 빈칸 5번 자동 제어, 빈칸 6번 34~35. 기준을 34%나 35%로 두면 30일 내내 30~45% 띠 안에 머뭅니다. 센서가 기준 아래로 떨어진 것을 알아챈 뒤에 물을 주니 한 값에 머물지 않고 톱니처럼 오르내려요. 36%로 올리면 45%를 넘어 물이 넘칩니다.</p>
+  </aside>
+</section>
+
+<!-- 7 수소 연료 전지 -->
+<section class="slide" id="s-h2" data-title="수소 연료 전지" data-part="③ 수소차">
+  <p class="kicker">③ 수소차 · 연기 대신 물</p>
+  <h2>수소와 산소가 만나 전기와 물이 된다</h2>
+  <svg viewBox="0 0 1400 360" width="1400" height="360" aria-label="수소 탱크의 수소와 공기 속 산소가 연료 전지에 들어가 전기를 만들어 모터를 돌리고, 물이 배기구로 나가는 그림">
+    <defs><marker id="s7-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <g font-size="28" font-weight="900" text-anchor="middle">
+      <rect x="40" y="110" width="240" height="120" rx="60" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="160" y="160" fill="#1462d8">수소 탱크</text><text x="160" y="200" fill="#1462d8">H₂</text>
+      <rect x="40" y="260" width="240" height="80" rx="18" fill="#f1f3f5" stroke="#868e96" stroke-width="3"/><text x="160" y="310" fill="#495057">공기 속 O₂</text>
+      <rect x="500" y="100" width="340" height="200" rx="24" fill="#fff8db" stroke="#f08c00" stroke-width="5"/><text x="670" y="190" fill="#e67700">연료 전지</text><text x="670" y="236" font-size="24" fill="#e67700">2H₂ + O₂ → 2H₂O</text>
+      <g data-step="1"><rect x="1060" y="60" width="290" height="100" rx="20" fill="#e6fcf5" stroke="#0ca678" stroke-width="4"/><text x="1205" y="120" fill="#087f5b">⚡ 전기 → 모터</text></g>
+      <g data-step="2"><rect x="1060" y="230" width="290" height="100" rx="20" fill="#e7f5ff" stroke="#4dabf7" stroke-width="4"/><text x="1205" y="290" fill="#1971c2">💧 물 → 배기구</text></g>
+    </g>
+    <g stroke="#161b28" stroke-width="5">
+      <line x1="285" y1="170" x2="490" y2="170" marker-end="url(#s7-ar)"/>
+      <line x1="285" y1="300" x2="490" y2="250" marker-end="url(#s7-ar)"/>
+      <line x1="845" y1="150" x2="1050" y2="110" marker-end="url(#s7-ar)" data-step="1"/>
+      <line x1="845" y1="250" x2="1050" y2="280" marker-end="url(#s7-ar)" data-step="2"/>
+    </g>
+    <text x="1395" y="354" font-size="18" fill="#7b8598" text-anchor="end">⚠ 부품 배치를 단순하게 그린 모식도</text>
+  </svg>
+  <p class="big center" data-step="1"><b class="blank" data-n="7" data-step="1">수소 연료 전지</b><span data-step="2">: 달리는 동안 배기가스 대신 <b class="blank" data-n="8" data-step="2">물</b>이 나온다</span></p>
+  <aside class="script">
+    <p>수소차 정비사의 장면입니다. 뒷좌석 아래 수소 탱크, 보닛 아래 연료 전지가 있어요. 수소와 공기 속 산소가 연료 전지에서 만납니다.</p>
+    <p data-at="1">빈칸 7번, 수소 연료 전지. 반응하면서 전기가 생기고 그 전기로 모터가 바퀴를 돌립니다. 화학의 산화·환원과 공학이 만난 기술이에요.</p>
+    <p data-at="2">빈칸 8번, 물. 반응에서 생긴 물이 배기구로 빠져나갑니다. 연기 대신 물방울이 떨어져요.</p>
+  </aside>
+</section>
+
+<!-- 8 서울에서 부산까지 -->
+<section class="slide" id="s-trip" data-title="부산까지 수소 몇 kg?" data-part="③ 수소차">
+  <p class="kicker">③ 수소차 · 한 번에 부산까지</p>
+  <h2>수소 1 kg으로 약 100 km, 부산까지는?</h2>
+  <svg viewBox="0 0 1400 210" width="1400" height="210" aria-label="서울에서 부산까지 400 km 막대에 여유 10%인 40 km를 더해 440 km가 되는 그림">
+    <rect x="80" y="70" width="1000" height="70" rx="14" fill="#1462d8"/>
+    <text x="580" y="116" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">서울 → 부산 약 400 km</text>
+    <g data-step="1"><rect x="1080" y="70" width="100" height="70" rx="14" fill="#f08c00"/><text x="1130" y="116" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">+40</text>
+      <text x="1130" y="54" font-size="22" font-weight="800" fill="#e67700" text-anchor="middle">여유 10%</text></g>
+    <text x="1395" y="200" font-size="18" fill="#7b8598" text-anchor="end">⚠ 연비를 늘 100 km/kg으로 둔 모형(실제는 속도·오르막·냉난방에 따라 달라짐)</text>
+  </svg>
+  <p class="formula" data-step="1">가야 할 거리 = 400 km × 1.1 = <b class="blank" data-n="9" data-step="1">440</b> km</p>
+  <p class="formula" data-step="2">필요한 수소 = 440 km ÷ 100 km/kg = <b class="blank" data-n="10" data-step="2">4.4</b> kg &nbsp;<span class="c-mute" style="font-size:28px">(최소량, 0.3 kg 더 넣은 4.7 kg까지 알맞음)</span></p>
+  <aside class="script">
+    <p>정비사의 질문입니다. 우리 차는 수소 1 kg으로 약 100 km를 가요. 서울에서 부산까지 약 400 km, 여유 10%를 더해 한 번에 가려면?</p>
+    <p data-at="1">빈칸 9번, 440. 400의 10%인 40 km를 더합니다.</p>
+    <p data-at="2">빈칸 10번, 4.4. 단원 화면 미션은 최소량에서 0.3 kg까지 더 넣는 것을 인정해요. 너무 많이 실으면 무거워지니까요.</p>
+  </aside>
+</section>
+
+<!-- 9 물은 몇 kg -->
+<section class="slide" id="s-water" data-title="수소 1 kg이면 물은?" data-part="③ 수소차">
+  <p class="kicker">③ 수소차 · 질량 보존 다시 보기</p>
+  <h2>수소 1 kg을 쓰면 물은 몇 kg 나올까?</h2>
+  <svg viewBox="0 0 1400 300" width="1400" height="300" aria-label="수소 4 g과 산소 32 g이 반응해 물 36 g이 되는 질량 막대. 물의 질량은 수소의 9배">
+    <g font-size="26" font-weight="900">
+      <text x="40" y="70" fill="#161b28">반응 전</text>
+      <rect x="200" y="36" width="60" height="56" fill="#74c0fc"/><text x="230" y="120" font-size="22" fill="#1971c2" text-anchor="middle">수소 4 g</text>
+      <rect x="260" y="36" width="480" height="56" fill="#ff8787"/><text x="500" y="72" fill="#fff" text-anchor="middle">산소 32 g</text>
+      <g data-step="1">
+        <text x="40" y="210" fill="#161b28">반응 후</text>
+        <rect x="200" y="176" width="540" height="56" fill="#4dabf7"/><text x="470" y="212" fill="#fff" text-anchor="middle">물 36 g</text>
+      </g>
+    </g>
+    <g font-size="28" font-weight="800" fill="#161b28">
+      <text x="820" y="80">2H₂ + O₂ → 2H₂O</text>
+      <text x="820" y="150" data-step="1">4 g + 32 g = 36 g (질량 보존)</text>
+      <text x="820" y="220" data-step="2">물 36 g 가운데 수소는 4 g = 9분의 1</text>
+    </g>
+    <text x="1395" y="294" font-size="18" fill="#7b8598" text-anchor="end">⚠ 막대 길이는 질량에 비례</text>
+  </svg>
+  <p class="big center" data-step="2">수소 1 kg → 물 약 <b class="blank" data-n="11" data-step="2">9</b> kg &nbsp;·&nbsp; 부산까지 수소 4.4 kg이면 물 약 40 kg</p>
+  <aside class="script">
+    <p>단원 화면의 질문입니다. 수소 1 kg이 모두 반응하면 물은 몇 kg일까요? 질량 보존이니 1 kg일까요?</p>
+    <p data-at="1">질량 보존은 반응한 수소와 산소를 모두 합쳤을 때 성립합니다. 4 g에 32 g, 36 g이 물이 돼요.</p>
+    <p data-at="2">빈칸 11번, 9. 물에서 수소가 차지하는 질량이 9분의 1이니 수소 1 kg이면 물이 약 9 kg 나옵니다. 공기 속 산소의 질량이 더해졌기 때문이에요.</p>
+  </aside>
+</section>
+
+<!-- 10 난제와 기술 짝짓기 -->
+<section class="slide" id="s-match" data-title="난제와 해결 기술" data-part="④ 토의 자료">
+  <p class="kicker">④ 토의 자료 · 해결 기술 8가지 나누기</p>
+  <h2>난제마다 여러 분야의 기술이 함께 필요하다</h2>
+  <div class="prob4">
+    <div class="bk c1" data-step="1"><h3>🌡️ 기후 변화</h3>
+      <div class="it">재생 에너지로 만든 <b class="blank" data-n="12" data-step="1">그린 수소</b>로 달리는 연료 전지차</div>
+      <div class="it">공장의 이산화 탄소 포집·저장</div></div>
+    <div class="bk c2" data-step="2"><h3>🌾 물·식량 부족</h3>
+      <div class="it">센서와 인공지능의 스마트팜</div>
+      <div class="it">바닷물의 소금을 거르는 <b class="blank" data-n="13" data-step="2">해수 담수화</b></div></div>
+    <div class="bk c3" data-step="3"><h3>⛏️ 자원 고갈</h3>
+      <div class="it">폐배터리에서 리튬·니켈을 다시 뽑는 <b class="blank" data-n="14" data-step="3">재활용</b></div>
+      <div class="it">태양광·풍력으로 에너지원 바꾸기</div></div>
+    <div class="bk c4" data-step="4"><h3>🕳️ 도시 싱크홀</h3>
+      <div class="it">땅속 레이더로 지하 빈 공간 찾기</div>
+      <div class="it">지하수 수위 센서로 과도한 사용 감시</div></div>
+  </div>
+  <aside class="script">
+    <p>포럼의 마지막 순서, 단원 화면에서 해결 기술 8가지를 네 난제로 나눠 봤어요. 하나씩 열며 먼저 학생에게 물어봅니다.</p>
+    <p data-at="1">빈칸 12번, 그린 수소. 수소를 재생 에너지로 만들어야 만들 때도 온실 기체를 거의 내지 않습니다.</p>
+    <p data-at="2">빈칸 13번, 해수 담수화. 스마트팜과 함께 물과 식량 문제를 풉니다.</p>
+    <p data-at="3">빈칸 14번, 재활용. 한정된 광물을 다시 씁니다. 태양광·풍력은 온실 기체를 줄이는 효과도 함께 있어요.</p>
+    <p data-at="4">싱크홀은 땅속 레이더와 지하수 센서로 예방합니다. 도심에서는 낡은 하수관의 누수도 큰 원인이에요.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 얽힌 문제는 엮인 기술로" data-part="④ 토의 자료">
+  <p class="kicker">사건 파일 ② 해결</p>
+  <h2>얽힌 문제는 엮인 기술로 푼다</h2>
+  <div class="cols">
+    <div class="card"><h3>엮인 기술</h3><p>스마트팜은 IoT 센서 · 빅데이터 · 인공지능 · 농학이, 수소 연료 전지차는 화학(산화·환원)과 공학이 만났다.</p></div>
+    <div class="card" data-step="1"><h3>기술 밖의 문제도</h3><p>수소를 무엇으로 만드는지, 센서를 누가 관리하는지, 비용은 누가 내는지도 함께 토의해야 해결책이 된다.</p></div>
+  </div>
+  <p class="small center mt2" data-step="2">📎 수소를 만들고 압축해 나르는 데에도 에너지가 들고, 만드는 방법에 따라 이산화 탄소가 나오기도 한다.</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 첫 추리 질문, 난제는 왜 한 분야의 기술만으로 풀리지 않을까요?</p>
+    <p data-at="1">기술만으로도 부족해요. 원료, 관리, 비용 같은 기술 밖의 문제까지 함께 다뤄야 합니다.</p>
+    <p data-at="2">수소차도 달릴 때는 물만 나오지만, 수소를 만드는 단계까지 보면 이야기가 달라질 수 있다는 점을 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 수소 1 kg의 물" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>연료 전지에서 수소 1 kg이 모두 반응하면 물은?</h2>
+  <div class="card">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 질량이 보존되므로 넣은 수소와 같은 1 kg</div>
+      <div class="opt wrong" data-step="1">㉡ 수소는 아주 가벼운 기체라 1 kg보다 적게</div>
+      <div class="opt right" data-step="1">㉢ 산소의 질량이 더해져 약 9 kg</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉢입니다. 질량 보존은 반응한 수소와 산소를 모두 합쳤을 때 성립해요. 첫 추리 질문으로 돌아가 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>사막의 딸기, 물만 내뿜는 차가 남긴 것</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>난제</b>: 원인이 얽히고 이해관계자가 많아 한 기술로 풀리지 않는다</li>
+    <li data-k="2" data-step="2"><b>스마트팜</b>: 센서 → 판단 → 물 주기의 자동 제어, 기준 34~35%면 30~45%를 지킨다(톱니 모양)</li>
+    <li data-k="3" data-step="3"><b>수소 연료 전지</b>: 2H₂ + O₂ → 2H₂O, 440 km에 수소 4.4 kg, 수소 1 kg → 물 약 9 kg</li>
+    <li data-k="4" data-step="4">그린 수소 · 해수 담수화 · 재활용 · 땅속 레이더(<b>싱크홀</b>) — 기술 밖의 문제도 함께 토의</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 얽힌 문제는 어떻게 풀까에 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 300 km에 여유 10%를 더해 가려면 수소는 몇 kg? (수소 1 kg에 100 km)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 3.0 kg</div>
+        <div class="opt right" data-step="1">㉡ 3.3 kg</div>
+        <div class="opt wrong" data-step="1">㉢ 33 kg</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 물 주는 기준을 25%로 두면 어떻게 될까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 45%를 넘어 물이 넘친다</div>
+        <div class="opt right" data-step="2">㉡ 30% 아래로 떨어져 말라 버린다</div>
+        <div class="opt wrong" data-step="2">㉢ 25%에 딱 붙어 일정하다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 300 × 1.1 = 330 km, 330 ÷ 100 = 3.3 kg입니다.</p>
+    <p data-at="2">2번은 ㉡. 물을 주기 전에 21.5%까지 떨어집니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「사막의 딸기, 물만 내뿜는 차」</h2>
+  <div class="cols">
+    <div class="card"><h3>기준과 연료를 직접 맞춰 보세요</h3><p>30일 동안 흙 수분을 30~45%에 붙잡는 물 주기 기준을 찾고, 부산까지 한 번에 가는 최소 수소량을 찾고, 해결 기술 8가지를 네 난제로 나누는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 스무 번 해 보면 한 번은 된다</h3><p>여러 번 실험해 가장 잘 나온 한 번만 보고서에 쓰는 것은 괜찮을까요?</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다. 오늘 칠판에서 본 34%와 4.4 kg을 학생이 직접 슬라이더로 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 흙 수분: 단원 화면과 같은 모형 — 40%에서 시작, 하루 3.5%p 마르고, 기준 아래로 떨어지면 물을 줘 10%p 오른다.
+     가로 0~30일 → 140~1300, 세로 15~50% → 360~40. 물을 준 날은 마른 값에서 곧게 올라가는 톱니로 그린다. */
+  (function () {
+    function draw(id, th) {
+      var p = document.getElementById(id), m = 40, X = function (d) { return 140 + d * (1160 / 30); }, Y = function (v) { return 360 - (v - 15) * (320 / 35); };
+      var d = "M" + X(0).toFixed(1) + " " + Y(m).toFixed(1) + " ";
+      for (var day = 1; day <= 30; day++) {
+        m -= 3.5; d += "L" + X(day).toFixed(1) + " " + Y(m).toFixed(1) + " ";
+        if (m < th) { m += 10; d += "L" + X(day).toFixed(1) + " " + Y(m).toFixed(1) + " "; }
+      }
+      p.setAttribute("d", d);
+    }
+    draw("s6-t25", 25); draw("s6-t34", 34);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 고대 그리스의 과학 (과학의 역사와 문화 Ⅰ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학의 역사와 문화 · Ⅰ 과학과 문명의 탄생과 통합 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 고대 그리스의 과학</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 신화에서 이성으로</h2>
+  <ul>
+    <li>기원전 3세기 알렉산드리아: 왕이 세운 연구 기관 <b class="blank" data-n="1">무세이온</b>과 거대한 도서관에 지중해의 학자와 두루마리가 모였다.</li>
+    <li>자연을 신의 뜻 대신 관찰과 논리로 설명하려 한 학문 = <b class="blank" data-n="2">자연철학</b></li>
+  </ul>
+  <table>
+    <tr><th style="width:22%">탈레스</th><td>만물의 근원은 <b class="blank" data-n="3">물</b>이다 · 최초의 자연철학자</td></tr>
+    <tr><th>피타고라스</th><td><b class="blank" data-n="4">수</b>가 만물의 근원이다 · 지구는 둥근 구 모양</td></tr>
+    <tr><th>아리스토텔레스</th><td>흙·물·불·공기의 <b class="blank" data-n="5">4원소</b>설 · 월식 그림자로 지구가 둥글다고 논증</td></tr>
+    <tr><th>유클리드</th><td>『원론』: 몇 개의 <b class="blank" data-n="6">공리</b>에서 정리를 이끌어 냄 · 기하학 체계화</td></tr>
+    <tr><th>프톨레마이오스</th><td>『알마게스트』: 주전원으로 행성 운동 계산 · 지구 중심의 <b class="blank" data-n="7">천동설</b></td></tr>
+  </table>
+
+  <h2>② 그림자로 잰 지구 — 에라토스테네스</h2>
+  <ul>
+    <li>관찰: 하짓날 정오 시에네는 그림자 없음, 알렉산드리아 1 m 막대에는 짧은 그림자, 두 도시 사이 약 800 km</li>
+    <li>가정: 햇빛은 서로 <b class="blank" data-n="8">나란</b>하게 들어오고, 지구는 둥글다.</li>
+    <li>그림자 약 12.6 cm → 막대와 햇빛이 이루는 각 약 <b class="blank" data-n="9">7.2</b>° = 두 도시의 중심각 (나란한 햇빛이 만드는 <b class="blank" data-n="10">엇각</b>)</li>
+  </ul>
+  <table>
+    <tr><th style="width:46%">계산</th><th>결과</th></tr>
+    <tr><td><span class="formula">360° ÷ 7.2°</span></td><td><b class="blank" data-n="11">50</b> → 두 도시 사이는 둘레의 1/50</td></tr>
+    <tr><td><span class="formula">800 km × 50</span></td><td>지구 둘레 약 <b class="blank" data-n="12">40,000</b> km</td></tr>
+  </table>
+  <ul>
+    <li>그림자가 길수록(햇빛이 더 비스듬) 중심각이 커져 계산되는 지구는 더 작다.</li>
+    <li>땅이 평평하다면 나란한 햇빛 아래 두 막대의 그림자 길이가 <b class="blank" data-n="13">같다</b>. → 실제로는 달랐다 = 땅이 휘어 있다</li>
+  </ul>
+
+  <h2>③ 월식의 논증 — 아리스토텔레스</h2>
+  <ul>
+    <li>평평한 원판은 햇빛이 비스듬하면 납작한 그림자, 어느 방향에서 비추어도 둥근 그림자를 만드는 것은 <b class="blank" data-n="14">공</b> 모양뿐</li>
+    <li>월식 때 달에 비친 지구 그림자 가장자리는 언제나 둥글다 → 지구는 둥글다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 두 도시 사이가 800 km이고 그림자 각이 9°였다면 계산되는 지구 둘레는? <span class="ans">→ ㉠ (360 ÷ 9 = 40, 800 × 40)</span><br>
+      ㉠ 32,000 km &nbsp; ㉡ 40,000 km &nbsp; ㉢ 50,000 km</p>
+    <p>2. 햇빛이 60° 넘게 비스듬해도 둥근 그림자를 만드는 지구 모형은? <span class="ans">→ ㉡</span><br>
+      ㉠ 평평한 원판 &nbsp; ㉡ 둥근 공 &nbsp; ㉢ 원판과 공 둘 다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>에라토스테네스가 지구를 한 바퀴 돌지 않고 둘레를 잴 수 있었던 까닭을 ‘관찰 · 가정 · 추론’ 가운데 두 낱말 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「그림자로 잰 지구」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

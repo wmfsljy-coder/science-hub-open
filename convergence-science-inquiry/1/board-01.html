@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 융합과학의 역할과 유용성 (융합과학 탐구 Ⅰ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; }
+  .fields .f { background: #fff; border-radius: 22px; padding: 22px 22px 18px; border-top: 12px solid var(--line); min-height: 300px; }
+  .fields .f .ic { font-size: 54px; line-height: 1; }
+  .fields .f h3 { font-size: 34px; margin: 12px 0 8px; letter-spacing: -.03em; }
+  .fields .f p { font-size: 26px; line-height: 1.45; color: var(--mute); margin: 0; }
+  .fields .f.phy { border-top-color: var(--blue); } .fields .f.chem { border-top-color: var(--green); }
+  .fields .f.math { border-top-color: var(--violet); } .fields .f.bio { border-top-color: var(--orange); }
+  .buckets4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 22px; }
+  .buckets4 .bk { background: #fff; border-radius: 20px; padding: 18px 20px; border-top: 10px solid var(--line); min-height: 400px; }
+  .buckets4 .bk h3 { font-size: 30px; margin: 0 0 4px; letter-spacing: -.03em; }
+  .buckets4 .bk .sb { font-size: 21px; color: var(--mute); display: block; margin-bottom: 12px; }
+  .buckets4 .it { font-size: 24px; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; line-height: 1.38; }
+  .buckets4 .b1 { border-top-color: var(--orange); } .buckets4 .b2 { border-top-color: var(--blue); } .buckets4 .b3 { border-top-color: var(--red); } .buckets4 .b4 { border-top-color: var(--green); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="X 자 무늬가 찍힌 X선 사진과 그 둘레를 잇는 물리학·화학·수학·생물학의 네 분야">
+      <defs>
+        <radialGradient id="cv-film" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#2c3550"/><stop offset="1" stop-color="#0d1220"/></radialGradient>
+      </defs>
+      <rect x="590" y="40" width="420" height="440" rx="22" fill="url(#cv-film)" stroke="#5c6b8a" stroke-width="3"/>
+      <g fill="#dbe7ff">
+        <ellipse cx="800" cy="260" rx="10" ry="10"/>
+        <ellipse cx="760" cy="208" rx="11" ry="6"/><ellipse cx="840" cy="208" rx="11" ry="6"/>
+        <ellipse cx="740" cy="182" rx="11" ry="6"/><ellipse cx="860" cy="182" rx="11" ry="6"/>
+        <ellipse cx="720" cy="156" rx="11" ry="6"/><ellipse cx="880" cy="156" rx="11" ry="6"/>
+        <ellipse cx="760" cy="312" rx="11" ry="6"/><ellipse cx="840" cy="312" rx="11" ry="6"/>
+        <ellipse cx="740" cy="338" rx="11" ry="6"/><ellipse cx="860" cy="338" rx="11" ry="6"/>
+        <ellipse cx="720" cy="364" rx="11" ry="6"/><ellipse cx="880" cy="364" rx="11" ry="6"/>
+        <ellipse cx="800" cy="84" rx="40" ry="9" opacity=".8"/><ellipse cx="800" cy="436" rx="40" ry="9" opacity=".8"/>
+      </g>
+      <g font-size="30" font-weight="900" text-anchor="middle">
+        <circle cx="300" cy="140" r="78" fill="#1462d8" opacity=".9"/><text x="300" y="150" fill="#fff">물리학</text>
+        <circle cx="300" cy="380" r="78" fill="#2b8a3e" opacity=".9"/><text x="300" y="390" fill="#fff">화학</text>
+        <circle cx="1300" cy="140" r="78" fill="#6741d9" opacity=".9"/><text x="1300" y="150" fill="#fff">수학</text>
+        <circle cx="1300" cy="380" r="78" fill="#e8590c" opacity=".9"/><text x="1300" y="390" fill="#fff">생물학</text>
+      </g>
+      <g stroke="#7b8598" stroke-width="3" stroke-dasharray="8 8">
+        <line x1="378" y1="150" x2="590" y2="220"/><line x1="378" y1="372" x2="590" y2="300"/>
+        <line x1="1222" y1="150" x2="1010" y2="220"/><line x1="1222" y1="372" x2="1010" y2="300"/>
+      </g>
+      <text x="1560" y="510" fill="#7b8598" font-size="18" text-anchor="end">⚠ 사진 51번의 특징(X 자 · 층선)을 단순하게 흉내 낸 그림입니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅰ 융합과학 탐구의 이해 · 01</p>
+    <h1>융합과학의 역할과 유용성</h1>
+    <p class="sub" data-step="1">한 분야로는 보이지 않던 것이 어떻게 보였을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 한 장의 사진에서 시작해 여러 분야가 만나 문제를 푸는 '융합적 탐구'를 봅니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="보이지 않는 모양을 어떻게?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>현미경으로도 보이지 않던 DNA의 모양을 어떻게 알아냈을까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>DNA는 생명의 설계도입니다. 그런데 너무 작아서 <b>어떤 현미경으로도</b> 모양을 볼 수 없었습니다.</p>
+      <p class="mt">그런데도 1953년, 과학자들은 DNA가 어떤 모양인지 정확한 치수까지 밝혀냈습니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 아주 성능 좋은 현미경을 새로 만들었다</div>
+        <div class="opt">㉡ 다른 무언가를 쏘아 생긴 무늬를 읽었다</div>
+        <div class="opt">㉢ 생물학자가 오래 관찰해 짐작했다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 이야기 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 볼 수 없는 것의 모양을 어떻게 알아냈을지 생각하게 합니다.</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>융합적 탐구</b><span>여러 분야의 지식과 방법을 엮어 문제를 푸는 탐구</span></div>
+    <div class="card"><b>X선 결정학</b><span>X선이 흩어진 무늬로 분자의 구조를 알아내는 방법</span></div>
+    <div class="card"><b>스마트 도시</b><span>센서 데이터로 도시 문제를 푸는 도시</span></div>
+    <div class="card"><b>맞춤형 의료</b><span>개인의 유전 정보에 맞춘 진단과 치료</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 사진 51번 -->
+<section class="slide" id="s-photo" data-title="런던의 X선 실험실, 1952년" data-part="① 사진 51번">
+  <p class="kicker">① 사진 51번 · 1952년 영국 런던 킹스 칼리지</p>
+  <h2>DNA 섬유에 X선을 쏘았다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="X선 발생 장치에서 나온 X선이 DNA 섬유에 부딪혀 흩어지고 필름에 X 자 무늬가 남는 모습">
+    <defs>
+      <marker id="ph-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+      <marker id="ph-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+    </defs>
+    <rect x="40" y="140" width="200" height="120" rx="18" fill="#343a4f"/>
+    <text x="140" y="210" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">X선 장치</text>
+    <line x1="240" y1="200" x2="560" y2="200" stroke="#1462d8" stroke-width="8" marker-end="url(#ph-arr)"/>
+    <text x="400" y="180" font-size="24" font-weight="800" fill="#1462d8" text-anchor="middle">X선</text>
+    <g>
+      <rect x="590" y="90" width="50" height="220" rx="14" fill="#ffe8cc" stroke="#e8590c" stroke-width="3"/>
+      <path d="M600 100 Q630 130 600 160 Q570 190 600 220 Q630 250 600 280 Q585 295 600 305" fill="none" stroke="#e8590c" stroke-width="4"/>
+      <text x="615" y="345" font-size="24" font-weight="900" fill="#e8590c" text-anchor="middle">DNA 섬유</text>
+    </g>
+    <g data-step="1" stroke="#e8590c" stroke-width="4" fill="none" marker-end="url(#ph-arr2)">
+      <line x1="650" y1="200" x2="1000" y2="200"/>
+      <line x1="650" y1="195" x2="990" y2="110"/><line x1="650" y1="205" x2="990" y2="290"/>
+      <line x1="650" y1="190" x2="990" y2="60"/><line x1="650" y1="210" x2="990" y2="340"/>
+    </g>
+    <g data-step="2">
+      <rect x="1020" y="30" width="300" height="340" rx="16" fill="#111827"/>
+      <g fill="#dbe7ff">
+        <circle cx="1170" cy="200" r="8"/>
+        <ellipse cx="1140" cy="160" rx="9" ry="5"/><ellipse cx="1200" cy="160" rx="9" ry="5"/>
+        <ellipse cx="1125" cy="140" rx="9" ry="5"/><ellipse cx="1215" cy="140" rx="9" ry="5"/>
+        <ellipse cx="1110" cy="120" rx="9" ry="5"/><ellipse cx="1230" cy="120" rx="9" ry="5"/>
+        <ellipse cx="1140" cy="240" rx="9" ry="5"/><ellipse cx="1200" cy="240" rx="9" ry="5"/>
+        <ellipse cx="1125" cy="260" rx="9" ry="5"/><ellipse cx="1215" cy="260" rx="9" ry="5"/>
+        <ellipse cx="1110" cy="280" rx="9" ry="5"/><ellipse cx="1230" cy="280" rx="9" ry="5"/>
+      </g>
+      <text x="1170" y="396" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">필름: 51번 사진</text>
+    </g>
+    <text x="10" y="396" font-size="18" fill="#7b8598" text-anchor="start" data-step="2">⚠ X선은 눈에 보이지 않음 · 빛줄기는 지나는 길을 그린 것</text>
+  </svg>
+  <p class="big" data-step="1">화학자 로절린드 프랭클린의 연구팀: DNA 섬유에 <b class="blank" data-n="1" data-step="1">X선</b>을 쏘았다</p>
+  <p class="big" data-step="2">규칙적으로 늘어선 분자에 부딪혀 흩어진 X선이 남긴 무늬 → <b class="blank" data-n="2" data-step="2">X선 회절</b> 무늬</p>
+  <aside class="script">
+    <p>1952년 영국 런던 킹스 칼리지, 화학자 로절린드 프랭클린의 연구팀입니다. 현미경 대신 다른 것을 썼어요.</p>
+    <p data-at="1">빈칸 1번, X선. DNA 섬유에 X선을 쏘았습니다. 첫 추리에서 ㉡을 고른 학생이 방향을 잘 잡았어요.</p>
+    <p data-at="2">빈칸 2번, X선 회절. 규칙적으로 늘어선 분자에 부딪혀 흩어진 X선이 필름에 무늬를 남겼고, 그 가운데 51번 사진에 선명한 X 자 무늬가 찍혔습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 무늬 읽기 -->
+<section class="slide" id="s-read" data-title="무늬 읽기 — 층선 간격" data-part="① 사진 51번">
+  <p class="kicker">① 사진 51번 · 무늬에서 치수를 거꾸로 계산하기</p>
+  <h2>무늬의 간격은 구조의 간격과 거꾸로 간다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="피치가 짧은 나선과 긴 나선, 그리고 각각의 층선 간격이 넓은 무늬와 좁은 무늬 비교">
+    <g font-size="26" font-weight="900" text-anchor="middle">
+      <text x="200" y="36" fill="#161b28">피치가 짧은 나선</text>
+      <text x="900" y="36" fill="#161b28" data-step="1">피치가 2배인 나선</text>
+    </g>
+    <path d="M150 60 Q250 100 150 140 Q50 180 150 220 Q250 260 150 300 Q50 340 150 380" fill="none" stroke="#e8590c" stroke-width="6"/>
+    <line x1="290" y1="60" x2="290" y2="140" stroke="#161b28" stroke-width="3"/><text x="300" y="108" font-size="22" font-weight="800" fill="#161b28">피치</text>
+    <rect x="400" y="60" width="200" height="320" rx="14" fill="#111827"/>
+    <g fill="#dbe7ff"><rect x="430" y="96" width="140" height="10" rx="5"/><rect x="430" y="176" width="140" height="10" rx="5"/><rect x="430" y="256" width="140" height="10" rx="5"/><rect x="430" y="336" width="140" height="10" rx="5"/></g>
+    <text x="500" y="56" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">층선 간격 넓다</text>
+    <g data-step="1">
+      <path d="M850 60 Q1000 140 850 220 Q700 300 850 380" fill="none" stroke="#e8590c" stroke-width="6"/>
+      <line x1="1020" y1="60" x2="1020" y2="220" stroke="#161b28" stroke-width="3"/><text x="1030" y="148" font-size="22" font-weight="800" fill="#161b28">피치</text>
+      <rect x="1140" y="60" width="200" height="320" rx="14" fill="#111827"/>
+      <g fill="#dbe7ff"><rect x="1170" y="96" width="140" height="10" rx="5"/><rect x="1170" y="136" width="140" height="10" rx="5"/><rect x="1170" y="176" width="140" height="10" rx="5"/><rect x="1170" y="216" width="140" height="10" rx="5"/><rect x="1170" y="256" width="140" height="10" rx="5"/><rect x="1170" y="296" width="140" height="10" rx="5"/><rect x="1170" y="336" width="140" height="10" rx="5"/></g>
+      <text x="1240" y="56" font-size="20" font-weight="800" fill="#d9302c" text-anchor="middle">층선 간격 절반</text>
+    </g>
+    <text x="1395" y="396" font-size="18" fill="#7b8598" text-anchor="end">⚠ 원리를 보이려고 단순하게 그린 모형</text>
+  </svg>
+  <p class="big center" data-step="2">무늬의 층선 간격은 나선의 피치(한 바퀴 길이)에 <b class="blank" data-n="3" data-step="2">반비례</b>한다</p>
+  <p class="center small" data-step="2">→ 층선 간격을 재면, 볼 수 없는 나선의 한 바퀴 길이를 계산해 낼 수 있다</p>
+  <aside class="script">
+    <p>단원 화면 이야기의 질문입니다. 나선의 피치, 곧 한 바퀴 길이를 2배로 늘리면 무늬의 층선 간격은 어떻게 될까요? 먼저 짐작하게 합니다.</p>
+    <p data-at="1">오른쪽이 피치를 2배로 늘린 나선입니다. 무늬의 가로줄 간격이 오히려 절반으로 좁아졌어요.</p>
+    <p data-at="2">빈칸 3번, 반비례. 회절 무늬의 간격은 실제 구조가 되풀이되는 간격에 반비례합니다. 그래서 무늬를 재면 구조를 거꾸로 계산할 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 6 나선의 치수 -->
+<section class="slide" id="s-size" data-title="나선의 치수 맞추기" data-part="① 사진 51번">
+  <p class="kicker">① 사진 51번 · 모형 나선을 사진과 겹치기</p>
+  <h2>피치와 지름을 맞추자 사진과 겹쳤다</h2>
+  <div class="cols" style="grid-template-columns: 560px 1fr; align-items:center">
+    <svg viewBox="0 0 560 520" width="560" height="520" aria-label="이중 나선 모형에 피치 3.4 나노미터와 지름 2 나노미터를 표시한 그림">
+      <g fill="none" stroke-width="7">
+        <path d="M200 40 C380 100 380 160 200 220 C20 280 20 340 200 400 C380 460 380 500 290 515" stroke="#1462d8"/>
+        <path d="M200 40 C20 100 20 160 200 220 C380 280 380 340 200 400 C20 460 20 500 110 515" stroke="#e8590c"/>
+      </g>
+      <g stroke="#adb5bd" stroke-width="5">
+        <line x1="95" y1="100" x2="305" y2="100"/><line x1="70" y1="150" x2="330" y2="150"/><line x1="95" y1="190" x2="305" y2="190"/>
+        <line x1="95" y1="280" x2="305" y2="280"/><line x1="70" y1="320" x2="330" y2="320"/><line x1="95" y1="360" x2="305" y2="360"/>
+      </g>
+      <g data-step="1">
+        <line x1="420" y1="40" x2="420" y2="400" stroke="#161b28" stroke-width="4"/>
+        <line x1="405" y1="40" x2="435" y2="40" stroke="#161b28" stroke-width="4"/><line x1="405" y1="400" x2="435" y2="400" stroke="#161b28" stroke-width="4"/>
+        <text x="440" y="226" font-size="26" font-weight="900" fill="#161b28">피치</text>
+      </g>
+      <g data-step="2">
+        <line x1="62" y1="470" x2="338" y2="470" stroke="#161b28" stroke-width="4"/>
+        <line x1="62" y1="456" x2="62" y2="484" stroke="#161b28" stroke-width="4"/><line x1="338" y1="456" x2="338" y2="484" stroke="#161b28" stroke-width="4"/>
+        <text x="200" y="508" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">지름</text>
+      </g>
+    </svg>
+    <div>
+      <table class="ledger">
+        <tr><td>층선 간격 → 나선 한 바퀴(피치)</td><td class="v" data-step="1">약 <b class="blank" data-n="4" data-step="1">3.4</b> nm</td></tr>
+        <tr><td>X의 벌어진 각 → 나선의 지름</td><td class="v" data-step="2">약 <b class="blank" data-n="5" data-step="2">2</b> nm</td></tr>
+      </table>
+      <p class="mt" data-step="2">X의 기울기 = 피치 ÷ (π × 지름) = 3.4 ÷ (3.14 × 2) ≈ 0.54</p>
+      <p class="big mt" data-step="3">한 바퀴에 염기쌍 약 10개가 들어가는 <b class="blank" data-n="6" data-step="3">이중 나선</b></p>
+      <p class="small" data-step="3">1953년 왓슨과 크릭의 DNA 모형과 같은 치수 (1 nm = 10억분의 1 m)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서는 모형 나선의 치수를 바꿔 사진 51번의 무늬와 겹치게 만들었어요. 처음 값은 피치 2.5 nm, 지름 1.2 nm였습니다.</p>
+    <p data-at="1">층선 간격을 맞추면 피치가 나옵니다. 빈칸 4번, 약 3.4 nm.</p>
+    <p data-at="2">X 자가 벌어진 각은 피치와 지름의 비, 곧 나선이 감긴 기울기로 정해집니다. 피치 ÷ (π × 지름)이 0.54가 되는 지름, 빈칸 5번, 약 2 nm.</p>
+    <p data-at="3">빈칸 6번, 이중 나선. 이 사진과 자료가 이듬해 왓슨과 크릭이 DNA 이중 나선 모형을 세우는 결정적 단서가 되었습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 한 장의 사진에 모인 분야 -->
+<section class="slide" id="s-fields" data-title="한 장의 사진에 모인 분야" data-part="② 분야의 만남">
+  <p class="kicker">② 분야의 만남 · DNA 구조는 누가 밝혔나</p>
+  <h2>네 분야가 한 문제 위에서 만났다</h2>
+  <div class="fields">
+    <div class="f phy" data-step="1"><div class="ic">🔦</div><h3>물리학</h3><p>X선 회절로 분자의 되풀이 구조를 읽었다</p></div>
+    <div class="f chem" data-step="2"><div class="ic">⚗️</div><h3>화학</h3><p>염기의 짝 규칙: A는 <b class="blank" data-n="7" data-step="2">T</b>와, G는 <b class="blank" data-n="8" data-step="2">C</b>와 짝을 이룬다</p></div>
+    <div class="f math" data-step="3"><div class="ic">📐</div><h3>수학</h3><p>나선의 기하: 피치·지름·기울기를 계산했다</p></div>
+    <div class="f bio" data-step="4"><div class="ic">🧬</div><h3>생물학</h3><p>DNA가 유전의 물질이라는 문제를 던졌다</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">한 분야로는 보이지 않던 것이, 여러 분야가 만나자 보였다</p>
+  <aside class="script">
+    <p>DNA 구조를 밝히는 데 어떤 분야가 무슨 일을 했는지 정리해 봅시다. 하나씩 열면서 학생에게 먼저 물어봅니다.</p>
+    <p data-at="1">물리학의 도구, X선 회절이 생물학의 문제를 풀었습니다.</p>
+    <p data-at="2">화학의 결합 규칙이 이중 나선의 안쪽을 채웠어요. 빈칸 7번 T, 빈칸 8번 C.</p>
+    <p data-at="3">수학은 나선의 기하로 치수를 계산했고,</p>
+    <p data-at="4">생물학은 DNA가 유전의 물질이라는 질문을 던졌습니다. 네 분야가 한 문제 위에서 만났습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 오늘의 융합 사례 -->
+<section class="slide" id="s-cases" data-title="오늘날의 융합 사례" data-part="② 분야의 만남">
+  <p class="kicker">② 분야의 만남 · 지금도 이어지는 융합</p>
+  <h2>융합 사례를 분야의 만남으로 나누면</h2>
+  <div class="buckets4">
+    <div class="bk b1"><h3>🧬 DNA 구조 규명</h3><span class="sb">물리학·화학·생물학</span>
+      <div data-step="1"><div class="it">X선 회절 무늬로 반복 구조를 알아낸다</div><div class="it">염기 짝 규칙을 모형에 넣는다</div></div></div>
+    <div class="bk b2"><h3>🏙️ 스마트 도시</h3><span class="sb">사회과학·데이터 과학·공학</span>
+      <div data-step="2"><div class="it">교통·에너지·안전 센서 데이터로 도시 문제를 푼다</div><div class="it">시민의 이동 습관을 조사해 노선을 바꾼다</div></div></div>
+    <div class="bk b3"><h3>🩺 <b class="blank" data-n="9" data-step="3">맞춤형 의료</b></h3><span class="sb">유전학·정보과학·의학</span>
+      <div data-step="3"><div class="it">유전 정보를 분석해 질병 위험을 미리 알린다</div><div class="it">유전자 검사로 잘 듣는 약을 고른다</div></div></div>
+    <div class="bk b4"><h3>🦿 <b class="blank" data-n="10" data-step="4">생체 모방</b> 로봇</h3><span class="sb">생물학·로봇 공학</span>
+      <div data-step="4"><div class="it">게코도마뱀 발바닥을 본떠 벽을 오른다</div><div class="it">물고기 떼 움직임을 본떠 수중 드론을 움직인다</div></div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 융합 사례 여덟 가지를 나눠 봤어요. 네 칸으로 정리합니다.</p>
+    <p data-at="1">DNA 구조 규명은 방금 본 그대로입니다.</p>
+    <p data-at="2">스마트 도시는 데이터 과학과 도시 공학, 사회과학 조사가 만납니다.</p>
+    <p data-at="3">빈칸 9번, 맞춤형 의료. 유전학과 정보과학이 만났어요.</p>
+    <p data-at="4">빈칸 10번, 생체 모방. 생물의 구조와 행동을 공학으로 옮긴 사례입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 스마트 도시 교차로 -->
+<section class="slide" id="s-city" data-title="스마트 도시 — 교차로" data-part="③ 스마트 도시">
+  <p class="kicker">③ 스마트 도시 · 데이터로 신호등 맞추기</p>
+  <h2>초록불을 어떻게 나누면 덜 기다릴까</h2>
+  <div class="cols" style="grid-template-columns: 620px 1fr; align-items:center">
+    <svg viewBox="0 0 620 480" width="620" height="480" aria-label="십자 교차로: 남북 방향에서 1분에 30대, 동서 방향에서 1분에 15대가 들어온다">
+      <rect x="0" y="0" width="620" height="480" rx="20" fill="#8fbf6a"/>
+      <rect x="250" y="0" width="120" height="480" fill="#5c6270"/>
+      <rect x="0" y="180" width="620" height="120" fill="#5c6270"/>
+      <g stroke="#fff" stroke-width="4" stroke-dasharray="18 14"><line x1="310" y1="0" x2="310" y2="170"/><line x1="310" y1="310" x2="310" y2="480"/><line x1="0" y1="240" x2="240" y2="240"/><line x1="380" y1="240" x2="620" y2="240"/></g>
+      <g fill="#ffd43b"><rect x="268" y="40" width="30" height="46" rx="8"/><rect x="268" y="100" width="30" height="46" rx="8"/><rect x="322" y="340" width="30" height="46" rx="8"/><rect x="322" y="400" width="30" height="46" rx="8"/></g>
+      <g fill="#74c0fc"><rect x="40" y="252" width="46" height="30" rx="8"/><rect x="530" y="198" width="46" height="30" rx="8"/></g>
+      <rect x="0" y="0" width="230" height="64" rx="12" fill="#fff" opacity=".92"/>
+      <text x="16" y="42" font-size="26" font-weight="900" fill="#b08900">남북 1분에 30대</text>
+      <rect x="390" y="416" width="230" height="64" rx="12" fill="#fff" opacity=".92"/>
+      <text x="404" y="458" font-size="26" font-weight="900" fill="#1864ab">동서 1분에 15대</text>
+    </svg>
+    <div>
+      <table class="ledger">
+        <tr><td>한 주기(남북 초록 + 동서 초록)</td><td class="v">90초</td></tr>
+        <tr><td>남북 방향에 오는 차</td><td class="v">1분에 30대</td></tr>
+        <tr><td>동서 방향에 오는 차</td><td class="v">1분에 15대</td></tr>
+      </table>
+      <div class="card mt" data-step="1">
+        <p><b>공학</b> 교차로 센서가 모은 교통 데이터</p>
+        <p><b>사회과학</b> 사람들의 이동 습관</p>
+        <p><b>수학</b> 평균 대기 시간 계산</p>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>융합은 지금도 도시 문제를 풀고 있습니다. 시청 스마트 도시과의 질문이에요. 한 주기 90초 가운데 남북 초록불을 몇 초로 하면 운전자 전체의 평균 대기 시간이 가장 짧을까요?</p>
+    <p data-at="1">여기에도 세 분야가 엮입니다. 센서 데이터, 이동 습관, 대기 시간 계산. 남북 초록불을 10초에서 80초까지 늘려 가면 평균 대기 시간이 어떻게 변할지 먼저 짐작하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 10 최적값 그래프 -->
+<section class="slide" id="s-opt" data-title="평균 대기 시간의 최적값" data-part="③ 스마트 도시">
+  <p class="kicker">③ 스마트 도시 · 남북 초록불 → 평균 대기 시간</p>
+  <h2>줄어들다가, 어느 값을 지나면 다시 늘어난다</h2>
+  <svg viewBox="0 0 1400 470" width="1400" height="470" aria-label="남북 초록불 시간에 따른 평균 대기 시간 그래프: 10초에서 약 24초, 60초에서 최소 약 10초, 80초에서 약 12초">
+    <rect x="120" y="20" width="1160" height="360" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g stroke="#e2e8f0" stroke-width="2"><line x1="120" y1="110" x2="1280" y2="110"/><line x1="120" y1="200" x2="1280" y2="200"/><line x1="120" y1="290" x2="1280" y2="290"/></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end">
+      <text x="108" y="388">8</text><text x="108" y="298">13</text><text x="108" y="208">18</text><text x="108" y="118">23</text><text x="108" y="28">28</text>
+    </g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle">
+      <text x="120" y="412">10</text><text x="285.7" y="412">20</text><text x="451.4" y="412">30</text><text x="617.1" y="412">40</text><text x="782.9" y="412">50</text><text x="948.6" y="412">60</text><text x="1114.3" y="412">70</text><text x="1280" y="412">80</text>
+    </g>
+    <text x="700" y="452" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">남북 초록불 (초)</text>
+    <text x="30" y="200" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 30 200)">평균 대기 (초)</text>
+    <path id="op-curve" data-step="1" fill="none" stroke="#1462d8" stroke-width="6" d=""/>
+    <g data-step="2">
+      <line x1="948.6" y1="20" x2="948.6" y2="380" stroke="#d9302c" stroke-width="4" stroke-dasharray="10 8"/>
+      <circle cx="948.6" cy="344" r="13" fill="#d9302c"/>
+      <rect x="720" y="236" width="456" height="80" rx="14" fill="#d9302c"/>
+      <text x="948.6" y="272" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">남북 60초 → 평균 대기 약 10.0초</text>
+      <text x="948.6" y="304" font-size="21" font-weight="700" fill="#ffe3e3" text-anchor="middle">가장 짧아지는 값</text>
+    </g>
+    <text x="1395" y="466" font-size="18" fill="#7b8598" text-anchor="end">⚠ 차가 늘 일정하게 온다고 가정한 단순 모형</text>
+  </svg>
+  <p class="big center" data-step="2">평균 대기 시간이 가장 짧은 남북 초록불 ≈ <b class="blank" data-n="11" data-step="2">60</b> 초 → 데이터와 수학으로 찾은 <b class="blank" data-n="12" data-step="2">최적값</b></p>
+  <p class="center small" data-step="3">60 : 30 = 2 : 1 — 차가 오는 비율(30 : 15)대로 초록불을 나눈 셈</p>
+  <aside class="script">
+    <p>가로축은 남북 초록불 시간, 세로축은 운전자 전체의 평균 대기 시간입니다. 한쪽 초록불을 늘리면 그 방향은 덜 기다리지만 다른 방향은 더 오래 기다려요.</p>
+    <p data-at="1">10초일 때 약 24초, 늘릴수록 줄어들다가 어느 값을 지나면 다시 늘어나 80초일 때 약 12초입니다.</p>
+    <p data-at="2">빈칸 11번, 60초. 그때 평균 대기 약 10.0초가 가장 짧습니다. 빈칸 12번, 최적값. 단원 화면 미션의 기준이 10.1초 이하였어요.</p>
+    <p data-at="3">재미있게도 60 대 30, 차가 오는 비율 30 대 15와 같습니다. 실제 교차로는 차가 몰렸다 끊기고 보행자 신호도 있어서 훨씬 복잡하다는 점도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 융합적 탐구의 유용성" data-part="③ 스마트 도시">
+  <p class="kicker">결말 · 동아리 발표</p>
+  <h2>복잡한 문제는 분야가 만날 때 풀린다</h2>
+  <div class="cols">
+    <div class="card"><h3>1953년 DNA</h3><p>물리학(X선 회절) + 화학(염기 짝) + 수학(나선의 기하) + 생물학(유전 물질)</p></div>
+    <div class="card" data-step="1"><h3>오늘날</h3><p>스마트 도시 · 맞춤형 의료 · 생체 모방 로봇 — 과학이 다른 분야와 연계해 인류 사회의 문제를 푼다</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">여러 분야의 지식과 방법을 엮어 문제를 푸는 <b class="blank" data-n="13" data-step="2">융합적 탐구</b>의 유용성</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 한 분야로는 보이지 않던 것이 여러 분야가 만나자 보였어요.</p>
+    <p data-at="1">오늘날의 사례도 같습니다.</p>
+    <p data-at="2">빈칸 13번, 융합적 탐구. 이것이 오늘 성취기준의 핵심, 융합적 탐구의 유용성입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 어느 분야의 만남?" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>X선 회절로 DNA의 모양을 알아낸 일은 어떤 사례일까?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 생물학 한 분야의 관찰만으로 해결한 사례</div>
+    <div class="opt right" data-step="1">㉡ 물리학의 도구가 생물학의 문제를 푼 융합 사례</div>
+    <div class="opt wrong" data-step="1">㉢ 더 좋은 현미경을 만들어 해결한 사례</div>
+  </div>
+  <p class="big mt2" data-step="1">정답 ㉡ — 볼 수 없는 분자의 치수를 무늬에서 거꾸로 계산했다</p>
+  <aside class="script">
+    <p>지금까지 본 것으로 골라 보게 합니다. 손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉡입니다. 첫 추리 질문으로 돌아가, 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>한 분야로는 보이지 않던 것이 보였다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">DNA 섬유에 쏜 <b>X선</b>이 흩어진 무늬(<b>X선 회절</b>)로 볼 수 없는 분자의 모양을 읽었다</li>
+    <li data-k="2" data-step="2">층선 간격은 피치에 <b>반비례</b> → 피치 약 3.4 nm, 지름 약 2 nm의 <b>이중 나선</b></li>
+    <li data-k="3" data-step="3">물리학·화학·수학·생물학이 만났고, 오늘날 스마트 도시·맞춤형 의료·생체 모방 로봇으로 이어진다</li>
+    <li data-k="4" data-step="4">교통 데이터와 수학으로 신호의 <b>최적값</b>(남북 60초)을 찾는다 → <b>융합적 탐구</b>의 유용성</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 한 분야로는 보이지 않던 것이 어떻게 보였을까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 나선의 피치를 2배로 늘리면 X선 무늬의 층선 간격은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 2배로 넓어진다</div>
+        <div class="opt right" data-step="1">㉡ 절반으로 좁아진다</div>
+        <div class="opt wrong" data-step="1">㉢ 그대로다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 남북 초록불을 10초에서 80초까지 늘릴 때 평균 대기 시간은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 계속 줄어든다</div>
+        <div class="opt wrong" data-step="2">㉡ 주기가 같으니 변하지 않는다</div>
+        <div class="opt right" data-step="2">㉢ 줄어들다가 다시 늘어난다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 무늬의 간격은 구조의 간격에 반비례합니다.</p>
+    <p data-at="2">2번은 ㉢. 한쪽을 늘리면 다른 쪽이 더 기다리므로 그 사이에 최적값이 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「사진 51번」</h2>
+  <div class="cols">
+    <div class="card"><h3>무늬와 신호를 직접 맞춰 보세요</h3><p>모형 나선의 피치·지름을 바꿔 사진 51번과 겹치게 하고, 평균 대기 시간이 10.1초 이하가 되는 초록불 시간을 찾는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 같은 바다, 세 개의 탐구</h3><p>예술 창작, 사회과학적 탐구, 과학적 탐구는 무엇이 같고 무엇이 다를까요?</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다. 오늘 칠판에서 본 숫자를 학생이 직접 슬라이더로 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 평균 대기 시간 곡선: 단원 화면과 같은 식 — 대기 = (30 × (90 − x)² + 15 × x²) ÷ (2 × 90 × 45) */
+  (function () {
+    var p = document.getElementById("op-curve"), d = "";
+    for (var x = 10; x <= 80; x += 1) {
+      var w = (30 * Math.pow(90 - x, 2) + 15 * x * x) / (2 * 90 * 45);
+      var X = 120 + (x - 10) * (1160 / 70), Y = 380 - (Math.min(w, 28) - 8) * (360 / 20);
+      d += (x === 10 ? "M" : "L") + X.toFixed(1) + " " + Y.toFixed(1) + " ";
+    }
+    p.setAttribute("d", d);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

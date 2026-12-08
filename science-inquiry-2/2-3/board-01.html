@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 동결 건조와 생활 제품 속 과학 (과학탐구실험2 Ⅰ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .four { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 18px; }
+  .four .bx { background: #fff; border-radius: 20px; padding: 18px 22px; border-left: 10px solid var(--line); }
+  .four .bx h3 { font-size: 31px; margin-bottom: 6px; }
+  .four .bx p { font-size: 26px; color: var(--mute); line-height: 1.45; }
+  .four .a { border-left-color: #1462d8; } .four .b { border-left-color: #f59f00; } .four .c { border-left-color: #d9480f; } .four .d { border-left-color: #2b8a3e; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="얼린 딸기에서 수증기가 빠져나와 옆의 차가운 코일에 모이는 동결 건조기">
+      <defs>
+        <radialGradient id="cv-berry" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff8787"/><stop offset="1" stop-color="#c92a2a"/></radialGradient>
+        <marker id="cv-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a5d8ff"/></marker>
+      </defs>
+      <rect x="420" y="80" width="760" height="380" rx="40" fill="#1e2a3d" stroke="#74b6ff" stroke-width="4"/>
+      <rect x="470" y="330" width="420" height="16" rx="8" fill="#868e96"/>
+      <g transform="translate(560 270)"><path d="M0 -50 C40 -50 60 -10 40 30 C25 60 -25 60 -40 30 C-60 -10 -40 -50 0 -50 Z" fill="url(#cv-berry)"/><path d="M-20 -50 L0 -68 L20 -50" stroke="#51cf66" stroke-width="10" fill="none"/></g>
+      <g transform="translate(760 270)"><path d="M0 -50 C40 -50 60 -10 40 30 C25 60 -25 60 -40 30 C-60 -10 -40 -50 0 -50 Z" fill="url(#cv-berry)"/><path d="M-20 -50 L0 -68 L20 -50" stroke="#51cf66" stroke-width="10" fill="none"/></g>
+      <g stroke="#a5d8ff" stroke-width="4" fill="none" stroke-dasharray="8 8" marker-end="url(#cv-arr)"><path d="M600 200 C700 140 850 140 960 200"/><path d="M790 205 C860 170 920 170 960 230"/></g>
+      <g stroke="#e7f5ff" stroke-width="10" fill="none"><path d="M1000 160 L1100 160 M1000 200 L1100 200 M1000 240 L1100 240 M1000 280 L1100 280"/></g>
+      <text x="1050" y="330" fill="#a5d8ff" font-size="24" font-weight="800" text-anchor="middle">차가운 코일</text>
+      <text x="800" y="120" fill="#a5d8ff" font-size="24" font-weight="800" text-anchor="middle">압력을 아주 낮춘 건조실</text>
+      <text x="1560" y="40" fill="#7b8598" font-size="17" text-anchor="end">⚠ 장치와 딸기의 크기는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학탐구실험2 · Ⅰ-2 생활 속의 과학 탐구 · 01</p>
+    <h1>동결 건조와 생활 제품 속 과학</h1>
+    <p class="sub" data-step="1">모양과 영양은 두고 물만 뺄 수 있을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 동결 건조 식품에 숨은 과학 원리와, 생활 제품 속 과학이 어떻게 쓸모 있게 바뀌는지 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="우주로 가는 딸기" data-part="도입">
+  <p class="kicker">도입 · 식품 연구소의 의뢰</p>
+  <h2>우주 정거장에 딸기를 보내려면</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>딸기는 <b>90 %가 물</b>이라 무겁고 금방 무른다. 로켓으로 1 kg을 올리는 데 수천만 원이 든다.</p>
+      <table class="ledger mt">
+        <tr><td>조건 1</td><td class="v">가볍게</td></tr>
+        <tr><td>조건 2</td><td class="v">오래가게</td></tr>
+        <tr><td>조건 3</td><td class="v">모양과 영양은 그대로</td></tr>
+      </table>
+      <p class="mt" data-step="1">햇볕이나 뜨거운 바람으로 말리면? 쭈글쭈글해지고 비타민이 사라진다.</p>
+    </div>
+    <div class="card yel">
+      <h3>첫 추리</h3>
+      <p>딸기의 모양과 영양을 지키면서 물만 빼려면 어떻게 하는 것이 좋을까요?</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 조건을 함께 읽습니다. 물을 빼야 가볍고 오래가지만, 모양과 영양도 지켜야 합니다.</p>
+    <p data-at="1">익숙한 방법의 문제를 짚고 첫 추리 질문을 던집니다. 이유를 한 문장으로 말하게 하고, 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>상태 변화</b><span>온도와 압력에 따라 얼음·물·수증기가 된다</span></div>
+    <div class="card"><b>승화</b><span>얼음이 녹지 않고 곧바로 수증기가 된다</span></div>
+    <div class="card"><b>동결 건조</b><span>얼린 뒤 낮은 압력에서 얼음을 승화시켜 말린다</span></div>
+    <div class="card"><b>과학의 유용성</b><span>생활 제품은 과학 원리를 쓸모 있게 바꾼 것</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 상평형 -->
+<section class="slide" id="s-phase" data-title="물의 세 상태와 압력" data-part="① 승화">
+  <p class="kicker">① 온도와 압력이 정하는 물의 상태</p>
+  <h2>압력을 아주 낮추면 얼음이 곧바로 수증기로</h2>
+  <svg viewBox="0 0 1400 440" width="1400" height="440" aria-label="물의 상평형 그림: 얼음, 물, 수증기 영역과 삼중점">
+    <defs><marker id="ph-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker></defs>
+    <line x1="160" y1="380" x2="1240" y2="380" stroke="#161b28" stroke-width="4"/>
+    <line x1="160" y1="30" x2="160" y2="380" stroke="#161b28" stroke-width="4"/>
+    <text x="1240" y="420" font-size="24" fill="#5f6b80" text-anchor="end">온도 →</text>
+    <text x="150" y="40" font-size="24" fill="#5f6b80" text-anchor="end">압력</text>
+    <path d="M160 360 C330 340 470 300 600 230" fill="none" stroke="#1462d8" stroke-width="6"/>
+    <path d="M600 230 L640 30" fill="none" stroke="#1462d8" stroke-width="6"/>
+    <path d="M600 230 C760 170 960 110 1200 60" fill="none" stroke="#1462d8" stroke-width="6"/>
+    <g font-size="34" font-weight="900" text-anchor="middle">
+      <text x="380" y="140" fill="#1864ab">얼음</text><text x="900" y="70" fill="#0b7285">물</text><text x="900" y="310" fill="#868e96">수증기</text>
+    </g>
+    <circle cx="600" cy="230" r="11" fill="#d9302c" data-step="2"/>
+    <text x="620" y="262" font-size="24" font-weight="900" fill="#d9302c" data-step="2">삼중점 약 0.01 °C</text>
+    <path d="M300 150 L300 345" stroke="#d9302c" stroke-width="7" marker-end="url(#ph-arr)" data-step="1"/>
+    <text x="320" y="210" font-size="24" font-weight="900" fill="#d9302c" data-step="1">압력을 낮추면</text>
+    <text x="1390" y="20" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 눈금 없이 모양만 나타낸 그림 · 축의 길이는 실제 비율이 아닙니다</text>
+  </svg>
+  <p data-step="1">얼음이 녹지 않고 곧바로 수증기가 되는 현상 → <b class="blank" data-n="1" data-step="1">승화</b></p>
+  <p data-step="2">세 상태가 함께 있을 수 있는 삼중점: 약 0.01 °C, 약 <b class="blank" data-n="2" data-step="2">611</b> Pa · 이보다 낮은 압력에서 얼음은 승화한다.</p>
+  <aside class="script">
+    <p>물은 온도와 압력에 따라 얼음·물·수증기가 됩니다. 이 그림을 상평형 그림이라고 해요.</p>
+    <p data-at="1">얼음 영역에서 온도는 그대로 두고 압력만 낮추면 물을 거치지 않고 수증기 영역으로 넘어갑니다. 빈칸 1번, 승화.</p>
+    <p data-at="2">빈칸 2번, 611. 삼중점은 약 0.01 °C, 611 Pa입니다. 1기압이 약 101,325 Pa이니 아주 낮은 압력이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 동결 건조 과정 -->
+<section class="slide" id="s-process" data-title="동결 건조의 과정" data-part="① 승화">
+  <p class="kicker">① 동결 건조기 안에서 일어나는 일</p>
+  <h2>얼리고, 압력을 낮추고, 얼음만 빼낸다</h2>
+  <svg viewBox="0 0 1400 260" width="1400" height="260" aria-label="얼리기, 압력 낮추기, 승화, 코일에 모으기의 네 단계">
+    <defs><marker id="pr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5f6b80"/></marker></defs>
+    <g font-size="27" font-weight="900" text-anchor="middle">
+      <rect x="20" y="70" width="290" height="110" rx="24" fill="#e7f5ff"/><text x="165" y="118" fill="#1864ab">① 얼린다</text><text x="165" y="156" font-size="22" font-weight="700" fill="#5f6b80">딸기 속 물 → 얼음</text>
+      <rect x="370" y="70" width="290" height="110" rx="24" fill="#f3f0ff" data-step="1"/><text x="515" y="118" fill="#5f3dc4" data-step="1">② 진공 펌프</text><text x="515" y="156" font-size="22" font-weight="700" fill="#5f6b80" data-step="1">건조실 압력을 낮춤</text>
+      <rect x="720" y="70" width="290" height="110" rx="24" fill="#fff4e6" data-step="2"/><text x="865" y="118" fill="#d9480f" data-step="2">③ 승화</text><text x="865" y="156" font-size="22" font-weight="700" fill="#5f6b80" data-step="2">얼음 → 수증기</text>
+      <rect x="1070" y="70" width="290" height="110" rx="24" fill="#ebfbee" data-step="3"/><text x="1215" y="118" fill="#2b8a3e" data-step="3">④ 코일에 모음</text><text x="1215" y="156" font-size="22" font-weight="700" fill="#5f6b80" data-step="3">수증기가 다시 얼어붙음</text>
+    </g>
+    <g stroke="#5f6b80" stroke-width="5" marker-end="url(#pr-arr)"><line x1="314" y1="125" x2="362" y2="125" data-step="1"/><line x1="664" y1="125" x2="712" y2="125" data-step="2"/><line x1="1014" y1="125" x2="1062" y2="125" data-step="3"/></g>
+  </svg>
+  <p data-step="1">진공 펌프로 건조실의 <b class="blank" data-n="3" data-step="1">압력</b>을 아주 낮춘다 → 얼음이 녹지 않고 승화</p>
+  <p data-step="4">얼음 결정이 빠진 자리는 작은 <b class="blank" data-n="4" data-step="4">구멍</b>으로 남아 딸기 모양이 그대로 유지된다.</p>
+  <aside class="script">
+    <p>동결 건조기는 먼저 딸기를 얼립니다.</p>
+    <p data-at="1">빈칸 3번, 압력. 진공 펌프로 건조실 압력을 아주 낮춥니다.</p>
+    <p data-at="2">그러면 얼음이 녹지 않고 곧바로 수증기가 됩니다.</p>
+    <p data-at="3">그 수증기는 옆의 차가운 코일에 다시 얼어붙어 모입니다.</p>
+    <p data-at="4">빈칸 4번, 구멍. 액체 물이 흐르며 세포를 무너뜨리지 않으니 모양이 그대로입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 더 차가우면 더 낮게 -->
+<section class="slide" id="s-cold" data-title="더 차갑게 얼리면" data-part="① 승화">
+  <p class="kicker">① 승화가 일어나는 압력의 경계</p>
+  <h2>더 차갑게 얼릴수록 압력을 더 낮춰야</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="온도가 낮을수록 얼음이 승화하는 압력의 경계가 낮아지는 곡선">
+    <line x1="200" y1="320" x2="1200" y2="320" stroke="#161b28" stroke-width="4"/>
+    <line x1="200" y1="30" x2="200" y2="320" stroke="#161b28" stroke-width="4"/>
+    <text x="1200" y="360" font-size="24" fill="#5f6b80" text-anchor="end">얼음의 온도 →</text>
+    <text x="190" y="40" font-size="24" fill="#5f6b80" text-anchor="end">압력</text>
+    <path d="M220 310 C500 300 800 250 1150 60" fill="none" stroke="#1462d8" stroke-width="7"/>
+    <text x="540" y="120" font-size="26" font-weight="900" fill="#1462d8">승화가 일어나는 압력의 경계 ↘</text>
+    <text x="1180" y="300" font-size="26" font-weight="800" fill="#868e96" text-anchor="end">경계보다 낮은 압력: 승화</text>
+    <g data-step="1"><circle cx="500" cy="284" r="12" fill="#d9302c"/><text x="500" y="254" font-size="24" font-weight="900" fill="#d9302c" text-anchor="middle">더 차가움</text></g>
+    <g data-step="1"><circle cx="900" cy="176" r="12" fill="#f08c00"/><text x="890" y="220" font-size="24" font-weight="900" fill="#e67700" text-anchor="start">덜 차가움</text></g>
+    <text x="1390" y="20" font-size="18" fill="#8a94a6" text-anchor="end">⚠ 눈금 없이 모양만 나타낸 그림</text>
+  </svg>
+  <p data-step="1">얼음의 온도가 낮을수록 경계 압력이 낮아진다 → 딸기를 차갑게 얼려 둘수록 건조실 압력을 더 <b class="blank" data-n="5" data-step="1">낮춰야</b> 한다.</p>
+  <aside class="script">
+    <p>얼음이 승화하는 압력의 경계, 곧 얼음의 증기 압력은 온도에 따라 달라집니다.</p>
+    <p data-at="1">빈칸 5번, 낮춰야. 딸기를 −10 °C 이하로 언 채 두려면 압력을 어디까지 낮춰야 할지는 단원 화면에서 직접 찾게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 열풍 vs 동결 -->
+<section class="slide" id="s-compare" data-title="열풍 건조와 동결 건조" data-part="② 비교">
+  <p class="kicker">② 두 방법으로 말린 딸기 비교</p>
+  <h2>합격 기준: 비타민 C 80 % 이상, 부피 90 % 이상</h2>
+  <table class="ledger" style="width:1400px">
+    <tr><td></td><td class="v">걸린 시간</td><td class="v">비타민 C</td><td class="v">원래 부피 대비</td></tr>
+    <tr><td>열풍 건조 60 °C</td><td class="v">약 6시간</td><td class="v">약 49 %</td><td class="v">약 43 %</td></tr>
+    <tr data-step="1"><td>동결 건조</td><td class="v">약 24시간</td><td class="v">약 92 %</td><td class="v">약 95 %</td></tr>
+  </table>
+  <p class="mt" data-step="1">두 기준을 모두 넘는 방식 → <b class="blank" data-n="6" data-step="1">동결 건조</b> &nbsp;<span class="c-mute">(시간은 더 걸린다)</span></p>
+  <p class="mt" data-step="2">열풍 건조는 열에 약한 <b class="blank" data-n="7" data-step="2">비타민 C</b>가 부서지고, 물이 빠지며 쭈그러든다.</p>
+  <p class="mt c-mute" style="font-size:22px">⚠ 비타민 C·부피·시간은 단원 화면 모형으로 셈한 수업용 값</p>
+  <aside class="script">
+    <p>단원 화면 모형의 값입니다. 열풍 60 °C로 말리면 6시간에 마르지만 비타민 C도 부피도 기준에 못 미칩니다.</p>
+    <p data-at="1">빈칸 6번, 동결 건조. 시간은 24시간으로 더 걸리지만 두 기준을 모두 넘습니다.</p>
+    <p data-at="2">빈칸 7번, 비타민 C. 다른 온도의 열풍 건조는 단원 화면 미션에서 직접 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 빠르기와 품질 -->
+<section class="slide" id="s-trade" data-title="빠르기와 품질의 맞바꿈" data-part="② 비교">
+  <p class="kicker">② 열풍 온도를 높이면</p>
+  <h2>빨리 마르지만 잃는 것이 있다</h2>
+  <svg viewBox="0 0 1400 300" width="1400" height="300" aria-label="열풍 온도가 높아질수록 마르는 시간과 남는 비타민 C가 함께 줄어드는 관계">
+    <defs><marker id="tr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <line x1="200" y1="150" x2="1200" y2="150" stroke="#161b28" stroke-width="5" marker-end="url(#tr-arr)"/>
+    <text x="700" y="130" font-size="28" font-weight="900" text-anchor="middle" fill="#d9480f">열풍 온도를 높이면</text>
+    <rect x="200" y="190" width="440" height="80" rx="20" fill="#e7f5ff" data-step="1"/><text x="420" y="240" font-size="28" font-weight="900" text-anchor="middle" fill="#1864ab" data-step="1">마르는 시간 ↓ (얻음)</text>
+    <rect x="760" y="190" width="440" height="80" rx="20" fill="#ffe3e3" data-step="2"/><text x="980" y="240" font-size="28" font-weight="900" text-anchor="middle" fill="#c92a2a" data-step="2">남는 비타민 C ↓ (잃음)</text>
+  </svg>
+  <p data-step="2">빨리 마르지만 남는 비타민 C는 <b class="blank" data-n="8" data-step="2">줄어든다</b> → 한쪽을 얻으면 다른 쪽을 잃는 관계를 따져 방법을 고른다.</p>
+  <aside class="script">
+    <p>온도를 높이면 물이 빨리 증발합니다.</p>
+    <p data-at="1">마르는 시간은 줄어들지요.</p>
+    <p data-at="2">빈칸 8번, 줄어든다. 열에 약한 비타민 C는 더 많이 부서집니다. '빨리 마르니 열을 받는 시간이 짧아 비타민이 남는다'는 생각을 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 9 결과와 압력밥솥 -->
+<section class="slide" id="s-result" data-title="압력으로 상태 변화를 조절한다" data-part="② 비교">
+  <p class="kicker">② 동결 건조 딸기의 결과</p>
+  <h2>압력으로 상태 변화를 조절한다</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>🍓 동결 건조 딸기</h3>
+      <p>무게는 약 <b class="blank" data-n="9" data-step="1">10</b>분의 1</p>
+      <p class="mt">물을 부으면 금세 원래대로 돌아온다.</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>🍚 압력밥솥</h3>
+      <p>압력을 높여 물의 <b class="blank" data-n="10" data-step="2">끓는점</b>을 100 °C보다 높인다.</p>
+      <p class="mt c-mute">동결 건조는 압력을 낮춰서, 압력밥솥은 압력을 높여서 상태 변화를 조절한다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>동결 건조한 딸기는 물이 빠져 아주 가벼워집니다.</p>
+    <p data-at="1">빈칸 9번, 10. 무게가 10분의 1이 됩니다.</p>
+    <p data-at="2">빈칸 10번, 끓는점. 부엌의 압력밥솥은 반대로 압력을 높입니다. 같은 원리를 반대 방향으로 쓴 거예요.</p>
+  </aside>
+</section>
+
+<!-- 10 생활 제품 속 원리 -->
+<section class="slide" id="s-goods" data-title="생활 제품 속 과학 원리" data-part="③ 생활 제품">
+  <p class="kicker">③ 마트 진열대의 과학</p>
+  <h2>생활 제품은 과학 원리를 쓸모 있게 바꾼 것</h2>
+  <div class="four">
+    <div class="bx a"><h3>🌡️ 압력과 상태 변화</h3><p>동결 건조 커피 · 압력밥솥</p></div>
+    <div class="bx c" data-step="1"><h3>🔥 <b class="blank" data-n="11" data-step="1">열의 이동</b></h3><p>보온병: 진공층이 전도·대류를, 은색 면이 복사를 막는다</p></div>
+    <div class="bx b" data-step="2"><h3>☀️ <b class="blank" data-n="12" data-step="2">빛</b></h3><p>자외선 살균기: 짧은 파장의 자외선이 미생물의 DNA를 망가뜨린다</p></div>
+    <div class="bx d" data-step="3"><h3>🦎 <b class="blank" data-n="13" data-step="3">표면</b>과 분자 사이의 힘</h3><p>게코 테이프: 수많은 미세한 털이 분자 사이의 힘으로 붙는다</p></div>
+  </div>
+  <aside class="script">
+    <p>압력과 상태 변화처럼 생활 제품에도 과학 원리가 숨어 있습니다. 네 가지 원리로 묶어 봅니다.</p>
+    <p data-at="1">빈칸 11번, 열의 이동. 보온병은 세 가지 열 이동을 모두 막습니다.</p>
+    <p data-at="2">빈칸 12번, 빛.</p>
+    <p data-at="3">빈칸 13번, 표면. 도마뱀 발바닥을 본뜬 테이프입니다. 나머지 제품은 단원 화면에서 직접 나누게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide soft" id="s-check" data-title="확인: 압력과 끓는점" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>주사기로 미지근한 물 위의 압력을 낮추면?</h2>
+  <div class="card">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 끓는점이 높아져 물이 끓기 어려워진다</div>
+      <div class="opt right" data-step="1">㉡ 끓는점이 낮아져 미지근한 물도 끓는다</div>
+      <div class="opt wrong" data-step="1">㉢ 압력은 끓는점과 관계없다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>학교에서 동결 건조기 없이도 압력과 상태 변화의 관계를 확인할 수 있는 실험입니다. 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. 압력밥솥과 반대 방향이에요. 시간이 되면 주사기 실험을 시연합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">물의 상태는 온도와 압력에 따라 정해진다. 압력을 아주 낮추면 얼음이 곧바로 수증기가 된다(승화).</li>
+    <li data-k="2" data-step="1">동결 건조는 얼린 뒤 압력을 낮춰 얼음을 승화시킨다. 모양과 영양이 지켜진다.</li>
+    <li data-k="3" data-step="2">열풍 건조는 빠르지만 비타민 C가 줄고 쭈그러든다. 얻는 것과 잃는 것을 따져 고른다.</li>
+    <li data-k="4" data-step="3">생활 제품은 압력·열·빛·표면의 힘 같은 과학 원리를 쓸모 있게 바꾼 것이다.</li>
+  </ul>
+  <aside class="script">
+    <p>한 줄씩 열며 학생들에게 먼저 말하게 합니다. 새 빈칸은 없어요.</p>
+    <p data-at="3">부제 질문 '모양과 영양은 두고 물만 뺄 수 있을까'에 이제 답할 수 있는지 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 동결 건조에서 얼음이 수증기가 되는 변화는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">융해</div>
+        <div class="opt right" data-step="1">승화</div>
+        <div class="opt wrong" data-step="1">기화</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 보온병의 진공층이 막는 열 이동을 모두 고르면?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">전도</div>
+        <div class="opt right" data-step="2">대류</div>
+        <div class="opt wrong" data-step="2">복사</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 승화. 고체가 액체를 거치지 않고 곧바로 기체가 됩니다.</p>
+    <p data-at="2">2번은 전도와 대류. 복사는 은색 면이 막습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>생활 탐구 ① 「우주로 가는 딸기」</h2>
+  <div class="cols">
+    <div class="card"><h3>식품 연구원이 되어 보세요</h3><p>얼음이 승화하는 온도와 압력을 찾고, 열풍 건조를 여러 온도로 확인해 합격하는 건조 방식을 고르고, 여덟 가지 생활 제품을 원리에 따라 나누는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 놀이공원과 운동 안전</h3><p>스마트 기기로 놀이 기구의 가속도를 재고, 운동 중 사고를 막는 안전 장치를 고안합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>
