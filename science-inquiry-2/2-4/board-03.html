@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 우주 개발 사례 평가 (과학탐구실험2 Ⅱ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 24px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 14px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 26px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 20px; }
+  table.tb { border-collapse: collapse; font-size: 23px; width: 100%; }
+  table.tb td, table.tb th { border: 2px solid #c9d1dd; padding: 8px 12px; text-align: left; line-height: 1.4; vertical-align: top; }
+  table.tb th { background: #eef2f8; text-align: center; }
+  .bucket h3 { font-size: 26px; margin-bottom: 10px; }
+  .bucket .it { font-size: 22px; font-weight: 700; padding: 9px 12px; border-radius: 12px; background: #fff; margin-bottom: 8px; line-height: 1.4; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="지구 둘레의 인공위성들과 바다 위 회수선에 내려앉는 로켓 1단"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학탐구실험2 · Ⅱ-2 미래 사회와 첨단 과학 탐구 (2) · 03</p>
+    <h1>우주 개발 사례 평가하기</h1>
+    <p class="sub" data-step="1">우주 개발 토론회 — 한 가지 잣대로는 평가할 수 없다</p>
+  </div>
+  <aside class="script">
+    <p>“우주에 돈을 쓰는 대신 지구의 문제부터 해결해야 한다!” 학교 토론회를 앞둔 과학 동아리 이야기입니다.</p>
+    <p data-at="1">우주 개발의 역사를 여러 관점에서 평가하고, 재사용 로켓의 비용을 직접 계산해 근거 있는 주장을 준비합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="과학 기술의 가치는 어떻게 평가할까?" data-part="도입">
+  <p class="kicker">도입 · 토론 주제 발표</p>
+  <h2>‘우주 개발에 많은 돈을 쓰는 것은 가치 있는 일인가?’</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>동아리는 찬성과 반대 어느 쪽이 되더라도 근거를 갖추기로 했습니다. 지도 교사가 묻습니다.</p>
+      <p class="big mt">과학 기술의 가치를 평가할 때는 어떻게 해야 할까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 들어간 돈 하나만 따진다</div>
+        <div class="opt">㉡ 여러 관점의 근거를 함께 따진다</div>
+        <div class="opt">㉢ 유명한 사람의 의견을 따른다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>우주 개발에 돈을 쓰는 것에 대해 지금 찬성인지 반대인지 손을 들게 합니다.</p>
+    <p data-at="1">까닭을 한 문장씩 듣습니다. 답은 주지 않습니다. 오늘 끝에 다시 고르게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>인공위성</b><span>우주 개발이 연 통신·기상·항법 산업</span></div>
+    <div class="card"><b>평가 관점</b><span>같은 사건도 보는 눈에 따라 달라진다</span></div>
+    <div class="card"><b>재사용 로켓</b><span>1단을 회수해 다시 써 비용을 낮춘다</span></div>
+    <div class="card"><b>우주 쓰레기</b><span>급증한 위성이 남긴 새 문제</span></div>
+    <div class="card"><b>근거 있는 주장</b><span>여러 관점의 근거를 함께 따진다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 연표 -->
+<section class="slide" id="s-time" data-title="우주 개발의 다섯 사건" data-part="① 관점과 우주 개발사">
+  <p class="kicker">① 관점을 바꿔 보는 우주 개발사 · 다섯 사건</p>
+  <h2>1957년부터 오늘까지, 우주 개발의 다섯 장면</h2>
+  <svg id="tmSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="1957 스푸트니크 1호, 1969 아폴로 11호, 1998 국제 우주 정거장, 2015년부터 재사용 로켓, 2020년대 위성 인터넷망"></svg>
+  <p class="cap" data-step="1">1957년 스푸트니크 1호 = 인류 최초의 <b class="blank" data-n="1" data-step="1">인공위성</b> → 통신·기상·항법(GPS) 위성 산업의 출발점</p>
+  <aside class="script">
+    <p>단원 화면 장면 2의 연표입니다. 다섯 사건을 먼저 훑어봅니다.</p>
+    <p data-at="1">빈칸 1번, 인공위성. 1957년 스푸트니크 1호가 인류 최초의 인공위성이었고, 뒤의 통신·기상·항법 위성 산업 전체의 출발점이 되었습니다.</p>
+    <p data-at="2">1969년 아폴로 11호 유인 달 착륙, 1998년 국제 우주 정거장 건설 시작.</p>
+    <p data-at="3">2015년 궤도 로켓 1단 첫 회수와 2017년 재사용 발사, 그리고 2020년대 수천 개 소형 위성으로 만드는 인터넷망입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 세 관점 -->
+<section class="slide" id="s-lens" data-title="세 관점으로 보면" data-part="① 관점과 우주 개발사">
+  <p class="kicker">① 관점을 바꿔 보는 우주 개발사 · 같은 사건, 다른 평가</p>
+  <h2>같은 사건도 관점에 따라 달리 보인다</h2>
+  <table class="tb">
+    <tr><th style="width:15%">사건</th><th data-step="1">🔧 <b class="blank" data-n="2" data-step="1">기술 파급 효과</b></th><th data-step="2">💰 <b class="blank" data-n="3" data-step="2">비용과 실효성</b></th><th data-step="3">🤝 <b class="blank" data-n="4" data-step="3">국제 협력</b></th></tr>
+    <tr><td>1957 스푸트니크</td><td data-step="1">위성 산업 전체의 출발점</td><td data-step="2">막대한 비용, 뒤에 위성 통신 산업이 여러 배로 거둠</td><td data-step="3">냉전 경쟁의 산물, 경쟁을 불붙임</td></tr>
+    <tr><td>1969 아폴로 11호</td><td data-step="1">유도 항법·소형 컴퓨터·신소재가 민간으로</td><td data-step="2">천문학적 비용, 실효성 논쟁</td><td data-step="3">미국 단독, 국가 경쟁의 상징</td></tr>
+    <tr><td>1998 국제 우주 정거장</td><td data-step="1">미세 중력 실험으로 신약·신소재 연구</td><td data-step="2">비용을 나눴지만 유지비가 막대</td><td data-step="3">여러 나라가 함께한 대표적 협력</td></tr>
+  </table>
+  <p class="cap mt" data-step="4">평가가 달라지는 까닭: 무엇을 중요하게 보느냐, 즉 평가 <b class="blank" data-n="5" data-step="4">관점</b>이 다르기 때문</p>
+  <aside class="script">
+    <p>단원 화면에서는 다섯 사건을 세 관점으로 바꿔 가며 봅니다. 여기서는 세 사건만 표로 놓았어요.</p>
+    <p data-at="1">빈칸 2번, 기술 파급 효과. 우주를 위해 만든 기술이 다른 곳으로 얼마나 퍼졌는가.</p>
+    <p data-at="2">빈칸 3번, 비용과 실효성. 들인 돈에 비해 얻은 것이 무엇인가.</p>
+    <p data-at="3">빈칸 4번, 국제 협력. 스푸트니크와 아폴로는 경쟁의 상징, 국제 우주 정거장은 협력의 상징입니다.</p>
+    <p data-at="4">빈칸 5번, 관점. 아폴로는 기술로 보면 훌륭하지만 비용으로 보면 논쟁거리예요. 그래서 한 관점만으로는 평가할 수 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 비용 구조 -->
+<section class="slide soft" id="s-cost" data-title="발사 비용의 구조" data-part="② 재사용 로켓">
+  <p class="kicker">② 로켓을 다시 쓰면 · “‘너무 비싸다’는 반론에 답하려면 숫자가 필요해”</p>
+  <h2>발사 한 번 600억 원 가운데 1단이 360억 원</h2>
+  <div class="cols" style="grid-template-columns:620px 1fr;align-items:center">
+    <svg id="csSvg" viewBox="0 0 620 440" width="620" height="440" aria-label="발사 한 번 600억 원: 1단 로켓 360억 원, 나머지 240억 원. 1단을 회수해 다시 쓰면 한 번 정비에 36억 원"></svg>
+    <div class="lines">
+      <p data-step="1">1단 로켓을 회수해 다시 쓰기 → <b class="blank" data-n="6" data-step="1">재사용</b> 로켓</p>
+      <p data-step="2">1단 값 360억 원을 쓴 횟수로 나누어 낸다</p>
+      <p data-step="3"><span class="fml">발사 한 번 = 360 ÷ k + 36 × (k − 1) ÷ k + 240 (억 원)</span></p>
+      <p data-step="3" style="font-size:23px;color:#5f6b80">k = 1단 한 개를 쓰는 횟수 · 정비는 두 번째부터 36억 원</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>동아리 부장이 정리한 숫자입니다. 재사용 로켓의 원리를 보이기 위해 만든 값이에요.</p>
+    <p data-at="1">빈칸 6번, 재사용. 1단을 버리지 않고 회수해 다시 씁니다.</p>
+    <p data-at="2">1단 하나를 여러 번 쓰면 360억 원을 그 횟수로 나누어 내는 셈이 됩니다.</p>
+    <p data-at="3">대신 다시 쓸 때마다 정비에 36억 원이 들고, 나머지 240억 원은 매번 그대로 듭니다.</p>
+  </aside>
+</section>
+
+<!-- 7 몇 번 써야 할까 -->
+<section class="slide" id="s-reuse" data-title="몇 번 써야 330억 원 이하?" data-part="② 재사용 로켓">
+  <p class="kicker">② 로켓을 다시 쓰면 · 미션: 발사 한 번 330억 원 이하가 되는 가장 적은 횟수</p>
+  <h2>6번 쓰면 330억 원, 절반 가까이로 줄어든다</h2>
+  <svg id="ruSvg" viewBox="0 0 1400 420" width="1400" height="420" aria-label="1단 한 개를 쓰는 횟수에 따른 발사 한 번 비용: 1번 600, 2번 438, 3번 384, 4번 357, 5번 약 341, 6번 330, 10번 약 308억 원"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">330억 원 이하가 되는 가장 적은 횟수 = <b class="blank" data-n="7" data-step="1">6</b>번</p>
+    <p class="cap" data-step="2">줄어들지만, 줄어드는 폭은 점점 <b class="blank" data-n="8" data-step="2">작아진다</b> (아무리 써도 276억 원 아래로는 안 내려감)</p>
+  </div>
+  <aside class="script">
+    <p>단원 화면 장면 3의 미션입니다. 쓰는 횟수를 늘려 가며 발사 한 번의 비용을 계산합니다.</p>
+    <p data-at="1">빈칸 7번, 6. 5번이면 약 341억 원, 6번이면 60 + 30 + 240 = 330억 원으로 처음 기준에 닿습니다. 600억 원의 절반 가까이예요.</p>
+    <p data-at="2">빈칸 8번, 작아진다. 1번에서 2번은 162억 원이나 줄지만, 5번에서 6번은 11억 원쯤입니다. 정비비와 나머지 240억 원은 매번 드니까 아무리 많이 써도 276억 원 아래로는 내려가지 않아요.</p>
+  </aside>
+</section>
+
+<!-- 8 회수 -->
+<section class="slide soft" id="s-land" data-title="떨어지던 1단이 다시 내려앉는다" data-part="② 재사용 로켓">
+  <p class="kicker">② 로켓을 다시 쓰면 · 바다에 버리던 1단을 회수선 위로</p>
+  <h2>엔진을 다시 켜 속도를 줄이고 회수선에 세운다</h2>
+  <svg id="ldSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="1단이 분리된 뒤 엔진을 다시 켜 속도를 줄이고, 바다 위 무인 회수선에 착륙한다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="2">2015년 처음으로 궤도 로켓 1단을 땅에 내려 <b class="blank" data-n="9" data-step="2">회수</b> · 2017년 회수한 1단으로 다시 발사</p>
+    <p class="cap" data-step="3">실제로는 회수 실패, 회수선 운영비, 착륙용 연료로 줄어드는 탑재량이 더해진다</p>
+  </div>
+  <aside class="script">
+    <p>1단은 발사 몇 분 뒤 연료를 다 쓰고 떨어져 나갑니다. 예전에는 그대로 바다에 버렸어요.</p>
+    <p data-at="1">요즘은 엔진을 다시 켜 속도를 줄이고, 바다 위 무인 회수선이나 땅 위 착륙장에 세웁니다. 그림의 거리는 실제 비율이 아닙니다.</p>
+    <p data-at="2">빈칸 9번, 회수. 2015년 처음으로 궤도 로켓 1단을 땅에 내려 회수했고, 2017년 회수한 1단으로 다시 발사했습니다.</p>
+    <p data-at="3">과학자의 눈으로 보면, 실제 비용에는 회수 실패나 회수선 운영비, 착륙 연료 때문에 줄어드는 탑재량이 더해집니다. 기업이 비용을 다 공개하지 않아 자료마다 값이 달라서 출처와 기준 연도를 함께 적어야 해요.</p>
+  </aside>
+</section>
+
+<!-- 9 우주 쓰레기 -->
+<section class="slide" id="s-debris" data-title="네 번째 관점 — 환경과 윤리" data-part="③ 근거 모으기">
+  <p class="kicker">③ 토론 근거 분류 · “네 번째 관점도 빠뜨리지 말고”</p>
+  <h2>급증한 위성은 새 문제를 남겼다</h2>
+  <div class="cols" style="grid-template-columns:620px 1fr;align-items:center">
+    <svg id="dbSvg" viewBox="0 0 620 420" width="620" height="420" aria-label="지구 둘레를 도는 수많은 위성과 조각들, 그리고 밤하늘 사진을 가로지르는 위성 줄"></svg>
+    <div class="lines">
+      <p data-step="1">수많은 위성 조각이 충돌 위험을 높인다 → <b class="blank" data-n="10" data-step="1">우주 쓰레기</b></p>
+      <p data-step="2">밤하늘을 가로지르는 위성이 천체 관측을 방해한다</p>
+      <p data-step="3">공공의 우주 환경과 과학 연구를 지키는 눈 → <b class="blank" data-n="11" data-step="3">환경과 윤리</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 관점에 하나를 더합니다. 2020년대 위성 인터넷망처럼 위성이 급증하면서 생긴 문제예요.</p>
+    <p data-at="1">빈칸 10번, 우주 쓰레기. 작동을 멈춘 위성과 조각들이 지구 둘레를 돌며 충돌 위험을 높입니다. 단원 화면의 실제 자료 카드에서 해마다 늘어난 물체 수를 확인할 수 있어요.</p>
+    <p data-at="2">밤하늘을 가로지르는 위성 줄이 천체 사진을 망치기도 합니다.</p>
+    <p data-at="3">빈칸 11번, 환경과 윤리. 모두의 우주 환경과 밤하늘이라는 공공의 가치를 지키는 관점입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 근거 분류 -->
+<section class="slide" id="s-sort" data-title="근거를 네 관점으로" data-part="③ 근거 모으기">
+  <p class="kicker">③ 토론 근거 분류 · 여덟 가지 근거</p>
+  <h2>네 관점의 근거가 갖춰지면 어느 편이든 토론할 수 있다</h2>
+  <div class="cols c4" style="gap:18px">
+    <div class="card blue bucket" data-step="1"><h3>🔧 기술 파급</h3><div class="it">위성 항법(GPS)이 지도·택배에</div><div class="it">우주복 소재가 소방복·의료 기기에</div></div>
+    <div class="card yel bucket" data-step="1"><h3>💰 비용과 실효성</h3><div class="it">재사용 로켓이 발사 비용을 크게 낮춤</div><div class="it">국제 우주 정거장 유지비가 해마다 수조 원</div></div>
+    <div class="card green bucket" data-step="2"><h3>🤝 국제 협력</h3><div class="it">여러 나라가 국제 우주 정거장을 함께</div><div class="it">달 탐사 계획에 함께 참여하고 자료 공유</div></div>
+    <div class="card red bucket" data-step="2"><h3>🌍 환경과 윤리</h3><div class="it">위성 조각이 충돌 위험을 높임</div><div class="it">위성이 천체 관측을 방해</div></div>
+  </div>
+  <p class="cap mt" data-step="3">주장은 여러 관점에서 모은 <b class="blank" data-n="12" data-step="3">근거</b>로 뒷받침한다 — 한쪽 관점의 근거만 고르지 않는다</p>
+  <aside class="script">
+    <p>단원 화면 장면 4의 미션입니다. 모은 근거 여덟 가지를 네 관점으로 나눕니다.</p>
+    <p data-at="1">기술 파급과 비용·실효성입니다. 같은 비용 관점 안에도 찬성 쪽 근거와 반대 쪽 근거가 함께 있어요.</p>
+    <p data-at="2">국제 협력과 환경·윤리입니다.</p>
+    <p data-at="3">빈칸 12번, 근거. 찬성이든 반대든, 내게 유리한 관점만 골라 쓰지 않고 여러 관점을 함께 따지는 것이 근거 있는 주장입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 우리나라 -->
+<section class="slide soft" id="s-korea" data-title="우리나라의 우주 개발" data-part="③ 근거 모으기">
+  <p class="kicker">③ 토론 근거 분류 · 과학자의 눈</p>
+  <h2>우리나라도 실용 위성을 자체 발사하는 나라가 되었다</h2>
+  <svg id="krSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="2022년 누리호로 1톤 이상의 실용 위성을 자체 발사할 수 있는 세계 7번째 나라"></svg>
+  <p class="cap mt" data-step="1">2022년 <b class="blank" data-n="13" data-step="1">누리호</b>로 1톤 이상의 실용 위성을 자체 발사할 수 있는 세계 7번째 나라</p>
+  <aside class="script">
+    <p>토론 근거를 모을 때 우리나라 이야기도 빠질 수 없습니다.</p>
+    <p data-at="1">빈칸 13번, 누리호. 2022년 누리호로 1톤 이상의 실용 위성을 자체 발사할 수 있는 세계 7번째 나라가 되었어요. 이 사례도 네 관점으로 평가해 보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 결말 -->
+<section class="slide" id="s-end" data-title="토론회 날" data-part="③ 근거 모으기">
+  <p class="kicker">결말 — 토론회 날</p>
+  <h2>한 가지 잣대로는 평가할 수 없다</h2>
+  <svg id="enSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="기술 파급, 비용과 실효성, 국제 협력, 환경과 윤리 네 관점이 모여 과학 기술의 발전 방향을 평가한다"></svg>
+  <p class="cap mt" data-step="2">여러 관점의 근거를 함께 따져 과학 기술의 <b class="blank" data-n="14" data-step="2">발전 방향</b>을 평가한다</p>
+  <aside class="script">
+    <p>토론회 날, 동아리는 네 관점으로 나눈 근거를 준비했습니다.</p>
+    <p data-at="1">스푸트니크는 냉전 경쟁의 산물이었지만 위성 산업을 열었고, 국제 우주 정거장은 비싸지만 협력의 상징이 되었으며, 재사용 로켓은 6번만 써도 비용을 절반 가까이 낮췄습니다. 반면 급증한 위성은 우주 쓰레기를 남겼어요.</p>
+    <p data-at="2">빈칸 14번, 발전 방향. 앞으로 우주 개발이 어디로 가야 하는지는 이 근거들을 함께 따져 평가해야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 많이 쓸수록?" data-part="④ 정리">
+  <p class="kicker">확인</p>
+  <h2>1단 로켓을 다시 쓰는 횟수를 늘려 갈수록?</h2>
+  <div class="card">
+    <p class="q">발사 한 번에 드는 비용은 어떻게 변할까?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 쓸 때마다 같은 금액씩 줄어, 많이 쓰면 거의 0원이 된다</div>
+      <div class="opt wrong" data-step="1">㉡ 정비비가 쌓여, 몇 번 넘게 쓰면 처음보다 오히려 비싸진다</div>
+      <div class="opt right" data-step="1">㉢ 줄어들지만, 줄어드는 폭이 점점 작아진다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 동안 생각하게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉢입니다. 1단 값을 나누어 내는 몫은 줄지만, 정비비와 나머지 비용은 매번 들기 때문이에요.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="④ 정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>여러 관점의 근거로 발전 방향을 평가한다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">스푸트니크(최초의 <b>인공위성</b>)부터 위성 인터넷망까지 — 같은 사건도 관점에 따라 달리 평가된다</li>
+    <li data-k="2" data-step="2">평가 관점: 기술 파급 효과 · 비용과 실효성 · 국제 협력 · <b>환경과 윤리</b></li>
+    <li data-k="3" data-step="3"><b>재사용 로켓</b>: 1단을 6번 쓰면 600억 → 330억 원, 줄어드는 폭은 점점 작아진다</li>
+    <li data-k="4" data-step="4">급증한 위성이 남긴 <b>우주 쓰레기</b>까지 함께 따져 근거 있는 주장을 세운다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="④ 정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 1단 한 개를 3번 쓰면 발사 한 번의 비용은? (단위: 억 원)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 360</div>
+        <div class="opt right" data-step="1">㉡ 384</div>
+        <div class="opt wrong" data-step="1">㉢ 420</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. ‘위성 조각이 충돌 위험을 높인다’는 어느 관점의 근거일까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 기술 파급 효과</div>
+        <div class="opt wrong" data-step="2">㉡ 국제 협력</div>
+        <div class="opt right" data-step="2">㉢ 환경과 윤리</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 360 ÷ 3 + 36 × 2 ÷ 3 + 240 = 120 + 24 + 240 = 384억 원입니다.</p>
+    <p data-at="2">2번은 ㉢. 모두의 우주 환경을 지키는 관점이에요.</p>
+  </aside>
+</section>
+
+<!-- 16 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 단원 정리" data-part="④ 정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「우주 개발 토론회」</h2>
+  <div class="cols">
+    <div class="card"><h3>관점과 횟수를 직접 바꿔 보세요</h3><p>다섯 사건을 세 관점으로 바꿔 보기, 330억 원 이하가 되는 가장 적은 재사용 횟수 찾기, 근거 여덟 가지를 네 관점으로 나누기가 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>단원 정리 · 정리하기 탭</h3><p>온실, 환기 알림, 우주 개발. 세 이야기를 ‘첨단 과학 기술’과 ‘책임’이라는 말로 한 문장에 꿰어 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하고, 정리하기 탭으로 단원을 마무리하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  /* 단원 화면 모형: 발사 한 번 비용(억 원) = 360 ÷ k + 36 × (k − 1) ÷ k + 240 */
+  function cost(k) { return 360 / k + 36 * (k - 1) / k + 240; }
+  function rocket(x, y, s, col) {
+    return "<g transform='translate(" + x + " " + y + ") scale(" + s + ")'><path d='M0 -120 Q14 -96 14 -70 V40 H-14 V-70 Q-14 -96 0 -120 Z' fill='" + (col || "#e9ecef") + "' stroke='#495057' stroke-width='3'/><path d='M-14 20 L-30 48 H-14 Z M14 20 L30 48 H14 Z' fill='#adb5bd'/></g>";
+  }
+
+  /* 표지 */
+  (function () {
+    var h = "<circle cx='1300' cy='560' r='260' fill='#1c7ed6'/><circle cx='1300' cy='560' r='260' fill='none' stroke='#74c0fc' stroke-width='4'/>";
+    h += "<g fill='#ced4da'>"; [[1080, 250], [1150, 200], [1240, 180], [1330, 175], [1420, 190], [1500, 230], [1110, 300], [1520, 290]].forEach(function (p) { h += "<rect x='" + p[0] + "' y='" + p[1] + "' width='14' height='8' rx='2'/><rect x='" + (p[0] - 12) + "' y='" + (p[1] + 1) + "' width='10' height='6' fill='#74c0fc'/><rect x='" + (p[0] + 16) + "' y='" + (p[1] + 1) + "' width='10' height='6' fill='#74c0fc'/>"; }); h += "</g>";
+    h += "<g data-step='1'><rect x='140' y='420' width='300' height='36' rx='8' fill='#495057'/><path d='M0 470 H600' stroke='#1864ab' stroke-width='40' opacity='.5'/>" + rocket(290, 300, 1, "#f1f3f5") + "<path d='M276 345 L270 380 M304 345 L310 380' stroke='#adb5bd' stroke-width='5'/><path d='M282 345 L290 400 L298 345 Z' fill='#ffa94d'/><text x='290' y='160' font-size='24' font-weight='900' fill='#ffd43b' text-anchor='middle'>다시 내려앉는 1단</text></g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 연표 */
+  (function () {
+    var E = [["1957", "스푸트니크 1호", "최초의 인공위성", 0], ["1969", "아폴로 11호", "유인 달 착륙", 2], ["1998", "국제 우주 정거장", "건설 시작", 2], ["2015~", "재사용 로켓", "1단 회수·재사용", 3], ["2020년대", "위성 인터넷망", "수천 개 소형 위성", 3]];
+    var h = "<line x1='60' y1='180' x2='1340' y2='180' stroke='#495057' stroke-width='6'/>";
+    E.forEach(function (e, i) {
+      var x = 140 + i * 280;
+      h += "<g" + (e[3] ? " data-step='" + e[3] + "'" : "") + "><circle cx='" + x + "' cy='180' r='18' fill='" + ["#e03131", "#e67700", "#2f9e44", "#1971c2", "#7048e8"][i] + "'/>";
+      h += "<text x='" + x + "' y='140' font-size='30' font-weight='900' fill='#161b28' text-anchor='middle'>" + e[0] + "</text>";
+      h += "<text x='" + x + "' y='240' font-size='26' font-weight='900' fill='#161b28' text-anchor='middle'>" + e[1] + "</text><text x='" + x + "' y='276' font-size='21' font-weight='700' fill='#5f6b80' text-anchor='middle'>" + e[2] + "</text></g>";
+    });
+    h += "<text x='1390' y='350' font-size='17' fill='#868e96' text-anchor='end'>사이 간격은 실제 햇수 비율이 아님</text>";
+    $("tmSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 비용 막대 */
+  (function () {
+    var Y0 = 400, K = 0.55;
+    var h = rocket(120, 260, 1.4, "#f1f3f5");
+    h += "<rect x='280' y='" + (Y0 - 600 * K) + "' width='130' height='" + (240 * K) + "' rx='8' fill='#adb5bd'/><text x='345' y='" + (Y0 - 600 * K + 72) + "' font-size='22' font-weight='900' fill='#161b28' text-anchor='middle'>나머지</text><text x='345' y='" + (Y0 - 600 * K + 100) + "' font-size='22' font-weight='900' fill='#161b28' text-anchor='middle'>240</text>";
+    h += "<rect x='280' y='" + (Y0 - 360 * K) + "' width='130' height='" + (360 * K) + "' rx='8' fill='#1971c2'/><text x='345' y='" + (Y0 - 180 * K) + "' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>1단 360</text>";
+    h += "<text x='345' y='" + (Y0 - 600 * K - 14) + "' font-size='24' font-weight='900' fill='#161b28' text-anchor='middle'>600억 원</text><text x='345' y='" + (Y0 + 30) + "' font-size='20' font-weight='800' fill='#495057' text-anchor='middle'>버리는 로켓</text>";
+    h += "<g data-step='2'><rect x='460' y='" + (Y0 - 360 * K) + "' width='130' height='" + (360 * K) + "' rx='8' fill='none' stroke='#1971c2' stroke-width='4' stroke-dasharray='10 6'/>";
+    for (var i = 1; i < 6; i++) h += "<line x1='460' y1='" + (Y0 - 360 * K + i * 360 * K / 6) + "' x2='590' y2='" + (Y0 - 360 * K + i * 360 * K / 6) + "' stroke='#1971c2' stroke-width='2'/>";
+    h += "<text x='525' y='" + (Y0 + 30) + "' font-size='20' font-weight='800' fill='#1971c2' text-anchor='middle'>나누어 낸다</text></g>";
+    h += "<g data-step='3'><rect x='460' y='" + (Y0 - 360 * K - 40) + "' width='130' height='36' rx='8' fill='#ffa94d'/><text x='525' y='" + (Y0 - 360 * K - 15) + "' font-size='19' font-weight='900' fill='#161b28' text-anchor='middle'>정비 36</text></g>";
+    h += "<text x='610' y='18' font-size='17' fill='#868e96' text-anchor='end'>원리를 보이려고 만든 값(억 원)</text>";
+    $("csSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 횟수별 비용 */
+  (function () {
+    var X0 = 120, Y0 = 360, Ktop = 30, BW = 90, GAP = 34;
+    function Y(v) { return Y0 - v / 640 * (Y0 - Ktop); }
+    var h = "<line x1='" + X0 + "' y1='" + Y0 + "' x2='1380' y2='" + Y0 + "' stroke='#495057' stroke-width='3'/>";
+    h += "<line x1='" + X0 + "' y1='" + Y(330) + "' x2='1380' y2='" + Y(330) + "' stroke='#c92a2a' stroke-width='3' stroke-dasharray='10 6'/><text x='" + (X0 - 8) + "' y='" + (Y(330) + 7) + "' font-size='20' font-weight='900' fill='#c92a2a' text-anchor='end'>목표 330</text>";
+    h += "<line x1='" + X0 + "' y1='" + Y(276) + "' x2='1380' y2='" + Y(276) + "' stroke='#868e96' stroke-width='2' stroke-dasharray='4 6' data-step='2'/><text x='" + (X0 - 8) + "' y='" + (Y(276) + 7) + "' font-size='18' font-weight='800' fill='#868e96' text-anchor='end' data-step='2'>한계 276</text>";
+    for (var k = 1; k <= 10; k++) {
+      var v = cost(k), x = X0 + 20 + (k - 1) * (BW + GAP), ok = v <= 330 + 1e-9;
+      h += "<rect x='" + x + "' y='" + Y(v) + "' width='" + BW + "' height='" + (Y0 - Y(v)) + "' rx='8' fill='" + (k === 6 ? "#2f9e44" : (ok ? "#8ce99a" : "#74c0fc")) + "'" + (k >= 7 ? " data-step='2'" : "") + "/>";
+      h += "<text x='" + (x + BW / 2) + "' y='" + (k >= 6 ? Y(v) + 26 : Y(v) - 10) + "' font-size='20' font-weight='900' fill='" + (k === 6 ? "#fff" : "#161b28") + "' text-anchor='middle'" + (k >= 7 ? " data-step='2'" : "") + ">" + (Math.abs(v - Math.round(v)) < 0.05 ? Math.round(v) : v.toFixed(1)) + "</text>";
+      h += "<text x='" + (x + BW / 2) + "' y='" + (Y0 + 30) + "' font-size='21' font-weight='800' fill='#495057' text-anchor='middle'>" + k + "번</text>";
+    }
+    h += "<text x='" + X0 + "' y='18' font-size='18' fill='#868e96'>발사 한 번 비용(억 원) · 1단 한 개를 쓰는 횟수별</text>";
+    $("ruSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 1단 회수 경로 */
+  (function () {
+    var h = "<defs>" + mk("ld-a", "#e67700") + "</defs><rect x='0' y='270' width='1400' height='60' fill='#a5d8ff'/><rect x='60' y='240' width='160' height='30' fill='#868e96'/><text x='140' y='300' font-size='20' font-weight='800' fill='#1864ab' text-anchor='middle'>발사장</text>";
+    h += rocket(140, 170, 0.7, "#f1f3f5");
+    h += "<path d='M150 90 Q 420 -60 640 70' stroke='#495057' stroke-width='4' fill='none' stroke-dasharray='10 6'/><text x='420' y='34' font-size='21' font-weight='800' fill='#495057' text-anchor='middle'>1단 분리</text>";
+    h += "<g data-step='1'><path d='M660 80 Q 900 60 1110 200' stroke='#e67700' stroke-width='5' fill='none' marker-end='url(#ld-a)'/><text x='900' y='60' font-size='22' font-weight='900' fill='#e67700' text-anchor='middle'>엔진을 다시 켜 속도를 줄인다</text>";
+    h += "<rect x='1060' y='256' width='200' height='22' rx='6' fill='#343a40'/><text x='1160' y='318' font-size='20' font-weight='800' fill='#1864ab' text-anchor='middle'>무인 회수선</text>" + rocket(1160, 210, 0.55, "#dee2e6") + "</g>";
+    h += "<text x='1390' y='22' font-size='17' fill='#868e96' text-anchor='end'>⚠ 발사장과 회수선 사이 거리는 실제 비율이 아님(실제로는 수백 km 떨어지기도)</text>";
+    $("ldSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 우주 쓰레기 */
+  (function () {
+    var h = "<circle cx='310' cy='210' r='110' fill='#1c7ed6'/><ellipse cx='310' cy='210' rx='190' ry='70' fill='none' stroke='#adb5bd' stroke-width='2' stroke-dasharray='6 6'/><ellipse cx='310' cy='210' rx='230' ry='150' fill='none' stroke='#adb5bd' stroke-width='2' stroke-dasharray='6 6' transform='rotate(-30 310 210)'/>";
+    var R = [[140, 160], [480, 250], [210, 330], [430, 110], [520, 190], [110, 260], [350, 360], [260, 80], [560, 300], [80, 190], [400, 320], [190, 120]];
+    h += "<g data-step='1'>"; R.forEach(function (p, i) { h += "<rect x='" + p[0] + "' y='" + p[1] + "' width='" + (6 + (i % 3) * 3) + "' height='" + (5 + (i % 2) * 3) + "' fill='#ffa94d' transform='rotate(" + (i * 23) + " " + p[0] + " " + p[1] + ")'/>"; }); h += "</g>";
+    h += "<g data-step='2'><rect x='400' y='330' width='210' height='80' rx='8' fill='#0b1a2e'/><g fill='#fff'><circle cx='420' cy='345' r='2'/><circle cx='470' cy='395' r='2'/><circle cx='590' cy='350' r='2'/><circle cx='540' cy='400' r='2'/></g><path d='M405 400 L605 340 M405 380 L605 330' stroke='#ffe066' stroke-width='3'/><text x='505' y='326' font-size='18' font-weight='800' fill='#495057' text-anchor='middle'>위성 줄이 남은 천체 사진</text></g>";
+    h += "<text x='610' y='18' font-size='16' fill='#868e96' text-anchor='end'>⚠ 크기와 개수는 상징적으로 그림</text>";
+    $("dbSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 누리호 */
+  (function () {
+    var h = rocket(200, 210, 1.2, "#f8f9fa") + "<text x='200' y='290' font-size='24' font-weight='900' fill='#161b28' text-anchor='middle'>누리호</text>";
+    h += "<g data-step='1'><rect x='380' y='70' width='940' height='150' rx='26' fill='#fff' stroke='#1971c2' stroke-width='4'/><text x='850' y='130' font-size='32' font-weight='900' fill='#1864ab' text-anchor='middle'>2022년 · 1톤 이상 실용 위성 자체 발사</text><text x='850' y='182' font-size='28' font-weight='900' fill='#e8590c' text-anchor='middle'>세계 7번째 나라</text></g>";
+    $("krSvg").innerHTML = h;
+  })();
+
+  /* 장면 12: 네 관점 → 발전 방향 */
+  (function () {
+    var h = "<defs>" + mk("en-a", "#495057") + "</defs>";
+    var L = [["🔧 기술 파급", "#d0ebff", "#1864ab", "위성 산업을 열다"], ["💰 비용과 실효성", "#fff3bf", "#e67700", "6번 재사용 → 절반 가까이"], ["🤝 국제 협력", "#d3f9d8", "#2b8a3e", "국제 우주 정거장"], ["🌍 환경과 윤리", "#ffe3e3", "#c92a2a", "우주 쓰레기"]];
+    L.forEach(function (l, i) {
+      var x = 60 + (i % 2) * 300, y = 20 + Math.floor(i / 2) * 145;
+      h += "<g data-step='1'><rect x='" + x + "' y='" + y + "' width='280' height='125' rx='20' fill='" + l[1] + "' stroke='" + l[2] + "' stroke-width='3'/><text x='" + (x + 140) + "' y='" + (y + 52) + "' font-size='25' font-weight='900' fill='" + l[2] + "' text-anchor='middle'>" + l[0] + "</text><text x='" + (x + 140) + "' y='" + (y + 90) + "' font-size='20' font-weight='700' fill='" + l[2] + "' text-anchor='middle'>" + l[3] + "</text></g>";
+    });
+    h += "<g data-step='1'><path d='M670 160 H1080' stroke='#495057' stroke-width='6' marker-end='url(#en-a)'/><text x='875' y='140' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>네 관점의 근거를 함께</text></g>";
+    h += "<g data-step='2'><rect x='1100' y='100' width='280' height='120' rx='26' fill='#5f3dc4'/><text x='1240' y='154' font-size='28' font-weight='900' fill='#fff' text-anchor='middle'>과학 기술의</text><text x='1240' y='192' font-size='28' font-weight='900' fill='#fff' text-anchor='middle'>발전 방향 평가</text></g>";
+    $("enSvg").innerHTML = h;
+  })();
+})();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 센서로 문제를 해결하는 프로젝트 (과학탐구실험2 Ⅱ-1 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 24px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 14px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 24px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 20px; }
+  table.tb { border-collapse: collapse; font-size: 26px; }
+  table.tb td, table.tb th { border: 2px solid #c9d1dd; padding: 8px 16px; text-align: center; }
+  table.tb th { background: #eef2f8; }
+  table.tb tr.bad td { color: #c92a2a; } table.tb tr.good td { color: #2b8a3e; font-weight: 800; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="화분에 꽂은 토양 수분 센서, 마이크로컨트롤러, 물통과 펌프로 이어진 자동 급수 장치"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학탐구실험2 · Ⅱ-1 미래 사회와 첨단 과학 탐구 (1) · 02</p>
+    <h1>센서로 문제를 해결하는 프로젝트</h1>
+    <p class="sub" data-step="1">방학 동안의 화분 — 재고, 판단하고, 움직이고, 다시 잰다</p>
+  </div>
+  <aside class="script">
+    <p>지난겨울 방학, 교실 화분이 모두 말라 버렸습니다. 이번에는 장치가 스스로 물을 주게 해 봅니다.</p>
+    <p data-at="1">센서로 재고 스스로 물을 주는 스마트팜, 사물인터넷 농업의 축소판이에요.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="어떤 부품이 필요할까?" data-part="도입">
+  <p class="kicker">도입 · 말라 버린 화분</p>
+  <h2>개학 날, 창가의 화분 여섯 개가 모두 말라 있었다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>누가 방학 동안 물을 주러 올 수도 없는 노릇입니다. 메이커 동아리장이 묻습니다.</p>
+      <p class="big mt">스스로 물을 주는 장치를 만들려면 어떤 부품이 필요할까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 물통과 호스만 있으면 된다</div>
+        <div class="opt">㉡ 타이머로 매일 같은 양을 준다</div>
+        <div class="opt">㉢ 흙 재기·판단·물 주기 부품</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>집에서 화분이나 반려 식물을 키워 본 경험을 묻습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 한 문장씩 듣습니다. 답은 주지 않습니다. 오늘 끝에 다시 고르게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>센서</b><span>흙의 수분을 숫자로 바꾸는 부품</span></div>
+    <div class="card"><b>보정</b><span>센서의 숫자를 아는 단위로 바꾸기</span></div>
+    <div class="card"><b>되먹임 제어</b><span>결과를 다시 재어 다음 동작을 정하기</span></div>
+    <div class="card"><b>이력 제어</b><span>켜는 기준과 끄는 기준을 벌려 두기</span></div>
+    <div class="card"><b>공유와 확산</b><span>산출물을 발표하고 나누어 퍼뜨리기</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 되먹임 -->
+<section class="slide" id="s-loop" data-title="재고, 판단하고, 움직인다" data-part="① 장치의 원리">
+  <p class="kicker">① 자동 급수 장치의 원리 · 부품 세 가지와 고리 하나</p>
+  <h2>재고 → 판단하고 → 움직이고 → 다시 잰다</h2>
+  <div class="cols" style="grid-template-columns:760px 1fr;align-items:center">
+    <svg id="lpSvg" viewBox="0 0 760 470" width="760" height="470" aria-label="센서가 흙 수분을 재고, 마이크로컨트롤러가 판단하고, 펌프가 물을 주면 흙 수분이 바뀌어 다시 센서가 재는 고리"></svg>
+    <div class="lines">
+      <p data-step="1">흙의 수분을 재어 숫자로 바꾼다 → <b class="blank" data-n="1" data-step="1">센서</b></p>
+      <p data-step="2">숫자를 기준값과 비교해 켤지 끌지 판단 → <b class="blank" data-n="2" data-step="2">마이크로컨트롤러</b></p>
+      <p data-step="3">펌프가 준 물의 결과를 다시 재어 다음 동작을 정한다 → <b class="blank" data-n="3" data-step="3">되먹임 제어</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>동아리장의 질문에 답하려면 장치가 하는 일을 나눠 봐야 합니다.</p>
+    <p data-at="1">먼저 흙이 얼마나 젖었는지 재야 하죠. 빈칸 1번, 센서.</p>
+    <p data-at="2">재어 온 숫자를 보고 물을 줄지 말지 정하는 작은 컴퓨터, 빈칸 2번, 마이크로컨트롤러.</p>
+    <p data-at="3">펌프가 물을 주면 흙이 젖고, 그걸 센서가 다시 잽니다. 결과가 다시 입력으로 돌아오는 고리, 빈칸 3번, 되먹임 제어. 타이머처럼 무조건 주는 게 아니라 흙 상태를 보고 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 5 센서 원리 -->
+<section class="slide soft" id="s-sense" data-title="센서는 무엇을 재나" data-part="① 장치의 원리">
+  <p class="kicker">① 자동 급수 장치의 원리 · 흙에 꽂은 두 갈래 센서</p>
+  <h2>센서는 흙을 보지 않고, 전기가 통하는 정도를 본다</h2>
+  <svg id="snSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="마른 흙과 젖은 흙에 꽂은 두 갈래 센서: 마른 흙 센서 값 약 820, 젖은 흙 약 380"></svg>
+  <p class="cap mt" data-step="1">흙에 물이 많을수록 <b class="blank" data-n="4" data-step="1">전기</b>가 잘 통하는 성질을 0~1023 사이의 숫자로 바꾼다</p>
+  <aside class="script">
+    <p>흙에 꽂는 두 갈래 센서는 흙을 눈으로 보는 게 아닙니다.</p>
+    <p data-at="1">빈칸 4번, 전기. 흙에 물이 많을수록 전기가 잘 통하는 성질을 0에서 1023 사이 숫자로 바꿉니다. 우리 동아리 센서는 마른 흙에서 약 820, 젖은 흙에서 약 380이 나왔어요. 물이 많을수록 값이 작아지는 센서도 많습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 보정 -->
+<section class="slide" id="s-cal" data-title="센서 보정" data-part="② 센서 보정">
+  <p class="kicker">② 센서 보정 · “이 숫자가 몇 %인지는 우리가 정해 줘야 해”</p>
+  <h2>두 기준점을 이어 숫자를 %로 바꾼다</h2>
+  <div class="cols" style="grid-template-columns:700px 1fr;align-items:center">
+    <svg id="clSvg" viewBox="0 0 820 450" width="700" height="384" aria-label="센서 값 820이면 수분 0%, 380이면 100%를 잇는 직선. 600이면 50%"></svg>
+    <div class="lines">
+      <p data-step="1">센서의 숫자를 우리가 아는 단위(%)로 바꾸기 → <b class="blank" data-n="5" data-step="1">보정</b></p>
+      <p data-step="2">마른 흙(0%)과 젖은 흙(100%) 두 <b class="blank" data-n="6" data-step="2">기준점</b>을 잰다</p>
+      <p data-step="3"><span class="fml">수분 = (마른 값 − 잰 값) ÷ (마른 값 − 젖은 값) × 100</span></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>센서가 600이라고 알려 주면, 그게 촉촉한 건지 마른 건지 알 수 없습니다.</p>
+    <p data-at="1">빈칸 5번, 보정. 센서의 숫자를 우리가 아는 단위로 바꾸는 일입니다.</p>
+    <p data-at="2">빈칸 6번, 기준점. 바싹 마른 흙과 흠뻑 젖은 흙에 꽂아 두 값을 잽니다. 820과 380이었죠.</p>
+    <p data-at="3">두 점을 직선으로 이으면, 600은 (820 − 600) ÷ (820 − 380) × 100 = 50%입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 잘못 보정하면 -->
+<section class="slide soft" id="s-calbad" data-title="잘못 보정하면" data-part="② 센서 보정">
+  <p class="kicker">② 센서 보정 · 미션: 시험 흙 50%·30%를 ±3% 안으로</p>
+  <h2>기준점을 대충 넣으면 30% 흙이 39%로 읽힌다</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:30px">
+    <div class="card red" data-step="1"><h3>마른 1000 · 젖은 200으로 넣으면</h3>
+      <table class="tb"><tr><th>시험 흙</th><th>센서 값</th><th>읽은 수분</th></tr>
+        <tr><td>50%</td><td>600</td><td>50%</td></tr>
+        <tr class="bad"><td>30%</td><td>688</td><td>39% ✗</td></tr></table></div>
+    <div class="card green" data-step="2"><h3>잰 값 820 · 380으로 넣으면</h3>
+      <table class="tb"><tr><th>시험 흙</th><th>센서 값</th><th>읽은 수분</th></tr>
+        <tr class="good"><td>50%</td><td>600</td><td>50% ✓</td></tr>
+        <tr class="good"><td>30%</td><td>688</td><td>30% ✓</td></tr></table></div>
+  </div>
+  <p class="cap mt" data-step="1">한 흙만 시험하면 놓친다: 50%는 우연히 맞고, 30% 흙은 <b class="blank" data-n="7" data-step="1">39</b>%로 읽힌다</p>
+  <aside class="script">
+    <p>단원 화면 장면 2의 미션입니다. 처음 들어 있던 값 1000과 200을 그대로 쓰면 어떻게 될까요?</p>
+    <p data-at="1">50% 흙은 우연히 50%로 맞지만, 30% 흙은 688이 나와 (1000 − 688) ÷ 800 × 100, 빈칸 7번, 39%로 읽힙니다. 시험 흙을 두 개 쓰는 까닭이에요.</p>
+    <p data-at="2">실제로 잰 820과 380을 넣으면 두 흙 모두 정확히 읽힙니다. 센서와 흙마다 숫자가 다르니 쓰기 전에 꼭 보정합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 펌프가 떤다 -->
+<section class="slide" id="s-chat" data-title="펌프가 떤다" data-part="③ 두 기준">
+  <p class="kicker">③ 켜는 기준과 끄는 기준 · “30% 아래면 켜고, 넘으면 끈다”</p>
+  <h2>기준이 하나면 펌프가 딸깍딸깍 떤다</h2>
+  <svg id="chSvg" viewBox="0 0 1400 420" width="1400" height="420" aria-label="켜기와 끄기 기준이 모두 30%일 때 하루 동안 흙 수분과 펌프 켜짐: 펌프가 19번 켜진다"></svg>
+  <p class="cap" data-step="2">센서 값이 30% 근처에서 흔들릴 때마다 켜짐 → 하루 <b class="blank" data-n="8" data-step="2">19</b>번 켜짐 → 펌프가 금방 고장 난다</p>
+  <aside class="script">
+    <p>단원 화면 장면 3의 모형입니다. 위는 하루 동안 흙 수분, 아래 주황 막대는 펌프가 켜진 때예요. 낮에는 빨리 마르고 밤에는 천천히 마릅니다.</p>
+    <p data-at="1">기준을 30% 하나로 두면, 센서 값이 30% 근처에서 조금씩 흔들릴 때마다 펌프가 켜졌다 꺼졌다 합니다.</p>
+    <p data-at="2">빈칸 8번, 19. 하루에 19번이나 켜집니다. 이러면 펌프가 금방 고장 나요.</p>
+  </aside>
+</section>
+
+<!-- 9 이력 제어 -->
+<section class="slide" id="s-hys" data-title="두 기준을 벌려 두기" data-part="③ 두 기준">
+  <p class="kicker">③ 켜는 기준과 끄는 기준 · 미션: 켜짐 4번 이하, 수분 25~70%</p>
+  <h2>30% 아래에서 켜고, 50% 위에서 끈다</h2>
+  <svg id="hsSvg" viewBox="0 0 1400 420" width="1400" height="420" aria-label="켜기 30%, 끄기 50%일 때 하루 동안 흙 수분과 펌프 켜짐: 펌프는 2번 켜지고 수분은 약 30~50%"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">켜는 기준과 끄는 기준 사이에 간격을 두는 방법 → <b class="blank" data-n="9" data-step="1">이력 제어</b></p>
+    <p class="cap" data-step="2">켜기 30% · 끄기 <b class="blank" data-n="10" data-step="2">50</b>% → 하루 2번 켜짐, 수분 약 30~50%</p>
+  </div>
+  <aside class="script">
+    <p>켜는 기준과 끄는 기준을 따로 정해 봅니다.</p>
+    <p data-at="1">빈칸 9번, 이력 제어. 집의 보일러 온도 조절기도 같은 방법을 씁니다.</p>
+    <p data-at="2">빈칸 10번, 50. 30% 아래로 내려가면 켜고 50% 위로 올라가면 끄면, 하루 2번만 켜지고 흙 수분은 약 30~50% 안에 머뭅니다. 조건을 만족하는 다른 조합도 여럿 있어요.</p>
+  </aside>
+</section>
+
+<!-- 10 간격의 득과 실 -->
+<section class="slide soft" id="s-trade" data-title="간격을 넓히면?" data-part="③ 두 기준">
+  <p class="kicker">③ 켜는 기준과 끄는 기준 · 두 조건을 함께 맞추기</p>
+  <h2>간격이 넓을수록 덜 켜지지만, 수분이 크게 오르내린다</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;align-items:center;gap:40px">
+    <table class="tb" style="font-size:28px">
+      <tr><th>켜기 · 끄기</th><th>하루 켜짐</th><th>흙 수분</th></tr>
+      <tr class="bad"><td>30% · 30%</td><td>19번</td><td>약 30~50%</td></tr>
+      <tr class="bad" data-step="1"><td>30% · 40%</td><td>5번</td><td>약 31~50%</td></tr>
+      <tr class="good" data-step="1"><td>30% · 50%</td><td>2번</td><td>약 30~50%</td></tr>
+      <tr class="bad" data-step="2"><td>30% · 70%</td><td>1번</td><td>약 33~71%</td></tr>
+    </table>
+    <div class="lines">
+      <p data-step="1">간격을 벌리면 펌프는 덜 자주 켜진다</p>
+      <p data-step="2">너무 벌리면 흙 수분이 오르내리는 <b class="blank" data-n="11" data-step="2">폭</b>이 커져 70%를 넘는다</p>
+      <p data-step="3">→ 켜짐 횟수와 수분 범위, 두 조건을 함께 만족하는 간격을 찾는다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>간격을 바꿔 가며 단원 화면 모형으로 하루를 돌려 본 결과입니다.</p>
+    <p data-at="1">30%와 40%로 벌리면 5번, 아직 4번을 넘습니다. 50%까지 벌리면 2번이고 수분도 범위 안이에요.</p>
+    <p data-at="2">빈칸 11번, 폭. 70%까지 벌리면 1번만 켜지지만 수분이 71%까지 올라 조건을 벗어납니다.</p>
+    <p data-at="3">하나만 좋게 하면 다른 하나가 나빠집니다. 두 조건을 함께 맞추는 것이 설계예요.</p>
+  </aside>
+</section>
+
+<!-- 11 산출물 나누기 -->
+<section class="slide" id="s-share" data-title="산출물을 나누기" data-part="④ 나누기">
+  <p class="kicker">④ 산출물을 나누기 · 지도 교사: “다른 학교도 만들 수 있게 해 보자”</p>
+  <h2>발표 → 피드백 → 개선 → 공개, 나눌수록 커진다</h2>
+  <svg id="shSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="산출물 정리, 발표 자료 만들기, 과학 축제 발표, 질문과 피드백, 장치 고치기, 누리집 공개의 여섯 단계"></svg>
+  <div class="lines">
+    <p data-step="1">‘비가 오면?’, ‘물통이 비면?’ 같은 질문을 기록 → <b class="blank" data-n="12" data-step="1">피드백</b>으로 물통 수위 센서·경고등 추가</p>
+    <p data-step="2">회로도·코드·부품 목록을 누리집에 공개해 누구나 쓰고 고치게 → <b class="blank" data-n="13" data-step="2">오픈 소스</b></p>
+    <p data-step="3">이웃 학교 세 곳이 같은 장치를 만들었다 → 산출물의 <b class="blank" data-n="14" data-step="3">확산</b></p>
+  </div>
+  <aside class="script">
+    <p>장치가 방학 내내 화분을 살렸습니다. 단원 화면 장면 4의 미션, 나누는 과정을 순서대로 봅니다.</p>
+    <p data-at="1">과학 축제에서 발표했더니 ‘물통이 비면?’ 같은 질문이 나왔어요. 빈칸 12번, 피드백. 덕분에 물통 수위 센서와 경고등을 더했습니다.</p>
+    <p data-at="2">빈칸 13번, 오픈 소스. 회로도와 코드를 공개해 누구나 쓰고 고칠 수 있게 합니다.</p>
+    <p data-at="3">빈칸 14번, 확산. 이웃 학교 세 곳이 같은 장치를 만들었어요. 탐구 산출물은 나눌 때 더 커집니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 간격을 넓히면?" data-part="④ 나누기">
+  <p class="kicker">확인</p>
+  <h2>켜는 기준과 끄는 기준 사이를 넓게 벌리면?</h2>
+  <div class="card">
+    <p class="q">펌프와 흙 수분은 어떻게 될까?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 펌프도 덜 켜지고, 흙 수분도 늘 같은 값으로 유지된다</div>
+      <div class="opt right" data-step="1">㉡ 펌프는 덜 자주 켜지지만, 흙 수분이 오르내리는 폭은 커진다</div>
+      <div class="opt wrong" data-step="1">㉢ 기준이 둘로 늘어 판단할 일이 많아지니 펌프가 더 자주 켜진다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 동안 생각하게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. 그래서 두 조건을 함께 맞추는 간격을 찾아야 했어요.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>재고, 판단하고, 움직이고, 다시 잰다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>센서</b>가 재고 <b>마이크로컨트롤러</b>가 판단하고 펌프가 움직인다 → 결과를 다시 재는 <b>되먹임 제어</b></li>
+    <li data-k="2" data-step="2">센서의 숫자는 마른 흙·젖은 흙 두 기준점으로 <b>보정</b>해야 의미가 생긴다</li>
+    <li data-k="3" data-step="3">켜는 기준과 끄는 기준을 벌려 두는 <b>이력 제어</b> · 켜짐 횟수와 수분 범위를 함께 맞춘다</li>
+    <li data-k="4" data-step="4">발표 → 피드백 → 개선 → <b>오픈 소스</b> 공개 → 산출물의 확산</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉢, 재는 부품·판단하는 부품·움직이는 부품이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 마른 흙 820, 젖은 흙 380으로 보정한 센서가 600을 읽었다. 흙 수분은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 약 27%</div>
+        <div class="opt right" data-step="1">㉡ 50%</div>
+        <div class="opt wrong" data-step="1">㉢ 약 73%</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 기준을 30% 하나로 두면 펌프가 자주 켜지는 까닭은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 펌프의 힘이 약해서</div>
+        <div class="opt right" data-step="2">㉡ 센서 값이 기준 근처에서 흔들려서</div>
+        <div class="opt wrong" data-step="2">㉢ 흙이 물을 흡수하지 못해서</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. (820 − 600) ÷ (820 − 380) × 100 = 220 ÷ 440 × 100 = 50%입니다.</p>
+    <p data-at="2">2번은 ㉡. 값이 기준을 넘나들 때마다 켜졌다 꺼졌다 하기 때문이에요. 두 기준을 벌려 두면 해결됩니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「방학 동안의 화분」</h2>
+  <div class="cols">
+    <div class="card"><h3>보정값과 두 기준을 직접 정해 보세요</h3><p>시험 흙 두 개를 ±3% 안으로 읽히게 보정하기, 켜짐 4번 이하·수분 25~70%를 지키는 두 기준 찾기, 나누는 여섯 단계 순서 맞추기가 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>실습편 · Ⅱ-2 미래 사회와 첨단 과학 탐구 (2)</h3><p>「겨울 딸기 온실」 — 마이크로컨트롤러로 스마트 온실을 직접 설계합니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var AR = "<marker id='MID' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='COL'/></marker>";
+  function mk(id, col) { return AR.replace("MID", id).replace("COL", col); }
+  /* 화분 단면 */
+  function pot(x, y, w, h, soil) {
+    return "<path d='M" + x + " " + y + " h" + w + " l-" + (w * 0.1) + " " + h + " h-" + (w * 0.8) + " z' fill='#c2703d' stroke='#8a4b26' stroke-width='4'/><path d='M" + (x + 8) + " " + (y + 14) + " h" + (w - 16) + " l-" + (w * 0.08) + " " + (h - 24) + " h-" + (w * 0.84 - 16) + " z' fill='" + soil + "'/>";
+  }
+  function probe(x, y, lab, col) {
+    return "<rect x='" + (x - 46) + "' y='" + (y - 64) + "' width='92' height='40' rx='6' fill='#2f9e44'/><text x='" + x + "' y='" + (y - 38) + "' font-size='18' font-weight='900' fill='#fff' text-anchor='middle'>" + lab + "</text><rect x='" + (x - 16) + "' y='" + (y - 24) + "' width='9' height='90' fill='#adb5bd'/><rect x='" + (x + 7) + "' y='" + (y - 24) + "' width='9' height='90' fill='#adb5bd'/>";
+  }
+
+  /* 표지 */
+  (function () {
+    var h = "<defs>" + mk("cv-a", "#adb5bd") + "</defs>";
+    h += pot(220, 250, 260, 200, "#5c3d22") + "<path d='M350 250 q-60 -110 -10 -170 M350 250 q40 -90 90 -120 M350 250 q-10 -70 -60 -100' stroke='#51cf66' stroke-width='10' fill='none'/>";
+    h += probe(300, 300, "센서", "#2f9e44");
+    h += "<rect x='640' y='170' width='220' height='130' rx='18' fill='#1971c2'/><text x='750' y='228' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>마이크로</text><text x='750' y='262' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>컨트롤러</text>";
+    h += "<path d='M330 236 C 430 150, 560 160, 630 210' stroke='#adb5bd' stroke-width='6' fill='none' marker-end='url(#cv-a)'/>";
+    h += "<g data-step='1'><rect x='1000' y='200' width='150' height='220' rx='16' fill='#74c0fc' opacity='.85' stroke='#d0ebff' stroke-width='4'/><text x='1075' y='320' font-size='24' font-weight='900' fill='#fff' text-anchor='middle'>물통</text>";
+    h += "<rect x='930' y='380' width='70' height='50' rx='10' fill='#fab005'/><text x='965' y='414' font-size='19' font-weight='900' fill='#161b28' text-anchor='middle'>펌프</text>";
+    h += "<path d='M870 250 H950 V370' stroke='#adb5bd' stroke-width='6' fill='none' marker-end='url(#cv-a)'/><path d='M930 405 C 700 470, 520 470, 470 270' stroke='#4dabf7' stroke-width='8' fill='none' marker-end='url(#cv-a)'/></g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 되먹임 고리 */
+  (function () {
+    var h = "<defs>" + mk("lp-a", "#495057") + "</defs>";
+    var N = [[380, 70, "📟 센서", "흙 수분 재기", "#d3f9d8", "#2b8a3e", 1], [650, 280, "🧠 마이크로컨트롤러", "기준과 비교", "#d0ebff", "#1864ab", 2], [380, 410, "⚙️ 펌프", "물 주기", "#fff3bf", "#e67700", 3], [110, 280, "🪴 흙 수분", "올라감", "#f3d9fa", "#862e9c", 3]];
+    N.forEach(function (n) {
+      h += "<g data-step='" + n[6] + "'><rect x='" + (n[0] - 110) + "' y='" + (n[1] - 50) + "' width='220' height='100' rx='22' fill='" + n[4] + "' stroke='" + n[5] + "' stroke-width='3'/><text x='" + n[0] + "' y='" + (n[1] - 6) + "' font-size='" + (n[2].length > 8 ? 21 : 25) + "' font-weight='900' fill='" + n[5] + "' text-anchor='middle'>" + n[2] + "</text><text x='" + n[0] + "' y='" + (n[1] + 30) + "' font-size='20' font-weight='700' fill='" + n[5] + "' text-anchor='middle'>" + n[3] + "</text></g>";
+    });
+    h += "<path d='M495 100 Q620 130 640 220' stroke='#495057' stroke-width='5' fill='none' marker-end='url(#lp-a)' data-step='2'/>";
+    h += "<path d='M640 340 Q620 400 500 410' stroke='#495057' stroke-width='5' fill='none' marker-end='url(#lp-a)' data-step='3'/>";
+    h += "<path d='M265 410 Q130 400 115 340' stroke='#495057' stroke-width='5' fill='none' marker-end='url(#lp-a)' data-step='3'/>";
+    h += "<path d='M115 220 Q140 110 265 92' stroke='#e8590c' stroke-width='6' fill='none' stroke-dasharray='12 7' marker-end='url(#lp-a)' data-step='3'/>";
+    h += "<text x='20' y='140' font-size='20' font-weight='900' fill='#e8590c' data-step='3'>다시 잰다</text>";
+    $("lpSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 마른 흙 · 젖은 흙 */
+  (function () {
+    var h = "";
+    [[180, "#d9b382", "마른 흙", "약 820", "#c92a2a", 0, 0], [760, "#4a2e18", "젖은 흙", "약 380", "#1864ab", 1, 1]].forEach(function (s) {
+      var x = s[0];
+      h += "<g" + (s[5] ? " data-step='1'" : "") + ">" + pot(x, 120, 300, 230, s[1]) + probe(x + 150, 170, s[3], s[4]);
+      h += "<text x='" + (x + 150) + "' y='390' font-size='26' font-weight='900' fill='#161b28' text-anchor='middle'>" + s[2] + "</text>";
+      if (s[6]) for (var i = 0; i < 7; i++) h += "<circle cx='" + (x + 60 + i * 32) + "' cy='" + (240 + (i % 3) * 30) + "' r='7' fill='#74c0fc'/>";
+      h += "</g>";
+    });
+    h += "<g data-step='1'><path d='M520 250 H700' stroke='#495057' stroke-width='5' stroke-dasharray='10 6'/><text x='610' y='236' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>물이 많을수록</text><text x='610' y='282' font-size='22' font-weight='900' fill='#495057' text-anchor='middle'>전기가 잘 통한다</text></g>";
+    h += "<text x='1390' y='30' font-size='18' fill='#868e96' text-anchor='end'>센서 값 820·380은 수업용으로 정한 값 · 물이 많을수록 값이 작아지는 센서</text>";
+    h += "<g data-step='1'><rect x='1130' y='150' width='240' height='160' rx='20' fill='#fff' stroke='#adb5bd' stroke-width='3'/><text x='1250' y='200' font-size='22' font-weight='800' fill='#495057' text-anchor='middle'>센서가 주는 숫자</text><text x='1250' y='258' font-size='40' font-weight='900' fill='#161b28' text-anchor='middle'>0~1023</text></g>";
+    $("snSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 보정 직선 */
+  (function () {
+    var X0 = 110, X1 = 790, Y0 = 380, Y1 = 40;
+    function X(r) { return X0 + (r - 300) / 600 * (X1 - X0); }
+    function Y(p) { return Y0 - p / 100 * (Y0 - Y1); }
+    var h = "<g font-size='19' fill='#495057'>";
+    [0, 50, 100].forEach(function (p) { h += "<line x1='" + X0 + "' y1='" + Y(p) + "' x2='" + X1 + "' y2='" + Y(p) + "' stroke='#e9ecef' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + (Y(p) + 7) + "' text-anchor='end'>" + p + "%</text>"; });
+    [300, 400, 500, 600, 700, 800, 900].forEach(function (r) { h += "<text x='" + X(r) + "' y='" + (Y0 + 30) + "' text-anchor='middle'>" + r + "</text>"; });
+    h += "<text x='" + X1 + "' y='" + (Y0 + 58) + "' text-anchor='end' font-weight='800'>센서 값 →</text></g>";
+    h += "<g data-step='2'><circle cx='" + X(820) + "' cy='" + Y(0) + "' r='12' fill='#c92a2a'/><text x='800' y='150' font-size='22' font-weight='900' fill='#c92a2a' text-anchor='end'>● 마른 흙 820 → 0%</text>";
+    h += "<circle cx='" + X(380) + "' cy='" + Y(100) + "' r='12' fill='#1864ab'/><text x='800' y='112' font-size='22' font-weight='900' fill='#1864ab' text-anchor='end'>● 젖은 흙 380 → 100%</text></g>";
+    h += "<g data-step='3'><line x1='" + X(380) + "' y1='" + Y(100) + "' x2='" + X(820) + "' y2='" + Y(0) + "' stroke='#2f9e44' stroke-width='6'/>";
+    h += "<line x1='" + X(600) + "' y1='" + Y0 + "' x2='" + X(600) + "' y2='" + Y(50) + "' stroke='#e8590c' stroke-width='3' stroke-dasharray='10 6'/><line x1='" + X0 + "' y1='" + Y(50) + "' x2='" + X(600) + "' y2='" + Y(50) + "' stroke='#e8590c' stroke-width='3' stroke-dasharray='10 6'/><circle cx='" + X(600) + "' cy='" + Y(50) + "' r='11' fill='#e8590c'/><text x='" + (X(600) + 18) + "' y='" + (Y(50) - 12) + "' font-size='22' font-weight='900' fill='#e8590c'>600 → 50%</text></g>";
+    $("clSvg").innerHTML = h;
+  })();
+
+  /* 장면 8·9: 하루 모형 (단원 화면과 같은 식: 10분 간격 144칸, 낮 0.55·밤 0.2%p씩 마름, 펌프 켜지면 2%p씩, 센서 흔들림 포함) */
+  function sim(on, off) {
+    var M = 50, pump = false, starts = 0, ms = [], ps = [];
+    for (var s = 0; s < 144; s++) {
+      var hr = s / 6, r = (hr >= 6 && hr < 18) ? 0.55 : 0.2;
+      M -= r; if (pump) M += 2;
+      var rd = M + 2.4 * Math.sin(s * 2.1) + 1.2 * Math.sin(s * 5.3);
+      if (!pump && rd < on) { pump = true; starts++; } else if (pump && rd >= off) pump = false;
+      ms.push(M); ps.push(pump);
+    }
+    return { starts: starts, ms: ms, ps: ps };
+  }
+  function day(id, on, off, label) {
+    var R = sim(on, off), X0 = 110, X1 = 1370, Y0 = 300, Y1 = 30;
+    function X(s) { return X0 + s / 143 * (X1 - X0); }
+    function Y(m) { return Y0 - (m - 20) / 55 * (Y0 - Y1); }
+    var h = "<rect x='" + X0 + "' y='" + Y(70) + "' width='" + (X1 - X0) + "' height='" + (Y(25) - Y(70)) + "' fill='#ebfbee'/>";
+    h += "<g font-size='19' fill='#495057'>";
+    [25, 50, 70].forEach(function (m) { h += "<line x1='" + X0 + "' y1='" + Y(m) + "' x2='" + X1 + "' y2='" + Y(m) + "' stroke='#dee2e6' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + (Y(m) + 7) + "' text-anchor='end'>" + m + "%</text>"; });
+    [0, 6, 12, 18, 24].forEach(function (t) { h += "<text x='" + X(Math.min(143, t * 6)) + "' y='" + (Y0 + 98) + "' text-anchor='middle'>" + t + "시</text>"; });
+    h += "</g>";
+    h += "<line x1='" + X0 + "' y1='" + Y(on) + "' x2='" + X1 + "' y2='" + Y(on) + "' stroke='#1971c2' stroke-width='3' stroke-dasharray='10 6'/><text x='" + (X1 - 4) + "' y='" + (Y(on) + 26) + "' font-size='19' font-weight='900' fill='#1971c2' text-anchor='end'>켜기 " + on + "%</text>";
+    if (off !== on) h += "<line x1='" + X0 + "' y1='" + Y(off) + "' x2='" + X1 + "' y2='" + Y(off) + "' stroke='#c2255c' stroke-width='3' stroke-dasharray='10 6'/><text x='" + (X1 - 4) + "' y='" + (Y(off) - 10) + "' font-size='19' font-weight='900' fill='#c2255c' text-anchor='end'>끄기 " + off + "%</text>";
+    var d = R.ms.map(function (m, s) { return (s ? "L" : "M") + X(s).toFixed(1) + " " + Y(m).toFixed(1); }).join(" ");
+    h += "<path d='" + d + "' fill='none' stroke='#2f9e44' stroke-width='5'/>";
+    h += "<text x='" + X0 + "' y='20' font-size='20' font-weight='800' fill='#2f9e44'>흙 수분(초록 띠 = 25~70%)</text>";
+    h += "<g data-step='1'><text x='" + (X0 - 10) + "' y='" + (Y0 + 46) + "' font-size='19' font-weight='800' fill='#e67700' text-anchor='end'>펌프</text>";
+    R.ps.forEach(function (p, s) { if (p) h += "<rect x='" + X(s).toFixed(1) + "' y='" + (Y0 + 28) + "' width='" + ((X1 - X0) / 143 + 0.6).toFixed(1) + "' height='26' fill='#fd7e14'/>"; });
+    h += "<text x='" + X1 + "' y='" + (Y0 + 70) + "' font-size='20' font-weight='900' fill='#e67700' text-anchor='end'>" + label + R.starts + "번 켜짐</text></g>";
+    h += "<text x='" + X1 + "' y='20' font-size='17' fill='#868e96' text-anchor='end'>마르는 빠르기·펌프 물의 양은 수업용으로 정한 값(모형)</text>";
+    $(id).innerHTML = h;
+  }
+  day("chSvg", 30, 30, "하루 ");
+  day("hsSvg", 30, 50, "하루 ");
+
+  /* 장면 11: 나누는 여섯 단계 */
+  (function () {
+    var S = ["산출물 정리", "발표 자료", "축제 발표", "질문·피드백", "장치 고치기", "누리집 공개"], h = "<defs>" + mk("sh-a", "#495057") + "</defs>";
+    var C = ["#e7f5ff", "#e7f5ff", "#fff3bf", "#ffe3e3", "#d3f9d8", "#e5dbff"];
+    S.forEach(function (s, i) {
+      var x = 20 + i * 232, st = i < 3 ? 0 : (i < 5 ? 1 : 2);
+      h += "<g" + (st ? " data-step='" + st + "'" : "") + "><rect x='" + x + "' y='70' width='196' height='110' rx='22' fill='" + C[i] + "' stroke='#495057' stroke-width='3'/><text x='" + (x + 98) + "' y='112' font-size='22' font-weight='900' fill='#868e96' text-anchor='middle'>" + (i + 1) + "</text><text x='" + (x + 98) + "' y='150' font-size='25' font-weight='900' fill='#161b28' text-anchor='middle'>" + s + "</text>";
+      if (i < 5) h += "<path d='M" + (x + 200) + " 125 H" + (x + 226) + "' stroke='#495057' stroke-width='5' marker-end='url(#sh-a)'/>";
+      h += "</g>";
+    });
+    h += "<g data-step='3'><path d='M1270 190 Q1270 270 1100 270 H300' stroke='#2f9e44' stroke-width='5' fill='none' stroke-dasharray='12 7' marker-end='url(#sh-a)'/><text x='700' y='258' font-size='22' font-weight='900' fill='#2b8a3e' text-anchor='middle'>이웃 학교 세 곳이 따라 만들고 다시 고친다</text></g>";
+    $("shSvg").innerHTML = h;
+  })();
+})();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

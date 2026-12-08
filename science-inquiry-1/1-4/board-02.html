@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 손전등을 이용하여 뉴턴의 프리즘 실험 구현하기 (과학탐구실험1 Ⅱ-2 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .gtab { border-collapse: collapse; font-size: 27px; margin-top: 16px; width: 100%; }
+  .gtab th, .gtab td { border: 3px solid var(--line); padding: 11px 18px; text-align: left; line-height: 1.4; }
+  .gtab th { background: var(--soft); font-weight: 900; white-space: nowrap; }
+  .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+  .steps4 .st { background: #fff; border-radius: 20px; padding: 16px 18px; border-top: 10px solid var(--line); min-height: 330px; }
+  .steps4 .st h3 { font-size: 28px; margin-bottom: 10px; }
+  .steps4 .st p { font-size: 26px; line-height: 1.45; margin: 0 0 10px; }
+  .steps4 .h { border-top-color: var(--blue); } .steps4 .p { border-top-color: var(--teal); } .steps4 .r { border-top-color: var(--orange); } .steps4 .c { border-top-color: var(--green); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 570" aria-label="흰빛이 삼각 프리즘을 지나 여러 색의 띠로 펼쳐진다">
+      <line x1="420" y1="420" x2="720" y2="400" stroke="#fff" stroke-width="8"/>
+      <polygon points="760,300 680,460 840,460" fill="#c5f6fa" fill-opacity=".35" stroke="#c5f6fa" stroke-width="4"/>
+      <g stroke-width="8">
+        <line x1="800" y1="404" x2="1180" y2="400" stroke="#ff6b6b"/><line x1="800" y1="408" x2="1180" y2="420" stroke="#ffa94d"/>
+        <line x1="800" y1="412" x2="1180" y2="440" stroke="#ffe066"/><line x1="800" y1="416" x2="1180" y2="460" stroke="#69db7c"/>
+        <line x1="800" y1="420" x2="1180" y2="480" stroke="#4dabf7"/><line x1="800" y1="424" x2="1180" y2="500" stroke="#9775fa"/>
+      </g>
+      <text x="1400" y="330" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 색이 갈라지는 각도는 과장했다</text>
+    </svg>
+  </div>
+  <p class="kicker">과학탐구실험1 · Ⅱ-2 과학 탐구의 과정과 절차 (2) · 02</p>
+  <h1>두 번째 프리즘</h1>
+  <p class="sub">색은 유리가 만들까, 빛 속에 원래 있을까</p>
+  <aside class="script">
+    <p>1666년, 흑사병으로 대학이 문을 닫아 고향에 내려온 스물세 살의 뉴턴. 어두운 방에서 햇빛을 프리즘에 비추는 실험을 따라갑니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="두 가지 생각" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>무엇이 옳은지 가리려면 어떤 실험을 해야 할까?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>당시 학자들</h3>
+      <p>“유리가 흰빛을 조금씩 물들여 색을 만든다.”</p>
+    </div>
+    <div class="card blue">
+      <h3>뉴턴</h3>
+      <p>“흰빛 속에 원래 여러 색이 섞여 있고, 프리즘은 그 색들을 서로 다른 각도로 꺾어 나눌 뿐이다.”</p>
+    </div>
+  </div>
+  <p class="mt" data-step="1">짝과 이야기하고 실험 방법을 한 문장으로 말해 보세요. 답은 이야기 끝에서 확인합니다.</p>
+  <aside class="script">
+    <p>프리즘 하나로 무지개 띠를 보는 것만으로는 두 생각 모두 설명이 됩니다. 무엇을 하면 가릴 수 있을지 묻습니다.</p>
+    <p data-at="1">답은 주지 않습니다. ‘프리즘을 하나 더’ 같은 말이 나오면 칠판 구석에 적어 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>빛의 분산</b><span>흰빛이 여러 색으로 갈라지는 현상</span></div>
+    <div class="card"><b>굴절률</b><span>빛이 물질에서 꺾이는 정도</span></div>
+    <div class="card"><b>결정적 실험</b><span>두 설명 가운데 하나를 가르는 실험</span></div>
+    <div class="card"><b>재결합</b><span>흩어진 색을 다시 모으는 것</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 분산 -->
+<section class="slide" id="s-disp" data-title="프리즘이 빛을 펼치다" data-part="① 빛을 펼치다">
+  <p class="kicker">① 빛을 펼치다</p>
+  <h2>흰빛이 프리즘을 지나면 여러 색으로 갈라진다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 365" aria-label="왼쪽에서 들어온 흰빛이 프리즘에서 꺾이며 빨강은 덜, 보라는 더 꺾여 벽에 색 띠를 만든다">
+      <rect x="20" y="140" width="40" height="80" fill="#495057"/><text x="20" y="250" font-size="22" font-weight="800" fill="#495057">덧문 구멍</text>
+      <line x1="60" y1="180" x2="470" y2="172" stroke="#adb5bd" stroke-width="10"/>
+      <polygon points="560,60 440,290 680,290" fill="#e3fafc" stroke="#15aabf" stroke-width="5"/>
+      <text x="560" y="330" font-size="24" font-weight="800" fill="#15aabf" text-anchor="middle">프리즘</text>
+      <g data-step="1" stroke-width="7">
+        <line x1="615" y1="190" x2="1250" y2="150" stroke="#e03131"/><line x1="615" y1="194" x2="1250" y2="185" stroke="#f76707"/>
+        <line x1="615" y1="198" x2="1250" y2="220" stroke="#f59f00"/><line x1="615" y1="202" x2="1250" y2="255" stroke="#2f9e44"/>
+        <line x1="615" y1="206" x2="1250" y2="290" stroke="#1971c2"/><line x1="615" y1="210" x2="1250" y2="325" stroke="#7048e8"/>
+      </g>
+      <rect x="1250" y="120" width="24" height="230" fill="#dee2e6"/>
+      <g data-step="2" font-size="24" font-weight="800">
+        <text x="1240" y="128" fill="#e03131" text-anchor="end">빨강 · 덜 꺾임</text>
+        <text x="1240" y="352" fill="#7048e8" text-anchor="end">보라 · 더 꺾임</text>
+      </g>
+      <text x="1400" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 갈라지는 각도는 과장했다</text>
+    </svg>
+  </div>
+  <p data-step="1">흰빛이 여러 색으로 갈라지는 현상 = 빛의 <b class="blank" data-n="1" data-step="1">분산</b></p>
+  <p data-step="2">색마다 유리에서 꺾이는 정도(<b class="blank" data-n="2" data-step="2">굴절률</b>)가 조금씩 달라 서로 다른 각도로 꺾인다.</p>
+  <aside class="script">
+    <p>덧문 구멍으로 들어온 햇빛 한 줄기가 프리즘을 지납니다.</p>
+    <p data-at="1">빈칸 1번, 분산. 벽에 길쭉한 색 띠가 생겨요.</p>
+    <p data-at="2">빈칸 2번, 굴절률. 빨강은 덜, 보라는 더 꺾입니다. 하지만 이것만으로는 아직 두 생각을 가를 수 없어요.</p>
+  </aside>
+</section>
+
+<!-- 5 각도와 전반사 -->
+<section class="slide" id="s-angle" data-title="색을 넓게 펼치려면" data-part="① 빛을 펼치다">
+  <p class="kicker">① 색을 넓게 펼치기</p>
+  <h2>색을 하나씩 골라내려면 띠가 넓게 펼쳐져야 한다</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>단원 화면 모형의 목표</h3>
+      <p>빨강과 보라가 <b>3° 이상</b> 벌어지게 (꼭지각 60° 프리즘)</p>
+      <p class="mt" data-step="1">빛이 들어가는 각도를 줄여(첫 면에 점점 곧게) 가면 → 점점 더 넓게 벌어진다.</p>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>너무 곧게 비추면?</h3>
+      <p>빛이 두 번째 면에 너무 비스듬히 닿아 빠져나오지 못하고 프리즘 안에 갇힌다.</p>
+      <p class="mt">= <b class="blank" data-n="3" data-step="2">전반사</b></p>
+    </div>
+  </div>
+  <p class="small mt" data-step="2">납 유리(플린트 유리)는 보통 유리보다 색을 더 넓게 펼친다. 1670년대에 나온 유리라 1666년의 뉴턴은 쓸 수 없었다.</p>
+  <aside class="script">
+    <p>색 하나만 골라내려면 띠가 넓게 펼쳐져야 해요. 단원 화면에서는 빨강과 보라가 3도 이상 벌어지게 하는 것이 미션입니다.</p>
+    <p data-at="1">들어가는 각도를 줄이면 점점 더 넓게 벌어집니다.</p>
+    <p data-at="2">빈칸 3번, 전반사. 너무 곧게 비추면 빛이 갇혀 나오지 않아요. 유리 종류도 바꿀 수 있지만 납 유리는 뉴턴 시대보다 뒤에 나왔다는 점을 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 6 두 생각의 예측 -->
+<section class="slide" id="s-predict" data-title="두 생각은 무엇을 예측하나" data-part="② 두 번째 프리즘">
+  <p class="kicker">② 예측이 갈리는 실험</p>
+  <h2>빨강만 골라 두 번째 프리즘에 보내면?</h2>
+  <table class="gtab">
+    <tr><th>생각</th><th>빨강만 두 번째 프리즘에 보낼 때의 예측</th></tr>
+    <tr data-step="1"><td>유리가 빛을 물들인다</td><td>유리를 한 번 더 지나며 <b class="blank" data-n="4" data-step="1">새로운 색</b>이 생겨야 한다</td></tr>
+    <tr data-step="2"><td>흰빛 속에 색이 섞여 있다 (뉴턴)</td><td>꺾이기만 할 뿐 빨강 그대로 남아야 한다</td></tr>
+  </table>
+  <p class="mt" data-step="3">판자의 작은 구멍으로 색 하나만 골라 두 번째 프리즘에 보낸다 → 두 생각의 예측이 갈린다.</p>
+  <aside class="script">
+    <p>칠판 구석의 ‘프리즘을 하나 더’가 바로 이 실험이에요. 먼저 두 생각이 각각 무엇을 예측하는지 정리합니다.</p>
+    <p data-at="1">빈칸 4번, 새로운 색. 유리가 색을 만든다면 한 번 더 지날 때 또 물들어야 해요.</p>
+    <p data-at="2">뉴턴의 생각이 옳다면 빨강은 그대로입니다.</p>
+    <p data-at="3">예측이 갈리니 실험 결과로 가를 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 결과 -->
+<section class="slide" id="s-mono" data-title="빨강은 빨강 그대로" data-part="② 두 번째 프리즘">
+  <p class="kicker">② 결과</p>
+  <h2>두 번째 프리즘을 지나도 색은 그대로</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="첫 프리즘에서 갈라진 빛 가운데 빨강만 판자 구멍을 지나 두 번째 프리즘으로 가고, 꺾이기만 한 채 빨강으로 남는다">
+      <line x1="20" y1="170" x2="230" y2="165" stroke="#adb5bd" stroke-width="9"/>
+      <polygon points="300,60 200,250 400,250" fill="#e3fafc" stroke="#15aabf" stroke-width="5"/>
+      <g stroke-width="6">
+        <line x1="345" y1="175" x2="640" y2="130" stroke="#e03131"/><line x1="345" y1="180" x2="640" y2="165" stroke="#f59f00"/>
+        <line x1="345" y1="185" x2="640" y2="200" stroke="#2f9e44"/><line x1="345" y1="190" x2="640" y2="235" stroke="#7048e8"/>
+      </g>
+      <rect x="640" y="40" width="22" height="88" fill="#495057"/><rect x="640" y="138" width="22" height="200" fill="#495057"/>
+      <text x="651" y="30" font-size="22" font-weight="800" fill="#495057" text-anchor="middle">판자 구멍</text>
+      <g data-step="1">
+        <line x1="662" y1="133" x2="870" y2="140" stroke="#e03131" stroke-width="6"/>
+        <polygon points="940,40 840,230 1040,230" fill="#e3fafc" stroke="#15aabf" stroke-width="5"/>
+        <text x="940" y="270" font-size="24" font-weight="800" fill="#15aabf" text-anchor="middle">두 번째 프리즘</text>
+      </g>
+      <g data-step="2">
+        <line x1="985" y1="150" x2="1330" y2="230" stroke="#e03131" stroke-width="8"/>
+        <text x="1340" y="200" font-size="28" font-weight="900" fill="#e03131" text-anchor="end">빨강 그대로</text>
+      </g>
+      <text x="1400" y="325" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 각도와 크기는 단순하게 그렸다</text>
+    </svg>
+  </div>
+  <p data-step="2">꺾이기만 할 뿐 더 이상 다른 색으로 나뉘지 않는 빛 = <b class="blank" data-n="5" data-step="2">단색광</b> (초록·보라로 해 봐도 마찬가지)</p>
+  <aside class="script">
+    <p>판자의 구멍으로 빨강만 통과시킵니다.</p>
+    <p data-at="1">두 번째 프리즘에 들어갑니다. 새 색이 생길까요?</p>
+    <p data-at="2">빈칸 5번, 단색광. 꺾이는 방향만 바뀔 뿐 빨강 그대로예요. 단원 화면에서는 다른 색으로도 각각 해 보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 재결합 -->
+<section class="slide" id="s-recomb" data-title="다시 모으면 흰빛" data-part="② 두 번째 프리즘">
+  <p class="kicker">② 거꾸로 확인</p>
+  <h2>흩어진 빛 전부를 뒤집은 프리즘에 모으면?</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="첫 프리즘에서 갈라진 색들이 뒤집은 두 번째 프리즘에서 다시 모여 흰빛 한 줄기로 나간다">
+      <line x1="20" y1="150" x2="230" y2="145" stroke="#adb5bd" stroke-width="9"/>
+      <polygon points="300,40 200,230 400,230" fill="#e3fafc" stroke="#15aabf" stroke-width="5"/>
+      <g stroke-width="6">
+        <line x1="345" y1="155" x2="760" y2="90" stroke="#e03131"/><line x1="345" y1="160" x2="760" y2="130" stroke="#f59f00"/>
+        <line x1="345" y1="165" x2="760" y2="170" stroke="#2f9e44"/><line x1="345" y1="170" x2="760" y2="210" stroke="#7048e8"/>
+      </g>
+      <g data-step="1">
+        <polygon points="840,260 740,70 940,70" fill="#e3fafc" stroke="#15aabf" stroke-width="5"/>
+        <text x="840" y="292" font-size="24" font-weight="800" fill="#15aabf" text-anchor="middle">뒤집은 프리즘</text>
+      </g>
+      <g data-step="2">
+        <line x1="900" y1="150" x2="1330" y2="150" stroke="#adb5bd" stroke-width="12"/>
+        <text x="1330" y="125" font-size="28" font-weight="900" fill="#495057" text-anchor="end">다시 흰빛</text>
+      </g>
+      <text x="1400" y="20" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 빛의 경로는 단순하게 그렸다</text>
+    </svg>
+  </div>
+  <p data-step="2">흩어진 색들을 다시 모으면(재결합) <b class="blank" data-n="6" data-step="2">흰빛</b>이 된다 → 유리가 색을 만든 것이 아니다.</p>
+  <aside class="script">
+    <p>이번에는 거꾸로 확인합니다. 흩어진 색을 전부 모아 봅시다.</p>
+    <p data-at="1">두 번째 프리즘을 뒤집어 놓습니다.</p>
+    <p data-at="2">빈칸 6번, 흰빛. 색들이 모이자 다시 흰빛이 되었어요. 유리가 물들인 것이라면 이렇게 되돌아올 수 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 탐구 단계 -->
+<section class="slide" id="s-steps" data-title="노트를 탐구 단계로 나누면" data-part="③ 결정적 실험">
+  <p class="kicker">③ 탐구 과정 정리</p>
+  <h2>뉴턴의 노트를 탐구 단계에 따라 나누면</h2>
+  <div class="steps4">
+    <div class="st h"><h3 data-step="1"><b class="blank" data-n="7" data-step="1">가설</b></h3><p>흰빛 속에는 여러 색의 빛이 원래 섞여 있을 것이다.</p><p>색마다 유리에서 꺾이는 정도가 다를 것이다.</p></div>
+    <div class="st p"><h3 data-step="2"><b class="blank" data-n="8" data-step="2">예측</b></h3><p>가설이 옳다면 한 가지 색만 보내도 새 색이 생기지 않을 것이다.</p><p>흩어진 빛을 다시 모으면 흰빛이 될 것이다.</p></div>
+    <div class="st r"><h3 data-step="3"><b class="blank" data-n="9" data-step="3">결과</b></h3><p>빨간빛은 두 번째 프리즘을 지나도 빨간색 그대로였다.</p><p>뒤집은 프리즘을 지난 빛은 다시 흰색이 되었다.</p></div>
+    <div class="st c"><h3 data-step="4"><b class="blank" data-n="10" data-step="4">결론</b></h3><p>유리가 빛에 색을 입히는 것이 아니다.</p><p>흰빛은 여러 색의 빛이 섞인 것이다.</p></div>
+  </div>
+  <aside class="script">
+    <p>뉴턴이 왕립 학회에 보낼 편지를 정리한다고 생각하고, 문장들을 네 단계로 나눕니다.</p>
+    <p data-at="1">빈칸 7번, 가설. 실험 전에 내놓은 잠정적인 답이에요.</p>
+    <p data-at="2">빈칸 8번, 예측. ‘가설이 옳다면 ~일 것이다’ 꼴입니다.</p>
+    <p data-at="3">빈칸 9번, 결과. 실제로 관찰한 것만 적습니다.</p>
+    <p data-at="4">빈칸 10번, 결론. 결과를 보고 내린 판단이에요. 같은 생각도 실험 전에는 가설, 확인한 뒤에는 결론이 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 10 결정적 실험 -->
+<section class="slide soft" id="s-crucis" data-title="결정적 실험" data-part="③ 결정적 실험">
+  <p class="kicker">③ 첫 추리의 답</p>
+  <h2>색은 빛 속에 원래 있었다</h2>
+  <div class="cols">
+    <div class="card">
+      <p>‘유리가 색을 만든다’면 나타나야 할 결과(새 색)가 나오지 않고, 뉴턴의 가설이 예측한 결과가 나왔다.</p>
+      <p class="mt" data-step="1">뉴턴은 이 실험을 <i>experimentum crucis</i>, 곧 <b class="blank" data-n="11" data-step="1">결정적 실험</b>이라 불렀다.</p>
+    </div>
+    <div class="card blue" data-step="2">
+      <h3>결론</h3>
+      <p>흰빛은 <b class="blank" data-n="12" data-step="2">여러 색의 빛이 섞인 것</b>이고, 색마다 굴절률이 달라 프리즘에서 나뉜다.</p>
+      <p class="mt">첫 추리의 답: 색 하나만 골라 두 번째 프리즘에 보내고, 흩어진 빛을 다시 모아 본다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 생각의 예측이 갈리는 실험에서 뉴턴 쪽 예측이 맞았습니다.</p>
+    <p data-at="1">빈칸 11번, 결정적 실험. 지난 시간 백조목 플라스크와 같은 구조예요.</p>
+    <p data-at="2">빈칸 12번, 여러 색의 빛이 섞인 것. 칠판 구석에 적어 둔 학생들의 생각과 견주어 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 11 재현 -->
+<section class="slide" id="s-repro" data-title="다른 사람도 같은 결과를 얻을까" data-part="③ 결정적 실험">
+  <p class="kicker">③ 과학의 본성</p>
+  <h2>결과를 발표한 뒤에 벌어진 일</h2>
+  <div class="cols">
+    <div class="card">
+      <p><b>1672년</b> 뉴턴은 결과를 왕립 학회에 편지로 보냈다.</p>
+      <p class="mt" data-step="1">후크 등과 오랜 논쟁이 이어졌다.</p>
+      <p class="mt" data-step="2">다른 사람들이 같은 실험을 하기 어려웠던 까닭: 프리즘의 유리 품질이 제각각이었다(거품·줄무늬).</p>
+    </div>
+    <div class="card yel" data-step="3">
+      <h3>과학 지식이 받아들여지려면</h3>
+      <p>다른 사람이 같은 조건에서 실험해 같은 결과를 얻을 수 있어야 한다.</p>
+      <p class="mt">= 실험의 <b class="blank" data-n="13" data-step="3">재현</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>결정적 실험을 했다고 바로 모두가 받아들인 것은 아니었어요.</p>
+    <p data-at="1">후크 같은 학자들과 오래 논쟁했습니다.</p>
+    <p data-at="2">유리 품질이 제각각이라 다른 사람들이 같은 결과를 얻기 어려웠어요.</p>
+    <p data-at="3">빈칸 13번, 재현. 다른 사람도 같은 결과를 얻을 수 있어야 과학 지식으로 자리 잡습니다. 그래서 실험 방법을 자세히 적어 공유하는 것이 중요해요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>가설·예측·결과·결론 가운데 무엇일까?</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="opts">
+        <div class="opt">1. 초록빛은 두 번째 프리즘을 지나도 초록이었다</div>
+        <div class="opt">2. 색마다 유리에서 꺾이는 정도가 다를 것이다</div>
+        <div class="opt">3. 가설이 옳다면 다시 모은 빛은 흰빛일 것이다</div>
+        <div class="opt">4. 유리가 빛에 색을 입히는 것이 아니다</div>
+      </div>
+    </div>
+    <div class="card yel" data-step="1">
+      <h3>답</h3>
+      <p>1 결과 · 2 가설 · 3 예측 · 4 결론</p>
+      <p class="small mt">관찰한 사실이면 결과, 관찰에서 내린 판단이면 결론이다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>네 문장의 단계를 손가락으로 표시하게 합니다. 가설 1, 예측 2, 결과 3, 결론 4.</p>
+    <p data-at="1">1 결과, 2 가설, 3 예측, 4 결론입니다. 결과와 결론을 헷갈리는 학생이 많으니 ‘관찰한 사실인가, 판단인가’로 가르게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">흰빛은 프리즘에서 색마다 굴절률이 달라 여러 색으로 갈라진다(분산).</li>
+    <li data-k="2">한 가지 색은 두 번째 프리즘을 지나도 그대로이고(단색광), 다시 모으면 흰빛이 된다.</li>
+    <li data-k="3">두 생각의 예측이 갈리는 결정적 실험으로 ‘흰빛은 여러 색의 빛이 섞인 것’임을 보였다.</li>
+    <li data-k="4">탐구는 가설 → 예측 → 결과 → 결론으로 정리하고, 다른 사람이 재현할 수 있어야 한다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 프리즘에서 가장 많이 꺾이는 색은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">빨강</div>
+        <div class="opt wrong" data-step="1">초록</div>
+        <div class="opt right" data-step="1">보라</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. ‘유리가 색을 만든다’는 생각을 무너뜨린 결과는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 프리즘 하나로 무지개 띠가 생겼다</div>
+        <div class="opt right" data-step="2">㉡ 빨강만 보내자 두 번째 프리즘을 지나도 빨강이었다</div>
+        <div class="opt wrong" data-step="2">㉢ 납 유리가 색을 더 넓게 펼쳤다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 보라. 보라의 굴절률이 가장 커요.</p>
+    <p data-at="2">2번은 ㉡. ㉠은 두 생각 모두 설명할 수 있어서 가를 수 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「두 번째 프리즘」</h2>
+  <div class="cols">
+    <div class="card"><h3>프리즘을 직접 돌려 보세요</h3><p>빨강과 보라를 3° 이상 펼치기, 한 가지 색을 두 번째 프리즘에 보내기, 흩어진 빛을 다시 모으기, 노트 여덟 문장 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html?sec=02" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 기후 변화 빅데이터</h3><p>여러 해 동안 쌓인 관측 자료로 한반도 기후가 어떻게 변했는지 찾아봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다. 손전등과 프리즘이 있으면 교실에서 직접 재현해 보아도 좋아요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

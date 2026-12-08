@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 탄소예산 시계 (기후변화와 환경생태 Ⅲ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-04.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">기후변화와 환경생태 · Ⅲ 기후위기에 대응하는 우리의 노력 · 04 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 탄소예산 시계</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 약속의 연표</h2>
+  <ul>
+    <li>2015년 파리 기후 총회, 195개국: 기온 상승을 산업화 이전보다 2 ℃보다 훨씬 낮게 유지하고 <b class="blank" data-n="1">1.5</b> ℃로 억제하기 위해 노력 · 모든 나라가 스스로 감축 목표 제출 → <b class="blank" data-n="2">파리 협정</b></li>
+  </ul>
+  <table>
+    <tr><th>1988</th><th>1992</th><th>1997</th><th>2015</th><th>2021</th></tr>
+    <tr><td><b class="blank" data-n="3">IPCC</b> 설립(기후 변화에 관한 정부 간 협의체)</td><td>리우 회의, 기후변화 협약</td><td>선진국의 감축 의무를 정한 <b class="blank" data-n="4">교토 의정서</b></td><td>모든 나라가 참여하는 파리 협정</td><td>글래스고 기후 합의(석탄 발전 감축)</td></tr>
+  </table>
+
+  <h2>② 탄소예산 시계</h2>
+  <ul>
+    <li>남은 탄소예산(2020년 기준): 1.5 ℃ 약 <b class="blank" data-n="5">500</b> Gt CO₂, 2 ℃ 약 1,150 Gt CO₂</li>
+    <li>지금 세계 배출: 해마다 약 <b class="blank" data-n="6">40</b> Gt → 그대로면 1.5 ℃ 예산은 약 12~13년 만에 바닥</li>
+    <li>해마다 같은 비율 r로 줄이면 누적 배출 = 40 ÷ r → 500 Gt 안에 머물려면 해마다 <b class="blank" data-n="7">8</b> % 이상 감축</li>
+    <li>시작이 늦을수록 필요한 <b class="blank" data-n="8">감축 속도</b>는 더 빨라진다. 기후는 국경이 없어 모든 나라가 함께 줄여야 한다.</li>
+  </ul>
+
+  <h2>③ 우리 학교의 몫</h2>
+  <ul>
+    <li>학교 전기 약 100만 kWh × 1 kWh당 약 0.46 kg = 한 해 약 <b class="blank" data-n="9">460</b> 톤 → 15% 줄이면 약 69톤(모형)</li>
+    <li>냉방 설정 온도를 26 ℃보다 낮추면 전기를 더 쓴다(1 ℃에 냉방 전기 약 7%) · 빈 교실 소등 · 옥상 태양광 1 kW마다 한 해 약 <b class="blank" data-n="10">1,200</b> kWh</li>
+    <li>약속을 움직이는 <b class="blank" data-n="11">시민 참여</b>: 개인 실천(걷기·다회용 컵) / 학교·지역 공동체 활동(소등 캠페인·숲 가꾸기) / <b class="blank" data-n="12">정책 참여</b>(태양광 청원·공청회 의견)</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 2 ℃ 예산(약 1,150 Gt) 안에 머물려면 해마다 약 몇 % 이상 줄여야 할까? <span class="ans">→ ㉡</span> &nbsp; ㉠ 약 1.5% &nbsp; ㉡ 약 3.5% &nbsp; ㉢ 약 8%</p>
+    <p>2. 정책 참여에 해당하는 것은? <span class="ans">→ ㉢</span> &nbsp; ㉠ 다회용 컵 쓰기 &nbsp; ㉡ 학교 숲 가꾸기 봉사 &nbsp; ㉢ 태양광 설치 청원</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>“배출이 적은 나라는 줄이지 않아도 된다”는 말에 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 답하세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-04.html · 이야기 ④ 「8%의 약속」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

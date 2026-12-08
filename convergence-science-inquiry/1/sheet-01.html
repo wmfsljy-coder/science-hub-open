@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 융합과학의 역할과 유용성 (융합과학 탐구 Ⅰ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">융합과학 탐구 · Ⅰ 융합과학 탐구의 이해 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 융합과학의 역할과 유용성</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 사진 51번 (1952년, 영국 런던 킹스 칼리지)</h2>
+  <ul>
+    <li>DNA는 너무 작아 어떤 현미경으로도 모양을 볼 수 없었다.</li>
+    <li>화학자 로절린드 프랭클린의 연구팀은 DNA 섬유에 <b class="blank" data-n="1">X선</b>을 쏘았다.</li>
+    <li>규칙적으로 늘어선 분자에 부딪혀 흩어진 X선이 필름에 남긴 무늬 → <b class="blank" data-n="2">X선 회절</b> 무늬 (51번 사진: 선명한 X 자 무늬)</li>
+    <li>무늬의 층선(가로줄) 간격은 나선의 피치(한 바퀴 길이)에 <b class="blank" data-n="3">반비례</b>한다. → 피치를 2배로 늘리면 층선 간격은 절반</li>
+  </ul>
+  <table>
+    <tr><th style="width:42%">무늬에서 읽는 것</th><th>알아낸 치수</th></tr>
+    <tr><td>층선 간격</td><td>나선 한 바퀴(피치) 약 <b class="blank" data-n="4">3.4</b> nm</td></tr>
+    <tr><td>X의 벌어진 각 (기울기 = 피치 ÷ (π × 지름) ≈ 0.54)</td><td>나선의 지름 약 <b class="blank" data-n="5">2</b> nm</td></tr>
+  </table>
+  <ul>
+    <li>한 바퀴에 염기쌍 약 10개가 들어가는 <b class="blank" data-n="6">이중 나선</b> → 1953년 왓슨과 크릭의 DNA 모형</li>
+  </ul>
+
+  <h2>② 분야의 만남</h2>
+  <table>
+    <tr><th style="width:18%">물리학</th><td>X선 회절로 분자의 되풀이 구조를 읽었다</td></tr>
+    <tr><th>화학</th><td>염기의 짝 규칙: A는 <b class="blank" data-n="7">T</b>와, G는 <b class="blank" data-n="8">C</b>와 짝을 이룬다</td></tr>
+    <tr><th>수학</th><td>나선의 기하: 피치·지름·기울기 계산</td></tr>
+    <tr><th>생물학</th><td>DNA가 유전의 물질이라는 문제</td></tr>
+  </table>
+  <ul>
+    <li>오늘날의 융합: 스마트 도시(사회과학·데이터 과학·공학), <b class="blank" data-n="9">맞춤형 의료</b>(유전학·정보과학·의학), <b class="blank" data-n="10">생체 모방</b> 로봇(생물학·로봇 공학)</li>
+  </ul>
+
+  <h2>③ 스마트 도시 — 데이터로 신호등 맞추기</h2>
+  <ul>
+    <li>한 주기 90초 · 남북 방향 1분에 30대 · 동서 방향 1분에 15대 (센서 데이터 + 이동 습관 + 대기 시간 계산)</li>
+    <li>남북 초록불을 늘리면 평균 대기 시간은 줄어들다가 어느 값을 지나면 다시 늘어난다.</li>
+    <li>평균 대기 시간이 가장 짧은 남북 초록불 ≈ <b class="blank" data-n="11">60</b> 초 (평균 대기 약 10.0초) → 데이터와 수학으로 찾은 <b class="blank" data-n="12">최적값</b></li>
+    <li>여러 분야의 지식과 방법을 엮어 문제를 푸는 <b class="blank" data-n="13">융합적 탐구</b>의 유용성</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 나선의 피치를 2배로 늘리면 X선 무늬의 층선 간격은? <span class="ans">→ ㉡</span><br>
+      ㉠ 2배로 넓어진다 &nbsp; ㉡ 절반으로 좁아진다 &nbsp; ㉢ 그대로다</p>
+    <p>2. 남북 초록불을 10초에서 80초까지 늘릴 때 평균 대기 시간은? <span class="ans">→ ㉢</span><br>
+      ㉠ 계속 줄어든다 &nbsp; ㉡ 주기가 같으니 변하지 않는다 &nbsp; ㉢ 줄어들다가 다시 늘어난다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>한 분야로는 보이지 않던 DNA의 모양이 어떻게 밝혀졌는지, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「사진 51번」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 교통수단의 발달과 사회 · 20세기 과학기술의 빛과 그림자 (과학의 역사와 문화 Ⅱ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .ls { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px; }
+  .ls .col { background: #fff; border-radius: 20px; padding: 16px 20px; border-top: 12px solid var(--line); }
+  .ls .li { border-top-color: #f59f00; } .ls .sh { border-top-color: #495057; }
+  .ls h3 { font-size: 30px; margin: 0 0 10px; }
+  .ls .it { font-size: 26px; font-weight: 700; padding: 8px 14px; border-radius: 12px; background: var(--soft); margin-bottom: 8px; line-height: 1.35; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="서울에서 부산까지 이어진 철길 위로 걸어가는 사람, 증기 기관차, 고속 열차가 차례로 놓인 그림">
+      <g class="gwrap">
+        <line x1="120" y1="380" x2="1480" y2="380" stroke="#adb5bd" stroke-width="8"/>
+        <g stroke="#868e96" stroke-width="5"><line x1="160" y1="372" x2="160" y2="392"/><line x1="320" y1="372" x2="320" y2="392"/><line x1="480" y1="372" x2="480" y2="392"/><line x1="640" y1="372" x2="640" y2="392"/><line x1="800" y1="372" x2="800" y2="392"/><line x1="960" y1="372" x2="960" y2="392"/><line x1="1120" y1="372" x2="1120" y2="392"/><line x1="1280" y1="372" x2="1280" y2="392"/><line x1="1440" y1="372" x2="1440" y2="392"/></g>
+        <text x="120" y="440" font-size="26" font-weight="900" fill="#dee2e6">서울</text>
+        <text x="1480" y="440" font-size="26" font-weight="900" fill="#dee2e6" text-anchor="end">부산</text>
+        <text x="800" y="440" font-size="22" font-weight="800" fill="#9aa4b5" text-anchor="middle">약 400 km</text>
+        <g><circle cx="260" cy="300" r="16" fill="#ffd8a8"/><rect x="248" y="318" width="24" height="44" rx="8" fill="#a9744f"/><rect x="272" y="322" width="26" height="22" rx="5" fill="#e9c46a"/><text x="270" y="250" font-size="22" font-weight="800" fill="#ffd8a8" text-anchor="middle">걸어서</text></g>
+        <g><rect x="560" y="290" width="200" height="74" rx="10" fill="#343a40"/><rect x="580" y="250" width="34" height="40" fill="#495057"/><circle cx="597" cy="232" r="18" fill="#868e96" opacity=".7"/><circle cx="600" cy="370" r="16" fill="#212529" stroke="#adb5bd" stroke-width="4"/><circle cx="720" cy="370" r="16" fill="#212529" stroke="#adb5bd" stroke-width="4"/><text x="660" y="230" font-size="22" font-weight="800" fill="#dee2e6" text-anchor="middle">증기 기관차</text></g>
+      </g>
+      <g data-step="1">
+        <path d="M1000 364 L1000 312 Q1010 290 1060 290 L1380 290 Q1440 296 1460 340 L1460 364 Z" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="5"/>
+        <rect x="1060" y="306" width="300" height="20" rx="6" fill="#1c7ed6"/>
+        <text x="1230" y="260" font-size="22" font-weight="900" fill="#74c0fc" text-anchor="middle">고속 열차</text>
+      </g>
+      <text x="1560" y="510" fill="#9aa4b5" font-size="18" text-anchor="end">⚠ 여러 시대의 탈것을 한 철길에 모아 단순하게 그린 그림</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학의 역사와 문화 · Ⅱ 변화하는 과학과 세계 · 04</p>
+    <h1>교통의 발달 · 빛과 그림자</h1>
+    <p class="sub" data-step="1">보름 걸리던 길이 세 시간이 되었다 — 좋은 것만 있었을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 다섯 세대에 걸친 서울–부산 여행을 계산하고, 20세기 과학기술이 남긴 빛과 그림자를 따져 봅니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">할머니의 질문, 좋은 것만 있었을까요? 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="다락에서 나온 편지" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>과학기술이 가져온 변화를 평가할 때 가장 알맞은 태도는?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p><b>할머니 댁 다락의 편지</b> 1900년 무렵, 한양에서 부산까지 걸어서 보름 가까이 걸렸다.</p>
+      <p class="mt"><b>오늘의 나</b> 같은 거리를 KTX로 세 시간이 안 걸려 간다.</p>
+      <p class="small mt">할머니: “기차가 빨라진 건 좋은데, 좋은 것만 있었을까? 과학기술이 가져온 것들을 한번 따져 보렴.”</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 생활이 편리해졌으니 좋은 점만 보면 된다</div>
+        <div class="opt">㉡ 새 문제가 생기니 새로운 기술은 멀리하는 것이 낫다</div>
+        <div class="opt">㉢ 좋은 효과와 나쁜 효과를 함께 따지고 올바른 쓰임을 찾는다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 오늘 수업 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 과학기술이 가져온 변화를 어떤 태도로 평가해야 할까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>산업혁명</b><span>증기 기관과 함께 시작된 생산과 생활의 큰 변화</span></div>
+    <div class="card"><b>고속철도</b><span>시속 수백 km로 도시를 잇는 철도(KTX, 2004년 개통)</span></div>
+    <div class="card"><b>항생제 내성</b><span>세균이 항생제에 죽지 않고 살아남는 성질</span></div>
+    <div class="card"><b>빛과 그림자</b><span>같은 기술의 긍정적 효과와 부정적 효과</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 세 시대 -->
+<section class="slide" id="s-eras" data-title="보름 → 14시간 → 3시간" data-part="① 경부선 400 km">
+  <p class="kicker">① 경부선 400 km · 같은 거리, 다른 시대</p>
+  <h2>거리는 그대로인데 걸리는 시간이 달라졌다</h2>
+  <svg viewBox="0 0 1400 330" width="1400" height="330" aria-label="서울–부산 약 400 km를 1900년 무렵 걸어서 보름 가까이, 1905년 경부선 직통 급행으로 약 14시간, 오늘날 고속철도로 3시간 안쪽에 가는 막대 비교">
+    <g font-size="25" font-weight="900" fill="#161b28">
+      <text x="20" y="70">1900년 무렵 · 걸어서</text>
+      <rect x="340" y="40" width="1020" height="46" rx="10" fill="#a9744f"/>
+      <text x="1350" y="72" fill="#fff" text-anchor="end">보름 가까이</text>
+      <g data-step="1"><text x="20" y="170">1905년 · 경부선 직통 급행</text>
+        <rect x="340" y="140" width="40" height="46" rx="10" fill="#495057"/>
+        <text x="396" y="172">약 14시간</text></g>
+      <g data-step="2"><text x="20" y="270">2004년~ · 고속철도 KTX</text>
+        <rect x="340" y="240" width="9" height="46" rx="4" fill="#1c7ed6"/>
+        <text x="366" y="272">3시간 안쪽</text></g>
+    </g>
+    <text x="1395" y="324" font-size="18" fill="#7b8598" text-anchor="end">⚠ 막대 길이는 걸린 시간에 비례(보름 ≈ 360시간으로 어림) · 시대별 시간은 자료마다 조금씩 다름</text>
+  </svg>
+  <p class="big" data-step="1">1905년 경부선을 달린 기차를 움직인 것: <b class="blank" data-n="1" data-step="1">증기 기관</b></p>
+  <p class="big" data-step="2">오늘날 서울–부산을 3시간 안쪽에 잇는 <b class="blank" data-n="2" data-step="2">고속철도</b>(KTX, 2004년 개통)</p>
+  <aside class="script">
+    <p>다락에서 나온 편지입니다. 1900년 무렵에는 걸어서 보름 가까이 걸렸어요. 막대 길이는 걸린 시간에 비례합니다.</p>
+    <p data-at="1">빈칸 1번, 증기 기관. 1905년 경부선이 열리고, 직통 급행은 약 14시간에 달렸습니다. 개통 무렵 보통 열차는 이보다 훨씬 오래 걸렸다는 점도 덧붙입니다.</p>
+    <p data-at="2">빈칸 2번, 고속철도. 2004년 KTX가 개통되어 세 시간이 안 걸립니다. 막대가 거의 보이지 않을 만큼 짧아졌어요.</p>
+  </aside>
+</section>
+
+<!-- 5 평균 속력 -->
+<section class="slide" id="s-speed" data-title="1905년 기차의 평균 속력" data-part="① 경부선 400 km">
+  <p class="kicker">① 경부선 400 km · 걸린 시간 = 거리 ÷ 속력</p>
+  <h2>1905년 직통 급행은 평균 몇 km/h로 달렸을까?</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; align-items:center">
+    <div class="card">
+      <table class="ledger">
+        <tr><td>서울–부산 거리</td><td class="v">약 400 km</td></tr>
+        <tr><td>1905년 직통 급행</td><td class="v">약 14시간</td></tr>
+        <tr data-step="1"><td>평균 속력 = 400 ÷ 14</td><td class="v">약 <b class="blank" data-n="3" data-step="1">29</b> km/h</td></tr>
+      </table>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>속력을 두 배로 하면?</h3>
+      <p>60 km/h → 400 ÷ 60 ≈ 6.7시간</p>
+      <p>120 km/h → 400 ÷ 120 ≈ 3.3시간</p>
+      <p class="mt">걸리는 시간은 속력에 <b class="blank" data-n="4" data-step="2">반비례</b> → 속력이 두 배면 시간은 절반</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>철도 박물관 해설사의 질문입니다. 거리와 시간을 알면 평균 속력을 구할 수 있어요.</p>
+    <p data-at="1">빈칸 3번, 약 29. 400을 14로 나누면 약 28.6, 반올림해 시속 약 29 km입니다. 오늘날 자전거를 힘껏 타는 정도예요.</p>
+    <p data-at="2">빈칸 4번, 반비례. 걸린 시간은 거리 ÷ 속력이라, 속력이 두 배가 되면 시간은 절반, 4분의 1이 아닙니다. 실제 열차는 역마다 서고 오르막에서 느려지니, 여기서는 처음부터 끝까지 같은 속력이라고 본 평균이라는 점도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 6 하루 생활권 -->
+<section class="slide" id="s-day" data-title="당일 출장이 되는 속력" data-part="① 경부선 400 km">
+  <p class="kicker">① 경부선 400 km · 평균 속력 → 편도 시간</p>
+  <h2>느릴 때는 조금만 빨라져도 크게 줄어든다</h2>
+  <svg viewBox="0 0 1400 440" width="1400" height="440" aria-label="평균 속력에 따른 서울–부산 편도 시간 곡선. 29 km/h에서 약 14시간, 134 km/h에서 3시간 이하로 왕복 6시간 안에 다녀올 수 있다">
+    <rect x="160" y="40" width="1080" height="320" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g stroke="#e2e8f0" stroke-width="2"><line x1="160" y1="120" x2="1240" y2="120"/><line x1="160" y1="200" x2="1240" y2="200"/><line x1="160" y1="280" x2="1240" y2="280"/></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="148" y="368">0</text><text x="148" y="288">5</text><text x="148" y="208">10</text><text x="148" y="128">15</text><text x="148" y="48">20</text></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="160" y="392">20</text><text x="391.4" y="392">80</text><text x="622.9" y="392">140</text><text x="854.3" y="392">200</text><text x="1085.7" y="392">260</text></g>
+    <text x="700" y="430" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">평균 속력 (km/h)</text>
+    <text x="60" y="200" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 60 200)">편도 시간 (시간)</text>
+    <path id="dy-curve" fill="none" stroke="#1462d8" stroke-width="6" d=""/>
+    <g data-step="1">
+      <circle cx="194.7" cy="139.2" r="13" fill="#495057"/>
+      <rect x="220" y="112" width="380" height="52" rx="14" fill="#495057"/>
+      <text x="410" y="146" font-size="23" font-weight="900" fill="#fff" text-anchor="middle">1905년 약 29 km/h · 약 14시간</text>
+    </g>
+    <g data-step="2">
+      <line x1="160" y1="312" x2="1240" y2="312" stroke="#d9302c" stroke-width="3" stroke-dasharray="10 8"/>
+      <text x="1230" y="302" font-size="22" font-weight="900" fill="#d9302c" text-anchor="end">편도 3시간 = 왕복 6시간</text>
+      <circle cx="599.7" cy="312.2" r="13" fill="#d9302c"/>
+      <rect x="560" y="196" width="320" height="52" rx="14" fill="#d9302c"/>
+      <text x="720" y="230" font-size="23" font-weight="900" fill="#fff" text-anchor="middle">약 134 km/h부터 당일 출장</text>
+    </g>
+    <text x="1395" y="436" font-size="18" fill="#7b8598" text-anchor="end">⚠ 처음부터 끝까지 같은 속력으로 달린다고 본 모형</text>
+  </svg>
+  <p class="big" data-step="2">왕복 6시간 이하 → 편도 3시간 이하 → 400 ÷ 3 ≈ 133.3 → 약 <b class="blank" data-n="5" data-step="2">134</b> km/h 이상</p>
+  <p class="big" data-step="3">아침에 가서 저녁에 돌아오는 전국 <b class="blank" data-n="6" data-step="3">하루 생활권</b>이 생겼다</p>
+  <aside class="script">
+    <p>속력을 조금씩 올리면 편도 시간이 어떻게 줄어들지 먼저 짐작하게 합니다.</p>
+    <p data-at="1">1905년 약 29 km/h에서는 약 14시간, 기차 안에서 하룻밤입니다. 곡선 왼쪽은 가파르게 떨어져요. 느릴 때는 조금만 빨라져도 시간이 크게 줄고, 빠를수록 줄어드는 폭이 작아집니다.</p>
+    <p data-at="2">빈칸 5번, 134. 부산에서 일을 보고 당일에 돌아오려면 왕복 6시간, 편도 3시간 이하여야 해요. 400 ÷ 3 ≈ 133.3이므로 단원 화면 슬라이더로는 134 km/h부터 됩니다.</p>
+    <p data-at="3">빈칸 6번, 하루 생활권. 속력이 빨라지자 전국이 하루 생활권이 되었습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 교통이 바꾼 사회 -->
+<section class="slide soft" id="s-society" data-title="교통이 바꾼 것" data-part="② 과학기술과 사회">
+  <p class="kicker">② 과학기술과 사회 · 이동 시간만 바뀌었을까</p>
+  <h2>교통수단은 생활의 범위를 바꾸었다</h2>
+  <svg viewBox="0 0 1400 240" width="1400" height="240" aria-label="증기 기관, 내연 기관, 전기 모터와 제어 기술이 교통수단을 바꾸고, 도시의 모습과 일하는 방식과 문화가 만나는 범위가 바뀌었다">
+    <defs><marker id="sc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <g font-size="25" font-weight="900" text-anchor="middle">
+      <rect x="20" y="20" width="300" height="60" rx="16" fill="#495057"/><text x="170" y="60" fill="#fff">증기 기관</text>
+      <rect x="20" y="92" width="300" height="60" rx="16" fill="#e8590c"/><text x="170" y="132" fill="#fff">내연 기관</text>
+      <rect x="20" y="164" width="300" height="60" rx="16" fill="#1c7ed6"/><text x="170" y="204" fill="#fff">전기 모터·제어 기술</text>
+      <line x1="330" y1="122" x2="470" y2="122" stroke="#495057" stroke-width="6" marker-end="url(#sc-arr)"/>
+      <rect x="480" y="72" width="260" height="100" rx="20" fill="#fff" stroke="#495057" stroke-width="4"/><text x="610" y="132" fill="#161b28">교통수단</text>
+      <g data-step="1">
+        <line x1="750" y1="122" x2="880" y2="52" stroke="#495057" stroke-width="5" marker-end="url(#sc-arr)"/>
+        <line x1="750" y1="122" x2="880" y2="122" stroke="#495057" stroke-width="5" marker-end="url(#sc-arr)"/>
+        <line x1="750" y1="122" x2="880" y2="192" stroke="#495057" stroke-width="5" marker-end="url(#sc-arr)"/>
+        <rect x="890" y="22" width="480" height="60" rx="16" fill="#ebfbee"/><text x="1130" y="62" fill="#2b8a3e">도시의 모습</text>
+        <rect x="890" y="92" width="480" height="60" rx="16" fill="#ebfbee"/><text x="1130" y="132" fill="#2b8a3e">일하는 방식</text>
+        <rect x="890" y="162" width="480" height="60" rx="16" fill="#ebfbee"/><text x="1130" y="202" fill="#2b8a3e">사람·문화가 만나는 범위</text>
+      </g>
+    </g>
+  </svg>
+  <p class="big mt" data-step="2">증기 기관에서 시작된 <b class="blank" data-n="7" data-step="2">산업혁명</b> 이후의 과학기술이 서울–부산을 보름에서 세 시간 안쪽의 거리로 만들었다</p>
+  <aside class="script">
+    <p>교통수단을 바꾼 기술들입니다. 증기 기관, 내연 기관, 전기 모터와 제어 기술이에요.</p>
+    <p data-at="1">교통수단은 이동 시간만 바꾼 것이 아닙니다. 도시의 모습, 일하는 방식, 사람과 문화가 만나는 범위까지 바꾸었어요. 학생에게 미래 교통수단이 바꿀 것을 하나씩 예측해 보게 합니다.</p>
+    <p data-at="2">빈칸 7번, 산업혁명. 증기 기관과 함께 시작된 큰 변화가 오늘까지 이어지고 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 빛과 그림자 -->
+<section class="slide" id="s-light" data-title="카드 10장 — 빛과 그림자" data-part="② 과학기술과 사회">
+  <p class="kicker">② 과학기술과 사회 · 할머니의 카드</p>
+  <h2>같은 기술이 빛과 그림자를 함께 가진다</h2>
+  <div class="ls">
+    <div class="col li"><h3>💡 빛</h3>
+      <div data-step="1"><div class="it">화학 비료 — 수확량을 크게 늘려 <b class="blank" data-n="8" data-step="1">녹색 혁명</b>을 이끌었다</div>
+      <div class="it">항생제 — 세균 감염으로 인한 사망을 크게 줄였다</div>
+      <div class="it">화석 연료 — 값싸고 강력한 에너지로 산업화를 이끌었다</div>
+      <div class="it">철도·자동차 — 하루 생활권이 생겼다</div>
+      <div class="it">원자력 — 적은 연료로 막대한 전기, 이산화탄소 배출이 적다</div></div></div>
+    <div class="col sh"><h3>🌑 그림자</h3>
+      <div data-step="2"><div class="it">화학 비료·농약 — 토양·수질 오염, 생태계 교란</div>
+      <div class="it">항생제 — 오남용으로 약이 듣지 않는 내성균이 늘어난다</div>
+      <div class="it">화석 연료 — 온실 기체로 <b class="blank" data-n="9" data-step="2">기후 변화</b>와 대기 오염</div>
+      <div class="it">철도·자동차 — 교통사고·소음·도시의 무분별한 확장</div>
+      <div class="it">원자력 — 대형 사고의 피해, 방사성 폐기물 처리 문제</div></div></div>
+  </div>
+  <aside class="script">
+    <p>할머니의 말입니다. “같은 기술이 한쪽에선 삶을 바꾸고 다른 쪽에선 새 문제를 만들었지.” 단원 화면에서 카드 10장을 빛과 그림자로 나눴어요.</p>
+    <p data-at="1">빈칸 8번, 녹색 혁명. 화학 비료는 수확량을 크게 늘려 세계 인구 증가를 뒷받침했습니다.</p>
+    <p data-at="2">빈칸 9번, 기후 변화. 같은 기술이 그림자도 남겼습니다. 왼쪽과 오른쪽이 같은 기술끼리 짝이라는 점을 짚어 줍니다. 한쪽만 보면 올바르게 판단할 수 없어요.</p>
+  </aside>
+</section>
+
+<!-- 9 항생제를 끊으면 -->
+<section class="slide" id="s-abx" data-title="항생제를 도중에 끊으면" data-part="③ 항생제의 빛과 그림자">
+  <p class="kicker">③ 항생제의 빛과 그림자 · 약사의 실험</p>
+  <h2>도중에 끊으면 남은 세균 속 내성균 비율이 높아진다</h2>
+  <svg viewBox="0 0 1400 340" width="1400" height="340" aria-label="처음에는 세균 100만 마리 가운데 내성균 50마리, 5일째 끊으면 남은 세균 약 980마리 가운데 내성균이 약 4마리로 비율이 약 80배 높아진다">
+    <defs><marker id="ab-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <g>
+      <rect x="40" y="20" width="480" height="260" rx="24" fill="#f1f3f5" stroke="#adb5bd" stroke-width="3"/>
+      <text x="280" y="62" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">처음 · 세균 100만 마리</text>
+      <g id="ab-start"></g>
+      <text x="280" y="268" font-size="23" font-weight="900" fill="#c92a2a" text-anchor="middle">내성균 50마리 → 약 0.005%</text>
+    </g>
+    <g data-step="1">
+      <line x1="540" y1="150" x2="760" y2="150" stroke="#495057" stroke-width="6" marker-end="url(#ab-arr)"/>
+      <text x="650" y="128" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">5일 먹고 끊음</text>
+      <text x="650" y="186" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="middle">보통 ×¼ · 내성 ×0.6</text>
+    </g>
+    <g data-step="2">
+      <rect x="780" y="20" width="580" height="260" rx="24" fill="#fff5f5" stroke="#e03131" stroke-width="3"/>
+      <text x="1070" y="62" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">5일째 남은 세균 약 980마리</text>
+      <g id="ab-left"></g>
+      <text x="1070" y="268" font-size="23" font-weight="900" fill="#c92a2a" text-anchor="middle">내성균 약 4마리 → 약 0.4% (약 80배)</text>
+    </g>
+    <text x="1395" y="334" font-size="18" fill="#7b8598" text-anchor="end">⚠ 막대 세균 그림은 비율을 크게 과장 · 수치는 수업용 단순 모형</text>
+  </svg>
+  <p class="big" data-step="2">끊은 뒤 다시 늘어나면 약에 강한 <b class="blank" data-n="10" data-step="2">내성균</b>의 비율이 높아진 채로 퍼진다</p>
+  <p class="big" data-step="3">약이 세균을 바꾼 것이 아니라, 처음부터 섞여 있던 강한 세균이 살아남았다 → <b class="blank" data-n="11" data-step="3">자연 선택</b></p>
+  <aside class="script">
+    <p>약사의 실험입니다. 몸속 세균 100만 마리 가운데 50마리는 약에 강한 내성균이에요. 모형에서 약은 하루마다 보통 세균을 4분의 1로, 내성균은 0.6배로 줄입니다.</p>
+    <p data-at="1">며칠 먹다가 다 낫기 전에 끊으면, 남은 세균 가운데 내성균의 비율이 처음과 비교해 어떻게 될지 먼저 묻습니다.</p>
+    <p data-at="2">빈칸 10번, 내성균. 5일째 보통 세균은 약 977마리, 내성균은 약 4마리가 남아 비율이 약 0.4%, 처음보다 약 80배 높아졌어요. 끊으면 이 비율 그대로 다시 늘어납니다.</p>
+    <p data-at="3">빈칸 11번, 자연 선택. 약이 세균을 내성균으로 바꾼 것이 아닙니다. 처음부터 섞여 있던 강한 세균이 살아남아 늘어난 거예요. 오개념이 많은 부분이니 꼭 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 10 끝까지 먹으면 -->
+<section class="slide" id="s-full" data-title="모두 사라지는 가장 짧은 기간" data-part="③ 항생제의 빛과 그림자">
+  <p class="kicker">③ 항생제의 빛과 그림자 · 날짜에 따른 세균 수</p>
+  <h2>끝까지 먹어야 내성균까지 모두 사라진다</h2>
+  <svg viewBox="0 0 1400 430" width="1400" height="430" aria-label="날짜에 따른 세균 수 로그 그래프. 보통 세균은 10일째, 내성균은 8일째에 1마리 아래로 떨어진다">
+    <rect x="160" y="40" width="1080" height="320" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g stroke="#e2e8f0" stroke-width="2"><line x1="160" y1="93.3" x2="1240" y2="93.3"/><line x1="160" y1="146.7" x2="1240" y2="146.7"/><line x1="160" y1="200" x2="1240" y2="200"/><line x1="160" y1="253.3" x2="1240" y2="253.3"/><line x1="160" y1="306.7" x2="1240" y2="306.7"/></g>
+    <g font-size="21" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="148" y="368">1</text><text x="148" y="314">10</text><text x="148" y="261">100</text><text x="148" y="208">1천</text><text x="148" y="154">1만</text><text x="148" y="101">10만</text><text x="148" y="48">100만</text></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="160" y="392">0</text><text x="340" y="392">2</text><text x="520" y="392">4</text><text x="700" y="392">6</text><text x="880" y="392">8</text><text x="1060" y="392">10</text><text x="1240" y="392">12</text></g>
+    <text x="700" y="424" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">항생제를 먹은 날 (일)</text>
+    <text x="50" y="200" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 50 200)">세균 수 (로그 눈금)</text>
+    <path id="fl-s" fill="none" stroke="#1462d8" stroke-width="6" d=""/>
+    <text x="430" y="80" font-size="22" font-weight="900" fill="#1462d8">보통 세균 (하루 ×¼)</text>
+    <g data-step="1"><path id="fl-r" fill="none" stroke="#e03131" stroke-width="6" d=""/>
+      <text x="520" y="252" font-size="22" font-weight="900" fill="#c92a2a">내성균 (하루 ×0.6)</text>
+      <circle cx="880" cy="360" r="12" fill="#e03131"/><text x="880" y="340" font-size="21" font-weight="900" fill="#c92a2a" text-anchor="middle">8일째 0</text></g>
+    <g data-step="2"><circle cx="1060" cy="360" r="14" fill="#2f9e44"/>
+      <rect x="930" y="250" width="260" height="52" rx="14" fill="#2f9e44"/>
+      <text x="1060" y="284" font-size="23" font-weight="900" fill="#fff" text-anchor="middle">10일째 모두 0</text></g>
+    <text x="1395" y="24" font-size="18" fill="#7b8598" text-anchor="end">⚠ 1마리 아래로 떨어지면 0으로 본 수업용 모형</text>
+  </svg>
+  <p class="big" data-step="2">이 모형에서 세균이 모두 사라지는 가장 짧은 복용 기간: <b class="blank" data-n="12" data-step="2">10</b> 일</p>
+  <p class="big" data-step="3">실제 복용 기간은 의사가 정한다 → 처방대로 끝까지 · 내성균을 늘리는 가장 큰 원인은 필요 없을 때 쓰는 남용</p>
+  <aside class="script">
+    <p>날짜에 따른 세균 수입니다. 세로축은 10배마다 한 칸인 로그 눈금이에요.</p>
+    <p data-at="1">빨간 내성균은 천천히 줄어 8일째에 1마리 아래로 떨어집니다.</p>
+    <p data-at="2">빈칸 12번, 10. 파란 보통 세균은 처음 수가 훨씬 많아 10일째에 모두 사라집니다. 이 모형에서는 10일을 채워야 완치예요.</p>
+    <p data-at="3">실제로 알맞은 복용 기간은 병과 약에 따라 다르고 연구에 따라 바뀌기도 하니, 스스로 정하지 말고 처방을 따라야 합니다. 그리고 내성균이 늘어나는 가장 큰 원인은 필요 없을 때 항생제를 쓰는 남용이라는 점을 강조합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 빨라진 만큼 무거워진 책임" data-part="③ 항생제의 빛과 그림자">
+  <p class="kicker">결말 · 빨라진 만큼 무거워진 책임</p>
+  <h2>기술을 올바르게 쓰는 방법을 찾는 것이 우리 몫</h2>
+  <div class="cols">
+    <div class="card"><h3>💡 빛</h3><p>수명이 늘고 먹을거리가 넉넉해지고, 전국이 하루 생활권이 되었다</p></div>
+    <div class="card" data-step="1"><h3>🌑 그림자</h3><p>기후 변화·오염·사고·내성균 같은 새 문제가 생겼다</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">기술의 효과와 영향을 <b class="blank" data-n="13" data-step="2">균형</b> 있게 따지고, 올바르게 쓰는 방법을 찾는다</p>
+  <aside class="script">
+    <p>할머니의 질문에 답할 차례입니다. 산업혁명 이후의 과학기술은 큰 빛을 남겼어요.</p>
+    <p data-at="1">그리고 그림자도 남겼습니다.</p>
+    <p data-at="2">빈칸 13번, 균형. 한쪽만 보지 않고 균형 있게 따지고, 올바른 쓰임을 찾는 것이 오늘 성취기준의 핵심입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 과학기술을 평가하는 태도" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>과학기술이 가져온 변화를 평가할 때 가장 알맞은 태도는?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 생활이 편리해졌으니 좋은 점만 보면 된다</div>
+    <div class="opt wrong" data-step="1">㉡ 새 문제가 생기니 새로운 기술은 멀리하는 것이 낫다</div>
+    <div class="opt right" data-step="1">㉢ 좋은 효과와 나쁜 효과를 함께 따지고 올바른 쓰임을 찾는다</div>
+  </div>
+  <p class="big mt2" data-step="1">정답 ㉢ — 항생제도 처방대로 쓰면 빛, 남용하면 그림자</p>
+  <aside class="script">
+    <p>첫 추리 질문으로 돌아왔습니다. 손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉢입니다. 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>보름에서 세 시간으로, 그리고 그 뒤의 책임</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>증기 기관</b> 기차(1905년) 약 14시간 → 평균 약 <b>29</b> km/h · <b>고속철도</b>(2004년) 3시간 안쪽</li>
+    <li data-k="2" data-step="2">시간은 속력에 <b>반비례</b> · 당일 출장은 약 <b>134</b> km/h부터 → <b>하루 생활권</b> · 출발점은 <b>산업혁명</b></li>
+    <li data-k="3" data-step="3">같은 기술의 빛과 그림자: 화학 비료 <b>녹색 혁명</b>, 화석 연료 <b>기후 변화</b></li>
+    <li data-k="4" data-step="4">항생제를 도중에 끊으면 <b>내성균</b> 비율↑(<b>자연 선택</b>) · 모형에서는 <b>10</b>일 → 효과와 영향을 <b>균형</b> 있게</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 좋은 것만 있었을까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 같은 거리를 가는 열차의 평균 속력을 두 배로 올리면, 걸리는 시간은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 4분의 1로 준다</div>
+        <div class="opt right" data-step="1">㉡ 절반으로 준다</div>
+        <div class="opt wrong" data-step="1">㉢ 늘 같은 시간만큼만 준다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 증상이 나아졌다고 항생제를 도중에 끊으면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 약을 먹었으니 내성균부터 사라진다</div>
+        <div class="opt wrong" data-step="2">㉡ 약이 보통 세균을 내성균으로 바꾼다</div>
+        <div class="opt right" data-step="2">㉢ 살아남은 세균 속 내성균 비율이 높아진 채 다시 늘어난다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 시간은 속력에 반비례합니다.</p>
+    <p data-at="2">2번은 ㉢. ㉡은 대표적인 오개념이에요. 약이 바꾼 것이 아니라 강한 세균이 살아남은 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「경부선 400 km」</h2>
+  <div class="cols">
+    <div class="card"><h3>속력과 복용 기간을 직접 찾아보세요</h3><p>1905년 기차의 평균 속력과 당일 출장이 되는 속력을 찾고, 카드 10장을 빛과 그림자로 나누고, 항생제를 끊는 날을 바꿔 보는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · Ⅲ 과학과 인류의 미래</h3><p>‘양자 샴푸’는 정말 과학일까요? 과학 용어와 과학 문화 이야기로 다음 단원을 시작합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다. 오늘 칠판에서 본 값을 학생이 직접 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var ns = "http://www.w3.org/2000/svg";
+    /* 편도 시간 = 400 ÷ 속력: X = 160 + (v − 20) × 1080/280, Y = 360 − 시간 × 16 */
+    var d = ""; for (var v = 20; v <= 300; v += 2) { var t = Math.min(20, 400 / v); d += (v === 20 ? "M" : "L") + (160 + (v - 20) * 1080 / 280).toFixed(1) + " " + (360 - t * 16).toFixed(1) + " "; }
+    document.getElementById("dy-curve").setAttribute("d", d);
+    /* 세균 수(로그): 단원 화면과 같은 모형 — 보통 100만 × ¼^일, 내성 50 × 0.6^일, 1 아래면 0. X = 160 + 일 × 90, Y = 360 − log10 × 53.33 */
+    function path(id, n0, k) {
+      var dd = "", n = n0;
+      for (var day = 0; day <= 12; day++) {
+        if (day > 0) { n *= k; if (n < 1) n = 0; }
+        var y = n < 1 ? 360 : 360 - Math.log(n) / Math.LN10 * 320 / 6;
+        dd += (day ? "L" : "M") + (160 + day * 90) + " " + y.toFixed(1) + " ";
+        if (n === 0) break;
+      }
+      document.getElementById(id).setAttribute("d", dd);
+    }
+    path("fl-s", 1e6, 0.25); path("fl-r", 50, 0.6);
+    /* 막대 세균 그림(비율 과장): 처음은 붉은 막대 1개, 5일째는 붉은 막대 여럿 */
+    function rods(id, x0, y0, cols, rows, redIdx) {
+      var g = document.getElementById(id);
+      for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+        var r = document.createElementNS(ns, "rect"), k = j * cols + i;
+        r.setAttribute("x", x0 + i * 36 + (j % 2 ? 12 : 0)); r.setAttribute("y", y0 + j * 26);
+        r.setAttribute("width", 26); r.setAttribute("height", 12); r.setAttribute("rx", 6);
+        r.setAttribute("fill", redIdx.indexOf(k) >= 0 ? "#e03131" : "#74a7e8"); g.appendChild(r);
+      }
+    }
+    rods("ab-start", 82, 86, 11, 6, [40]);
+    rods("ab-left", 830, 86, 13, 6, [5, 22, 41, 60, 70]);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

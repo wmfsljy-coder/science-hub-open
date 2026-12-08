@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 현대 과학과 사회문화 · 과학자의 논쟁 (과학의 역사와 문화 Ⅱ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .buckets3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 22px; }
+  .buckets3 .bk { background: #fff; border-radius: 20px; padding: 18px 20px; border-top: 10px solid var(--line); min-height: 420px; }
+  .buckets3 .bk h3 { font-size: 30px; margin: 0 0 12px; letter-spacing: -.03em; }
+  .buckets3 .it { font-size: 24px; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; line-height: 1.38; }
+  .buckets3 .b1 { border-top-color: var(--blue); } .buckets3 .b2 { border-top-color: var(--violet); } .buckets3 .b3 { border-top-color: var(--green); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="개기 일식으로 가려진 태양 곁을 지나는 별빛이 휘어 지구의 관측자에게 닿고, 관측자에게는 별이 실제보다 태양에서 먼 곳에 보이는 모습">
+      <defs>
+        <radialGradient id="cv-corona" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#fff3bf" stop-opacity=".9"/><stop offset="1" stop-color="#fff3bf" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="#dee2e6"><circle cx="220" cy="80" r="3"/><circle cx="420" cy="40" r="2.5"/><circle cx="1150" cy="460" r="2.5"/><circle cx="1480" cy="300" r="3"/><circle cx="560" cy="470" r="2"/><circle cx="1000" cy="60" r="2"/></g>
+      <g class="gwrap">
+        <circle cx="800" cy="270" r="130" fill="url(#cv-corona)"/>
+        <circle cx="800" cy="270" r="76" fill="#0f1420" stroke="#ffe066" stroke-width="3"/>
+        <text x="800" y="380" font-size="22" font-weight="800" fill="#ffe066" text-anchor="middle">달에 가려진 태양</text>
+        <g><circle cx="130" cy="330" r="44" fill="#4dabf7"/><path d="M98 312 q18 -14 34 2 q12 12 30 4" stroke="#69db7c" stroke-width="10" fill="none"/><text x="130" y="408" font-size="22" font-weight="800" fill="#dee2e6" text-anchor="middle">지구의 관측자</text></g>
+        <circle cx="1460" cy="150" r="12" fill="#fff"/><text x="1460" y="122" font-size="22" font-weight="800" fill="#dee2e6" text-anchor="middle">실제 별</text>
+      </g>
+      <g data-step="1">
+        <path d="M1452 154 L880 180 Q800 186 740 200 L176 322" fill="none" stroke="#ffd43b" stroke-width="5"/>
+        <line x1="176" y1="322" x2="1300" y2="76" stroke="#ffd43b" stroke-width="3" stroke-dasharray="12 10" opacity=".75"/>
+        <circle cx="1300" cy="76" r="11" fill="none" stroke="#ffd43b" stroke-width="4"/>
+        <text x="1300" y="48" font-size="22" font-weight="800" fill="#ffd43b" text-anchor="middle">보이는 별의 자리</text>
+      </g>
+      <text x="1560" y="510" fill="#9aa4b5" font-size="18" text-anchor="end">⚠ 휘는 각도를 아주 크게 과장한 그림 · 크기·거리 비율은 실제와 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학의 역사와 문화 · Ⅱ 변화하는 과학과 세계 · 01</p>
+    <h1>현대 과학과 과학자의 논쟁</h1>
+    <p class="sub" data-step="1">사진 몇 장으로 200년 된 이론이 무너질 수 있을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 1919년 신문사 과학부 기자가 되어, 일식 사진 속 별빛이 누구의 예측을 따랐는지 판정합니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문, 사진 몇 장으로 오래된 이론이 무너질 수 있을까요? 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="뉴턴이 틀렸다는 기사?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>새 이론이 오래된 이론을 대신하려면 무엇이 필요할까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p><b>1919년 11월 런던</b> 제1차 세계대전이 끝난 지 1년, 영국 왕립 학회가 특별 발표를 예고했다.</p>
+      <p class="mt">영국 원정대가 개기 일식 때 태양 근처 별들의 사진을 찍어 왔다. 적국이었던 독일 출신 과학자 아인슈타인의 이론을 시험한 관측이었다.</p>
+      <p class="small mt">편집장: “사진 몇 장으로 200년 된 이론이 무너질 수 있나?”</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 더 유명한 과학자들이 새 이론을 지지하면 된다</div>
+        <div class="opt">㉡ 두 이론의 예측이 갈리는 곳을 재어 본 증거가 필요하다</div>
+        <div class="opt">㉢ 새 이론이 더 최근에 나왔으면 된다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 오늘 수업 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 새 이론이 오래된 이론을 대신하려면 무엇이 있어야 할까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>상대성 이론</b><span>시간·공간·중력을 새로 설명한 아인슈타인의 이론</span></div>
+    <div class="card"><b>일식 관측</b><span>태양이 가려진 몇 분 동안 태양 곁의 별을 찍은 관측</span></div>
+    <div class="card"><b>과학 논쟁</b><span>새 이론을 두고 과학자들이 증거로 벌인 토론</span></div>
+    <div class="card"><b>연구 윤리</b><span>자료를 정직하게 다루고 검토받는 과학자의 규범</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 일식 원정대 -->
+<section class="slide" id="s-eclipse" data-title="1919년 5월 29일, 일식 원정대" data-part="① 빛이 휘었다">
+  <p class="kicker">① 빛이 휘었다 · 1919년 5월 29일 프린시페섬과 소브랄</p>
+  <h2>해가 가려진 몇 분 동안, 태양 곁의 별을 찍었다</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="왼쪽은 밤하늘에서 찍은 별들의 자리, 오른쪽은 일식 때 찍은 같은 별들의 자리로 태양에서 조금 바깥으로 밀려나 보인다">
+    <g>
+      <rect x="20" y="20" width="600" height="320" rx="20" fill="#111827"/>
+      <text x="320" y="60" font-size="26" font-weight="900" fill="#dee2e6" text-anchor="middle">몇 달 전 밤하늘 · 같은 별들</text>
+      <g fill="#fff"><circle cx="230" cy="150" r="8"/><circle cx="420" cy="140" r="8"/><circle cx="210" cy="260" r="8"/><circle cx="430" cy="270" r="8"/><circle cx="330" cy="110" r="8"/></g>
+      <circle cx="320" cy="205" r="50" fill="none" stroke="#5c6b8a" stroke-width="3" stroke-dasharray="8 8"/>
+      <text x="320" y="212" font-size="20" font-weight="800" fill="#9aa4b5" text-anchor="middle">태양 자리</text>
+    </g>
+    <g data-step="1">
+      <rect x="780" y="20" width="600" height="320" rx="20" fill="#111827"/>
+      <text x="1080" y="60" font-size="26" font-weight="900" fill="#ffe066" text-anchor="middle">개기 일식 때 · 같은 별들</text>
+      <circle cx="1080" cy="205" r="62" fill="#fff3bf" opacity=".35"/>
+      <circle cx="1080" cy="205" r="50" fill="#0f1420" stroke="#ffe066" stroke-width="3"/>
+      <g fill="#5c6b8a"><circle cx="990" cy="150" r="7"/><circle cx="1180" cy="140" r="7"/><circle cx="970" cy="260" r="7"/><circle cx="1190" cy="270" r="7"/><circle cx="1090" cy="110" r="7"/></g>
+      <g fill="#fff"><circle cx="976" cy="141" r="8"/><circle cx="1194" cy="132" r="8"/><circle cx="956" cy="269" r="8"/><circle cx="1204" cy="279" r="8"/><circle cx="1092" cy="94" r="8"/></g>
+    </g>
+    <g data-step="2" font-size="22" font-weight="800">
+      <text x="1080" y="326" fill="#ffd43b" text-anchor="middle">흐린 점 = 밤하늘 사진의 자리 · 흰 점 = 일식 때 자리</text>
+    </g>
+    <text x="1395" y="374" font-size="18" fill="#7b8598" text-anchor="end">⚠ 별이 밀려난 거리를 크게 과장해 그린 그림</text>
+  </svg>
+  <p class="big" data-step="1">달이 태양을 완전히 가리는 <b class="blank" data-n="1" data-step="1">개기 일식</b> 때에만 태양 곁의 별이 보인다</p>
+  <p class="big" data-step="2">밤하늘 사진과 견주면, 별빛이 태양 곁을 지나며 휘었는지 알 수 있다</p>
+  <aside class="script">
+    <p>1919년 5월 29일, 영국 원정대는 아프리카의 프린시페섬과 브라질의 소브랄에서 사진을 찍었습니다. 평소에는 태양이 너무 밝아 그 곁의 별을 볼 수 없어요.</p>
+    <p data-at="1">빈칸 1번, 개기 일식. 해가 가려진 몇 분 동안에만 태양 곁의 별을 찍을 수 있습니다.</p>
+    <p data-at="2">몇 달 전 밤하늘에서 찍은 같은 별들의 자리와 견주면, 별이 태양 바깥쪽으로 조금 밀려나 보입니다. 별빛이 태양 곁을 지나며 휘었다는 뜻이에요. 그림은 크게 과장한 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 두 예측 -->
+<section class="slide" id="s-pred" data-title="두 예측 — 0.87초와 1.75초" data-part="① 빛이 휘었다">
+  <p class="kicker">① 빛이 휘었다 · 측정값에 맞는 곡선 찾기</p>
+  <h2>두 이론의 예측이 갈리는 곳을 쟀다</h2>
+  <svg viewBox="0 0 1400 440" width="1400" height="440" aria-label="태양 중심에서의 거리에 따라 별빛이 휘는 각도 그래프. 뉴턴 역학 곡선과 일반 상대성 이론 곡선이 있고, 측정값 다섯 개는 위쪽 곡선 가까이에 있다">
+    <rect x="140" y="40" width="1120" height="320" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g stroke="#e2e8f0" stroke-width="2"><line x1="140" y1="120" x2="1260" y2="120"/><line x1="140" y1="200" x2="1260" y2="200"/><line x1="140" y1="280" x2="1260" y2="280"/></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end">
+      <text x="128" y="368">0</text><text x="128" y="288">0.5</text><text x="128" y="208">1.0</text><text x="128" y="128">1.5</text><text x="128" y="48">2.0</text>
+    </g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle">
+      <text x="140" y="392">1</text><text x="420" y="392">2</text><text x="700" y="392">3</text><text x="980" y="392">4</text><text x="1260" y="392">5</text>
+    </g>
+    <text x="700" y="430" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">태양 중심에서 떨어진 거리 (태양 반지름의 몇 배)</text>
+    <text x="40" y="200" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 40 200)">휘는 각도 (″)</text>
+    <path id="pr-newton" data-step="1" fill="none" stroke="#868e96" stroke-width="6" stroke-dasharray="14 10" d=""/>
+    <text data-step="1" x="160" y="346" font-size="24" font-weight="900" fill="#495057">뉴턴 역학의 예측 (점선)</text>
+    <path id="pr-einstein" data-step="2" fill="none" stroke="#e8590c" stroke-width="6" d=""/>
+    <text data-step="2" x="220" y="76" font-size="24" font-weight="900" fill="#d9480f">일반 상대성 이론의 예측</text>
+    <g fill="#1462d8" stroke="#fff" stroke-width="3">
+      <circle cx="280" cy="166.4" r="12"/><circle cx="420" cy="225.6" r="12"/><circle cx="560" cy="243.2" r="12"/><circle cx="700" cy="270.4" r="12"/><circle cx="980" cy="286.4" r="12"/>
+    </g>
+    <text x="1250" y="76" font-size="22" font-weight="800" fill="#1462d8" text-anchor="end">● 사진 속 별 다섯 개의 측정값</text>
+    <text x="1395" y="436" font-size="18" fill="#7b8598" text-anchor="end">⚠ 측정값은 원리를 보이려고 정한 값</text>
+  </svg>
+  <p class="big" data-step="1">태양 가장자리에서 휘는 각도: 뉴턴 역학 <b class="blank" data-n="2" data-step="1">0.87</b>″ · 일반 상대성 이론 <b class="blank" data-n="3" data-step="2">1.75</b>″ <span class="small">(1″ = 1°의 3600분의 1)</span></p>
+  <p class="big" data-step="3">휘는 각도는 태양에서의 거리에 <b class="blank" data-n="4" data-step="3">반비례</b> · 측정값은 <b class="blank" data-n="5" data-step="4">아인슈타인</b>의 예측에 가까웠다</p>
+  <aside class="script">
+    <p>원정대 천문학자의 계산입니다. 두 이론이 같은 별빛에 대해 서로 다른 값을 예측했어요. 바로 이런 곳을 재야 판정할 수 있습니다.</p>
+    <p data-at="1">빈칸 2번, 0.87초. 빛을 질량이 있는 작은 알갱이처럼 보고 뉴턴 역학으로 계산한 값입니다. 뉴턴 자신이 낸 값은 아니라는 점도 짚어 줍니다.</p>
+    <p data-at="2">빈칸 3번, 1.75초. 아인슈타인의 일반 상대성 이론은 정확히 두 배를 예측했습니다.</p>
+    <p data-at="3">빈칸 4번, 반비례. 태양에서 두 배 먼 곳을 지나면 휘는 각도는 절반이 됩니다.</p>
+    <p data-at="4">빈칸 5번, 아인슈타인. 측정값 다섯 개는 주황 곡선 가까이에 있습니다. 단원 화면의 미션에서 학생들이 직접 맞는 곡선을 찾아봅니다.</p>
+  </aside>
+</section>
+
+<!-- 6 신문과 사회 -->
+<section class="slide" id="s-news" data-title="과학의 혁명 — 신문 보도" data-part="② 과학과 사회문화">
+  <p class="kicker">② 과학과 사회문화 · 관측 결과가 알려진 뒤</p>
+  <h2>한 과학 이론이 신문 1면에 올랐다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="‘과학의 혁명 — 우주에 대한 새 이론’이라는 제목의 신문이 철학, 예술, 대중문화로 화살표가 뻗어 나가는 그림">
+    <defs><marker id="nw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <g>
+      <rect x="60" y="30" width="520" height="340" rx="10" fill="#f8f9fa" stroke="#495057" stroke-width="3"/>
+      <rect x="60" y="30" width="520" height="56" rx="10" fill="#343a40"/>
+      <text x="320" y="68" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">1919년 11월 · 신문</text>
+      <text x="320" y="132" font-size="32" font-weight="900" fill="#161b28" text-anchor="middle">“과학의 혁명”</text>
+      <text x="320" y="176" font-size="26" font-weight="800" fill="#161b28" text-anchor="middle">우주에 대한 새 이론</text>
+      <g stroke="#adb5bd" stroke-width="6" stroke-linecap="round"><line x1="100" y1="222" x2="540" y2="222"/><line x1="100" y1="256" x2="540" y2="256"/><line x1="100" y1="290" x2="460" y2="290"/><line x1="100" y1="324" x2="520" y2="324"/></g>
+    </g>
+    <g data-step="1">
+      <rect x="660" y="40" width="680" height="110" rx="20" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="3"/>
+      <text x="1000" y="86" font-size="26" font-weight="900" fill="#1864ab" text-anchor="middle">영국의 관측 + 독일 출신 과학자의 이론</text>
+      <text x="1000" y="126" font-size="23" font-weight="800" fill="#161b28" text-anchor="middle">전쟁으로 갈라진 두 나라 과학자가 함께 만든 결과</text>
+    </g>
+    <g data-step="2">
+      <line x1="590" y1="250" x2="700" y2="230" stroke="#495057" stroke-width="5" marker-end="url(#nw-arr)"/>
+      <rect x="710" y="190" width="200" height="80" rx="18" fill="#fff4e6" stroke="#e8590c" stroke-width="3"/><text x="810" y="240" font-size="26" font-weight="900" fill="#d9480f" text-anchor="middle">철학</text>
+      <rect x="930" y="190" width="200" height="80" rx="18" fill="#f3f0ff" stroke="#7048e8" stroke-width="3"/><text x="1030" y="240" font-size="26" font-weight="900" fill="#5f3dc4" text-anchor="middle">예술</text>
+      <rect x="1150" y="190" width="200" height="80" rx="18" fill="#ebfbee" stroke="#2f9e44" stroke-width="3"/><text x="1250" y="240" font-size="26" font-weight="900" fill="#2b8a3e" text-anchor="middle">대중문화</text>
+    </g>
+    <g data-step="3">
+      <rect x="660" y="300" width="680" height="70" rx="18" fill="#fff5f5" stroke="#e03131" stroke-width="3"/>
+      <text x="1000" y="344" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="middle">유행어 “절대적인 것은 없다” — 이론을 잘못 옮긴 오해</text>
+    </g>
+  </svg>
+  <p class="big" data-step="1">아인슈타인은 하루아침에 세계적인 유명 인사가 되었다</p>
+  <p class="big" data-step="2">상대성 이론은 과학 밖 철학·예술·<b class="blank" data-n="6" data-step="2">대중문화</b>에까지 영향을 주었다</p>
+  <aside class="script">
+    <p>관측 결과는 아인슈타인의 예측에 가까웠고, 신문들은 이를 “과학의 혁명”이라 크게 보도했습니다.</p>
+    <p data-at="1">전쟁이 끝난 지 1년, 영국의 관측이 독일 출신 과학자의 이론을 지지했다는 점도 화제가 되었어요. 아인슈타인은 세계적인 유명 인사가 되었습니다.</p>
+    <p data-at="2">빈칸 6번, 대중문화. 현대 과학이 당시 사회문화에 영향을 준 대표적인 예입니다.</p>
+    <p data-at="3">그런데 ‘절대적인 것은 없다’는 유행어는 이론을 잘못 옮긴 오해였어요. 상대성 이론에도 빛의 속력처럼 누구에게나 같은 것이 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 7 판정과 연구 윤리 -->
+<section class="slide" id="s-ethics" data-title="판정은 끝났을까 — 연구 윤리" data-part="② 과학과 사회문화">
+  <p class="kicker">② 과학과 사회문화 · 과학자의 눈</p>
+  <h2>오차가 큰 측정, 다시 검토받은 판단</h2>
+  <svg viewBox="0 0 1400 330" width="1400" height="330" aria-label="1919년 관측, 1970년대 전파 관측, 1979년 사진 재분석으로 이어지는 연표">
+    <line x1="80" y1="170" x2="1320" y2="170" stroke="#495057" stroke-width="6"/>
+    <g>
+      <circle cx="220" cy="170" r="18" fill="#1462d8"/>
+      <text x="220" y="130" font-size="30" font-weight="900" fill="#1462d8" text-anchor="middle">1919</text>
+      <rect x="60" y="200" width="320" height="110" rx="16" fill="#e7f5ff"/>
+      <text x="220" y="244" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">일식 사진 관측</text>
+      <text x="220" y="280" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">오차 큼 · 일부 사진 제외</text>
+    </g>
+    <g data-step="1">
+      <circle cx="700" cy="170" r="18" fill="#e8590c"/>
+      <text x="700" y="130" font-size="30" font-weight="900" fill="#e8590c" text-anchor="middle">1970년대</text>
+      <rect x="540" y="200" width="320" height="110" rx="16" fill="#fff4e6"/>
+      <text x="700" y="244" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">전파 관측</text>
+      <text x="700" y="280" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">빛의 휘어짐 정밀 확인</text>
+    </g>
+    <g data-step="2">
+      <circle cx="1180" cy="170" r="18" fill="#2f9e44"/>
+      <text x="1180" y="130" font-size="30" font-weight="900" fill="#2f9e44" text-anchor="middle">1979</text>
+      <rect x="1020" y="200" width="320" height="110" rx="16" fill="#ebfbee"/>
+      <text x="1180" y="244" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">같은 사진 재분석</text>
+      <text x="1180" y="280" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">제외 판단에 근거 있음</text>
+    </g>
+    <text x="80" y="60" font-size="24" font-weight="900" fill="#5f6b80">망원경 초점이 온도에 따라 변하고, 대기가 흔들려 오차가 컸다</text>
+  </svg>
+  <p class="big" data-step="2">자료를 뺀 까닭을 밝히고, 다른 사람이 같은 자료를 다시 검토할 수 있어야 한다 → <b class="blank" data-n="7" data-step="2">연구 윤리</b></p>
+  <aside class="script">
+    <p>단원 화면의 ‘과학자의 눈’ 내용입니다. 1919년 측정은 오차가 컸고, 원정대가 일부 사진을 빼고 판단한 것을 두고 뒤에 논란이 있었습니다.</p>
+    <p data-at="1">1970년대에는 전파 관측으로 빛의 휘어짐이 훨씬 정밀하게 확인되었어요.</p>
+    <p data-at="2">1979년 같은 사진을 다시 분석한 결과 등으로, 그 판단에 타당한 근거가 있었다는 평가가 많습니다. 빈칸 7번, 연구 윤리. 자료를 정직하게 다루고, 뺀 까닭을 밝히고, 남이 다시 검토할 수 있게 하는 것이 과학적 의사소통의 규범입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 GPS 위성 시계 -->
+<section class="slide" id="s-gps" data-title="100년 뒤 — 위성 시계" data-part="③ 휴대 전화 지도 속 상대성 이론">
+  <p class="kicker">③ 휴대 전화 지도 속 상대성 이론 · 위성 항법</p>
+  <h2>위성의 시계는 지상의 시계와 다르게 간다</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="지구 위 높은 궤도를 빠르게 도는 위성 시계. 중력이 약해 빨리 가는 효과와 빠르게 움직여 늦게 가는 효과를 합치면 하루에 38 마이크로초 빨라진다">
+    <defs><marker id="gp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <circle cx="200" cy="250" r="100" fill="#4dabf7"/>
+    <path d="M140 210 q30 -22 60 0 q24 18 54 4" stroke="#69db7c" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <text x="200" y="284" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">지상 시계</text>
+    <path d="M60 170 Q300 -10 560 120" fill="none" stroke="#adb5bd" stroke-width="3" stroke-dasharray="10 8"/>
+    <g>
+      <rect x="470" y="60" width="120" height="70" rx="12" fill="#343a40"/><rect x="420" y="80" width="46" height="30" fill="#1c7ed6"/><rect x="594" y="80" width="46" height="30" fill="#1c7ed6"/>
+      <text x="530" y="104" font-size="22" font-weight="900" fill="#ffd43b" text-anchor="middle">⏱</text>
+      <text x="530" y="160" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">위성 시계</text>
+    </g>
+    <g data-step="1">
+      <rect x="720" y="30" width="640" height="96" rx="18" fill="#fff4e6" stroke="#e8590c" stroke-width="3"/>
+      <text x="1040" y="70" font-size="25" font-weight="900" fill="#d9480f" text-anchor="middle">높은 곳 = 중력이 약하다 → 빨리 간다 ＋</text>
+      <text x="1040" y="106" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">일반 상대성 이론의 효과</text>
+    </g>
+    <g data-step="2">
+      <rect x="720" y="146" width="640" height="96" rx="18" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="3"/>
+      <text x="1040" y="186" font-size="25" font-weight="900" fill="#1864ab" text-anchor="middle">빠르게 움직인다 → 늦게 간다 －</text>
+      <text x="1040" y="222" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">특수 상대성 이론의 효과</text>
+    </g>
+    <g data-step="3">
+      <rect x="720" y="262" width="640" height="96" rx="18" fill="#d9302c"/>
+      <text x="1040" y="304" font-size="28" font-weight="900" fill="#fff" text-anchor="middle">합치면 하루에 약 38 마이크로초 빨라진다</text>
+      <text x="1040" y="340" font-size="21" font-weight="800" fill="#ffe3e3" text-anchor="middle">빨라지는 효과가 더 크다 (1 마이크로초 = 100만분의 1초)</text>
+    </g>
+    <text x="10" y="374" font-size="18" fill="#7b8598">⚠ 위성과 지구의 크기·거리 비율은 실제와 다름 · GPS 위성은 지상 약 2만 km 높이</text>
+  </svg>
+  <p class="big" data-step="1">중력이 약해 빨리 감: <b class="blank" data-n="8" data-step="1">일반 상대성 이론</b> · 빠르게 움직여 늦게 감: <b class="blank" data-n="9" data-step="2">특수 상대성 이론</b></p>
+  <p class="big" data-step="3">둘을 합치면 위성 시계는 하루에 약 <b class="blank" data-n="10" data-step="3">38</b> 마이크로초 빨라진다</p>
+  <aside class="script">
+    <p>이제 100년 뒤로 갑니다. 상대성 이론은 여러분 휴대 전화 지도 속에 있어요. 위성 항법 기술자의 이야기입니다.</p>
+    <p data-at="1">빈칸 8번, 일반 상대성 이론. 위성은 중력이 약한 높은 곳에 있어서 시계가 빨리 갑니다.</p>
+    <p data-at="2">빈칸 9번, 특수 상대성 이론. 위성은 빠르게 움직이므로 시계가 늦게 갑니다.</p>
+    <p data-at="3">빈칸 10번, 38. 빨라지는 효과가 더 커서, 합치면 하루에 약 38 마이크로초 빨라집니다.</p>
+  </aside>
+</section>
+
+<!-- 9 오차가 쌓인다 -->
+<section class="slide" id="s-error" data-title="보정하지 않으면 며칠 만에?" data-part="③ 휴대 전화 지도 속 상대성 이론">
+  <p class="kicker">③ 휴대 전화 지도 속 상대성 이론 · 시계 오차 = 거리 오차</p>
+  <h2>보정하지 않으면 오차가 날마다 쌓인다</h2>
+  <svg viewBox="0 0 1400 430" width="1400" height="430" aria-label="지난 날수에 따른 위치 오차 그래프. 보정하지 않으면 하루 약 11.4 km씩 늘어 9일째에 100 km를 넘고, 보정하면 0 가까이에 머문다">
+    <rect x="140" y="40" width="1120" height="320" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g stroke="#e2e8f0" stroke-width="2"><line x1="140" y1="268.6" x2="1260" y2="268.6"/><line x1="140" y1="177.1" x2="1260" y2="177.1"/><line x1="140" y1="85.7" x2="1260" y2="85.7"/></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end">
+      <text x="128" y="368">0</text><text x="128" y="276">100</text><text x="128" y="185">200</text><text x="128" y="94">300</text>
+    </g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle">
+      <text x="140" y="392">0</text><text x="326.7" y="392">5</text><text x="513.3" y="392">10</text><text x="700" y="392">15</text><text x="886.7" y="392">20</text><text x="1073.3" y="392">25</text><text x="1260" y="392">30</text>
+    </g>
+    <text x="700" y="426" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">지난 날수 (일)</text>
+    <text x="40" y="200" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 40 200)">위치 오차 (km)</text>
+    <line x1="140" y1="268.6" x2="1260" y2="268.6" stroke="#d9302c" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="1250" y="258" font-size="22" font-weight="900" fill="#d9302c" text-anchor="end">100 km · 지도를 쓸 수 없다</text>
+    <g id="er-dots" data-step="1" fill="#e8590c"></g>
+    <g data-step="2">
+      <circle cx="476" cy="266.2" r="15" fill="none" stroke="#d9302c" stroke-width="5"/>
+      <rect x="500" y="290" width="300" height="56" rx="14" fill="#d9302c"/>
+      <text x="650" y="327" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">9일째 약 103 km</text>
+    </g>
+    <g data-step="3">
+      <line x1="140" y1="358" x2="1260" y2="358" stroke="#2f9e44" stroke-width="7"/>
+      <text x="1250" y="346" font-size="22" font-weight="900" fill="#2b8a3e" text-anchor="end">보정을 켜면 오차가 쌓이지 않는다</text>
+    </g>
+    <text x="1395" y="426" font-size="18" fill="#7b8598" text-anchor="end">⚠ 오차가 날마다 똑같이 쌓인다고 본 단순 모형</text>
+  </svg>
+  <p class="big" data-step="1">하루 오차 = 38 마이크로초 × 빛의 속력(초속 30만 km) ≈ 11.4 km</p>
+  <p class="big" data-step="2">보정 없이 위치 오차가 처음 100 km를 넘는 날: <b class="blank" data-n="11" data-step="2">9</b> 일째 → 상대성 이론 없이는 지도를 못 쓴다</p>
+  <aside class="script">
+    <p>위치는 위성에서 빛이 오는 시간으로 계산합니다. 그러니 시계 오차가 곧 거리 오차가 돼요. 보정하지 않으면 며칠 만에 지도가 쓸모없어질지 먼저 짐작하게 합니다.</p>
+    <p data-at="1">하루 38 마이크로초에 빛의 속력 초속 30만 km를 곱하면 약 11.4 km. 이 오차가 날마다 더해집니다. 하루치만 어긋나고 멈추는 것이 아니에요.</p>
+    <p data-at="2">빈칸 11번, 9일째. 8일째는 약 91 km, 9일째 약 103 km로 처음 100 km를 넘습니다.</p>
+    <p data-at="3">실제 GPS 위성은 시계의 진동수를 발사 전에 아주 조금 낮게 맞춰 두는 방법으로 보정합니다. 실제 수신기는 위성 네 개 이상의 신호로 계산하므로 이렇게 단순하게 쌓이지는 않는다는 점도 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 10 세 논쟁 -->
+<section class="slide" id="s-debate" data-title="세 논쟁 — 취재 메모 나누기" data-part="④ 과학자의 논쟁">
+  <p class="kicker">④ 과학자의 논쟁 · 기자의 취재 수첩</p>
+  <h2>현대 과학은 조용히 등장하지 않았다</h2>
+  <div class="buckets3">
+    <div class="bk b1"><h3>🌌 상대성 이론 논쟁</h3>
+      <div data-step="1"><div class="it">시간과 공간이 관찰자에 따라 달라진다는 주장이 상식과 충돌했다</div><div class="it">일식 때 별빛의 휘어짐으로 두 이론을 시험했다</div><div class="it">신문 보도로 한 과학자가 대중 스타가 되었다</div></div></div>
+    <div class="bk b2"><h3>🎲 양자 역학 논쟁 (아인슈타인–보어)</h3>
+      <div data-step="2"><div class="it">보어: 측정하기 전 입자의 상태는 <b class="blank" data-n="12" data-step="2">확률</b>로만 말할 수 있다</div><div class="it">아인슈타인: “신은 주사위를 던지지 않는다”</div><div class="it">솔베이 회의에서 사고 실험을 주고받으며 수년간 토론했다</div></div></div>
+    <div class="bk b3"><h3>🌍 대륙 이동설 논쟁</h3>
+      <div data-step="3"><div class="it">대서양 양쪽의 해안선 모양과 화석 분포가 들어맞는다</div><div class="it">대륙을 움직이는 힘을 설명하지 못해 수십 년간 외면받았다</div><div class="it">해저 확장의 증거가 나온 뒤 <b class="blank" data-n="13" data-step="3">판 구조론</b>으로 받아들여졌다</div></div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서는 뒤섞인 취재 메모 아홉 장을 세 논쟁으로 나눴어요. 칸마다 열기 전에 어느 메모가 들어갈지 먼저 묻습니다.</p>
+    <p data-at="1">상대성 이론은 상식과 충돌했고, 일식 관측이라는 증거로 시험받았습니다.</p>
+    <p data-at="2">빈칸 12번, 확률. 아인슈타인과 보어는 양자 역학의 해석을 두고 솔베이 회의 등에서 수년간 토론했습니다.</p>
+    <p data-at="3">빈칸 13번, 판 구조론. 베게너의 대륙 이동설은 움직이는 힘을 설명하지 못해 외면받다가, 해저 확장의 증거가 나온 1960년대에 판 구조론으로 받아들여졌습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 논쟁을 정리한 것은" data-part="④ 과학자의 논쟁">
+  <p class="kicker">결말 · 기사 마감</p>
+  <h2>논쟁은 권위가 아니라 증거로 정리되었다</h2>
+  <div class="cols">
+    <div class="card"><h3>1919년의 판정</h3><p>두 이론의 예측이 갈리는 곳(0.87″ 대 1.75″)을 재어, 측정값이 아인슈타인의 예측에 가까웠다</p></div>
+    <div class="card" data-step="1"><h3>세 논쟁의 공통점</h3><p>유명한 과학자의 말이 아니라, 다른 사람이 다시 확인할 수 있는 새 증거와 토론으로 정리되었다</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">과학 논쟁을 정리하는 것은 <b class="blank" data-n="14" data-step="2">재현 가능한 증거</b></p>
+  <aside class="script">
+    <p>기사를 마감합니다. 사진 몇 장으로 200년 된 이론이 무너질 수 있을까요? 두 이론의 예측이 갈리는 곳을 정확히 겨눈 사진이라면 가능합니다.</p>
+    <p data-at="1">세 논쟁 모두 같은 방식으로 정리되었어요.</p>
+    <p data-at="2">빈칸 14번, 재현 가능한 증거. 권위가 아니라 다시 확인할 수 있는 증거가 논쟁을 정리합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 새 이론이 이기려면" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>새 이론이 오래된 이론을 대신하려면 무엇이 필요할까?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 더 유명한 과학자들이 새 이론을 지지하면 된다</div>
+    <div class="opt right" data-step="1">㉡ 두 이론의 예측이 갈리는 곳을 재어 본, 다시 확인할 수 있는 증거</div>
+    <div class="opt wrong" data-step="1">㉢ 새 이론이 더 최근에 나왔으면 된다</div>
+  </div>
+  <p class="big mt2" data-step="1">정답 ㉡ — 1919년 일식 관측은 0.87″와 1.75″가 갈리는 곳을 쟀다</p>
+  <aside class="script">
+    <p>첫 추리 질문으로 돌아왔습니다. 손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉡입니다. 처음에 ㉠이나 ㉢을 고른 학생에게 생각이 어떻게 바뀌었는지 한 명 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>빛이 휘었고, 세상이 달라졌다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>개기 일식</b> 때 찍은 별빛의 휨: 뉴턴 역학 0.87″ 대 일반 상대성 이론 1.75″ → 측정값은 <b>아인슈타인</b>의 예측에 가까웠다</li>
+    <li data-k="2" data-step="2">상대성 이론은 신문 보도와 함께 철학·예술·<b>대중문화</b>에 영향 · 자료를 정직하게 다루고 검토받는 <b>연구 윤리</b></li>
+    <li data-k="3" data-step="3">위성 시계는 하루 약 <b>38</b> 마이크로초 빨라짐 → 보정 없으면 <b>9</b>일째 위치 오차 100 km 넘음</li>
+    <li data-k="4" data-step="4">상대성 이론·양자 역학·대륙 이동설 논쟁은 <b>재현 가능한 증거</b>로 정리되었다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 사진 몇 장으로 200년 된 이론이 무너질 수 있을까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 태양 가장자리에서 1.75″ 휘는 별빛이 태양 중심에서 2배 먼 곳을 지나면, 휘는 각도는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 약 3.5″</div>
+        <div class="opt right" data-step="1">㉡ 약 0.88″</div>
+        <div class="opt wrong" data-step="1">㉢ 그대로 1.75″</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 보정 없이 위치 오차가 하루 약 11.4 km씩 쌓이면, 7일 뒤 오차는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 하루치인 약 11 km에서 멈춘다</div>
+        <div class="opt right" data-step="2">㉡ 약 80 km</div>
+        <div class="opt wrong" data-step="2">㉢ 위성이 한 바퀴 돌면 0으로 돌아간다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 휘는 각도는 거리에 반비례하므로 절반, 약 0.88초입니다.</p>
+    <p data-at="2">2번은 ㉡. 11.4 × 7 ≈ 80 km. 오차는 날마다 같은 양씩 더해집니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「빛이 휘었다」</h2>
+  <div class="cols">
+    <div class="card"><h3>곡선과 위성을 직접 맞춰 보세요</h3><p>측정값에 맞는 곡선을 찾고, 위성 시계 보정을 끄고 켜며 오차가 100 km를 넘는 날을 찾고, 취재 메모 아홉 장을 세 논쟁으로 나누는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 모네의 점, 가우디의 사슬</h3><p>점으로 그린 그림과 사슬로 설계한 건축에는 어떤 과학 원리가 숨어 있을까요?</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다. 오늘 칠판에서 본 숫자를 학생이 직접 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 휘는 각도 곡선: 각도 = (태양 가장자리 값) ÷ 거리(태양 반지름 배수). 그래프 X = 140 + (r − 1) × 280, Y = 360 − 각도 × 160 */
+  (function () {
+    function curve(id, edge) {
+      var p = document.getElementById(id), d = "";
+      for (var i = 0; i <= 80; i++) {
+        var r = 1 + i * 0.05, v = edge / r;
+        d += (i === 0 ? "M" : "L") + (140 + (r - 1) * 280).toFixed(1) + " " + (360 - v * 160).toFixed(1) + " ";
+      }
+      p.setAttribute("d", d);
+    }
+    curve("pr-newton", 0.87); curve("pr-einstein", 1.75);
+    /* 위치 오차 점: 하루 38 μs × 30만 km/s = 11.4 km. X = 140 + 일 × (1120 ÷ 30), Y = 360 − km × (320 ÷ 350) */
+    var g = document.getElementById("er-dots"), ns = "http://www.w3.org/2000/svg";
+    for (var dd = 0; dd <= 30; dd++) {
+      var c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", (140 + dd * 1120 / 30).toFixed(1));
+      c.setAttribute("cy", (360 - 11.4 * dd * 320 / 350).toFixed(1));
+      c.setAttribute("r", "7");
+      g.appendChild(c);
+    }
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

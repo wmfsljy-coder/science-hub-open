@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 연결하는 과학기술 · 가상현실과 증강현실 (과학의 역사와 문화 Ⅲ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-03.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학의 역사와 문화 · Ⅲ 과학과 인류의 미래 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 연결하는 과학기술 · 가상현실과 증강현실</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 멀미의 조건</h2>
+  <ul>
+    <li>가상현실 멀미: 눈이 보는 움직임과 몸의 움직임을 느끼는 귓속 <b class="blank" data-n="1">전정 기관</b>의 신호가 어긋나서</li>
+    <li>고개를 돌렸을 때 화면이 따라오기까지 걸리는 <b class="blank" data-n="2">지연 시간</b> · 뒤처지는 각 = 200°/s × 지연 (20 ms → 4°)</li>
+    <li>멀미 위험 ‘낮음’(3° 미만)이 되는 가장 긴 지연: <b class="blank" data-n="3">14</b> ms (15~30 ms 보통, 30 ms 넘으면 높음)</li>
+    <li>사람 시야 약 200°의 절반을 덮는 가장 좁은 시야각: <b class="blank" data-n="4">100</b> ° (처음 기기 60°는 30%)</li>
+  </ul>
+
+  <h2>② 연결 기술의 사례</h2>
+  <table>
+    <tr><th style="width:24%">기술</th><th>뜻</th><th>사례</th></tr>
+    <tr><td><b class="blank" data-n="5">가상현실</b></td><td>눈앞을 가상 세계로 바꾼다</td><td>비상 착륙 훈련, 고소 공포 치료, 소방 교육</td></tr>
+    <tr><td><b class="blank" data-n="6">증강현실</b></td><td>현실 위에 정보를 겹친다</td><td>가상 가구 배치 앱, 수술용 안경, 길 안내 화살표</td></tr>
+    <tr><td><b class="blank" data-n="7">사물 인터넷</b></td><td>사물끼리 자료를 주고받는다</td><td>스마트 팜, 심박 알림 시계, 신호를 바꾸는 교차로</td></tr>
+  </table>
+
+  <h2>③ 거리의 한계와 미래 사회</h2>
+  <ul>
+    <li>왕복 지연 = 2 × 거리 ÷ 20만 km/s + <b class="blank" data-n="8">처리 시간</b> 5 ms (거리를 두 배로 해도 지연은 두 배가 아님)</li>
+    <li>왕복 20 ms 이하로 원격 조종할 수 있는 가장 먼 거리: <b class="blank" data-n="9">1500</b> km</li>
+    <li>서울–뉴욕(약 11,000 km): 110 ms + 5 ms ≈ 115 ms → 손처럼 조종하기 어렵다 — <b class="blank" data-n="10">빛의 속력</b>이라는 한계</li>
+    <li>계산을 사용자 가까이에서 처리하는 <b class="blank" data-n="11">엣지 컴퓨팅</b>이 함께 발전한다</li>
+    <li>한계: 멀미·눈의 피로, 비싼 기기, 기기가 모으는 <b class="blank" data-n="12">개인 정보</b> · 사람과 기계, 사물을 모두 잇는 <b class="blank" data-n="13">초연결</b> 기술 → 원격 진료·스마트 도시</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 고개를 1초에 200° 돌릴 때, 지연이 30 ms인 기기의 화면은 몇 ° 뒤처질까? <span class="ans">→ ㉡</span><br>
+      ㉠ 3° &nbsp; ㉡ 6° &nbsp; ㉢ 30°</p>
+    <p>2. 사람과 로봇 사이 거리를 두 배로 늘리면 왕복 지연은? <span class="ans">→ ㉢</span><br>
+      ㉠ 빛처럼 빠르니 거의 그대로다 &nbsp; ㉡ 정확히 두 배가 된다 &nbsp; ㉢ 늘어나지만, 처리 시간 때문에 두 배는 안 된다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>가상현실 기기에서 멀미를 줄이는 조건을, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「멀미 나는 가상 교실」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

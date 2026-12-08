@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 디지털 탐구 도구의 이해와 활용 (융합과학 탐구 Ⅰ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 20px; }
+  .two .t { background: #fff; border-radius: 22px; padding: 20px 24px; border-top: 12px solid var(--line); }
+  .two .t h3 { font-size: 32px; margin: 0 0 8px; letter-spacing: -.03em; }
+  .two .t .st { font-size: 25px; font-weight: 700; padding: 9px 14px; border-radius: 12px; background: var(--soft); margin-top: 10px; line-height: 1.38; }
+  .two .an { border-top-color: var(--dim); } .two .dg { border-top-color: var(--teal); }
+  .steps4 { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
+  .steps4 li { background: #fff; border-radius: 18px; padding: 16px 24px; font-size: 29px; font-weight: 700; border-left: 10px solid var(--blue); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="센서를 단 아파트와 인터넷으로 모이는 데이터, 위험을 판단하는 인공지능">
+      <defs><linearGradient id="cv4-bld" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d6cfc1"/><stop offset="1" stop-color="#a9a296"/></linearGradient></defs>
+      <rect x="420" y="80" width="220" height="380" fill="url(#cv4-bld)"/>
+      <g fill="#5c6b8a">
+        <rect x="445" y="110" width="40" height="30"/><rect x="510" y="110" width="40" height="30"/><rect x="575" y="110" width="40" height="30"/>
+        <rect x="445" y="180" width="40" height="30"/><rect x="510" y="180" width="40" height="30"/><rect x="575" y="180" width="40" height="30"/>
+        <rect x="445" y="250" width="40" height="30"/><rect x="510" y="250" width="40" height="30"/><rect x="575" y="250" width="40" height="30"/>
+        <rect x="445" y="320" width="40" height="30"/><rect x="510" y="320" width="40" height="30"/><rect x="575" y="320" width="40" height="30"/>
+      </g>
+      <g fill="#ffd43b"><circle cx="530" cy="70" r="14"/><circle cx="650" cy="230" r="12"/><circle cx="410" cy="400" r="12"/></g>
+      <g stroke="#74c0fc" stroke-width="3" stroke-dasharray="8 8" fill="none"><path d="M544 64 Q760 20 960 160"/><path d="M662 228 Q800 220 960 220"/><path d="M422 400 Q700 420 960 280"/></g>
+      <rect x="960" y="140" width="260" height="170" rx="22" fill="#1462d8"/>
+      <text x="1090" y="215" font-size="34" font-weight="900" fill="#fff" text-anchor="middle">인공지능</text>
+      <text x="1090" y="262" font-size="24" font-weight="800" fill="#dce9ff" text-anchor="middle">정상? 위험?</text>
+      <text x="1560" y="510" fill="#7b8598" font-size="18" text-anchor="end">⚠ 센서·건물 크기는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅰ 융합과학 탐구의 이해 · 04</p>
+    <h1>디지털 탐구 도구의 이해와 활용</h1>
+    <p class="sub" data-step="1">도구를 믿으려면 무엇을 알아야 할까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 오래된 아파트에 센서를 달고 인공지능에게 위험을 판단하게 하는 이야기입니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="수평계를 센서로 바꾸면?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>수평계를 IoT 센서로 바꾸면 무엇이 가장 크게 달라질까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>지은 지 40년 된 아파트. 주민들이 “벽에 금이 가고 가끔 건물이 흔들린다”고 신고했습니다.</p>
+      <p class="mt">예전에는 사람이 <b>한 달에 한 번</b> 수평계로 쟀습니다. 구청은 기울기·가속도·풍향·온도 센서를 달기로 했습니다.</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 측정값이 더 정확해진다</div>
+        <div class="opt">㉡ 재는 횟수와 데이터가 크게 늘고 자동으로 모인다</div>
+        <div class="opt">㉢ 사람이 판단할 일이 전혀 없어진다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 이야기 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>안전 진단팀장의 질문입니다. 디지털 도구로 바꾸면 무엇이 가장 달라질까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>디지털 탐구 도구</b><span>측정값을 숫자로 바꿔 자동으로 기록·저장하는 도구</span></div>
+    <div class="card"><b>사물 인터넷(IoT)</b><span>센서가 인터넷으로 데이터를 주고받는 기술</span></div>
+    <div class="card"><b>표본화(샘플링)</b><span>1초에 몇 번 잴지 정해 신호를 값으로 담기</span></div>
+    <div class="card"><b>인공지능 판정 기준</b><span>정상과 위험을 가르는 문턱값</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 흔들리는 아파트 -->
+<section class="slide" id="s-iot" data-title="흔들리는 아파트" data-part="① 센서와 표본화">
+  <p class="kicker">① 센서와 표본화 · 수평계에서 센서로</p>
+  <h2>한 달에 한 번에서, 1초에 여러 번으로</h2>
+  <div class="two">
+    <div class="t an"><h3>예전: 수평계</h3>
+      <div class="st">사람이 한 달에 한 번 잰다</div>
+      <div class="st">눈금을 읽어 공책에 적는다</div>
+      <div class="st">그 사이에 생긴 변화는 모른다</div></div>
+    <div class="t dg" data-step="1"><h3>지금: 센서 + 인터넷 + 인공지능</h3>
+      <div class="st">기울기·가속도·풍향·온도 센서가 1초에 여러 번 잰다</div>
+      <div class="st">데이터를 인터넷으로 자동으로 모은다</div>
+      <div class="st">인공지능이 위험도를 예측해 주민에게 알린다</div></div>
+  </div>
+  <p class="big center mt2" data-step="2">센서가 인터넷으로 데이터를 주고받는 기술 → <b class="blank" data-n="1" data-step="2">사물 인터넷</b>(IoT)</p>
+  <aside class="script">
+    <p>예전에는 사람이 한 달에 한 번 수평계로 쟀습니다. 그 사이의 변화는 알 수 없었지요.</p>
+    <p data-at="1">구청은 건물에 센서를 달아 데이터를 인터넷으로 모으고, 인공지능이 위험도를 예측하게 했습니다. 첫 추리에서 ㉡을 고른 학생의 생각과 같아요.</p>
+    <p data-at="2">빈칸 1번, 사물 인터넷. 다만 ㉢처럼 사람이 할 일이 사라지는지는 오늘 끝까지 보며 다시 따져 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 표본화 -->
+<section class="slide" id="s-samp" data-title="얼마나 자주 재야 할까" data-part="① 센서와 표본화">
+  <p class="kicker">① 센서와 표본화 · 바람이 불면 건물은 1초에 2번(2 Hz) 흔들린다</p>
+  <h2>1초에 몇 번 재야 흔들림이 제대로 담길까</h2>
+  <svg viewBox="0 0 1400 450" width="1400" height="450" aria-label="2 Hz 흔들림을 1초에 2번, 1.5번, 5번 잰 기록 비교: 2번이면 평평, 1.5번이면 느린 가짜 흔들림, 5번이면 2 Hz가 담긴다">
+    <g id="sp-rows"></g>
+    <text x="1395" y="446" font-size="18" fill="#7b8598" text-anchor="end">⚠ 한 가지 진동수로만 매끈하게 흔들린다고 단순화한 모형</text>
+  </svg>
+  <p class="big" data-step="1">1초에 몇 번 잴지(재는 간격)를 정하는 것 → <b class="blank" data-n="2" data-step="1">표본화</b>(샘플링)</p>
+  <p class="big" data-step="3">드물게 재서 실제와 다른 신호로 기록되는 것 → <b class="blank" data-n="3" data-step="3">겹침 현상</b>(에일리어싱)</p>
+  <aside class="script">
+    <p>파란 곡선이 건물의 실제 흔들림, 1초에 2번입니다. 빨간 점이 센서가 잰 순간이에요. 먼저 질문: 흔들림과 똑같이 1초에 2번 재면 기록은 어떻게 될까요?</p>
+    <p data-at="1">맨 위 줄. 늘 같은 순간만 찍혀 건물이 흔들리지 않는 것처럼 평평하게 기록됩니다. 빈칸 2번, 표본화, 곧 1초에 몇 번 잴지 정하는 일이에요.</p>
+    <p data-at="2">가운데 줄, 1초에 1.5번 재면 점을 이은 선이 실제보다 훨씬 느린 가짜 흔들림이 됩니다.</p>
+    <p data-at="3">빈칸 3번, 겹침 현상. 맨 아래 줄처럼 1초에 5번 재면 2 Hz 흔들림이 담깁니다.</p>
+  </aside>
+</section>
+
+<!-- 6 2배 규칙 -->
+<section class="slide soft" id="s-rule" data-title="흔들림의 2배보다 자주" data-part="① 센서와 표본화">
+  <p class="kicker">① 센서와 표본화 · 재는 횟수를 정하는 규칙</p>
+  <h2>너무 드물면 틀리고, 너무 잦으면 낭비</h2>
+  <div class="cols">
+    <div class="card"><h3>규칙</h3><p>기록하려는 흔들림 진동수의 <b class="blank" data-n="4" data-step="1">2배</b>보다 자주 재야 제대로 기록된다</p>
+      <p class="formula mt" data-step="2">2 Hz × 2 = <b class="blank" data-n="5" data-step="2">4</b> Hz → 이보다 조금 더 자주(미션: 4.5~6 Hz)</p></div>
+    <div class="card" data-step="3"><h3>너무 자주 재면?</h3><p>데이터가 쓸데없이 많아져 배터리와 저장 공간을 잡아먹는다 → 목적에 맞는 가장 적은 횟수를 고른다</p></div>
+  </div>
+  <p class="center mt2" data-step="3">실제 센서 장치는 너무 빠른 떨림을 먼저 걸러 내는 장치(필터)를 함께 쓰고, 보통 훨씬 자주 잰다</p>
+  <aside class="script">
+    <p>그러면 몇 번이면 충분할까요?</p>
+    <p data-at="1">빈칸 4번, 2배. 흔들림 진동수의 2배보다 자주 재야 합니다.</p>
+    <p data-at="2">2 Hz의 2배, 빈칸 5번, 4 Hz. 이보다 조금 더 자주, 단원 화면 미션은 4.5~6 Hz입니다.</p>
+    <p data-at="3">그렇다고 1초에 1,000번씩 재면 배터리와 저장 공간이 낭비됩니다. 목적에 맞는 가장 적은 횟수를 고르는 것도 탐구의 판단이에요.</p>
+  </aside>
+</section>
+
+<!-- 7 문턱값 -->
+<section class="slide" id="s-th" data-title="인공지능 경보의 문턱" data-part="② 인공지능 판정 기준">
+  <p class="kicker">② 인공지능 판정 기준 · 기울기 값으로 ‘정상’과 ‘위험’ 가르기</p>
+  <h2>경보를 어디서부터 울릴까</h2>
+  <svg viewBox="0 0 1400 420" width="1400" height="420" aria-label="정상 건물(평균 0.10°)과 위험한 건물(평균 0.30°)의 기울기 분포와 경보 문턱값">
+    <rect x="120" y="20" width="1160" height="320" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <path id="th-ok" fill="#4dabf7" fill-opacity=".35" stroke="#1c7ed6" stroke-width="4" d=""/>
+    <path id="th-bad" fill="#ff8787" fill-opacity=".35" stroke="#e03131" stroke-width="4" d=""/>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle" id="th-ticks"></g>
+    <text x="700" y="410" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">기울기 (°)</text>
+    <text x="378" y="44" font-size="26" font-weight="900" fill="#1864ab" text-anchor="middle">정상 건물</text>
+    <text x="893" y="148" font-size="26" font-weight="900" fill="#c92a2a" text-anchor="middle">위험한 건물</text>
+    <g data-step="1"><line x1="764.4" y1="20" x2="764.4" y2="340" stroke="#161b28" stroke-width="5"/><text x="776" y="48" font-size="24" font-weight="900" fill="#161b28">문턱 0.25°</text></g>
+    <g data-step="2"><text x="1270" y="320" font-size="23" font-weight="900" fill="#161b28" text-anchor="end">오른쪽 → 경보</text><text x="130" y="320" font-size="23" font-weight="900" fill="#161b28">왼쪽 → 정상 판정</text></g>
+    <text x="1395" y="416" font-size="18" fill="#7b8598" text-anchor="end">⚠ 분포는 원리를 보이기 위한 가상의 값</text>
+  </svg>
+  <p class="big center" data-step="1">경보를 울리는 기준선 → <b class="blank" data-n="6" data-step="1">문턱값</b></p>
+  <aside class="script">
+    <p>데이터 과학자의 설명입니다. 파란 산은 정상 건물의 기울기, 빨간 산은 위험한 건물의 기울기가 어떻게 흩어져 있는지 나타냅니다. 두 산이 조금 겹쳐 있지요.</p>
+    <p data-at="1">빈칸 6번, 문턱값. 이 선보다 기울기가 크면 경보를 울립니다. 지금은 0.25°.</p>
+    <p data-at="2">선의 오른쪽에 있는 파란 부분은 정상인데 경보, 왼쪽에 있는 빨간 부분은 위험한데 조용. 다음 장면에서 따져 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 8 놓침과 헛경보 -->
+<section class="slide" id="s-trade" data-title="놓침과 헛경보 사이" data-part="② 인공지능 판정 기준">
+  <p class="kicker">② 인공지능 판정 기준 · 조건: 위험 놓침 1% 이하, 헛경보 5% 이하</p>
+  <h2>문턱을 움직이면 두 실수가 맞바뀐다</h2>
+  <table class="ledger">
+    <tr><td>문턱값</td><td class="v">위험 놓침</td><td class="v">헛경보</td><td class="v">판정</td></tr>
+    <tr><td>0.25° (처음 값)</td><td class="v c-red">약 16%</td><td class="v">거의 0%</td><td class="v">진짜 위험을 놓친다</td></tr>
+    <tr data-step="1"><td>0.10°</td><td class="v">거의 0%</td><td class="v c-red">약 50%</td><td class="v">헛경보가 너무 잦다</td></tr>
+    <tr data-step="2"><td>0.16°</td><td class="v c-green">약 0.3%</td><td class="v c-green">약 2.3%</td><td class="v">두 조건을 모두 만족</td></tr>
+  </table>
+  <p class="big mt" data-step="1">문턱을 낮추면 <b class="blank" data-n="7" data-step="1">헛경보</b>가 늘고, 높이면 진짜 위험을 <b class="blank" data-n="8" data-step="1">놓친다</b></p>
+  <p class="big" data-step="3">두 조건을 모두 만족하는 문턱값 범위: 약 <b class="blank" data-n="9" data-step="3">0.15~0.18</b> °</p>
+  <aside class="script">
+    <p>처음 값 0.25°에서는 헛경보는 거의 없지만, 위험한 건물의 약 16%를 놓칩니다.</p>
+    <p data-at="1">문턱을 0.10°로 내리면 놓치지는 않지만 정상 건물의 절반에서 경보가 울려요. 빈칸 7번, 헛경보. 빈칸 8번, 놓친다.</p>
+    <p data-at="2">0.16°이면 놓침 약 0.3%, 헛경보 약 2.3%로 두 조건을 모두 만족합니다.</p>
+    <p data-at="3">빈칸 9번, 약 0.15°에서 0.18° 사이. 인공지능의 판단은 결국 사람이 정한 문턱값에 따라 두 실수 사이에서 균형을 잡습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 도구 가르기 -->
+<section class="slide" id="s-tools" data-title="아날로그와 디지털 도구" data-part="③ 프로젝트">
+  <p class="kicker">③ 프로젝트 · 탐구 도구 8가지 나누기</p>
+  <h2>아날로그 도구와 디지털 탐구 도구</h2>
+  <div class="two">
+    <div class="t an"><h3>아날로그 도구</h3>
+      <div data-step="1"><div class="st">손으로 눈금을 읽는 피펫</div><div class="st">눈금을 읽어 공책에 적는 온·습도계</div><div class="st">긴 줄자</div><div class="st">눈으로 보고 스케치하는 광학 현미경 관찰</div></div></div>
+    <div class="t dg"><h3>디지털 탐구 도구</h3>
+      <div data-step="2"><div class="st">버튼 하나로 일정하게 옮기는 전자식 피펫</div><div class="st">측정값을 자동으로 저장하는 디지털 온·습도계</div><div class="st">레이저 거리 측정기</div><div class="st">측정값을 실시간 전송하는 IoT 센서</div></div></div>
+  </div>
+  <p class="big center mt" data-step="3">가르는 기준: 결과를 누가 기록하나 → 디지털 도구는 측정값을 <b class="blank" data-n="10" data-step="3">자동</b>으로 기록·저장·공유한다</p>
+  <aside class="script">
+    <p>이번 학기 프로젝트를 위해 먼저 도구를 가려 봅니다. 여덟 가지를 두 칸으로 나눠요.</p>
+    <p data-at="1">사람이 눈금을 읽고 기록하는 도구는 아날로그.</p>
+    <p data-at="2">숫자로 바꿔 정밀하게, 일정하게 재고 저장하는 도구는 디지털입니다.</p>
+    <p data-at="3">빈칸 10번, 자동. 광학 현미경이 헷갈린다면, 결과를 누가 기록하는지 물어보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 10 프로젝트 절차 -->
+<section class="slide" id="s-proj" data-title="생활 속 인공지능 고치기" data-part="③ 프로젝트">
+  <p class="kicker">③ 프로젝트 · 생활 속 인공지능 개선 아이디어</p>
+  <h2>프로젝트 절차를 순서대로</h2>
+  <ol class="steps4">
+    <li data-step="1">① 생활 속 인공지능 사례 찾기 (음성 비서, 추천 알고리즘, 자동 번역 …)</li>
+    <li data-step="2">② 직접 써 보며 불편한 점·오류·한계 기록하기</li>
+    <li data-step="3">③ 모둠 토의로 <b class="blank" data-n="11" data-step="3">개선 아이디어</b> 제안하기</li>
+    <li data-step="4">④ 포트폴리오로 정리해 발표·공유하기</li>
+  </ol>
+  <aside class="script">
+    <p>담임 선생님의 프로젝트, 생활 속 인공지능 개선 아이디어입니다. 절차를 순서대로 놓아 봅시다. 학생에게 먼저 순서를 물어봅니다.</p>
+    <p data-at="1">먼저 사례를 찾고,</p>
+    <p data-at="2">직접 써 보며 문제를 기록합니다. 쓰지 않고 상상만 하면 근거가 없어요.</p>
+    <p data-at="3">빈칸 11번, 개선 아이디어. 모둠 토의로 제안합니다.</p>
+    <p data-at="4">마지막으로 포트폴리오로 정리해 공유합니다. 개선 효과를 어떻게 확인할지도 함께 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 안전 보고서" data-part="③ 프로젝트">
+  <p class="kicker">결말 · 안전 보고서</p>
+  <h2>도구가 바뀌자 탐구의 속도와 규모가 바뀌었다</h2>
+  <div class="cols">
+    <div class="card"><h3>디지털 도구가 바꾼 것</h3><p>한 달에 한 번 → 1초에 여러 번. 자동 기록·저장·공유, 인공지능의 위험 예측</p></div>
+    <div class="card yel" data-step="1"><h3>그래도 사람이 정하는 것</h3><p>얼마나 자주 잴지(2배 규칙), 어디서 경보를 울릴지(문턱값), 인공지능의 판정을 전문가가 다시 확인</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">도구의 <b class="blank" data-n="12" data-step="2">원리</b>를 알아야 도구를 믿고 쓸 수 있다</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 디지털 도구는 탐구의 속도와 규모를 바꿨습니다.</p>
+    <p data-at="1">그런데 오늘 본 두 가지 결정은 모두 사람이 했어요. 첫 추리의 ㉢, 사람이 판단할 일이 없어진다는 생각은 틀렸습니다.</p>
+    <p data-at="2">빈칸 12번, 원리. 표지의 질문에 대한 답입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 2 Hz를 2 Hz로 재면" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>2 Hz로 흔들리는 건물을 1초에 2번 재면 기록은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 2 Hz 흔들림이 정확히 기록된다</div>
+    <div class="opt wrong" data-step="1">㉡ 실제보다 두 배 빠른 흔들림으로 기록된다</div>
+    <div class="opt right" data-step="1">㉢ 흔들리지 않는 것처럼 평평하게 기록된다</div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉢입니다. 늘 같은 순간만 찍히기 때문이에요. 첫 추리로 돌아가 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>도구를 믿으려면 원리를 알아야 한다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">센서가 인터넷으로 데이터를 모으는 <b>사물 인터넷</b>: 한 달에 한 번 → 1초에 여러 번, 자동 기록</li>
+    <li data-k="2" data-step="2"><b>표본화</b>: 흔들림의 <b>2배</b>보다 자주 재야 한다(2 Hz → 4 Hz 넘게), 드물면 <b>겹침 현상</b></li>
+    <li data-k="3" data-step="3">인공지능 <b>문턱값</b>: 낮추면 헛경보, 높이면 놓침 → 조건에 맞는 범위(약 0.15~0.18°)를 사람이 정한다</li>
+    <li data-k="4" data-step="4">생활 속 인공지능: 사례 찾기 → 써 보며 기록 → <b>개선 아이디어</b> → 포트폴리오 공유</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 도구를 믿으려면 무엇을 알아야 할까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 1초에 3번(3 Hz) 흔들리는 다리를 제대로 기록하려면 1초에 몇 번보다 자주 재야 할까?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 3번</div>
+        <div class="opt right" data-step="1">㉡ 6번</div>
+        <div class="opt wrong" data-step="1">㉢ 1.5번</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 인공지능 경보의 문턱값을 낮추면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 헛경보와 놓침이 모두 준다</div>
+        <div class="opt right" data-step="2">㉡ 놓침은 줄고 헛경보는 는다</div>
+        <div class="opt wrong" data-step="2">㉢ 놓침은 늘고 헛경보는 준다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 3 Hz의 2배, 6번보다 자주, ㉡.</p>
+    <p data-at="2">2번은 ㉡. 경보가 쉽게 울리니 위험은 덜 놓치지만 헛경보가 늘어납니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「기울어진 건물의 경보」</h2>
+  <div class="cols">
+    <div class="card"><h3>재는 횟수와 문턱을 직접 정해 보세요</h3><p>흔들림을 정확히 담는 가장 적은 측정 횟수(4.5~6 Hz)와 놓침 1% 이하·헛경보 5% 이하인 문턱값을 찾고, 도구 나누기와 프로젝트 절차 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 단원 · Ⅱ 융합과학 탐구의 과정</h3><p>01 필로티 2층은 왜 추울까 — 데이터로 탐구 문제를 찾고 방법을 설계합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script>
+  /* 표본화 그림: 2 Hz 흔들림 2초를 세 가지 측정 횟수(2 · 1.5 · 5 Hz)로 잰다. 줄마다 단계(0 · 2 · 3)에 드러난다 */
+  (function () {
+    var NS = "http://www.w3.org/2000/svg", g = document.getElementById("sp-rows"), F = 2;
+    function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+    [[2, 0, "1초에 2번 → 평평하게 기록", "#d9302c"], [1.5, 2, "1초에 1.5번 → 느린 가짜 흔들림", "#d9302c"], [5, 3, "1초에 5번 → 2 Hz가 담긴다", "#2b8a3e"]].forEach(function (r, i) {
+      var cy = 70 + i * 128, A = 42, x0 = 420, x1 = 1390, X = function (t) { return x0 + (x1 - x0) * t / 2; };
+      var row = el("g", r[1] ? { "data-step": r[1] } : {});
+      var d = ""; for (var t = 0; t <= 2.0001; t += 0.005) d += (t ? "L" : "M") + X(t).toFixed(1) + " " + (cy - A * Math.sin(2 * Math.PI * F * t)).toFixed(1) + " ";
+      row.appendChild(el("line", { x1: x0, y1: cy, x2: x1, y2: cy, stroke: "#c9d1dd", "stroke-width": 2 }));
+      row.appendChild(el("path", { d: d, fill: "none", stroke: "#74c0fc", "stroke-width": 4 }));
+      var pd = "", pts = [];
+      for (var k = 0; k / r[0] <= 2.0001; k++) { var tk = k / r[0], y = cy - A * Math.sin(2 * Math.PI * F * tk); pts.push([X(tk), y]); pd += (k ? "L" : "M") + X(tk).toFixed(1) + " " + y.toFixed(1) + " "; }
+      row.appendChild(el("path", { d: pd, fill: "none", stroke: r[3], "stroke-width": 4, "stroke-dasharray": "10 7" }));
+      pts.forEach(function (p) { row.appendChild(el("circle", { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 9, fill: r[3] })); });
+      var tx = el("text", { x: 0, y: cy + 9, "font-size": 24, "font-weight": 900, fill: r[3] }); tx.textContent = r[2]; row.appendChild(tx);
+      g.appendChild(row);
+    });
+  })();
+  /* 문턱값 그림: 정상 N(0.10°, 0.03°) · 위험 N(0.30°, 0.05°) — 단원 화면과 같은 분포 */
+  (function () {
+    function pdf(x, m, s) { return Math.exp(-0.5 * Math.pow((x - m) / s, 2)) / (s * Math.sqrt(2 * Math.PI)); }
+    var X = function (x) { return 120 + x / 0.45 * 1160; }, Y = function (v) { return 340 - v / 14 * 300; };
+    function area(m, s) { var d = "M" + X(0) + " " + Y(0); for (var x = 0; x <= 0.4501; x += 0.002) d += " L" + X(x).toFixed(1) + " " + Y(pdf(x, m, s)).toFixed(1); return d + " L" + X(0.45) + " " + Y(0) + " Z"; }
+    document.getElementById("th-ok").setAttribute("d", area(0.10, 0.03));
+    document.getElementById("th-bad").setAttribute("d", area(0.30, 0.05));
+    var t = document.getElementById("th-ticks");
+    for (var v = 0; v <= 0.4501; v += 0.05) { var e = document.createElementNS("http://www.w3.org/2000/svg", "text"); e.setAttribute("x", X(v).toFixed(1)); e.setAttribute("y", 372); e.textContent = v.toFixed(2); t.appendChild(e); }
+  })();
+</script>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

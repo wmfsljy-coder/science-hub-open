@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 사회 문제와 시민참여 (융합과학 탐구 Ⅲ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #p04-quiz .opt, #p04-check .opt { font-size: 27px; padding: 14px 22px; }
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .ways .w { background: #fff; border-radius: 20px; padding: 18px 22px; border-top: 10px solid var(--line); }
+  .ways .w h3 { font-size: 30px; margin-bottom: 6px; }
+  .ways .w p { font-size: 25px; color: var(--mute); line-height: 1.45; }
+  .ways .w.d { border-top-color: #1971c2; } .ways .w.p { border-top-color: #2b8a3e; } .ways .w.r { border-top-color: #e8590c; }
+  .bill { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 25px; }
+  .bill th { text-align: left; font-size: 21px; color: var(--mute); padding: 0 16px; }
+  .bill td { background: #fff; padding: 8px 16px; }
+  .bill td:first-child { border-radius: 14px 0 0 14px; font-weight: 800; width: 230px; white-space: nowrap; }
+  .bill td:last-child { border-radius: 0 14px 14px 0; text-align: center; }
+  .bill tr.pick td { background: #ebfbee; box-shadow: inset 0 0 0 3px #2b8a3e; }
+  .bill .n { text-align: center; width: 110px; font-weight: 800; }
+  .sorts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .sorts .s { background: #fff; border-radius: 18px; padding: 16px 22px; font-size: 26px; line-height: 1.45; }
+  .sorts .s b.tag { display: inline-block; margin-left: 8px; padding: 2px 12px; border-radius: 10px; color: #fff; font-size: 22px; }
+  .tag.d { background: #1971c2; } .tag.p { background: #2b8a3e; } .tag.r { background: #e8590c; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="p04-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="100칸으로 나눈 군 지도 위에 반딧불이 목격 칸이 띄엄띄엄 채워진 모습">
+      <g id="p04-cgrid" transform="translate(560 20)"></g>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 지도와 반딧불이의 모양은 실제와 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅲ 융합과학 탐구의 전망 · 04</p>
+    <h1>사회 문제와 시민참여</h1>
+    <p class="sub" data-step="1">반딧불이를 세는 사람들 — 시민은 과학에 어떻게 보탬이 될까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 반딧불이를 세는 시민 과학 프로젝트로, 시민이 과학 기술의 사회 문제 해결에 참여하는 길을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">부제의 질문을 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="p04-hook" data-title="사라지는 반딧불이" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>연구원은 단 두 명, 지도는 100칸</h2>
+  <div class="cols">
+    <div class="card">
+      <p>여름밤 반딧불이가 해마다 줄고 있다는 제보. 군 전체를 100칸으로 나눈 지도에서 사는 곳을 찾으려면 두 명으로는 <b>수년</b>이 걸린다.</p>
+      <p class="mt" data-step="1">그래서 주민이 스마트폰으로 목격 정보를 올리는 <b class="blank" data-n="1" data-step="1">시민 과학</b> 프로젝트를 시작했다.</p>
+    </div>
+    <div class="card" data-step="2">
+      <p class="q">첫 추리</p>
+      <p>과학 지식이 없는 주민의 데이터가 연구에 <b>도움이 될까?</b></p>
+      <p class="note" style="position:static;margin-top:18px">이유를 한 문장으로 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>군청의 생태 연구원은 두 명뿐입니다. 100칸을 다 조사하려면 여러 해가 걸려요.</p>
+    <p data-at="1">빈칸 1번, 시민 과학. 시민이 정해진 규칙에 따라 관찰 자료를 모아 과학 연구에 참여하는 것입니다.</p>
+    <p data-at="2">첫 추리는 답을 주지 않습니다. 이유를 한 문장으로 적게만 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="p04-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>시민은 과학에 어떻게 보탬이 될까</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">지도 채우기 — 몇 명이 필요할까</li>
+        <li data-k="②">시민이 과학에 참여하는 세 길</li>
+        <li data-k="③">인공지능 안전 법안 만들기</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 13번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 덩어리로 갑니다. 지도 채우기 계산, 시민 참여의 세 길, 그리고 모의 국회의 법안 만들기입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 확률 -->
+<section class="slide" id="p04-prob" data-title="한 칸이 비어 있을 확률" data-part="① 지도 채우기">
+  <p class="kicker">① 지도 채우기 · 계산의 약속</p>
+  <h2>참여자 한 명은 100칸 가운데 아무 한 칸을 조사한다</h2>
+  <div class="cols">
+    <div class="card">
+      <p>사는 곳이 제각각이라 같은 칸을 여러 명이 조사하기도 한다.</p>
+      <p class="mt" data-step="1">한 명이 어떤 칸을 <b>고르지 않을</b> 확률 = 99/100 = <b class="blank" data-n="2" data-step="1">0.99</b></p>
+      <p class="mt" data-step="2">n명 모두 그 칸을 고르지 않을 확률 = 0.99ⁿ</p>
+    </div>
+    <div class="card" data-step="3">
+      <h3>기대 채움률</h3>
+      <p class="big">1 − 0.99ⁿ</p>
+      <p class="mt">지도 100칸 가운데 채워질 것으로 기대되는 비율</p>
+    </div>
+  </div>
+  <p class="note">참여자가 칸을 무작위로 고른다고 가정한 기댓값 계산입니다.</p>
+  <aside class="script">
+    <p>계산을 위해 약속을 하나 합니다. 참여자 한 명은 아무 한 칸을 조사해 올립니다.</p>
+    <p data-at="1">어떤 칸 하나를 두고 보면, 한 사람이 그 칸을 고르지 않을 확률은 빈칸 2번, 0.99입니다.</p>
+    <p data-at="2">n명 모두가 그 칸을 비껴갈 확률은 0.99를 n번 곱한 값이에요.</p>
+    <p data-at="3">그러니 채워질 것으로 기대되는 비율은 1 − 0.99ⁿ입니다. 지난 단원의 동료 검토 계산과 같은 꼴이지요.</p>
+  </aside>
+</section>
+
+<!-- 5 그래프 -->
+<section class="slide" id="p04-cov" data-title="몇 명이면 90%를 채울까" data-part="① 지도 채우기">
+  <p class="kicker">① 지도 채우기 · 참여자 수에 따른 기대 채움률</p>
+  <h2>지도의 90% 이상을 채우려면 몇 명?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 440" aria-label="참여자 수 0~300명에 따른 기대 채움률 곡선">
+        <g id="p04-chart"></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">50명 → 약 <b class="blank" data-n="3" data-step="1">40</b> %</p>
+      <p class="mt" data-step="2">100명 → 약 63 % (100명이어도 다 차지 않는다)</p>
+      <p class="mt" data-step="3">90% 이상 → 적어도 약 <b class="blank" data-n="4" data-step="3">230</b> 명</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>가로축은 참여한 시민 수, 세로축은 기대 채움률입니다.</p>
+    <p data-at="1">50명이면 1 − 0.99의 50제곱, 빈칸 3번, 약 40%입니다.</p>
+    <p data-at="2">칸이 100개니 100명이면 다 찰 것 같지만 약 63%에 그칩니다.</p>
+    <p data-at="3">90%를 넘기려면 빈칸 4번, 약 230명이 필요합니다. 229명은 아직 90%에 조금 못 미쳐요.</p>
+  </aside>
+</section>
+
+<!-- 6 겹침 -->
+<section class="slide soft" id="p04-over" data-title="왜 230명이나 필요할까" data-part="① 지도 채우기">
+  <p class="kicker">① 지도 채우기 · 칸이 100개인데</p>
+  <h2>사람이 늘수록 새로 채워지는 칸은 줄어든다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>까닭</h3><p>이미 조사된 칸을 또 고르는 <b class="blank" data-n="5" data-step="1">겹침</b>이 많아진다.</p></div>
+    <div class="card" data-step="2"><h3>실제 시민 과학에서는</h3><p>사람들이 가까운 곳을 주로 조사해서 외딴 곳은 더 오래 비어 있기 쉽다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">칸을 나눠 맡기면 훨씬 적은 인원으로도 채울 수 있다 → 참여를 <b class="blank" data-n="6" data-step="3">고르게</b> 나누는 설계</p>
+  <aside class="script">
+    <p>칸이 100개인데 왜 230명이나 필요할까요?</p>
+    <p data-at="1">빈칸 5번, 겹침. 사람이 많을수록 이미 조사된 칸을 또 고르게 됩니다.</p>
+    <p data-at="2">실제로는 더 치우칩니다. 집 근처만 조사하니까요.</p>
+    <p data-at="3">그래서 운영자는 빈칸 6번, 참여를 고르게 나누는 설계를 해야 합니다. 비어 있는 칸을 알려 주는 것만으로도 효율이 크게 오릅니다.</p>
+  </aside>
+</section>
+
+<!-- 7 세 길 -->
+<section class="slide" id="p04-ways" data-title="시민이 과학에 참여하는 세 길" data-part="② 참여의 세 길">
+  <p class="kicker">② 시민 참여 · 여러 모습</p>
+  <h2>시민은 세 가지 길로 참여한다</h2>
+  <div class="ways">
+    <div class="w d" data-step="1"><h3><b class="blank" data-n="7" data-step="1">데이터 수집</b>에 참여</h3><p>관찰·측정해 올린다<br>예) 반딧불이 목격 위치와 시각을 앱에 올린다</p></div>
+    <div class="w p" data-step="2"><h3><b class="blank" data-n="8" data-step="2">문제 해결</b>에 참여</h3><p>아이디어·분석을 보탠다<br>예) 단백질 구조 맞추기 게임 ‘폴드잇’</p></div>
+    <div class="w r" data-step="3"><h3>규칙·정책에 참여</h3><p>제도를 함께 만든다<br>예) 서식지 보호 조례를 군 의회에 청원</p></div>
+  </div>
+  <aside class="script">
+    <p>시민 참여에는 여러 모습이 있습니다.</p>
+    <p data-at="1">빈칸 7번, 데이터 수집. 오늘의 반딧불이 기록이 여기에 들어갑니다.</p>
+    <p data-at="2">빈칸 8번, 문제 해결. 게임으로 단백질 구조를 찾아낸 폴드잇처럼 아이디어와 분석을 보탭니다.</p>
+    <p data-at="3">그리고 규칙과 정책을 함께 만드는 참여도 있어요. 청원이나 공청회입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 사례 나누기 -->
+<section class="slide" id="p04-sort" data-title="사례 나누기" data-part="② 참여의 세 길">
+  <p class="kicker">② 시민 참여 · 사례는 어느 길일까</p>
+  <h2>이 사례는 어떤 참여일까</h2>
+  <div class="sorts">
+    <div class="s">스마트폰 가속도 센서로 지진 진동을 감지해 보낸다<b class="tag d" data-step="1">데이터</b></div>
+    <div class="s">휠체어로 들어갈 수 있는 가게를 지도에 표시한다(<b class="blank" data-n="9" data-step="2">배리어 프리</b> 지도)<b class="tag p" data-step="2">문제 해결</b></div>
+    <div class="s">집 앞에 미세 먼지 센서를 달아 실시간 값을 공유한다<b class="tag d" data-step="3">데이터</b></div>
+    <div class="s">인공지능 안전 법안 공청회에 참석해 의견을 낸다<b class="tag r" data-step="4">규칙·정책</b></div>
+  </div>
+  <aside class="script">
+    <p>사례마다 세 길 가운데 어디인지 손을 들게 합니다.</p>
+    <p data-at="1">진동을 감지해 보내는 것은 데이터 수집. 시민 과학 센서 네트워크입니다.</p>
+    <p data-at="2">빈칸 9번, 배리어 프리 지도. 데이터를 모으는 데서 나아가 이동의 어려움이라는 사회 문제를 함께 풉니다.</p>
+    <p data-at="3">미세 먼지 센서는 데이터 수집.</p>
+    <p data-at="4">공청회 의견은 규칙 만들기 참여입니다. 다음 장면에서 직접 해 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 9 절차 -->
+<section class="slide soft" id="p04-steps" data-title="법안을 만드는 절차" data-part="③ 법안 만들기">
+  <p class="kicker">③ 프로젝트 · 모의 국회</p>
+  <h2>인공지능 안전 법안은 이렇게 만든다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">생활 속 인공지능의 사고·쟁점 사례 조사</li>
+    <li data-k="2" data-step="2">필요한 안전 기준(데이터 출처, 설명 가능성, 책임 소재) 논의</li>
+    <li data-k="3" data-step="3">논의한 기준을 <b class="blank" data-n="10" data-step="3">조항</b> 형태로 작성</li>
+    <li data-k="4" data-step="4">발표·질의·보완 뒤 모의 표결</li>
+  </ul>
+  <aside class="script">
+    <p>모의 국회 의장이 말합니다. 시민은 데이터를 모으는 것뿐 아니라 규칙을 만드는 데에도 참여할 수 있다고요.</p>
+    <p data-at="1">먼저 생활 속 인공지능의 사고와 쟁점 사례를 조사합니다.</p>
+    <p data-at="2">어떤 안전 기준이 필요한지 논의합니다.</p>
+    <p data-at="3">빈칸 10번, 조항. 논의한 기준을 법의 문장으로 씁니다.</p>
+    <p data-at="4">발표하고 질문을 받아 고친 뒤 표결합니다.</p>
+  </aside>
+</section>
+
+<!-- 10 조항 고르기 -->
+<section class="slide" id="p04-bill" data-title="안전과 부담 사이" data-part="③ 법안 만들기">
+  <p class="kicker">③ 프로젝트 · 분야마다 조항 하나씩</p>
+  <h2>안전 보호 20 이상, 규제 부담 15 이하</h2>
+  <table class="bill">
+    <tr><th>분야</th><th>조항</th><th class="n">안전</th><th class="n">부담</th></tr>
+    <tr class="pk" data-k="a"><td>① 출시 전 관리</td><td>고위험 AI 사전 인증 의무화</td><td class="n">9</td><td>7</td></tr>
+    <tr><td>① 출시 전 관리</td><td>스타트업 규제 샌드박스 제공</td><td class="n">2</td><td>1</td></tr>
+    <tr class="pk" data-k="b"><td>② 투명성</td><td>AI 판단 설명 요구권 보장</td><td class="n">6</td><td>3</td></tr>
+    <tr><td>② 투명성</td><td>학습 데이터 출처 공개 의무</td><td class="n">5</td><td>4</td></tr>
+    <tr class="pk" data-k="c"><td>③ 사고 뒤 책임</td><td>사고 발생 시 책임 소재 명확화</td><td class="n">7</td><td>5</td></tr>
+    <tr><td>③ 사고 뒤 책임</td><td>정기 편향성 감사 의무화</td><td class="n">8</td><td>6</td></tr>
+  </table>
+  <p class="big center" data-step="2">고른 세 조항: 안전 <b class="blank" data-n="11" data-step="2">22</b> · 부담 15 → 조건을 모두 만족</p>
+  <p class="note">점수는 토론을 돕기 위한 상대적인 값입니다.</p>
+  <aside class="script">
+    <p>분야마다 조항을 하나씩 골라 안전 보호 20 이상, 규제 부담 15 이하가 되게 합니다. 모둠별로 30초 고민하게 합니다.</p>
+    <p data-at="1">초록으로 표시된 세 조항을 봅니다. 사전 인증, 설명 요구권, 책임 소재 명확화.</p>
+    <p data-at="2">안전은 9 + 6 + 7, 빈칸 11번, 22. 부담은 7 + 3 + 5 = 15. 편향성 감사로 바꾸면 안전은 23이지만 부담이 16이 되어 넘칩니다. 안전과 부담 사이에서 균형을 찾는 것이 정책 토론의 핵심입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="p04-end" data-title="시민 과학 보고회" data-part="③ 법안 만들기">
+  <p class="kicker">사건 파일 ④ 해결 · 시민 과학 보고회</p>
+  <h2>두 명이 수년 걸릴 일을, 수백 명이 한 달에</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>작은 기록이 모이면</h3><p>연구자만으로는 불가능한 넓이와 속도로 데이터가 쌓인다.</p></div>
+    <div class="card" data-step="2"><h3>시민이 보태는 것</h3><p>데이터, 아이디어, 그리고 규칙을 만드는 <b class="blank" data-n="12" data-step="2">목소리</b></p></div>
+  </div>
+  <p class="big center mt2" data-step="3">융합과학기술의 사회 문제 해결 = 과학자 + <span class="c-orange">시민</span></p>
+  <aside class="script">
+    <p>보고회에서 정리합니다. 한 사람의 목격 기록은 작아 보여도 여럿이 모이면 다릅니다.</p>
+    <p data-at="2">시민은 데이터로, 아이디어로, 그리고 빈칸 12번, 목소리로 참여합니다.</p>
+    <p data-at="3">과학 지식이 없는 주민의 데이터가 도움이 될까? 처음 질문에 답할 준비가 되었지요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="p04-check" data-title="확인 — 어떤 참여일까" data-part="③ 법안 만들기">
+  <p class="kicker">확인 · “반딧불이 서식지 보호 조례 제정을 군 의회에 청원한다”</p>
+  <h2>이 사례는 어떤 참여일까?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 데이터 수집에 참여</div>
+    <div class="opt wrong" data-step="1">㉡ 문제 해결에 참여</div>
+    <div class="opt right" data-step="1">㉢ 규칙·정책에 참여</div>
+  </div>
+  <p class="big center mt2" data-step="2">조례·법안·청원·공청회 → <b class="blank" data-n="13" data-step="2">정책</b> 참여</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉢. 제도를 함께 만드는 참여입니다.</p>
+    <p data-at="2">빈칸 13번, 정책. 조례, 법안, 청원, 공청회가 보이면 규칙·정책 참여입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="p04-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>시민은 데이터로, 아이디어로, 목소리로</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>시민 과학</b>: 시민이 정해진 규칙에 따라 자료를 모아 연구에 참여한다</li>
+    <li data-k="2" data-step="2">기대 채움률 1 − 0.99ⁿ → 90% 이상에 약 <b>230명</b> (겹침 때문) → 참여를 고르게 나누는 설계</li>
+    <li data-k="3" data-step="3">참여의 세 길: <b>데이터 수집</b> · <b>문제 해결</b>(배리어 프리 지도, 폴드잇) · <b>규칙·정책</b></li>
+    <li data-k="4" data-step="4">법안 만들기: 안전과 부담 사이에서 균형을 찾는다(안전 22 · 부담 15)</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">처음 적은 첫 추리, 주민의 데이터가 도움이 될지 이유를 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="p04-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 100칸 지도에서 참여자 100명이 각자 아무 한 칸을 조사하면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 지도가 100% 찬다</div>
+        <div class="opt right" data-step="1">㉡ 겹침 때문에 약 63%만 찰 것으로 기대된다</div>
+        <div class="opt wrong" data-step="1">㉢ 아무 칸도 채워지지 않는다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 단백질 구조 맞추기 게임으로 새 구조를 찾는 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 데이터 수집 참여</div>
+        <div class="opt right" data-step="2">㉡ 문제 해결 참여</div>
+        <div class="opt wrong" data-step="2">㉢ 규칙·정책 참여</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 1 − 0.99의 100제곱은 약 0.63입니다.</p>
+    <p data-at="2">2번은 ㉡. 폴드잇은 게임으로 과학 문제 해결에 기여한 사례입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="p04-next" data-title="직접 해 보기 · 단원 정리" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「반딧불이를 세는 사람들」</h2>
+  <div class="cols">
+    <div class="card"><h3>운영자가 되어 보세요</h3><p>지도의 90% 이상이 채워질 참여자 수 찾기, 시민 참여 사례 8가지 나누기, 법안 절차 순서 맞추기와 조항 고르기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 단원 정리</h3><p>미래 사회, 사회적 난제, 연구 윤리, 시민참여까지 Ⅲ단원을 정리하기 탭에서 한 장으로 묶습니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다. 칠판에서 본 230명과 법안 조합을 학생이 직접 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function mk(tag, at, p, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
+    /* 표지: 10×10 지도, 목격 칸 몇 개 */
+    var cg = document.getElementById("p04-cgrid"), lit = [3, 7, 12, 18, 25, 26, 34, 41, 47, 52, 58, 63, 66, 71, 79, 84, 88, 95];
+    for (var i = 0; i < 100; i++) { var x = (i % 10) * 48, y = Math.floor(i / 10) * 48; mk("rect", { x: x, y: y, width: 44, height: 44, rx: 6, fill: lit.indexOf(i) >= 0 ? "#2b8a3e" : "#1f2d44" }, cg); if (lit.indexOf(i) >= 0) mk("circle", { cx: x + 22, cy: y + 22, r: 7, fill: "#ffe066" }, cg); }
+    /* 기대 채움률 곡선: 1 − 0.99ⁿ */
+    var c = document.getElementById("p04-chart"), X0 = 90, Y0 = 370, PW = 640, PH = 330;
+    function px(n) { return X0 + n / 300 * PW; } function py(p) { return Y0 - p * PH; }
+    mk("line", { x1: X0, y1: Y0, x2: X0 + PW, y2: Y0, stroke: "#1c3a5e", "stroke-width": 3 }, c);
+    mk("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - PH - 10, stroke: "#1c3a5e", "stroke-width": 3 }, c);
+    [0, 50, 100, 150, 200, 250, 300].forEach(function (n) { mk("text", { x: px(n), y: Y0 + 28, "font-size": 19, fill: "#1c3a5e", "text-anchor": "middle" }, c, n); });
+    [0, .5, 1].forEach(function (p) { mk("text", { x: X0 - 12, y: py(p) + 6, "font-size": 19, fill: "#1c3a5e", "text-anchor": "end" }, c, Math.round(p * 100) + "%"); });
+    mk("text", { x: X0 + PW / 2, y: Y0 + 58, "font-size": 20, fill: "#1c3a5e", "text-anchor": "middle" }, c, "참여한 시민 수 (명)");
+    mk("line", { x1: X0, y1: py(.9), x2: X0 + PW, y2: py(.9), stroke: "#e8590c", "stroke-width": 3, "stroke-dasharray": "10 8" }, c);
+    mk("text", { x: X0 + 8, y: py(.9) - 10, "font-size": 20, "font-weight": 800, fill: "#e8590c" }, c, "90%");
+    var d = ""; for (var n = 0; n <= 300; n += 5) d += (n ? " L" : "M") + px(n).toFixed(1) + " " + py(1 - Math.pow(0.99, n)).toFixed(1);
+    mk("path", { d: d, fill: "none", stroke: "#1971c2", "stroke-width": 5 }, c);
+    var m1 = mk("g", { "data-step": "1" }, c); mk("circle", { cx: px(50), cy: py(1 - Math.pow(.99, 50)), r: 10, fill: "#1971c2" }, m1);
+    var m2 = mk("g", { "data-step": "2" }, c); mk("circle", { cx: px(100), cy: py(1 - Math.pow(.99, 100)), r: 10, fill: "#1971c2" }, m2);
+    var m3 = mk("g", { "data-step": "3" }, c); mk("circle", { cx: px(230), cy: py(1 - Math.pow(.99, 230)), r: 11, fill: "#e8590c" }, m3);
+    mk("line", { x1: px(230), y1: py(1 - Math.pow(.99, 230)) + 12, x2: px(230), y2: Y0, stroke: "#e8590c", "stroke-width": 3, "stroke-dasharray": "6 6" }, m3);
+  })();
+  /* 조항 고르기: 1단계에서 세 조항을 표시 */
+  Board.on("p04-bill", function (step, slide) { Array.prototype.forEach.call(slide.querySelectorAll("tr.pk"), function (tr) { tr.classList.toggle("pick", step >= 1); }); });
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 사회 문제와 시민참여 (융합과학 탐구 Ⅲ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-04.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-04.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">융합과학 탐구 · Ⅲ 융합과학 탐구의 전망 · 04 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 사회 문제와 시민참여</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>도입 · 사라지는 반딧불이</h2>
+  <p>연구원 두 명, 군 전체 100칸 지도 → 수년이 걸린다. 주민이 스마트폰으로 목격 정보를 올리는 <b class="blank" data-n="1">시민 과학</b> 프로젝트를 시작했다.</p>
+
+  <h2>① 지도 채우기 — 몇 명이 필요할까</h2>
+  <ul>
+    <li>약속: 참여자 한 명은 100칸 가운데 아무 한 칸을 조사한다(같은 칸을 여러 명이 조사하기도 한다).</li>
+    <li>한 명이 어떤 칸을 고르지 않을 확률 = <b class="blank" data-n="2">0.99</b> → n명 모두 고르지 않을 확률 = 0.99ⁿ</li>
+    <li><span class="formula">기대 채움률 = 1 − 0.99ⁿ</span> (참여자가 칸을 무작위로 고른다고 가정한 기댓값)</li>
+  </ul>
+  <table>
+    <tr><th>참여자 수</th><td>50명</td><td>100명</td><td>90% 이상이 되는 가장 적은 수</td></tr>
+    <tr><th>기대 채움률</th><td>약 <b class="blank" data-n="3">40</b> %</td><td>약 63 %</td><td>약 <b class="blank" data-n="4">230</b> 명</td></tr>
+  </table>
+  <ul>
+    <li>칸이 100개인데 230명이 필요한 까닭: 이미 조사된 칸을 또 고르는 <b class="blank" data-n="5">겹침</b> (실제로는 가까운 곳만 조사해 외딴 곳이 비기 쉽다)</li>
+    <li>칸을 나눠 맡기면 적은 인원으로도 채울 수 있다 → 참여를 <b class="blank" data-n="6">고르게</b> 나누는 설계가 필요하다.</li>
+  </ul>
+
+  <h2>② 시민이 과학에 참여하는 세 길</h2>
+  <table>
+    <tr><th style="width:24%">참여 방식</th><th>하는 일</th><th style="width:44%">사례</th></tr>
+    <tr><td><b class="blank" data-n="7">데이터 수집</b>에 참여</td><td>관찰·측정해 올린다</td><td>반딧불이 목격 기록, 스마트폰 지진 센서, 미세 먼지 센서</td></tr>
+    <tr><td><b class="blank" data-n="8">문제 해결</b>에 참여</td><td>아이디어·분석을 보탠다</td><td><b class="blank" data-n="9">배리어 프리</b> 지도, 단백질 구조 게임 ‘폴드잇’</td></tr>
+    <tr><td>규칙·<b class="blank" data-n="13">정책</b>에 참여</td><td>제도를 함께 만든다</td><td>인공지능 안전 법안 공청회, 서식지 보호 조례 청원</td></tr>
+  </table>
+
+  <h2>③ 인공지능 안전 법안 만들기</h2>
+  <ul>
+    <li>절차: 사고·쟁점 사례 조사 → 안전 기준(데이터 출처, 설명 가능성, 책임 소재) 논의 → 기준을 <b class="blank" data-n="10">조항</b> 형태로 작성 → 발표·질의·보완 뒤 모의 표결</li>
+    <li>조건(안전 보호 20 이상, 규제 부담 15 이하)을 만족하는 조합: 고위험 AI 사전 인증(9·7) + AI 판단 설명 요구권(6·3) + 책임 소재 명확화(7·5) → 안전 <b class="blank" data-n="11">22</b> · 부담 15</li>
+    <li>시민은 데이터, 아이디어, 그리고 규칙을 만드는 <b class="blank" data-n="12">목소리</b>로 융합과학기술의 사회 문제 해결에 참여한다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 100칸 지도에서 참여자 100명이 각자 아무 한 칸을 조사하면? <span class="ans">→ ㉡</span><br>
+      ㉠ 지도가 100% 찬다 &nbsp; ㉡ 겹침 때문에 약 63%만 찰 것으로 기대된다 &nbsp; ㉢ 아무 칸도 채워지지 않는다</p>
+    <p>2. 단백질 구조 맞추기 게임으로 새 구조를 찾는 것은? <span class="ans">→ ㉡</span><br>
+      ㉠ 데이터 수집 참여 &nbsp; ㉡ 문제 해결 참여 &nbsp; ㉢ 규칙·정책 참여</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>과학 지식이 없는 주민의 데이터가 연구에 도움이 될까? 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-04.html · 이야기 ④ 「반딧불이를 세는 사람들」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

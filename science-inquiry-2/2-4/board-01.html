@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 프로젝트 · 스마트 온실 설계하기 (과학탐구실험2 Ⅱ-2 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 24px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 14px; line-height: 1.45; }
+  table.tb { border-collapse: collapse; font-size: 25px; width: 100%; }
+  table.tb td, table.tb th { border: 2px solid #c9d1dd; padding: 7px 14px; text-align: center; }
+  table.tb th { background: #eef2f8; }
+  table.tb td.x { color: #c92a2a; font-weight: 900; } table.tb td.o { color: #2b8a3e; font-weight: 900; }
+  .bucket h3 { font-size: 28px; margin-bottom: 10px; }
+  .bucket .it { font-size: 24px; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: #fff; margin-bottom: 8px; line-height: 1.4; }
+  .opt3 .card h3 { font-size: 28px; } .opt3 .card p { font-size: 24px; line-height: 1.45; margin: 0 0 6px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="센서와 마이크로컨트롤러, 지붕 창·LED·펌프를 단 겨울 딸기 온실"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학탐구실험2 · Ⅱ-2 미래 사회와 첨단 과학 탐구 (2) · 01</p>
+    <h1>스마트 온실 설계하기</h1>
+    <p class="sub" data-step="1">겨울 딸기 온실 — 할머니 대신 온실이 스스로 돌보게</p>
+  </div>
+  <aside class="script">
+    <p>할머니의 겨울 딸기 온실입니다. 새벽마다 창문을 여닫고 물을 주느라 쉴 틈이 없으세요.</p>
+    <p data-at="1">오늘은 손주가 되어 온실에 센서와 마이크로컨트롤러를 달고, 장치들이 스스로 옳게 움직이는 규칙을 설계합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="온실이 스스로 돌보려면?" data-part="도입">
+  <p class="kicker">도입 · 할머니의 새벽</p>
+  <h2>“온실이 알아서 해 주면 좋으련만”</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>할머니는 새벽 5시에 창문을 닫고, 한낮에는 다시 열고, 흙을 만져 보며 물을 줍니다. 조금만 늦어도 딸기가 얼거나 데고 맙니다.</p>
+      <p class="big mt">할머니 대신 온실이 스스로 돌보게 하려면?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 창문을 늘 조금 열어 둔다</div>
+        <div class="opt">㉡ 정해진 시각마다 창문·펌프를 켠다</div>
+        <div class="opt">㉢ 온실 상태를 재고 그에 맞춰 움직인다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지난 시간의 자동 급수 장치를 떠올리게 합니다. 이번에는 장치가 셋입니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 한 문장씩 듣습니다. 답은 주지 않습니다. 오늘 끝에 다시 고르게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>스마트 온실</b><span>센서와 제어로 스스로 돌보는 온실</span></div>
+    <div class="card"><b>입력·판단·출력</b><span>재고, 비교하고, 움직이는 구조</span></div>
+    <div class="card"><b>기준값</b><span>켜고 끄는 경계, 과학 지식에서 나온다</span></div>
+    <div class="card"><b>안전장치</b><span>센서가 고장 나도 작물을 지키는 장치</span></div>
+    <div class="card"><b>발표와 확산</b><span>설계를 나누어 널리 퍼뜨리기</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 입력·판단·출력 -->
+<section class="slide" id="s-io" data-title="재고, 비교하고, 움직인다" data-part="① 온실의 구조">
+  <p class="kicker">① 스마트 온실의 구조 · 온실을 반으로 잘라 보면</p>
+  <h2>재는 센서, 비교하는 제어 장치, 움직이는 작동기</h2>
+  <svg id="ioSvg" viewBox="0 0 1400 380" width="1400" height="380" aria-label="온도·빛·흙 수분 센서가 잰 값을 마이크로컨트롤러가 기준값과 비교해 지붕 창, LED, 펌프를 켜고 끈다"></svg>
+  <div class="cols c3" style="gap:26px">
+    <p class="cap" data-step="1">온도·빛·흙 수분을 잰다 → <b class="blank" data-n="1" data-step="1">입력</b></p>
+    <p class="cap" data-step="2">기준값과 비교해 정한다 → <b class="blank" data-n="2" data-step="2">판단</b></p>
+    <p class="cap" data-step="3">창·LED·펌프를 움직인다 → <b class="blank" data-n="3" data-step="3">출력</b></p>
+  </div>
+  <aside class="script">
+    <p>할머니께 설명드릴 그림입니다. 온실 안에서 일이 세 단계로 나뉩니다.</p>
+    <p data-at="1">빈칸 1번, 입력. 온습도 센서, 조도 센서, 토양 수분 센서가 온실 상태를 잽니다.</p>
+    <p data-at="2">빈칸 2번, 판단. 마이크로컨트롤러가 잰 값을 미리 정한 기준값과 비교합니다.</p>
+    <p data-at="3">빈칸 3번, 출력. 지붕 창 모터, LED, 펌프가 판단대로 움직입니다. 장치 크기와 배치는 보기 쉽게 꾸민 거예요.</p>
+  </aside>
+</section>
+
+<!-- 5 기준값은 과학 지식에서 -->
+<section class="slide soft" id="s-know" data-title="기준값은 어디서 오나" data-part="① 온실의 구조">
+  <p class="kicker">① 스마트 온실의 구조 · 딸기가 좋아하는 조건</p>
+  <h2>켜고 끄는 경계는 작물에 대한 과학 지식에서 나온다</h2>
+  <svg id="knSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="딸기는 28도를 넘으면 힘들고, 흐린 날에는 빛이 모자라며, 흙 수분 30% 아래면 목마르다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">장치를 켜고 끄는 경계 값 → <b class="blank" data-n="4" data-step="1">기준값</b></p>
+    <p class="cap" data-step="2">기준값의 근거: 딸기가 자라기 좋은 조건이라는 <b class="blank" data-n="5" data-step="2">과학 지식</b></p>
+  </div>
+  <aside class="script">
+    <p>마이크로컨트롤러는 무엇과 비교할까요? 설계자인 내가 정해 주는 값입니다.</p>
+    <p data-at="1">빈칸 4번, 기준값. 이보다 높으면 창문을 연다, 이보다 낮으면 펌프를 켠다 하는 경계예요.</p>
+    <p data-at="2">빈칸 5번, 과학 지식. 딸기는 28 °C를 넘으면 힘들어하고, 흐린 날엔 빛이 모자라며, 흙 수분이 30% 아래면 목말라합니다. 이 값들은 설명을 위해 단순하게 정한 것이고, 실제로는 품종과 자라는 단계에 따라 다릅니다.</p>
+  </aside>
+</section>
+
+<!-- 6 처음 규칙 -->
+<section class="slide" id="s-rule" data-title="처음 규칙으로 여섯 상황" data-part="② 규칙 설계">
+  <p class="kicker">② 규칙 설계 · 미션: 여섯 가지 상황에서 세 장치가 모두 옳게</p>
+  <h2>처음 정한 기준으로는 여섯 상황 중 셋이 틀렸다</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;align-items:center;gap:40px">
+    <table class="tb">
+      <tr><th>상황</th><th>장치</th><th>해야 할 일</th><th>처음 규칙</th></tr>
+      <tr><td>맑은 한낮 29 °C</td><td>창문</td><td>연다</td><td class="x" data-step="1">안 연다 ✗</td></tr>
+      <tr><td>선선한 아침 24 °C</td><td>창문</td><td>닫는다</td><td class="o" data-step="1">닫는다 ✓</td></tr>
+      <tr><td>흐린 낮 3,000 lux</td><td>LED</td><td>켠다</td><td class="x" data-step="1">안 켠다 ✗</td></tr>
+      <tr><td>맑은 낮 15,000 lux</td><td>LED</td><td>끈다</td><td class="o" data-step="1">끈다 ✓</td></tr>
+      <tr><td>흙 수분 25%</td><td>펌프</td><td>켠다</td><td class="x" data-step="1">안 켠다 ✗</td></tr>
+      <tr><td>흙 수분 45%</td><td>펌프</td><td>끈다</td><td class="o" data-step="1">끈다 ✓</td></tr>
+    </table>
+    <div class="lines">
+      <p>처음 규칙: 32 °C보다 높으면 창문 열기 · 1,000 lux보다 어두우면 LED 켜기 · 수분 15%보다 낮으면 펌프 켜기</p>
+      <p data-step="2">자동 장치는 센서 값을 기준값과 <b class="blank" data-n="6" data-step="2">비교</b>해 켜고 끈다 → 기준이 맞지 않으면 필요할 때 켜지지 않는다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>단원 화면 장면 2의 미션입니다. 처음 들어 있던 기준으로 여섯 상황을 따져 봅니다.</p>
+    <p data-at="1">29 °C는 32 °C보다 낮아서 창문이 안 열리고, 3,000 lux는 1,000 lux보다 밝아서 LED가 안 켜지고, 25%는 15%보다 높아서 펌프가 안 켜집니다. 셋이 틀렸어요.</p>
+    <p data-at="2">빈칸 6번, 비교. 장치는 센서 값과 기준값을 비교할 뿐이라, 기준을 잘못 정하면 딸기가 데고 어둡고 목마릅니다.</p>
+  </aside>
+</section>
+
+<!-- 7 통과하는 기준 범위 -->
+<section class="slide" id="s-range" data-title="여섯 상황을 모두 통과하는 기준" data-part="② 규칙 설계">
+  <p class="kicker">② 규칙 설계 · 두 시험 값 사이에 기준을 놓는다</p>
+  <h2>해야 할 일이 갈리는 두 값 사이에 기준을 둔다</h2>
+  <svg id="rgSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="창문 기준은 24도 초과 29도 미만, LED 기준은 3,000 lux 초과 15,000 lux 이하, 펌프 기준은 25% 초과 45% 이하에서 여섯 상황을 모두 통과한다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">창문: 24 °C와 29 °C 사이 → <b class="blank" data-n="7" data-step="1">24~28</b> °C</p>
+    <p class="cap" data-step="3">펌프: 25%와 45% 사이 → <b class="blank" data-n="8" data-step="3">30~45</b>% (LED는 4,000~15,000 lux)</p>
+  </div>
+  <aside class="script">
+    <p>각 장치마다 해야 할 일이 갈리는 두 시험 값이 있습니다. 기준은 그 사이에 놓아야 해요.</p>
+    <p data-at="1">창문은 24 °C에서는 닫고 29 °C에서는 열어야 하니, 빈칸 7번, 24~28 °C 사이에 기준을 둡니다. 딸기가 28 °C를 넘으면 힘들어한다는 지식과도 맞아요.</p>
+    <p data-at="2">LED는 3,000 lux에서 켜고 15,000 lux에서 끄니, 단원 화면 눈금으로 4,000~15,000 lux입니다.</p>
+    <p data-at="3">펌프는 25%에서 켜고 45%에서 끄니, 빈칸 8번, 30~45%. 딸기가 30% 아래면 목말라한다는 지식과 맞습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 센서 고장 -->
+<section class="slide soft" id="s-fail" data-title="센서가 고장 나면" data-part="③ 고장 대비">
+  <p class="kicker">③ 센서가 고장 나면 · “오늘 아침 온도 센서가 계속 20 °C만 가리켰대”</p>
+  <h2>센서가 멈추면, 장치는 틀린 값을 믿고 움직인다</h2>
+  <svg id="flSvg" viewBox="0 0 1400 400" width="1400" height="400" aria-label="오전 6시부터 오후 6시까지 실제 온실 온도는 한낮 38도까지 오르지만, 고장 난 센서는 계속 20도를 가리켜 창문이 열리지 않는다"></svg>
+  <p class="cap" data-step="2">센서는 20 °C만 가리키는데, 실제 온실은 한낮 <b class="blank" data-n="9" data-step="2">38</b> °C → 창문이 열리지 않았다</p>
+  <aside class="script">
+    <p>단원 화면 장면 3입니다. 큰일 날 뻔한 아침이 있었어요.</p>
+    <p data-at="1">아침부터 온도 센서가 고장 나 계속 20 °C만 가리켰습니다. 기준 28 °C보다 낮으니 마이크로컨트롤러는 창문을 열 필요가 없다고 판단해요.</p>
+    <p data-at="2">빈칸 9번, 38. 실제 온실은 한낮에 38 °C까지 올랐습니다. 장치는 센서를 믿을 수밖에 없어요.</p>
+  </aside>
+</section>
+
+<!-- 9 안전장치 고르기 -->
+<section class="slide" id="s-safe" data-title="안전장치 고르기" data-part="③ 고장 대비">
+  <p class="kicker">③ 센서가 고장 나면 · 미션: 1시간 안에 알아채고, 쓸데없이 창문을 열지 않기</p>
+  <h2>센서 두 개를 서로 비교하면 바로 알아챈다</h2>
+  <div class="cols c3 opt3" style="gap:26px">
+    <div class="card green" data-step="1"><h3>① 온도 센서 두 개 비교</h3><p>두 값이 어긋나면 경고</p><p><b>오전 6시 12분쯤</b> 알아챔 ✓</p><p>창문을 열어 최고 약 26 °C</p></div>
+    <div class="card red" data-step="2"><h3>② 3시간 값이 안 변하면 경고</h3><p>오전 9시에야 알아챔 ✗</p><p>그사이 온실 약 31 °C까지</p></div>
+    <div class="card red" data-step="2"><h3>③ 날씨와 상관없이 정오에 창문 열기</h3><p>추운 날에도 열린다 ✗</p><p>고장을 알아채지도 못한다</p></div>
+  </div>
+  <p class="cap mt" data-step="3">센서가 고장 나도 작물을 지키도록 대비하는 장치 → <b class="blank" data-n="10" data-step="3">안전장치</b> (실제로는 여러 겹으로 둔다)</p>
+  <aside class="script">
+    <p>세 가지 안전장치 후보를 단원 화면 모형으로 하루씩 돌려 봤습니다. 아침 6시부터 센서가 멈춘 상황이에요.</p>
+    <p data-at="1">①은 두 센서 값이 어긋나는 걸 보고 6시 12분쯤 바로 알아챕니다. 창문을 열어 온실이 26 °C 안팎에 머물러요.</p>
+    <p data-at="2">②는 3시간을 기다려 9시에야 알아채니 그사이 31 °C까지 올라갑니다. ③은 날씨를 안 보고 정오에 열어 버리니 추운 날엔 딸기가 얼 수 있고, 고장도 모릅니다.</p>
+    <p data-at="3">빈칸 10번, 안전장치. 실제 장치는 고장 모양이 여러 가지라서 안전장치를 여러 겹으로 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 10 온실의 부품들 -->
+<section class="slide" id="s-parts" data-title="온실의 부품들" data-part="③ 고장 대비">
+  <p class="kicker">③ 할머니께 설명하기 · 여덟 가지 부품을 역할별로</p>
+  <h2>거의 모든 자동 장치는 입력 → 판단 → 출력</h2>
+  <div class="cols c3" style="gap:24px">
+    <div class="card blue bucket" data-step="1"><h3>📥 입력 — 잰다</h3>
+      <div class="it">온습도 센서 · 조도 센서 · 토양 수분 센서</div>
+      <div class="it">재는 부품 → <b class="blank" data-n="11" data-step="1">센서</b></div></div>
+    <div class="card yel bucket" data-step="2"><h3>🧠 판단 — 비교한다</h3>
+      <div class="it">‘28 °C 넘으면 창문 열기’ 같은 기준을 담은 프로그램</div>
+      <div class="it">아두이노 보드 같은 <b class="blank" data-n="12" data-step="2">마이크로컨트롤러</b></div></div>
+    <div class="card green bucket" data-step="3"><h3>📤 출력 — 움직인다</h3>
+      <div class="it">창문 모터 · 물 펌프 · 생장용 LED</div>
+      <div class="it">판단대로 움직이는 부품 → <b class="blank" data-n="13" data-step="3">작동기</b></div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면 장면 4의 미션입니다. 할머니께 설명드리려면 부품을 역할별로 나눠 두는 게 좋겠죠.</p>
+    <p data-at="1">재는 것, 빈칸 11번, 센서. 온습도, 조도, 토양 수분 센서입니다.</p>
+    <p data-at="2">판단하는 것, 빈칸 12번, 마이크로컨트롤러. 기준을 담은 프로그램도 판단 쪽이에요. 무엇을 할지 정하니까요.</p>
+    <p data-at="3">움직이는 것, 빈칸 13번, 작동기. 창문 모터, 펌프, LED입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 실제 스마트 팜과 확산 -->
+<section class="slide soft" id="s-share" data-title="실제 스마트 팜과 발표" data-part="④ 발표와 확산">
+  <p class="kicker">④ 결말 — 할머니의 늦잠 · 과학자의 눈</p>
+  <h2>할머니는 이번 겨울 처음으로 늦잠을 주무셨다</h2>
+  <svg id="shSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="우리 온실의 설계를 마을 농가 모임에서 발표하자 이웃 온실 세 곳이 따라 만든다"></svg>
+  <div class="cols" style="gap:30px">
+    <div class="lines"><p data-step="1">실제 스마트 팜: 켜는·끄는 기준을 따로(이력), 여러 센서 값을 함께, 원격으로 상태 알림</p></div>
+    <div class="lines"><p data-step="2">마을 농가 모임에서 발표 → 이웃 온실 세 곳이 따라 만들기로 → 설계의 <b class="blank" data-n="14" data-step="2">확산</b></p></div>
+  </div>
+  <aside class="script">
+    <p>온실은 이제 스스로 재고, 판단하고, 움직입니다.</p>
+    <p data-at="1">실제 스마트 팜은 지난 시간에 배운 이력 제어처럼 기준을 둘로 두고, 여러 센서를 함께 보며, 휴대전화로 상태를 알려 줍니다.</p>
+    <p data-at="2">빈칸 14번, 확산. 이 설계를 마을 농가 모임에서 발표했더니 이웃 온실 세 곳이 따라 만들기로 했어요. 다음 시간에는 이렇게 나눌 때 지켜야 할 연구 윤리를 다룹니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 기준을 너무 높이면?" data-part="④ 발표와 확산">
+  <p class="kicker">확인</p>
+  <h2>LED 켜는 기준을 20,000 lux로 정하면?</h2>
+  <div class="card">
+    <p class="q">‘밝기가 기준보다 어두우면 LED 켜기’ 규칙에서 LED는 어떻게 될까?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 흐린 날에도 LED가 켜지지 않는다</div>
+      <div class="opt right" data-step="1">㉡ 흐린 날은 물론, 꽤 밝은 낮(15,000 lux)에도 LED가 켜진다</div>
+      <div class="opt wrong" data-step="1">㉢ LED가 더 밝게 빛난다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 동안 생각하게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">㉡입니다. 15,000 lux도 20,000 lux보다 어두우니 켜집니다. 기준이 너무 높거나 낮으면 필요 없을 때 켜지거나 필요할 때 켜지지 않아요.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>재고 → 판단하고 → 움직인다, 고장까지 대비한다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>입력</b>(센서) → <b>판단</b>(마이크로컨트롤러) → <b>출력</b>(작동기: 창문 모터·LED·펌프)</li>
+    <li data-k="2" data-step="2">센서 값을 <b>기준값</b>과 비교 · 기준값은 작물에 대한 과학 지식에서 나온다</li>
+    <li data-k="3" data-step="3">해야 할 일이 갈리는 두 값 사이에 기준을 둔다(창문 24~28 °C, 펌프 30~45%)</li>
+    <li data-k="4" data-step="4">센서 두 개 비교 같은 <b>안전장치</b>로 고장에 대비하고, 설계를 발표해 확산한다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉢이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 창문 여는 기준을 26 °C로 정하면, 29 °C 한낮과 24 °C 아침에 창문은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 둘 다 연다</div>
+        <div class="opt right" data-step="1">㉡ 29 °C에서만 연다</div>
+        <div class="opt wrong" data-step="1">㉢ 둘 다 열지 않는다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 다음 중 ‘출력’에 해당하는 부품은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 토양 수분 센서</div>
+        <div class="opt wrong" data-step="2">㉡ 마이크로컨트롤러</div>
+        <div class="opt right" data-step="2">㉢ 창문을 여닫는 모터</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 29 °C는 26 °C보다 높아 열고, 24 °C는 낮아서 닫습니다. 26은 24~28 사이라 두 상황 모두 옳아요.</p>
+    <p data-at="2">2번은 ㉢. 센서는 입력, 마이크로컨트롤러는 판단, 모터는 판단대로 움직이는 출력입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「겨울 딸기 온실」</h2>
+  <div class="cols">
+    <div class="card"><h3>기준값과 안전장치를 직접 골라 보세요</h3><p>여섯 상황을 모두 통과하는 세 기준값 찾기, 1시간 안에 고장을 알아채는 안전장치 고르기, 부품 여덟 가지를 입력·판단·출력으로 나누기가 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 센서 발명품과 연구 윤리</h3><p>「숨 막히는 5교시」 — 이산화 탄소 센서로 생활 발명품을 만들고, 시제품을 발표할 때 지킬 연구 윤리를 생각합니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  /* 온실 단면(지붕 창 · 딸기 줄 · 센서 · 장치) */
+  function house(x, y, w, h, opt) {
+    var s = "<path d='M" + x + " " + (y + h * 0.35) + " L" + (x + w / 2) + " " + y + " L" + (x + w) + " " + (y + h * 0.35) + " V" + (y + h) + " H" + x + " Z' fill='" + (opt.fill || "#e7f5ff") + "' stroke='" + (opt.line || "#74c0fc") + "' stroke-width='4' opacity='.95'/>";
+    s += "<rect x='" + x + "' y='" + (y + h - 40) + "' width='" + w + "' height='40' fill='#8a5a3b'/>";
+    for (var i = 0; i < 6; i++) { var cx = x + 50 + i * (w - 100) / 5; s += "<circle cx='" + cx + "' cy='" + (y + h - 52) + "' r='16' fill='#2f9e44'/><circle cx='" + (cx + 8) + "' cy='" + (y + h - 40) + "' r='8' fill='#e03131'/>"; }
+    return s;
+  }
+
+  /* 표지 */
+  (function () {
+    var h = house(1040, 90, 460, 360, { fill: "#1c2a3a", line: "#74c0fc" });
+    h += "<g data-step='1'><path d='M1270 90 L1350 60' stroke='#ffd43b' stroke-width='10'/><rect x='1090' y='250' width='40' height='26' rx='5' fill='#2f9e44'/><text x='1110' y='242' font-size='17' font-weight='800' fill='#b2f2bb' text-anchor='middle'>센서</text><circle cx='1400' cy='250' r='18' fill='#f783ac'/><text x='1400' y='226' font-size='17' font-weight='800' fill='#fcc2d7' text-anchor='middle'>LED</text><rect x='1235' y='300' width='70' height='40' rx='8' fill='#1971c2'/><text x='1270' y='326' font-size='15' font-weight='900' fill='#fff' text-anchor='middle'>MCU</text></g>";
+    h += "<g fill='#e7f5ff' opacity='.5'><circle cx='160' cy='120' r='4'/><circle cx='300' cy='80' r='3'/><circle cx='420' cy='160' r='4'/><circle cx='560' cy='100' r='3'/><circle cx='700' cy='150' r='4'/><circle cx='840' cy='90' r='3'/></g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 입력 → 판단 → 출력 */
+  (function () {
+    var h = "<defs>" + mk("io-a", "#495057") + "</defs>";
+    var S = [["🌡 온습도 센서", 60], ["☀ 조도 센서", 150], ["💧 토양 수분 센서", 240]], O = [["🪟 지붕 창 모터", 60], ["💡 생장용 LED", 150], ["🚿 물 펌프", 240]];
+    h += "<g data-step='1'>";
+    S.forEach(function (s) { h += "<rect x='40' y='" + s[1] + "' width='300' height='64' rx='16' fill='#d3f9d8' stroke='#2b8a3e' stroke-width='3'/><text x='190' y='" + (s[1] + 42) + "' font-size='25' font-weight='900' fill='#2b8a3e' text-anchor='middle'>" + s[0] + "</text>"; });
+    h += "<text x='190' y='340' font-size='24' font-weight='900' fill='#2b8a3e' text-anchor='middle'>재기</text></g>";
+    h += "<g data-step='2'>";
+    S.forEach(function (s) { h += "<path d='M345 " + (s[1] + 32) + " L545 180' stroke='#495057' stroke-width='4' marker-end='url(#io-a)'/>"; });
+    h += "<rect x='560' y='100' width='280' height='160' rx='24' fill='#1971c2'/>" + "<text x='700' y='165' font-size='26' font-weight='900' fill='#fff' text-anchor='middle'>마이크로컨트롤러</text><text x='700' y='205' font-size='21' font-weight='700' fill='#d0ebff' text-anchor='middle'>잰 값 ↔ 기준값 비교</text>";
+    h += "<text x='700' y='340' font-size='24' font-weight='900' fill='#1864ab' text-anchor='middle'>비교하기</text></g>";
+    h += "<g data-step='3'>";
+    O.forEach(function (o) { h += "<path d='M845 180 L1045 " + (o[1] + 32) + "' stroke='#495057' stroke-width='4' marker-end='url(#io-a)'/><rect x='1060' y='" + o[1] + "' width='300' height='64' rx='16' fill='#fff3bf' stroke='#e67700' stroke-width='3'/><text x='1210' y='" + (o[1] + 42) + "' font-size='25' font-weight='900' fill='#e67700' text-anchor='middle'>" + o[0] + "</text>"; });
+    h += "<text x='1210' y='340' font-size='24' font-weight='900' fill='#e67700' text-anchor='middle'>움직이기</text></g>";
+    h += "<text x='1390' y='378' font-size='17' fill='#868e96' text-anchor='end'>⚠ 부품 크기와 배치는 보기 쉽게 꾸민 그림</text>";
+    $("ioSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 딸기가 좋아하는 조건 — 세 눈금 */
+  (function () {
+    var G = [["🌡 온도", 10, 40, "°C", [[10, 28, "#d3f9d8", "알맞음"], [28, 40, "#ffc9c9", "28 °C 넘으면 힘듦"]], 1], ["☀ 밝기", 0, 20000, "lux", [[0, 4000, "#ffe8cc", "흐린 날 빛 모자람"], [4000, 20000, "#d3f9d8", "충분"]], 1], ["💧 흙 수분", 0, 70, "%", [[0, 30, "#ffe8cc", "30% 아래 목마름"], [30, 70, "#d3f9d8", "알맞음"]], 2]];
+    var h = "";
+    G.forEach(function (g, i) {
+      var y = 40 + i * 100, X0 = 260, X1 = 1340;
+      function X(v) { return X0 + (v - g[1]) / (g[2] - g[1]) * (X1 - X0); }
+      h += "<g" + (i ? " data-step='" + g[5] + "'" : "") + "><text x='" + (X0 - 20) + "' y='" + (y + 40) + "' font-size='27' font-weight='900' fill='#161b28' text-anchor='end'>" + g[0] + "</text>";
+      g[4].forEach(function (z) { h += "<rect x='" + X(z[0]) + "' y='" + y + "' width='" + (X(z[1]) - X(z[0])) + "' height='56' fill='" + z[2] + "' stroke='#adb5bd' stroke-width='2'/><text x='" + ((X(z[0]) + X(z[1])) / 2) + "' y='" + (y + 37) + "' font-size='22' font-weight='800' fill='#343a40' text-anchor='middle'>" + z[3] + "</text>"; });
+      h += "<text x='" + X0 + "' y='" + (y + 80) + "' font-size='18' fill='#868e96' text-anchor='middle'>" + g[1].toLocaleString("en-US") + "</text><text x='" + X1 + "' y='" + (y + 80) + "' font-size='18' fill='#868e96' text-anchor='middle'>" + g[2].toLocaleString("en-US") + " " + g[3] + "</text></g>";
+    });
+    h += "<text x='1390' y='22' font-size='17' fill='#868e96' text-anchor='end'>딸기에 알맞은 값은 설명을 위해 단순하게 정한 값(모형)</text>";
+    $("knSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 통과 범위 */
+  (function () {
+    var D = [["🪟 창문 (온도 > 기준 → 열기)", 20, 36, 24, 29, 24, 28, "°C", 1, function (v) { return v + " °C"; }], ["💡 LED (밝기 < 기준 → 켜기)", 1000, 20000, 3000, 15000, 4000, 15000, "lux", 2, function (v) { return v.toLocaleString("en-US"); }], ["🚿 펌프 (수분 < 기준 → 켜기)", 5, 50, 25, 45, 30, 45, "%", 3, function (v) { return v + "%"; }]];
+    var h = "";
+    D.forEach(function (d, i) {
+      var y = 40 + i * 120, X0 = 520, X1 = 1340;
+      function X(v) { return X0 + (v - d[1]) / (d[2] - d[1]) * (X1 - X0); }
+      h += "<text x='" + (X0 - 30) + "' y='" + (y + 38) + "' font-size='25' font-weight='900' fill='#161b28' text-anchor='end'>" + d[0] + "</text>";
+      h += "<line x1='" + X0 + "' y1='" + (y + 30) + "' x2='" + X1 + "' y2='" + (y + 30) + "' stroke='#adb5bd' stroke-width='6' stroke-linecap='round'/>";
+      h += "<g data-step='" + d[8] + "'><rect x='" + X(d[5]) + "' y='" + (y + 14) + "' width='" + Math.max(10, X(d[6]) - X(d[5])) + "' height='32' rx='10' fill='#69db7c'/>";
+      h += "<text x='" + ((X(d[5]) + X(d[6])) / 2) + "' y='" + (y + 84) + "' font-size='22' font-weight='900' fill='#2b8a3e' text-anchor='middle'>기준 " + d[9](d[5]) + "~" + d[9](d[6]) + "</text></g>";
+      [[d[3], "#e8590c"], [d[4], "#1971c2"]].forEach(function (p) { h += "<circle cx='" + X(p[0]) + "' cy='" + (y + 30) + "' r='12' fill='" + p[1] + "'/><text x='" + X(p[0]) + "' y='" + (y + 2) + "' font-size='20' font-weight='800' fill='" + p[1] + "' text-anchor='middle'>" + d[9](p[0]) + "</text>"; });
+    });
+    h += "<text x='520' y='392' font-size='18' fill='#868e96'>주황·파랑 점 = 해야 할 일이 갈리는 두 시험 값 · 초록 = 여섯 상황을 모두 통과하는 기준(단원 화면 눈금)</text>";
+    $("rgSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 하루 온도 — 실제 = 10 + 28·max(0, sin(π(h − 6)/13)) (단원 화면 모형), 고장 센서 = 20 °C */
+  (function () {
+    var X0 = 120, X1 = 1360, Y0 = 330, Y1 = 30;
+    function X(hh) { return X0 + (hh - 6) / 12 * (X1 - X0); }
+    function Y(t) { return Y0 - (t - 5) / 37 * (Y0 - Y1); }
+    function real(hh) { return 10 + 28 * Math.max(0, Math.sin(Math.PI * (hh - 6) / 13)); }
+    var h = "<g font-size='19' fill='#495057'>";
+    [10, 20, 28, 38].forEach(function (t) { h += "<line x1='" + X0 + "' y1='" + Y(t) + "' x2='" + X1 + "' y2='" + Y(t) + "' stroke='#e9ecef' stroke-width='2'/><text x='" + (X0 - 10) + "' y='" + (Y(t) + 7) + "' text-anchor='end'>" + t + " °C</text>"; });
+    [6, 9, 12, 15, 18].forEach(function (t) { h += "<text x='" + X(t) + "' y='" + (Y0 + 30) + "' text-anchor='middle'>" + t + "시</text>"; });
+    h += "</g>";
+    h += "<line x1='" + X0 + "' y1='" + Y(28) + "' x2='" + X1 + "' y2='" + Y(28) + "' stroke='#c92a2a' stroke-width='3' stroke-dasharray='10 6'/><text x='" + (X0 + 8) + "' y='" + (Y(28) - 10) + "' font-size='19' font-weight='900' fill='#c92a2a'>창문 기준 28 °C</text>";
+    h += "<g data-step='1'><line x1='" + X0 + "' y1='" + Y(20) + "' x2='" + X1 + "' y2='" + Y(20) + "' stroke='#1971c2' stroke-width='6'/><text x='" + X(10.5) + "' y='" + (Y(20) + 34) + "' font-size='21' font-weight='900' fill='#1971c2' text-anchor='middle'>고장 난 센서: 계속 20 °C</text></g>";
+    var d = "", hh;
+    for (hh = 6; hh <= 18.001; hh += 0.1) d += (hh === 6 ? "M" : " L") + X(hh).toFixed(1) + " " + Y(real(hh)).toFixed(1);
+    h += "<g data-step='2'><path d='" + d + "' fill='none' stroke='#e03131' stroke-width='6'/><circle cx='" + X(12.5) + "' cy='" + Y(38) + "' r='11' fill='#e03131'/><text x='" + (X(12.5) - 24) + "' y='" + (Y(38) - 14) + "' font-size='22' font-weight='900' fill='#e03131' text-anchor='end'>실제 온실 한낮 38 °C</text></g>";
+    h += "<text x='" + X1 + "' y='392' font-size='17' fill='#868e96' text-anchor='end'>하루 온도 곡선은 수업용으로 단순하게 정한 모형</text>";
+    $("flSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 발표 → 이웃 온실 세 곳 */
+  (function () {
+    var h = "<defs>" + mk("sh-a", "#2f9e44") + "</defs>";
+    h += house(60, 40, 300, 230, {});
+    h += "<text x='210' y='295' font-size='22' font-weight='900' fill='#1864ab' text-anchor='middle'>할머니 온실</text>";
+    h += "<g data-step='2'><rect x='480' y='100' width='260' height='110' rx='22' fill='#fff3bf' stroke='#e67700' stroke-width='3'/><text x='610' y='148' font-size='24' font-weight='900' fill='#e67700' text-anchor='middle'>마을 농가 모임</text><text x='610' y='184' font-size='21' font-weight='800' fill='#e67700' text-anchor='middle'>설계 발표</text>";
+    h += "<path d='M370 155 H470' stroke='#2f9e44' stroke-width='5' marker-end='url(#sh-a)'/>";
+    [0, 1, 2].forEach(function (i) { var x = 860 + i * 180; h += "<path d='M745 155 L" + (x + 60) + " 104' stroke='#2f9e44' stroke-width='4' marker-end='url(#sh-a)'/>" + house(x, 110, 150, 120, { fill: "#ebfbee", line: "#69db7c" }); });
+    h += "<text x='1130' y='270' font-size='22' font-weight='900' fill='#2b8a3e' text-anchor='middle'>이웃 온실 세 곳</text></g>";
+    $("shSvg").innerHTML = h;
+  })();
+})();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

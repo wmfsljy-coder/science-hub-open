@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 감염병과 과학 (과학의 역사와 문화 Ⅱ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-03.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학의 역사와 문화 · Ⅱ 변화하는 과학과 세계 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 감염병과 과학</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 지도 위의 점 (1854년 런던 소호, 의사 존 스노)</h2>
+  <ul>
+    <li>열흘 사이 500명 넘게 콜레라로 숨짐 · 당시 믿음: 나쁜 공기, 곧 <b class="blank" data-n="1">미아스마</b>가 병을 옮긴다</li>
+    <li>사망자가 나온 집을 <b class="blank" data-n="2">지도</b>에 점으로 찍고, 집마다 가장 가까운 펌프를 따져 세었다</li>
+    <li>점이 몰린 곳: <b class="blank" data-n="3">브로드 거리</b> 펌프 → 원인은 공기가 아니라 <b class="blank" data-n="4">오염된 물</b> (뒤에 우물 곁 오물 구덩이에서 스며든 물로 밝혀짐)</li>
+    <li>환자 자료의 분포로 병의 원인과 경로를 찾는 <b class="blank" data-n="5">역학 조사</b>의 시작 (손잡이를 뗄 무렵 유행은 이미 줄고 있어 조치의 효과는 의견이 갈림)</li>
+  </ul>
+
+  <h2>② 집단 면역 — 감염병을 수로 이해하기</h2>
+  <ul>
+    <li>감염자 한 명이 평균 몇 명에게 옮기는지: <b class="blank" data-n="6">기초감염재생산수</b>(R0) — R0 ≈ 2.5 이면 1명 → 약 2.5명 → 약 6명 → 약 16명</li>
+    <li>실제로 옮기는 수 = R0 × (면역 없는 사람의 비율) → 이 값이 <b class="blank" data-n="7">1</b> 이하이면 유행이 번지지 못한다</li>
+  </ul>
+  <table>
+    <tr><th style="width:36%">감염병</th><th>유행을 멈추는 면역 비율 = 1 − 1/R0</th></tr>
+    <tr><td>COVID-19 초기 (R0 ≈ 2.5)</td><td>1 − 0.4 = <b class="blank" data-n="8">60</b> %</td></tr>
+    <tr><td>오미크론 (R0 ≈ 9)</td><td>1 − 1/9 ≈ <b class="blank" data-n="9">89</b> % 이상</td></tr>
+  </table>
+  <ul>
+    <li>이 문턱을 넘으면 면역 없는 사람까지 함께 보호받는다 → <b class="blank" data-n="10">집단 면역</b> (실제 접종률은 백신 효과·접촉 방식에 따라 달라짐)</li>
+  </ul>
+
+  <h2>③ 감염병과 사회</h2>
+  <table>
+    <tr><th style="width:24%">14세기 흑사병</th><td><b class="blank" data-n="11">격리와 검역</b>이 자리 잡다</td></tr>
+    <tr><th>1854년 런던 콜레라</th><td>역학 조사가 시작되고 상하수도가 정비되다</td></tr>
+    <tr><th>1918년 스페인 독감</th><td>바이러스학과 국제 보건 협력이 자라다</td></tr>
+    <tr><th>1980년대 HIV/AIDS</th><td>항바이러스제 개발, 낙인·인권 문제가 떠오르다</td></tr>
+    <tr><th>2020년 COVID-19</th><td><b class="blank" data-n="12">mRNA 백신</b>이 1년 안에 보급, 필수 노동자의 안전이 쟁점</td></tr>
+  </table>
+  <ul>
+    <li>감염병은 과학 문제이면서 동시에 <b class="blank" data-n="13">사회 문제</b>이다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. R0가 4인 감염병의 유행을 멈추려면 인구의 최소 몇 %가 면역을 가져야 할까? (단순 모형) <span class="ans">→ ㉡</span><br>
+      ㉠ 25% &nbsp; ㉡ 75% &nbsp; ㉢ 100%가 아니면 막을 수 없다</p>
+    <p>2. 존 스노가 콜레라의 원인을 좁혀 간 방법은? <span class="ans">→ ㉡</span><br>
+      ㉠ 현미경으로 콜레라균을 찾아냈다 &nbsp; ㉡ 사망자 분포를 지도에 표시해 공통된 펌프를 찾았다 &nbsp; ㉢ 나쁜 냄새가 나는 곳을 찾아 공기를 바꿨다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>과학이 감염병이라는 사회 문제를 푸는 데 어떻게 기여했는지, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「보이지 않는 적과의 싸움」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

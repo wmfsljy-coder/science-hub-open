@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 여러 관찰에서 규칙으로 (과학탐구실험1 Ⅱ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험1 · Ⅱ 과학 탐구의 과정과 절차 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 여러 관찰에서 규칙으로</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 열두 밤의 기록</h2>
+  <ul>
+    <li>귀뚜라미 수컷은 앞날개를 비벼 운다. 몸의 온도가 바깥 기온을 따라가는 <b class="blank" data-n="1">변온 동물</b>이라 기온이 오르면 더 자주 운다.</li>
+    <li>밤마다 잰 것: 그 밤의 기온(°C)과 <b class="blank" data-n="2">8초</b> 동안 우는 횟수</li>
+    <li>여덟 밤 이상의 자료에 가장 잘 맞는 규칙: <span class="formula">우는 횟수 + <b class="blank" data-n="3">5</b> ≈ 기온(°C)</span></li>
+    <li>점이 직선 위에 딱 놓이지 않는 까닭: 자료에는 <b class="blank" data-n="4">측정 오차</b>와 자연스러운 변동이 있다 → 전체적으로 가장 잘 맞는 값을 찾는다.</li>
+    <li>여러 번의 관찰에서 <b class="blank" data-n="5">공통된 경향</b>을 찾아 일반적인 규칙을 이끌어 내는 것 → <b class="blank" data-n="6">귀납적 탐구</b></li>
+  </ul>
+
+  <h2>② 귀납의 한계 — 규칙이 통하지 않는 밤</h2>
+  <ul>
+    <li>열두 밤 동안 관찰한 기온: 약 15.5~29.5 °C</li>
+    <li>약 <b class="blank" data-n="7">13</b> °C 아래에서는 귀뚜라미가 울지 않는다 → 울음 횟수로 기온을 맞힐 수 없다.</li>
+    <li>규칙을 쓸 때는 그 규칙을 얻은 <b class="blank" data-n="8">자료의 범위</b>를 함께 따져야 한다.</li>
+    <li>아무리 많이 관찰해도 관찰하지 않은 경우까지 보장하지는 못한다(흰 백조와 검은 백조). 귀납으로 얻은 결론은 <b class="blank" data-n="9">새로운 관찰</b>로 늘 고쳐질 수 있다 → 버리지 않고 조건을 붙여 고친다.</li>
+  </ul>
+
+  <h2>③ 귀납이냐 연역이냐</h2>
+  <table>
+    <tr><th style="width:18%"></th><th>방향</th><th style="width:40%">귀뚜라미 이야기에서</th></tr>
+    <tr><td>귀납</td><td>여러 관찰 → 일반 규칙</td><td>열두 밤의 기록 → 우는 횟수 + 5 ≈ 기온</td></tr>
+    <tr><td><b class="blank" data-n="10">연역</b></td><td>이미 아는 규칙·가설 → 새 상황의 구체적 결론</td><td>8초에 20번 울면 → 약 <b class="blank" data-n="11">25</b> °C</td></tr>
+  </table>
+  <ul>
+    <li>규칙·가설에서 이끌어 낸, 관찰로 확인할 수 있는 결론 → <b class="blank" data-n="12">예측</b></li>
+    <li>실제 탐구에서는 귀납으로 얻은 규칙을 연역으로 시험하며 둘이 번갈아 쓰인다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 8초에 17번 울었다. 규칙으로 맞힌 기온은? <span class="ans">→ ㉡</span><br>
+      ㉠ 약 12 °C &nbsp; ㉡ 약 22 °C &nbsp; ㉢ 약 85 °C</p>
+    <p>2. 귀납으로 얻은 규칙에 대한 설명으로 옳은 것은? <span class="ans">→ ㉡</span><br>
+      ㉠ 충분히 관찰하면 어떤 경우에도 맞는다 &nbsp; ㉡ 새로운 관찰로 고쳐질 수 있다 &nbsp; ㉢ 틀린 경우가 하나라도 나오면 버린다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>귀뚜라미는 온도계가 될 수 있을까? 오늘 배운 낱말 두 개 이상과 조건을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「귀뚜라미 온도계」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

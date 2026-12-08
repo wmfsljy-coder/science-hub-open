@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 탄소예산 시계 (기후변화와 환경생태 Ⅲ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  #s-kw .kw b { font-size: 30px; white-space: nowrap; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+  .three .card h3 { font-size: 30px; margin-bottom: 10px; }
+  .three .it { font-size: 24px; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: var(--soft); margin-bottom: 8px; line-height: 1.4; }
+  .three .i { border-top: 12px solid var(--green); } .three .c { border-top: 12px solid var(--teal); } .three .p { border-top: 12px solid var(--blue); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .calc { border-collapse: collapse; margin: 16px auto 0; font-size: 27px; }
+  .calc td, .calc th { border: 3px solid var(--line); padding: 10px 22px; text-align: center; }
+  .calc th { background: var(--soft); }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="남은 탄소예산을 나타낸 모래시계">
+      <path d="M680 60 L920 60 L920 80 C920 170 820 220 810 260 C820 300 920 350 920 440 L920 460 L680 460 L680 440 C680 350 780 300 790 260 C780 220 680 170 680 80 Z" fill="none" stroke="#ced4da" stroke-width="8"/>
+      <path d="M700 110 L900 110 C890 170 820 215 800 245 C780 215 710 170 700 110 Z" fill="#ffa94d"/>
+      <line x1="800" y1="245" x2="800" y2="420" stroke="#ffa94d" stroke-width="5" stroke-dasharray="6 8"/>
+      <path d="M720 440 C750 410 850 410 880 440 Z" fill="#ffa94d"/>
+      <rect x="660" y="40" width="280" height="24" rx="8" fill="#868e96"/><rect x="660" y="456" width="280" height="24" rx="8" fill="#868e96"/>
+      <text x="1000" y="170" fill="#ffd43b" font-size="30" font-weight="900">남은 탄소예산</text>
+      <text x="1000" y="215" fill="#e7f5ff" font-size="24" font-weight="700">해마다 줄일수록 천천히 떨어진다</text>
+      <text x="1560" y="510" fill="#7b8598" font-size="17" text-anchor="end">⚠ 모래시계는 탄소예산을 나타낸 상징입니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">기후변화와 환경생태 · Ⅲ 기후위기에 대응하는 우리의 노력 · 04</p>
+    <h1>탄소예산 시계</h1>
+    <p class="sub" data-step="1">얼마나가 아니라 얼마나 빨리</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 기후 총회에 참가한 청소년 대표가 됩니다. 국제 사회의 약속을 따라가고, 해마다 얼마나 줄여야 하는지 계산하고, 우리 학교가 할 일을 정합니다.</p>
+    <p data-at="1">부제의 ‘얼마나 빨리’가 오늘의 핵심 숫자로 이어집니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="우리까지 줄여야 할까?" data-part="도입">
+  <p class="kicker">도입 · 대표의 첫 추리</p>
+  <h2>“배출이 적은 나라는 줄이지 않아도 된다”?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>다른 나라 청소년 대표가 묻습니다. “우리나라 배출량은 <b>세계의 1%도 안 되는데</b>, 우리까지 줄여야 할까요?”</p>
+      <p class="mt">여러분이라면 어떻게 답할까요?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 첫 추리</h3>
+      <div class="opts">
+        <div class="opt">㉠ 큰 나라만 줄이면 된다</div>
+        <div class="opt">㉡ 모두 함께 줄여야 한다</div>
+        <div class="opt">㉢ 잘 모르겠다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 손을 들고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>질문을 읽어 주고 첫 추리를 받습니다. 답은 말하지 않습니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 칠판에 적어 둡니다. 수업 끝에 계산을 근거로 다시 답하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>파리 협정</b><span>모든 나라가 참여하는 기후 약속(2015)</span></div>
+    <div class="card"><b>탄소예산</b><span>목표 기온 안에 머물려면 더 내보낼 수 있는 총량</span></div>
+    <div class="card"><b>감축 속도</b><span>해마다 배출을 줄이는 비율</span></div>
+    <div class="card"><b>시민 참여</b><span>생활·공동체·정책에서 약속을 움직이는 일</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 파리 협정 -->
+<section class="slide" id="s-paris" data-title="파리 협정" data-part="① 약속의 연표">
+  <p class="kicker">① 약속의 연표 · 2015년 파리</p>
+  <h2>195개국의 약속</h2>
+  <div class="cols mt2">
+    <div class="card" data-step="1"><h3>🎯 목표</h3><p>지구 평균 기온 상승을 산업화 이전보다 2 ℃보다 훨씬 낮게 유지하고, <b class="blank" data-n="1" data-step="1">1.5</b> ℃로 억제하기 위해 노력</p></div>
+    <div class="card" data-step="2"><h3>📝 방식</h3><p>모든 나라가 스스로 감축 목표를 정해 제출</p></div>
+  </div>
+  <p class="big center" style="margin-top:44px" data-step="2">2015년 기후 총회에서 맺은 이 약속 → <b class="blank" data-n="2" data-step="2">파리 협정</b></p>
+  <aside class="script">
+    <p>2015년 프랑스 파리의 기후 총회입니다.</p>
+    <p data-at="1">빈칸 1번, 1.5 ℃. 2 ℃보다 훨씬 낮게, 가능하면 1.5 ℃에서 멈추자는 약속이에요.</p>
+    <p data-at="2">빈칸 2번, 파리 협정. 큰 나라만이 아니라 모든 나라가 목표를 냅니다. 첫 추리와 연결해 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 5 연표 -->
+<section class="slide" id="s-timeline" data-title="약속의 연표" data-part="① 약속의 연표">
+  <p class="kicker">① 약속의 연표 · 순서 맞추기</p>
+  <h2>국제 사회의 약속은 이렇게 이어져 왔다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="1988 IPCC 설립, 1992 기후변화 협약, 1997 교토 의정서, 2015 파리 협정, 2021 글래스고 기후 합의 연표">
+      <line x1="60" y1="140" x2="1340" y2="140" stroke="#495057" stroke-width="6"/>
+      <g font-weight="900" text-anchor="middle">
+        <g><circle cx="140" cy="140" r="20" fill="#1971c2"/><text x="140" y="95" font-size="30" fill="#1864ab">1988</text><text x="140" y="200" font-size="22" fill="#343a40">과학 평가 기구</text><text x="140" y="232" font-size="22" fill="#343a40">설립</text></g>
+        <g data-step="1"><circle cx="420" cy="140" r="20" fill="#1971c2"/><text x="420" y="95" font-size="30" fill="#1864ab">1992</text><text x="420" y="200" font-size="22" fill="#343a40">리우 회의</text><text x="420" y="232" font-size="22" fill="#343a40">기후변화 협약</text></g>
+        <g data-step="2"><circle cx="700" cy="140" r="20" fill="#1971c2"/><text x="700" y="95" font-size="30" fill="#1864ab">1997</text><text x="700" y="200" font-size="22" fill="#343a40">선진국의</text><text x="700" y="232" font-size="22" fill="#343a40">감축 의무</text></g>
+        <g data-step="3"><circle cx="980" cy="140" r="20" fill="#e8590c"/><text x="980" y="95" font-size="30" fill="#d9480f">2015</text><text x="980" y="200" font-size="22" fill="#343a40">모든 나라</text><text x="980" y="232" font-size="22" fill="#343a40">파리 협정</text></g>
+        <g data-step="3"><circle cx="1240" cy="140" r="20" fill="#1971c2"/><text x="1240" y="95" font-size="30" fill="#1864ab">2021</text><text x="1240" y="200" font-size="22" fill="#343a40">글래스고 기후 합의</text><text x="1240" y="232" font-size="22" fill="#343a40">석탄 발전 감축</text></g>
+      </g>
+    </svg>
+  </div>
+  <p class="big center">1988년 <b class="blank" data-n="3" data-step="0">IPCC</b> 설립 · 1997년 <b class="blank" data-n="4" data-step="2">교토 의정서</b></p>
+  <p class="big center" data-step="3">과학적 평가가 협약을 이끌고, 협약은 선진국 중심에서 모든 나라의 참여로 넓어졌다</p>
+  <aside class="script">
+    <p>단원 화면에서 다섯 사건의 순서를 맞췄지요. 빈칸 3번, IPCC. 과학자들의 평가 기구가 먼저 생겼습니다.</p>
+    <p data-at="1">1992년 리우 회의에서 기후변화 협약이 채택됩니다.</p>
+    <p data-at="2">빈칸 4번, 교토 의정서. 선진국에만 감축 의무를 지웠어요.</p>
+    <p data-at="3">2015년 파리 협정에서 모든 나라로 넓어지고, 2021년 글래스고에서 석탄 발전 감축에 합의했습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 탄소예산 -->
+<section class="slide" id="s-budget" data-title="남은 탄소예산" data-part="② 탄소예산 시계">
+  <p class="kicker">② 탄소예산 시계 · 남은 모래</p>
+  <h2>더 내보낼 수 있는 이산화 탄소에는 한도가 있다</h2>
+  <table class="calc">
+    <tr><th>목표</th><th>남은 탄소예산 (2020년 기준)</th></tr>
+    <tr data-step="1"><td>1.5 ℃ (50% 확률)</td><td>약 <b class="blank" data-n="5" data-step="1">500</b> Gt CO₂</td></tr>
+    <tr data-step="2"><td>2 ℃ (67% 확률)</td><td>약 1,150 Gt CO₂</td></tr>
+  </table>
+  <p class="big center" style="margin-top:40px" data-step="3">지금 세계는 해마다 약 <b class="blank" data-n="6" data-step="3">40</b> Gt을 내보낸다 → 그대로면 1.5 ℃ 예산은 약 12~13년 만에 바닥</p>
+  <p class="note">탄소예산은 IPCC 제6차 평가 보고서의 2020년 기준 추정값입니다. 목표를 지킬 확률을 어떻게 잡느냐에 따라 달라집니다.</p>
+  <aside class="script">
+    <p>목표 기온 안에 머물려면 더 내보낼 수 있는 총량, 탄소예산입니다.</p>
+    <p data-at="1">빈칸 5번, 1.5 ℃는 약 500 Gt.</p>
+    <p data-at="2">2 ℃는 약 1,150 Gt.</p>
+    <p data-at="3">빈칸 6번, 해마다 약 40 Gt. 500 ÷ 40 = 12.5, 지금처럼 내보내면 12~13년이면 바닥입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 8% -->
+<section class="slide soft" id="s-rate" data-title="해마다 몇 %" data-part="② 탄소예산 시계">
+  <p class="kicker">② 탄소예산 시계 · 감축 속도</p>
+  <h2>해마다 r씩 줄이면 누적 배출은 40 ÷ r</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 260" aria-label="해마다 줄이는 비율이 클수록 누적 배출이 줄어드는 막대 비교">
+      <line x1="200" y1="20" x2="200" y2="240" stroke="#495057" stroke-width="4"/>
+      <g font-size="26" font-weight="800" fill="#343a40" text-anchor="end"><text x="185" y="62">3%</text><text x="185" y="132">5%</text><text x="185" y="202">8%</text></g>
+      <g data-step="1"><rect x="200" y="35" width="1067" height="40" fill="#ffa8a8"/><text x="1080" y="64" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="end">40 ÷ 0.03 ≈ 1,333 Gt</text></g>
+      <g data-step="2"><rect x="200" y="105" width="640" height="40" fill="#ffd8a8"/><text x="850" y="134" font-size="24" font-weight="900" fill="#e8590c">40 ÷ 0.05 = 800 Gt</text></g>
+      <g data-step="3"><rect x="200" y="175" width="400" height="40" fill="#8ce99a"/><text x="610" y="204" font-size="24" font-weight="900" fill="#2b8a3e">40 ÷ 0.08 = 500 Gt</text></g>
+      <line x1="600" y1="20" x2="600" y2="240" stroke="#1971c2" stroke-width="4" stroke-dasharray="10 8"/>
+      <text x="610" y="26" font-size="22" font-weight="800" fill="#1971c2">1.5 ℃ 예산 500 Gt</text>
+    </svg>
+  </div>
+  <p class="big center" data-step="3">500 Gt 안에 머물려면 해마다 <b class="blank" data-n="7" data-step="3">8</b> % 이상 줄여야 한다</p>
+  <p class="center" data-step="4">시작이 늦을수록 필요한 <b class="blank" data-n="8" data-step="4">감축 속도</b>는 더 빨라진다</p>
+  <aside class="script">
+    <p>단원 화면의 감축률 슬라이더를 칠판에서 식으로 봅니다. 해마다 같은 비율로 줄이면 앞으로의 누적 배출은 40을 그 비율로 나눈 값에서 멈춥니다.</p>
+    <p data-at="1">3%씩 줄이면 약 1,333 Gt. 예산의 두 배가 넘어요.</p>
+    <p data-at="2">5%면 800 Gt. 아직 넘습니다.</p>
+    <p data-at="3">빈칸 7번, 8%. 40 ÷ 0.08 = 500. 이것이 ‘8%의 약속’입니다.</p>
+    <p data-at="4">빈칸 8번, 감축 속도. 늦게 시작하면 남은 예산이 줄어 더 빨리 줄여야 합니다. 얼마나가 아니라 얼마나 빨리.</p>
+  </aside>
+</section>
+
+<!-- 8 확인 -->
+<section class="slide" id="s-check1" data-title="모두 함께" data-part="② 탄소예산 시계">
+  <p class="kicker">② 탄소예산 시계 · 확인</p>
+  <h2>“배출이 적으면 안 줄여도 된다”에 대한 답은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">① 맞다, 배출이 많은 나라만 줄이면 예산 안에 든다</div>
+    <div class="opt right" data-step="1">② 예산은 전 세계 공동의 것, 모두 함께 줄여야 한다</div>
+    <div class="opt wrong" data-step="1">③ 탄소예산은 나라마다 따로 있어 상관없다</div>
+  </div>
+  <p class="why mt" data-step="2">해마다 8% 이상이라는 빠른 속도는 세계 전체의 배출에 대한 것입니다. 작은 배출국들도 모두 합치면 큰 몫이 됩니다.</p>
+  <aside class="script">
+    <p>첫 추리 질문으로 돌아갑니다. 30초 동안 짝과 이야기하게 합니다.</p>
+    <p data-at="1">정답은 ②. 탄소예산은 한 나라의 것이 아니라 전 지구의 것입니다.</p>
+    <p data-at="2">파리 협정이 ‘모든 나라’로 넓어진 까닭이 여기 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 학교 전기 -->
+<section class="slide" id="s-school" data-title="우리 학교의 몫" data-part="③ 우리 학교의 몫">
+  <p class="kicker">③ 우리 학교의 몫 · 전기 줄이기 작전</p>
+  <h2>학교 전기는 이산화 탄소를 얼마나 내보낼까</h2>
+  <table class="calc">
+    <tr><th>한 해 전기 사용량</th><th>1 kWh당 이산화 탄소</th><th>한 해 배출</th></tr>
+    <tr data-step="1"><td>약 100만 kWh</td><td>약 0.46 kg</td><td>약 <b class="blank" data-n="9" data-step="1">460</b> 톤</td></tr>
+  </table>
+  <p class="big center" style="margin-top:40px" data-step="2">목표: 학교 전기 배출 15% 이상 줄이기 → 약 69톤</p>
+  <p class="note">학교 전기 사용량과 1 kWh당 배출량은 단원 화면 모형의 어림값입니다. 실제 값은 학교와 발전 방식에 따라 다릅니다.</p>
+  <aside class="script">
+    <p>국제 협약만 기다릴 수는 없지요. 학생회장의 계산을 따라갑니다.</p>
+    <p data-at="1">100만 kWh × 0.46 kg = 46만 kg, 빈칸 9번, 약 460톤입니다.</p>
+    <p data-at="2">15%를 줄이면 약 69톤. 어떤 방법으로 채울 수 있을까요?</p>
+  </aside>
+</section>
+
+<!-- 10 냉방과 태양광 -->
+<section class="slide soft" id="s-ways" data-title="무엇으로 줄일까" data-part="③ 우리 학교의 몫">
+  <p class="kicker">③ 우리 학교의 몫 · 세 가지 수단</p>
+  <h2>냉방 온도 · 빈 교실 소등 · 옥상 태양광</h2>
+  <div class="three">
+    <div class="card" data-step="1"><h3>🌡️ 냉방 설정 온도</h3><p>26 ℃보다 낮추면 실내외 온도 차가 커져 전기를 <b>더</b> 쓴다. 설정 온도 1 ℃에 냉방 전기 약 7% 차이(모형)</p></div>
+    <div class="card" data-step="2"><h3>💡 빈 교실 소등</h3><p>빈 교실 전등과 전원을 끄는 실천률을 높인다</p></div>
+    <div class="card" data-step="3"><h3>☀️ 옥상 태양광</h3><p>설비 1 kW마다 한 해 약 <b class="blank" data-n="10" data-step="3">1,200</b> kWh를 만든다(모형)</p></div>
+  </div>
+  <p class="big center" style="margin-top:44px" data-step="3">전기를 만들 때 이산화 탄소가 나오므로 <span class="c-orange">전기 절약은 학교에서 바로 할 수 있는 감축</span>이다</p>
+  <aside class="script">
+    <p>단원 화면의 학교 계산기 세 가지 수단입니다.</p>
+    <p data-at="1">설정 온도를 24 ℃로 낮추면 빨리 시원해지니 전기를 아낄까요? 아닙니다. 퍼내야 할 열이 늘어 더 씁니다.</p>
+    <p data-at="2">빈 교실 소등은 학생회가 바로 할 수 있는 일이에요.</p>
+    <p data-at="3">빈칸 10번, 태양광 1 kW에 한 해 약 1,200 kWh. 세 수단을 섞어 15%를 채워 보게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 시민 참여 -->
+<section class="slide" id="s-civic" data-title="약속을 움직이는 사람들" data-part="③ 우리 학교의 몫">
+  <p class="kicker">③ 우리 학교의 몫 · 참여 방안 나누기</p>
+  <h2>약속을 움직이는 세 가지 길 → <b class="blank" data-n="11" data-step="1">시민 참여</b></h2>
+  <div class="three">
+    <div class="card i" data-step="1"><h3>🙋 개인 실천</h3><div class="it">걷기·자전거·대중교통</div><div class="it">음식 남기지 않기·다회용 컵</div></div>
+    <div class="card c" data-step="2"><h3>🏫 학교·지역 공동체 활동</h3><div class="it">빈 교실 소등 캠페인·에너지 지킴이</div><div class="it">학교 숲·바다숲 가꾸기 봉사</div></div>
+    <div class="card p" data-step="3"><h3>🏛️ <b class="blank" data-n="12" data-step="3" style="display:inline-block;font-size:30px">정책 참여</b></h3><div class="it">옥상 태양광 설치를 교육청에 청원</div><div class="it">지방 의회 공청회에서 조례에 의견 내기</div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 참여 방안을 세 칸으로 나눴지요.</p>
+    <p data-at="1">빈칸 11번, 시민 참여. 첫 번째 길은 나 한 사람이 바로 하는 개인 실천입니다.</p>
+    <p data-at="2">함께 모여 하는 공동체 활동.</p>
+    <p data-at="3">빈칸 12번, 정책 참여. 제도와 예산을 바꾸도록 목소리를 내는 일입니다. 누구에게 무엇을 요청하는지로 구분합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리 · 총회 발언문</p>
+  <h2>얼마나가 아니라 얼마나 빨리</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">국제 사회의 약속은 IPCC 설립(1988) → 기후변화 협약(1992) → 교토 의정서(1997) → 파리 협정(2015)으로 이어졌다.</li>
+    <li data-k="2" data-step="2">1.5 ℃에 머물려면 남은 탄소예산은 약 500 Gt, 해마다 약 40 Gt을 내보내는 지금 해마다 8% 이상 줄여야 한다.</li>
+    <li data-k="3" data-step="3">기후는 국경이 없어 배출이 적은 나라를 포함해 모든 나라가 함께 줄여야 한다.</li>
+    <li data-k="4" data-step="4">시민은 개인 실천, 학교·지역 공동체 활동, 정책 참여로 약속을 움직인다.</li>
+  </ul>
+  <aside class="script">
+    <p>한 줄씩 열며 학생이 먼저 말하게 합니다.</p>
+    <p data-at="1">약속의 연표.</p>
+    <p data-at="2">8%의 약속.</p>
+    <p data-at="3">첫 추리의 답.</p>
+    <p data-at="4">우리의 몫.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide soft" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 2 ℃ 예산(약 1,150 Gt) 안에 머물려면 해마다 약 몇 % 이상 줄여야 할까? (40 ÷ r ≤ 1,150)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 약 1.5%</div>
+        <div class="opt right" data-step="1">㉡ 약 3.5%</div>
+        <div class="opt wrong" data-step="1">㉢ 약 8%</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 정책 참여에 해당하는 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 다회용 컵 쓰기</div>
+        <div class="opt wrong" data-step="2">㉡ 학교 숲 가꾸기 봉사</div>
+        <div class="opt right" data-step="2">㉢ 태양광 설치 청원</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 40 ÷ 1,150 ≈ 0.035, 약 3.5%. 1.5 ℃는 8%로, 목표가 엄할수록 훨씬 빨리 줄여야 합니다.</p>
+    <p data-at="2">2번은 ㉢. ㉠은 개인 실천, ㉡은 공동체 활동입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「8%의 약속」</h2>
+  <div class="cols">
+    <div class="card"><h3>시계와 학교를 직접 조절해 보세요</h3><p>사건 5개 순서 맞추기, 예산을 넘지 않는 가장 느린 감축률 찾기, 학교 전기 배출 15% 이상 줄이기, 참여 방안 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 단원 정리</h3><p>Ⅲ 단원의 네 이야기를 정리하기 탭에서 나만의 말로 묶고, 수준별 문제로 확인합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

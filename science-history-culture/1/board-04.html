@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 르네상스와 과학혁명 · 과학자의 신념과 세계관 (과학의 역사와 문화 Ⅰ 04)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .gb { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+  .gb .bk { background: #fff; border-radius: 20px; padding: 18px 22px; border-top: 12px solid var(--line); }
+  .gb .bk h3 { font-size: 32px; margin: 0 0 10px; letter-spacing: -.03em; }
+  .gb .it { font-size: 25px; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; line-height: 1.4; }
+  .gb .go { border-top-color: var(--teal); } .gb .no { border-top-color: var(--red); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="왼쪽에는 소실점으로 모이는 기둥 줄, 오른쪽에는 태양을 한 초점에 둔 타원 궤도와 점선 원 궤도">
+      <g stroke="#8ea2c8" stroke-width="2" opacity=".7"><line x1="120" y1="460" x2="420" y2="230"/><line x1="720" y1="460" x2="420" y2="230"/><line x1="320" y1="460" x2="420" y2="230"/><line x1="520" y1="460" x2="420" y2="230"/></g>
+      <g fill="#dbe7ff"><rect x="160" y="160" width="40" height="270"/><rect x="246" y="205" width="26" height="170"/><rect x="300" y="228" width="18" height="118"/><rect x="336" y="240" width="12" height="84"/></g>
+      <circle cx="420" cy="230" r="7" fill="#ffd43b"/>
+      <g transform="translate(1060,250)">
+        <ellipse cx="0" cy="0" rx="330" ry="200" fill="none" stroke="#74c0fc" stroke-width="5"/>
+        <circle cx="0" cy="0" r="262" fill="none" stroke="#8ea2c8" stroke-width="3" stroke-dasharray="10 8"/>
+        <circle cx="191" cy="0" r="26" fill="#ffd43b"/>
+        <circle cx="-190" cy="-163" r="14" fill="#ff8787"/>
+      </g>
+      <text x="1590" y="510" font-size="18" fill="#c9d4ee" text-anchor="end">⚠ 찌그러짐과 크기를 크게 키워 그린 모식도</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학의 역사와 문화 · Ⅰ 과학과 문명의 탄생과 통합 · 04</p>
+    <h1>르네상스와 과학혁명</h1>
+    <p class="sub" data-step="1">8분의 오차 — 오래된 믿음과 작은 관측값이 부딪칠 때</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 16세기 화가의 공방과 17세기 케플러의 책상을 차례로 찾아갑니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 · 첫 추리 -->
+<section class="slide soft" id="s-hook" data-title="이론과 관측이 어긋나면?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>믿어 온 이론과 정밀한 관측값이 조금 어긋나면?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>1604년 프라하. 원 궤도를 조합한 가장 좋은 모형도 화성 관측값과 <b>8분</b>(1°의 8/60) 어긋났다.</p>
+      <p class="mt">조수가 말한다. <b>“8분쯤은 관측 실수로 보고 넘어가면 안 될까요? 천체는 완전한 원을 그린다고 모두가 2천 년 동안 믿어 왔잖아요.”</b></p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 관측 실수로 보고 이론을 지킨다</div>
+        <div class="opt">㉡ 관측을 믿고 이론을 고치거나 새로 찾는다</div>
+        <div class="opt">㉢ 둘 다 맞다고 보고 그냥 넘어간다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 이야기 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 믿어 온 이론과 정밀한 관측값이 작게나마 어긋날 때, 과학자는 어떻게 해야 할까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>지동설</b><span>태양을 중심에 두고 지구가 도는 우주 모형</span></div>
+    <div class="card"><b>과학혁명</b><span>16~17세기 자연을 보는 방식이 크게 바뀐 일</span></div>
+    <div class="card"><b>원근법</b><span>평면에 거리와 깊이를 수학으로 그리는 방법</span></div>
+    <div class="card"><b>타원 궤도</b><span>행성이 태양 둘레를 도는 찌그러진 원 모양의 길</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 르네상스의 배경 -->
+<section class="slide" id="s-ren" data-title="르네상스의 배경" data-part="① 르네상스와 원근법">
+  <p class="kicker">① 르네상스와 원근법 · 과학혁명이 싹튼 자리</p>
+  <h2>르네상스, 과학혁명이 싹튼 자리</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card" data-step="1"><h3>📚 지식이 빠르게</h3><p><b class="blank" data-n="1" data-step="1">인쇄술</b>로 책과 지식이 빠르게 퍼졌다</p></div>
+    <div class="card" data-step="2"><h3>🧭 정확함이 필요</h3><p>대항해로 정확한 천문 관측과 달력이 필요해졌다</p></div>
+    <div class="card" data-step="3"><h3>🎨 정밀하게 그리기</h3><p>화가와 건축가는 <b class="blank" data-n="2" data-step="3">원근법</b>과 해부학으로 자연을 정밀하게 그렸다</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">→ 관찰과 수학을 함께 쓰는 태도가 과학혁명으로 이어졌다</p>
+  <aside class="script">
+    <p>케플러를 만나기 전에 르네상스로 먼저 가 봅니다. 과학혁명은 갑자기 일어나지 않았어요.</p>
+    <p data-at="1">빈칸 1번, 인쇄술. 손으로 베끼던 책이 빠르게 찍혀 나오면서 새 생각이 빨리 퍼졌습니다.</p>
+    <p data-at="2">바다를 건너려면 정확한 별의 위치와 달력이 필요했어요.</p>
+    <p data-at="3">빈칸 2번, 원근법. 화가들이 보이는 세계를 그대로 옮기려고 수학을 공부했습니다. 과학과 예술이 만난 자리예요.</p>
+  </aside>
+</section>
+
+<!-- 5 보이는 크기와 거리 -->
+<section class="slide" id="s-persp" data-title="보이는 크기와 거리" data-part="① 르네상스와 원근법">
+  <p class="kicker">① 르네상스와 원근법 · 피렌체 화가의 질문</p>
+  <h2>같은 기둥, 멀리 세우면 얼마나 작아질까</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="높이가 같은 기둥을 10 m, 20 m, 30 m에 세웠을 때 그림 속 크기가 1, 2분의 1, 3분의 1로 줄어드는 모습과 거리에 따른 크기 그래프">
+    <line x1="40" y1="340" x2="600" y2="340" stroke="#161b28" stroke-width="3"/>
+    <rect x="80" y="40" width="70" height="300" fill="#d0ebff" stroke="#1462d8" stroke-width="4"/>
+    <text x="115" y="374" font-size="24" font-weight="800" fill="#161b28" text-anchor="middle">10 m</text>
+    <g data-step="2"><rect x="260" y="190" width="40" height="150" fill="#d0ebff" stroke="#1462d8" stroke-width="4"/>
+      <text x="280" y="374" font-size="24" font-weight="800" fill="#161b28" text-anchor="middle">20 m</text><text x="280" y="176" font-size="22" font-weight="900" fill="#1462d8" text-anchor="middle">절반</text></g>
+    <g data-step="3"><rect x="420" y="240" width="28" height="100" fill="#d0ebff" stroke="#1462d8" stroke-width="4"/>
+      <text x="434" y="374" font-size="24" font-weight="800" fill="#161b28" text-anchor="middle">30 m</text><text x="434" y="226" font-size="22" font-weight="900" fill="#1462d8" text-anchor="middle">3분의 1</text></g>
+    <g>
+      <line x1="740" y1="300" x2="1340" y2="300" stroke="#161b28" stroke-width="3"/>
+      <line x1="740" y1="300" x2="740" y2="40" stroke="#161b28" stroke-width="3"/>
+      <text x="1340" y="356" font-size="22" font-weight="800" fill="#161b28" text-anchor="end">기둥까지의 거리(m)</text>
+      <text x="754" y="34" font-size="22" font-weight="800" fill="#161b28">그림 속 크기</text>
+      <g font-size="20" fill="#5f6b80" text-anchor="middle"><text x="760" y="324">10</text><text x="947" y="324">20</text><text x="1133" y="324">30</text><text x="1320" y="324">40</text></g>
+      <path id="s5-curve" d="" fill="none" stroke="#e8590c" stroke-width="6" data-step="1"/>
+    </g>
+    <text x="1395" y="394" font-size="18" fill="#7b8598" text-anchor="end">⚠ 눈높이와 시선에서 비켜 있는 정도는 따지지 않은 모형</text>
+  </svg>
+  <p class="center" data-step="1">크기는 거리에 <b class="blank" data-n="3" data-step="1">반비례</b> → 처음엔 빠르게, 멀수록 천천히 <span data-step="2">· 절반 <b class="blank" data-n="4" data-step="2">20</b> m</span> <span data-step="3">· 3분의 1 <b class="blank" data-n="5" data-step="3">30</b> m</span></p>
+  <aside class="script">
+    <p>단원 화면의 미션입니다. 첫 기둥이 10 m 앞에 있어요. 두 번째 기둥을 점점 멀리 옮기면 그림 속 크기는 어떻게 줄어들까요?</p>
+    <p data-at="1">빈칸 3번, 반비례. 그래프를 보면 처음에는 빠르게, 멀어질수록 천천히 줄어요. 1 m마다 같은 양씩 줄지도, 어느 거리에서 0이 되지도 않습니다.</p>
+    <p data-at="2">빈칸 4번, 20. 거리가 두 배면 크기는 절반입니다.</p>
+    <p data-at="3">빈칸 5번, 30. 거리가 세 배면 크기는 3분의 1이에요.</p>
+  </aside>
+</section>
+
+<!-- 6 선원근법 -->
+<section class="slide" id="s-vanish" data-title="선원근법과 소실점" data-part="① 르네상스와 원근법">
+  <p class="kicker">① 르네상스와 원근법 · 수학으로 그린 깊이</p>
+  <h2>평행한 선들이 한 점으로 모이게 그리면 깊이가 생긴다</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="바닥의 평행선들이 그림 가운데 한 점으로 모이고, 가로선 간격이 멀수록 좁아지는 선원근법 작도">
+    <rect x="200" y="20" width="1000" height="340" rx="10" fill="#fff8db" stroke="#a87b42" stroke-width="4"/>
+    <g stroke="#a87b42" stroke-width="3">
+      <line x1="200" y1="360" x2="700" y2="130"/><line x1="400" y1="360" x2="700" y2="130"/><line x1="600" y1="360" x2="700" y2="130"/>
+      <line x1="800" y1="360" x2="700" y2="130"/><line x1="1000" y1="360" x2="700" y2="130"/><line x1="1200" y1="360" x2="700" y2="130"/>
+    </g>
+    <g stroke="#a87b42" stroke-width="3" data-step="1">
+      <line x1="283" y1="322" x2="1117" y2="322"/><line x1="374" y1="280" x2="1026" y2="280"/><line x1="446" y1="247" x2="954" y2="247"/><line x1="502" y1="221" x2="898" y2="221"/><line x1="548" y1="200" x2="852" y2="200"/>
+    </g>
+    <line x1="200" y1="130" x2="1200" y2="130" stroke="#1462d8" stroke-width="2" stroke-dasharray="8 6"/>
+    <g data-step="2"><circle cx="700" cy="130" r="12" fill="#d9302c"/><text x="720" y="112" font-size="26" font-weight="900" fill="#d9302c">한 점으로 모인다</text></g>
+    <text x="210" y="122" font-size="20" font-weight="800" fill="#1462d8">눈높이(지평선)</text>
+    <text x="1395" y="376" font-size="18" fill="#7b8598" text-anchor="end">⚠ 작도 원리를 단순하게 그린 그림</text>
+  </svg>
+  <p class="center" data-step="2">15세기 피렌체의 브루넬레스키와 알베르티 → 선들이 모이는 <b class="blank" data-n="6" data-step="2">소실점</b>과 격자로 작도하는 선원근법</p>
+  <aside class="script">
+    <p>화가들은 이 반비례 관계를 작도법으로 정리했어요. 바닥의 평행한 선을 그림 속에서는 어떻게 그릴까요?</p>
+    <p data-at="1">멀어질수록 가로선의 간격을 좁혀 그립니다. 거리에 반비례해 작아지니까요.</p>
+    <p data-at="2">빈칸 6번, 소실점. 평행한 선들이 눈높이의 한 점으로 모입니다. 브루넬레스키와 알베르티가 정리했고, 화가들은 이 수학으로 평면에 깊이를 그렸어요.</p>
+  </aside>
+</section>
+
+<!-- 7 8분의 오차 -->
+<section class="slide" id="s-eight" data-title="8분의 오차" data-part="② 8분의 오차">
+  <p class="kicker">② 8분의 오차 · 1604년 프라하</p>
+  <h2>20년 치 관측표 속 화성은 원 궤도에서 8분 어긋났다</h2>
+  <div class="cols">
+    <div class="card">
+      <p><b class="blank" data-n="7" data-step="1">티코 브라헤</b>: 망원경 없이 커다란 사분의와 혼천의로 20년 넘게 행성 위치를 기록</p>
+      <p class="mt" data-step="2">가장 잘 다듬은 원 모형도 관측과 <b class="blank" data-n="8" data-step="2">8</b>분 차이 &nbsp;(1° = 60분 → 8분 = 1°의 8/60)</p>
+      <p class="mt" data-step="3">조수: “천체는 완전한 <b class="blank" data-n="9" data-step="3">원</b>을 그린다고 2천 년 동안 믿어 왔잖아요.”</p>
+    </div>
+    <div class="card" data-step="2">
+      <svg viewBox="0 0 560 330" style="width:100%;height:auto" aria-label="보름달의 지름과 그 4분의 1쯤 되는 8분의 길이 비교">
+        <circle cx="200" cy="150" r="120" fill="#f1f3f5" stroke="#868e96" stroke-width="4"/>
+        <line x1="80" y1="290" x2="320" y2="290" stroke="#161b28" stroke-width="4"/>
+        <text x="200" y="322" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">보름달 지름 약 30분</text>
+        <rect x="80" y="266" width="64" height="14" fill="#d9302c"/>
+        <text x="370" y="120" font-size="30" font-weight="900" fill="#d9302c">8분</text>
+        <text x="370" y="158" font-size="22" font-weight="800" fill="#161b28">= 보름달 지름의</text>
+        <text x="370" y="188" font-size="22" font-weight="800" fill="#161b28">4분의 1쯤</text>
+        <line x1="150" y1="270" x2="362" y2="130" stroke="#d9302c" stroke-width="2" stroke-dasharray="6 5"/>
+      </svg>
+    </div>
+  </div>
+  <aside class="script">
+    <p>케플러가 붙잡은 자료입니다.</p>
+    <p data-at="1">빈칸 7번, 티코 브라헤. 망원경이 없던 때 맨눈으로 각도 몇 분 안팎까지 기록한 관측가예요.</p>
+    <p data-at="2">빈칸 8번, 8. 원 궤도 모형과 8분 어긋났습니다. 보름달 지름의 4분의 1쯤 되는 아주 작은 차이예요. 태양을 한가운데 둔 단순한 원은 훨씬 크게 어긋나고, 다듬고 다듬어도 8분이 남았다는 뜻입니다.</p>
+    <p data-at="3">빈칸 9번, 원. 2천 년 동안 이어진 믿음과 8분의 관측값이 부딪쳤어요. 여러분이라면 무엇을 믿겠어요?</p>
+  </aside>
+</section>
+
+<!-- 8 이심률을 바꾸면 -->
+<section class="slide" id="s-ecc" data-title="궤도를 찌그러뜨리면" data-part="② 8분의 오차">
+  <p class="kicker">② 8분의 오차 · 케플러의 시도</p>
+  <h2>원에서 시작해 궤도를 조금씩 찌그러뜨리면 오차는?</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="궤도의 찌그러진 정도에 따른 모형과 관측의 최대 차이. 원일 때 크고, 줄어들다가 실제 화성 궤도와 비슷한 값에서 가장 작아진 뒤 다시 커진다">
+    <line x1="140" y1="330" x2="1300" y2="330" stroke="#161b28" stroke-width="3"/>
+    <line x1="140" y1="330" x2="140" y2="30" stroke="#161b28" stroke-width="3"/>
+    <text x="154" y="26" font-size="22" font-weight="800" fill="#161b28">관측과 가장 크게 어긋나는 차이</text>
+    <text x="1300" y="366" font-size="22" font-weight="800" fill="#161b28" text-anchor="end">궤도가 찌그러진 정도 →</text>
+    <text x="140" y="356" font-size="20" fill="#5f6b80" text-anchor="middle">0 (원)</text>
+    <path d="M140 60 C 400 250, 560 300, 679 300 C 800 300, 1000 240, 1300 140" fill="none" stroke="#1462d8" stroke-width="6" data-step="1"/>
+    <g data-step="2">
+      <line x1="140" y1="270" x2="1300" y2="270" stroke="#e8590c" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="1296" y="262" font-size="22" font-weight="800" fill="#e8590c" text-anchor="end">10분</text>
+      <circle cx="679" cy="300" r="12" fill="#0ca678"/>
+      <text x="679" y="356" font-size="22" font-weight="900" fill="#087f5b" text-anchor="middle">실제 화성 궤도와 비슷한 타원(약 0.093)</text>
+    </g>
+    <text x="1395" y="22" font-size="18" fill="#7b8598" text-anchor="end">⚠ 모양만 보인 그래프</text>
+  </svg>
+  <p class="center" data-step="1">찌그러진 정도 = <b class="blank" data-n="10" data-step="1">이심률</b> &nbsp;→ 오차는 줄어들다가, 어느 값을 지나면 다시 커진다</p>
+  <aside class="script">
+    <p>단원 화면의 질문입니다. 원, 곧 이심률 0에서 시작해 이심률을 계속 키우면 오차는 어떻게 될까요? 원이 가장 완전하니 원일 때 가장 작을까요?</p>
+    <p data-at="1">빈칸 10번, 이심률. 오차는 줄어들다가 어느 값을 지나면 다시 커집니다.</p>
+    <p data-at="2">실제 궤도와 비슷한 타원일 때 가장 작아요. 화성의 실제 이심률은 약 0.093으로, 이 근처에서 오차가 10분 아래로 떨어집니다.</p>
+  </aside>
+</section>
+
+<!-- 9 타원 궤도 -->
+<section class="slide" id="s-ellipse" data-title="원을 버리다" data-part="② 8분의 오차">
+  <p class="kicker">② 8분의 오차 · 1609년 『새로운 천문학』</p>
+  <h2>케플러는 8분을 무시하지 않고 원을 버렸다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="태양을 한 초점에 둔 타원 궤도와 다른 초점, 그 위를 도는 화성">
+    <ellipse cx="460" cy="200" rx="300" ry="180" fill="none" stroke="#1462d8" stroke-width="6"/>
+    <g data-step="2">
+      <circle cx="700" cy="200" r="30" fill="#ffd43b" stroke="#f08c00" stroke-width="3"/>
+      <text x="728" y="158" font-size="24" font-weight="900" fill="#161b28" text-anchor="end">태양 = 한 초점</text>
+      <g stroke="#868e96" stroke-width="4"><line x1="210" y1="190" x2="230" y2="210"/><line x1="230" y1="190" x2="210" y2="210"/></g>
+      <text x="220" y="250" font-size="22" font-weight="800" fill="#868e96" text-anchor="middle">다른 초점</text>
+    </g>
+    <circle cx="460" cy="20" r="16" fill="#ff8787"/>
+    <text x="460" y="70" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">화성</text>
+    <g font-size="28" font-weight="800" fill="#161b28">
+      <text x="860" y="120" data-step="1">행성은 원이 아니라 타원을 돈다</text>
+      <text x="860" y="180" data-step="2">태양은 타원의 한 초점에 있다</text>
+      <text x="860" y="240" data-step="3">→ 행성 운동 제1법칙</text>
+    </g>
+    <text x="1395" y="394" font-size="18" fill="#7b8598" text-anchor="end">⚠ 찌그러짐을 크게 키움(화성 이심률 약 0.093은 원에 가깝다)</text>
+  </svg>
+  <p class="big center" data-step="1">행성은 <span data-step="2">태양을 한 <b class="blank" data-n="12" data-step="2">초점</b>으로 하는 </span><b class="blank" data-n="11" data-step="1">타원</b> 궤도를 돈다</p>
+  <aside class="script">
+    <p>그래서 케플러는 어떻게 했을까요?</p>
+    <p data-at="1">빈칸 11번, 타원. 8분을 관측 실수로 넘기지 않고, 2천 년 된 원을 버렸습니다.</p>
+    <p data-at="2">빈칸 12번, 초점. 태양은 타원의 가운데가 아니라 한 초점에 있어요. 1609년 『새로운 천문학』에서 발표했습니다.</p>
+    <p data-at="3">이것이 행성 운동 제1법칙입니다. 그림은 찌그러짐을 크게 키웠고, 실제 화성 궤도는 원과 거의 구별이 안 될 만큼 둥글다는 점을 말해 줍니다. 그만큼 8분이 작은 차이였어요.</p>
+  </aside>
+</section>
+
+<!-- 10 과학혁명의 흐름 -->
+<section class="slide" id="s-rev" data-title="과학혁명의 흐름" data-part="③ 신념과 증거">
+  <p class="kicker">③ 신념과 증거 · 과학혁명으로 이어진 사람들</p>
+  <h2>지동설에서 만유인력까지</h2>
+  <svg viewBox="0 0 1400 300" width="1400" height="300" aria-label="코페르니쿠스의 지동설, 갈릴레이의 망원경 관측, 케플러의 타원 궤도, 뉴턴의 만유인력으로 이어지는 흐름">
+    <defs><marker id="s10-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <g font-size="28" font-weight="900" text-anchor="middle">
+      <g data-step="1"><rect x="20" y="70" width="290" height="150" rx="20" fill="#fff8db" stroke="#f08c00" stroke-width="4"/><text x="165" y="132" fill="#161b28">코페르니쿠스</text><text x="165" y="178" font-size="24" fill="#5f6b80">지동설</text></g>
+      <g data-step="2"><rect x="380" y="70" width="290" height="150" rx="20" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="525" y="132" fill="#161b28">갈릴레이</text><text x="525" y="178" font-size="24" fill="#5f6b80">망원경 관측</text></g>
+      <g data-step="3"><rect x="740" y="70" width="290" height="150" rx="20" fill="#e6fcf5" stroke="#0ca678" stroke-width="4"/><text x="885" y="132" fill="#161b28">케플러</text><text x="885" y="178" font-size="24" fill="#5f6b80">타원 궤도</text></g>
+      <g data-step="4"><rect x="1100" y="70" width="290" height="150" rx="20" fill="#f3f0ff" stroke="#7048e8" stroke-width="4"/><text x="1245" y="132" fill="#161b28">뉴턴</text><text x="1245" y="178" font-size="24" fill="#5f6b80">만유인력</text></g>
+    </g>
+    <g stroke="#161b28" stroke-width="5"><line x1="314" y1="145" x2="372" y2="145" marker-end="url(#s10-ar)" data-step="2"/><line x1="674" y1="145" x2="732" y2="145" marker-end="url(#s10-ar)" data-step="3"/><line x1="1034" y1="145" x2="1092" y2="145" marker-end="url(#s10-ar)" data-step="4"/></g>
+    <text x="700" y="280" font-size="24" font-weight="800" fill="#5f6b80" text-anchor="middle" data-step="4">한 사람의 천재가 아니라, 관측과 수학이 이어지며 자연을 보는 방식이 바뀌었다</text>
+  </svg>
+  <aside class="script">
+    <p>케플러 한 사람만의 일이 아니었어요. 차례로 열어 봅니다.</p>
+    <p data-at="1">코페르니쿠스는 태양을 중심에 둔 지동설을 내놓았고,</p>
+    <p data-at="2">갈릴레이는 망원경으로 하늘을 관측해 증거를 모았고,</p>
+    <p data-at="3">케플러는 오늘 본 타원 궤도를,</p>
+    <p data-at="4">뉴턴은 하늘과 땅의 운동을 만유인력 하나로 묶었습니다. 이 흐름 전체를 과학혁명이라고 불러요.</p>
+  </aside>
+</section>
+
+<!-- 11 길잡이와 걸림돌 -->
+<section class="slide" id="s-belief" data-title="신념은 길잡이일까 걸림돌일까" data-part="③ 신념과 증거">
+  <p class="kicker">③ 신념과 증거 · 사례 카드 나누기</p>
+  <h2>같은 신념이 어떤 때는 길잡이, 어떤 때는 걸림돌</h2>
+  <div class="gb">
+    <div class="bk go" data-step="1"><h3>🧭 새 이론의 <b class="blank" data-n="13" data-step="1">길잡이</b></h3>
+      <div class="it">케플러 — 우주는 수학적 조화로 이루어졌다는 믿음으로 법칙을 끝까지 찾았다</div>
+      <div class="it">코페르니쿠스 — 우주는 단순하고 아름다워야 한다</div>
+      <div class="it">갈릴레이 — 자연이라는 책은 수학의 언어로 쓰여 있다</div></div>
+    <div class="bk no" data-step="2"><h3>🧱 새 이론의 걸림돌</h3>
+      <div class="it">천체는 완전한 원을 그려야 한다는 2천 년의 믿음</div>
+      <div class="it">갈릴레이 — 원운동이 완전하다고 믿어 타원 궤도를 받아들이지 않았다</div>
+      <div class="it">티코 브라헤 — 무거운 지구가 움직일 리 없다고 보았다</div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 사례 카드 8장을 나눠 봤어요. 여기에는 여섯 장만 옮겼습니다.</p>
+    <p data-at="1">빈칸 13번, 길잡이. 케플러의 ‘우주는 조화롭다’는 신념이 끈질긴 계산의 원동력이었어요.</p>
+    <p data-at="2">걸림돌 쪽에도 갈릴레이가 있습니다. 혁신가도 자신의 세계관에 갇힐 수 있어요. 정밀한 관측가 티코도 지구가 멈춰 있다는 믿음은 버리지 못했습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 믿음보다 관측을" data-part="③ 신념과 증거">
+  <p class="kicker">사건 파일 ④ 해결</p>
+  <h2>믿음보다 관측을</h2>
+  <div class="cols">
+    <div class="card"><h3>케플러가 지킨 것</h3><p>‘우주는 조화롭다’는 신념 → 법칙을 끝까지 찾는 힘</p></div>
+    <div class="card" data-step="1"><h3>케플러가 버린 것</h3><p>‘천체는 원을 그린다’는 오래된 믿음 → 8분의 차이 앞에서</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">과학자의 세계관은 이론의 출발점이 되지만, 최종 판단은 <b class="blank" data-n="14" data-step="2">증거</b>가 내린다</p>
+  <p class="small center" data-step="2">📎 실제 케플러의 과정(대리 가설, 면적 속도 일정 법칙 발견)은 훨씬 길고 복잡했다.</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 케플러는 하나의 믿음은 지키고 하나는 버렸어요.</p>
+    <p data-at="1">원이라는 믿음은 8분의 차이 앞에서 내려놓았습니다.</p>
+    <p data-at="2">빈칸 14번, 증거. 첫 추리 질문으로 돌아가 봅니다. 이론과 관측이 작게 어긋날 때, 이제 무엇을 고르겠어요?</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 갈릴레이의 신념" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>갈릴레이의 신념은 어느 쪽에 들어갈까?</h2>
+  <div class="card">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 혁신가이므로 길잡이에만 들어간다</div>
+      <div class="opt wrong" data-step="1">㉡ 타원 궤도를 거부했으므로 걸림돌에만 들어간다</div>
+      <div class="opt right" data-step="1">㉢ 수학의 언어로 자연을 읽은 믿음은 길잡이, 원운동이 완전하다는 믿음은 걸림돌 — 두 쪽 모두</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉢입니다. 같은 과학자도 두 쪽 모두에 있을 수 있어요. 그래서 판단의 기준은 사람이 아니라 증거입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>8분의 오차가 남긴 것</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">인쇄술 · 대항해 · <b>원근법</b>과 해부학 → 관찰과 수학을 함께 쓰는 태도</li>
+    <li data-k="2" data-step="2">보이는 크기는 거리에 반비례(20 m 절반, 30 m 3분의 1), 소실점으로 작도</li>
+    <li data-k="3" data-step="3">티코의 관측과 원 모형의 8분 차이 → 케플러는 원을 버리고 <b>타원 궤도</b>(태양은 한 초점)</li>
+    <li data-k="4" data-step="4"><b>지동설</b>에서 만유인력까지 <b>과학혁명</b> — 신념은 출발점, 최종 판단은 증거</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 오래된 믿음과 작은 관측값이 부딪칠 때 무엇을 따라야 할까에 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 첫 기둥이 10 m 앞에 있다. 같은 높이의 기둥이 그림 속에서 4분의 1 크기로 보이려면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 25 m</div>
+        <div class="opt right" data-step="1">㉡ 40 m</div>
+        <div class="opt wrong" data-step="1">㉢ 100 m</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 케플러의 타원 궤도에서 태양의 자리는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 타원의 한가운데</div>
+        <div class="opt right" data-step="2">㉡ 타원의 한 초점</div>
+        <div class="opt wrong" data-step="2">㉢ 타원 궤도 위</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 크기가 4분의 1이면 거리는 4배, 40 m입니다.</p>
+    <p data-at="2">2번은 ㉡. 태양은 가운데가 아니라 한 초점에 있어요.</p>
+  </aside>
+</section>
+
+<!-- 16 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ④ 「8분의 오차」</h2>
+  <div class="cols">
+    <div class="card"><h3>기둥과 궤도를 직접 움직여 보세요</h3><p>절반 · 3분의 1 크기로 보이는 기둥 거리를 찾고, 원에서 시작해 최대 오차가 10분 아래인 타원을 찾고, 사례 카드 8장을 길잡이와 걸림돌로 나누는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 단원 정리</h3><p>수준별 문제와 정리하기로 이야기 네 편(범람을 예언한 별 · 그림자로 잰 지구 · 지혜의 집 · 8분의 오차)을 한 줄로 엮어 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ④를 열어 미션을 하게 합니다. 오늘 칠판에서 본 20 m, 30 m와 타원을 학생이 직접 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 그림 속 크기 곡선: 크기 = 10 ÷ 거리 (10 m에서 1). 가로 10~40 m → 760~1320 px, 세로 크기 1 → y 60, 0 → y 300 */
+  (function () {
+    var p = document.getElementById("s5-curve"), d = "";
+    for (var i = 0; i <= 60; i++) {
+      var dist = 10 + i * 0.5, s = 10 / dist;
+      var X = 760 + (dist - 10) * (560 / 30), Y = 300 - s * 240;
+      d += (i === 0 ? "M" : "L") + X.toFixed(1) + " " + Y.toFixed(1) + " ";
+    }
+    p.setAttribute("d", d);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

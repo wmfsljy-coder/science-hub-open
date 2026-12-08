@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 가설을 세우고, 예측하고, 공정하게 시험한다 (과학탐구실험1 Ⅱ-1 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-02.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험1 · Ⅱ 과학 탐구의 과정과 절차 · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 가설을 세우고, 예측하고, 공정하게 시험한다</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>도입 · 1847년 빈 종합 병원의 두 병동</h2>
+  <p>1병동(의사·의대생): 산모 약 10명 중 1명(약 10%) 사망 · 2병동(조산사): 약 30명 중 1명(약 3%) · 원인이 된 병: <b class="blank" data-n="1">산욕열</b></p>
+
+  <h2>① 가설과 예측</h2>
+  <table>
+    <tr><th>병원 사람들의 설명</th><th style="width:40%">원인이라면 1병동에서 바꿀 조건</th><th style="width:18%">시험 결과</th></tr>
+    <tr><td>신부의 종소리가 산모를 겁먹게 한다</td><td>신부가 돌아서 가게</td><td>그대로 약 10%</td></tr>
+    <tr><td>분만 자세가 원인이다</td><td>옆으로 누워 분만</td><td>그대로 약 10%</td></tr>
+    <tr><td>해부실의 ‘시체 입자’가 손에 묻어 온다</td><td><b class="blank" data-n="7">염소 소독수</b>로 손 씻기</td><td>2병동 수준으로</td></tr>
+  </table>
+  <ul>
+    <li>문제에 대한 잠정적인 답(시험할 수 있는 설명) → <b class="blank" data-n="2">가설</b></li>
+    <li>가설에서 이끌어 낸, 실험으로 확인할 수 있는 결과 → <b class="blank" data-n="3">예측</b><br>
+      예) 손이 원인이라면, 손을 소독할 때 1병동 사망률이 약 <b class="blank" data-n="4">3</b> %로 떨어질 것이다.</li>
+    <li>달마다의 사망률에는 <b class="blank" data-n="5">우연</b>한 변동이 있다 → 적어도 <b class="blank" data-n="6">6</b> 달 이상 반복해서 지켜본다.</li>
+    <li>예측한 결과가 나오지 않은 가설은 <b class="blank" data-n="8">버린다</b>. 기준은 좋고 싫음이 아니라 증거다.</li>
+  </ul>
+
+  <h2>② 공정한 비교 — 변인 통제</h2>
+  <table>
+    <tr><th>조건</th><th>가 병동(비교 기준)</th><th>나 병동(새 방법)</th><th>변인의 이름</th></tr>
+    <tr><td>손 씻기</td><td>씻지 않음</td><td>소독수로 씻음</td><td>일부러 바꾸는 조건 → <b class="blank" data-n="9">조작 변인</b></td></tr>
+    <tr><td>계절 · 한 달 산모 수</td><td>여름 · 160명</td><td>여름 · 160명</td><td>같게 유지하는 조건 → <b class="blank" data-n="10">통제 변인</b></td></tr>
+    <tr><td>산모의 사망률</td><td colspan="2">결과로 잰다</td><td><b class="blank" data-n="11">종속 변인</b></td></tr>
+  </table>
+  <p>※ 다른 병원에서 하는 검증 실험이라고 가정한 상황. 조작 변인만 다르게 하고 나머지를 같게 하는 것 = 변인 통제</p>
+
+  <h2>③ 연역적 탐구의 순서</h2>
+  <p>문제 인식 → 가설 설정 → <b class="blank" data-n="12">탐구 설계</b>(변인 통제) → 탐구 수행 → 자료 해석 → 결론 도출</p>
+  <ul>
+    <li>가설 → 예측 → 변인을 통제한 실험으로 확인하는 방법 → <b class="blank" data-n="13">연역적 탐구</b> (결과가 예측과 다르면 가설을 고쳐 다시)</li>
+    <li>제멜바이스의 결과가 바로 받아들여지지 않은 까닭: 세균설이 나오기 전이라 ‘왜’를 설명하지 못했고, 발표도 늦었다 → 뒤에 파스퇴르·리스터의 연구로 옳았음이 밝혀졌다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. ‘손이 원인이라면, 손을 소독할 때 사망률이 떨어질 것이다’는? <span class="ans">→ ㉡</span><br>
+      ㉠ 관찰 결과 &nbsp; ㉡ 가설에서 이끌어 낸 예측 &nbsp; ㉢ 결론</p>
+    <p>2. 겨울에 씻은 병동과 여름에 씻지 않은 병동을 비교하면 안 되는 까닭은? <span class="ans">→ ㉠</span><br>
+      ㉠ 차이가 손 씻기 때문인지 계절 때문인지 가릴 수 없다 &nbsp; ㉡ 겨울에는 사망률을 잴 수 없다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>두 병동 사망률 차이의 원인을 과학적으로 찾는 방법을 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「손을 씻으시오」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

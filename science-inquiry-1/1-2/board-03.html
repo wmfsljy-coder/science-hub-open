@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 자료에 맞는 그림, 정직한 그림 (과학탐구실험1 Ⅱ-1 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #v03-quiz .opt, #v03-check .opt { font-size: 27px; padding: 14px 22px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 18px; }
+  .g4 .k { background: #fff; border-radius: 20px; padding: 16px 18px; text-align: center; }
+  .g4 .k b { display: block; font-size: 30px; margin-top: 8px; }
+  .g4 .k span { display: block; font-size: 24px; color: var(--mute); margin-top: 4px; }
+  .sorts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .sorts .s { background: #fff; border-radius: 18px; padding: 16px 22px; font-size: 26px; line-height: 1.45; border-left: 10px solid var(--line); }
+  .sorts .s b.tag { display: inline-block; margin-left: 8px; padding: 2px 12px; border-radius: 10px; color: #fff; font-size: 22px; background: #1971c2; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="v03-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="원을 달마다 조각으로 나눈 장미 도표를 본뜬 그림">
+      <g id="v03-rose" transform="translate(800 270)"></g>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 장미 도표를 본뜬 그림이며 실제 값과 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학탐구실험1 · Ⅱ 과학 탐구의 과정과 절차 · 03</p>
+    <h1>자료에 맞는 그림, 정직한 그림</h1>
+    <p class="sub" data-step="1">표 백 줄보다 그림 한 장</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 나이팅게일이 숫자 가득한 보고서를 한 장의 그림으로 바꾼 이야기로 데이터 시각화를 배웁니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">표지의 그림은 나이팅게일의 장미 도표를 본떴습니다. 실제 값과는 다릅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="v03-hook" data-title="숫자로 가득한 보고서" data-part="도입">
+  <p class="kicker">도입 · 크림 전쟁, 스쿠타리 군 병원</p>
+  <h2>장관들은 표를 보고 고개만 갸웃했다</h2>
+  <div class="cols">
+    <div class="card">
+      <p>나이팅게일은 1년 동안 병사들이 무엇 때문에 죽었는지 달마다 정리했다.</p>
+      <p class="mt" data-step="1">병사들은 전투보다 <b class="blank" data-n="1" data-step="1">감염병</b>으로 훨씬 많이 죽고 있었다 — 더러운 물과 하수 때문에.</p>
+    </div>
+    <div class="card" data-step="2">
+      <p class="q">첫 추리</p>
+      <p>숫자가 빼곡한 표를 바쁜 장관들이 <b>한눈에</b> 알아보게 하려면 어떻게 해야 할까?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>크림 전쟁 때 영국군 병원 이야기입니다.</p>
+    <p data-at="1">빈칸 1번, 감염병. 부상보다 감염병으로 죽는 병사가 훨씬 많았어요.</p>
+    <p data-at="2">첫 추리는 답을 주지 않습니다. 한 문장으로 적게만 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="v03-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>무엇을 묻는지에 맞춰, 정직하게</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">질문에 맞는 그래프</li>
+        <li data-k="②">그래프는 속일 수 있다 — 축</li>
+        <li data-k="③">자료마다 어울리는 그래프</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 13번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세 덩어리로 갑니다. 질문에 맞는 그래프 고르기, 눈속임 그래프 가려내기, 자료마다 그래프 정하기입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 원그래프 -->
+<section class="slide" id="v03-pie" data-title="질문 ① 사망 원인의 비율" data-part="① 질문에 맞는 그래프">
+  <p class="kicker">① 질문에 맞는 그래프 · 장관의 질문 ①</p>
+  <h2>1년 동안 죽은 병사 가운데 각 원인의 비율은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 420" aria-label="사망 원인 원그래프: 병 84%, 기타 10%, 전투 부상 6%">
+        <g id="v03-pie-g" data-step="1"></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>전체에 대한 비율 → <b class="blank" data-n="2" data-step="1">원그래프</b></p>
+      <p class="mt" data-step="2">병(감염병) 11,157명 · 기타 1,365명 · 전투 부상 772명</p>
+      <p class="mt" data-step="2">병으로 죽은 병사 = 전체의 약 <b class="blank" data-n="3" data-step="2">84</b> %</p>
+    </div>
+  </div>
+  <p class="note">원인별 사망자는 1854년 4월 ~ 1855년 3월 기록을 따랐습니다.</p>
+  <aside class="script">
+    <p>장관의 첫 질문은 비율입니다.</p>
+    <p data-at="1">빈칸 2번, 원그래프. 전체를 한 원으로 두고 조각의 크기로 비율을 보여 줍니다.</p>
+    <p data-at="2">11,157을 전체 13,294로 나누면 빈칸 3번, 약 84%. 전투 부상은 6%도 안 됩니다. 한눈에 보이지요.</p>
+  </aside>
+</section>
+
+<!-- 5 선그래프 -->
+<section class="slide" id="v03-line" data-title="질문 ② 달마다의 흐름" data-part="① 질문에 맞는 그래프">
+  <p class="kicker">① 질문에 맞는 그래프 · 장관의 질문 ②</p>
+  <h2>병으로 죽은 병사 수는 달마다 어떻게 변했나?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 440" aria-label="1854년 4월부터 1855년 3월까지 병으로 죽은 병사 수 선그래프">
+        <g id="v03-line-g"></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>시간에 따른 변화 → <b class="blank" data-n="4" data-step="1">선그래프</b></p>
+      <p class="mt" data-step="2">점을 이으면 늘고 줄어든 흐름, 곧 <b class="blank" data-n="5" data-step="2">추세</b>가 보인다.</p>
+      <p class="mt" data-step="3">1855년 3월 위생 위원회가 하수와 환기를 고치자 사망률이 크게 떨어졌다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 번째 질문은 달마다의 흐름입니다.</p>
+    <p data-at="1">빈칸 4번, 선그래프. 가로축이 시간이고 점을 선으로 잇습니다.</p>
+    <p data-at="2">빈칸 5번, 추세. 겨울로 갈수록 크게 늘어 1월에 가장 많았어요.</p>
+    <p data-at="3">위생 위원회가 하수와 환기를 고친 뒤로 크게 떨어졌습니다. 이 흐름이 개혁의 근거가 되었습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 네 가지 -->
+<section class="slide soft" id="v03-four" data-title="네 가지 그래프" data-part="① 질문에 맞는 그래프">
+  <p class="kicker">① 질문에 맞는 그래프 · 무엇을 묻는가</p>
+  <h2>묻는 것이 그래프를 정한다</h2>
+  <div class="g4">
+    <div class="k" data-step="1"><svg viewBox="0 0 200 140" aria-label="막대그래프 아이콘"><rect x="30" y="70" width="34" height="60" fill="#1971c2"/><rect x="84" y="30" width="34" height="100" fill="#1971c2"/><rect x="138" y="55" width="34" height="75" fill="#1971c2"/></svg><b class="blank" data-n="6" data-step="1">막대그래프</b><span>범주별 크기 비교</span></div>
+    <div class="k" data-step="2"><svg viewBox="0 0 200 140" aria-label="선그래프 아이콘"><polyline points="20,110 60,80 100,90 140,40 180,55" fill="none" stroke="#e8590c" stroke-width="6"/></svg><b>선그래프</b><span>시간에 따른 변화</span></div>
+    <div class="k" data-step="3"><svg viewBox="0 0 200 140" aria-label="산점도 아이콘"><g fill="#2b8a3e"><circle cx="35" cy="110" r="8"/><circle cx="60" cy="95" r="8"/><circle cx="90" cy="85" r="8"/><circle cx="110" cy="70" r="8"/><circle cx="140" cy="55" r="8"/><circle cx="170" cy="35" r="8"/></g></svg><b class="blank" data-n="7" data-step="3">산점도</b><span>두 변인의 관계</span></div>
+    <div class="k" data-step="4"><svg viewBox="0 0 200 140" aria-label="원그래프 아이콘"><circle cx="100" cy="70" r="58" fill="#ffd8a8"/><path d="M100 70 L100 12 A58 58 0 0 1 150 99 Z" fill="#e8590c"/></svg><b>원그래프</b><span>전체에 대한 비율</span></div>
+  </div>
+  <aside class="script">
+    <p>그래프 네 가지를 묻는 것에 따라 정리합니다.</p>
+    <p data-at="1">범주별 크기를 비교할 때는 빈칸 6번, 막대그래프.</p>
+    <p data-at="2">시간에 따른 변화는 선그래프.</p>
+    <p data-at="3">두 변인의 관계는 빈칸 7번, 산점도. 지난 시간 귀뚜라미 자료가 바로 산점도였어요.</p>
+    <p data-at="4">전체에 대한 비율은 원그래프입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 눈속임 -->
+<section class="slide" id="v03-trick" data-title="세로축이 95%에서 시작하면" data-part="② 정직한 그래프">
+  <p class="kicker">② 그래프는 속일 수 있다 · 반대편 신문의 그래프</p>
+  <h2>“새 병원의 회복률이 압도적으로 높다!”</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 420" aria-label="세로축이 95%에서 시작하는 막대그래프: 옛 병원 96%, 새 병원 98%">
+        <line x1="110" y1="360" x2="700" y2="360" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="110" y1="360" x2="110" y2="30" stroke="#1c3a5e" stroke-width="3"/>
+        <g font-size="20" fill="#1c3a5e" text-anchor="end"><text x="98" y="366">95%</text><text x="98" y="266">96%</text><text x="98" y="166">97%</text><text x="98" y="66">98%</text></g>
+        <rect x="220" y="260" width="140" height="100" fill="#9775fa"/>
+        <rect x="460" y="60" width="140" height="300" fill="#1971c2"/>
+        <text x="290" y="395" font-size="22" font-weight="800" fill="#1c3a5e" text-anchor="middle">옛 병원 96%</text>
+        <text x="530" y="395" font-size="22" font-weight="800" fill="#1c3a5e" text-anchor="middle">새 병원 98%</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>세로축이 <b>95%</b>에서 시작한다.</p>
+      <p class="mt" data-step="1">보이는 막대 높이: 1칸 대 3칸</p>
+      <p class="mt" data-step="1">→ 차이를 <b class="blank" data-n="8" data-step="1">3</b> 배로 부풀렸다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>반대편 신문이 실은 그래프입니다. 새 병원 막대가 옛 병원의 세 배쯤 되어 보이지요.</p>
+    <p data-at="1">세로축이 95%에서 시작해서 96%는 1칸, 98%는 3칸입니다. 빈칸 8번, 3배로 부풀려 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 정직한 그래프 -->
+<section class="slide" id="v03-honest" data-title="정직한 그래프로 되돌리기" data-part="② 정직한 그래프">
+  <p class="kicker">② 그래프는 속일 수 있다 · 0%부터 그리면</p>
+  <h2>두 막대는 거의 같은 높이다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 420" aria-label="세로축이 0%에서 시작하는 막대그래프: 두 막대가 거의 같은 높이">
+        <line x1="110" y1="360" x2="700" y2="360" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="110" y1="360" x2="110" y2="30" stroke="#1c3a5e" stroke-width="3"/>
+        <g font-size="20" fill="#1c3a5e" text-anchor="end"><text x="98" y="366">0%</text><text x="98" y="216">50%</text><text x="98" y="66">100%</text></g>
+        <rect x="220" y="72" width="140" height="288" fill="#9775fa"/>
+        <rect x="460" y="66" width="140" height="294" fill="#1971c2"/>
+        <text x="290" y="395" font-size="22" font-weight="800" fill="#1c3a5e" text-anchor="middle">옛 병원 96%</text>
+        <text x="530" y="395" font-size="22" font-weight="800" fill="#1c3a5e" text-anchor="middle">새 병원 98%</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>세로축을 <b>0%</b>부터 그린 정직한 그래프</p>
+      <p class="mt" data-step="1">실제 회복률의 비: 98 ÷ 96 ≈ <b class="blank" data-n="9" data-step="1">1.02</b> 배</p>
+      <p class="mt" data-step="2">0이 아닌 값에서 시작하면 작은 차이가 크게 부풀려 보인다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>세로축을 0%부터 다시 그렸습니다. 두 막대가 거의 같은 높이예요.</p>
+    <p data-at="1">실제 비는 98 나누기 96, 빈칸 9번, 약 1.02배입니다.</p>
+    <p data-at="2">축을 잘라 그리는 것이 늘 잘못은 아니지만, 그러면 반드시 그 사실을 분명히 밝혀야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 9 읽는 법 -->
+<section class="slide soft" id="v03-read" data-title="그래프를 읽을 때" data-part="② 정직한 그래프">
+  <p class="kicker">② 그래프는 속일 수 있다 · 읽는 사람의 습관</p>
+  <h2>막대보다 먼저 축을 본다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>1 · 세로축은 어디서 시작하나</h3><p>축의 <b class="blank" data-n="10" data-step="1">시작 값</b>이 0인지 확인한다.</p></div>
+    <div class="card" data-step="2"><h3>2 · 한 칸은 얼마인가</h3><p>축의 <b class="blank" data-n="11" data-step="2">눈금</b> 간격과 단위를 확인한다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">그리는 사람은 정직하게, 읽는 사람은 꼼꼼하게</p>
+  <aside class="script">
+    <p>그래프를 볼 때 몸에 익혀 둘 습관 두 가지입니다.</p>
+    <p data-at="1">빈칸 10번, 시작 값. 세로축이 0에서 시작하는지부터 봅니다.</p>
+    <p data-at="2">빈칸 11번, 눈금. 한 칸이 얼마인지, 단위는 무엇인지 확인합니다.</p>
+    <p data-at="3">그래프를 그리는 사람과 읽는 사람 모두의 책임입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 분류 -->
+<section class="slide" id="v03-sort" data-title="자료마다 어울리는 그래프" data-part="③ 자료와 그래프">
+  <p class="kicker">③ 자료마다 어울리는 그래프 · 위생 위원회에 보낼 자료</p>
+  <h2>이 자료에는 어떤 그래프가 어울릴까</h2>
+  <div class="sorts">
+    <div class="s">병원 다섯 곳의 침대 수 비교<b class="tag" data-step="1">막대</b></div>
+    <div class="s">하루 동안 한 시간마다 잰 병실 온도<b class="tag" data-step="2">선</b></div>
+    <div class="s">병사들의 하루 물 섭취량과 회복 기간 사이의 관계<b class="tag" data-step="3">산점도</b></div>
+    <div class="s">병원 한 해 예산에서 약, 음식, 인건비가 차지하는 비중<b class="tag" data-step="4">원</b></div>
+  </div>
+  <p class="big center mt" data-step="5">그래프를 정하는 것 = 자료의 성격과 <b class="blank" data-n="12" data-step="5">묻는 질문</b></p>
+  <aside class="script">
+    <p>자료마다 손을 들어 그래프를 고르게 합니다.</p>
+    <p data-at="1">병원별 침대 수는 범주별 비교, 막대.</p>
+    <p data-at="2">한 시간마다 잰 온도는 시간에 따른 변화, 선.</p>
+    <p data-at="3">물 섭취량과 회복 기간은 두 변인의 관계, 산점도.</p>
+    <p data-at="4">예산의 비중은 전체에 대한 비율, 원.</p>
+    <p data-at="5">빈칸 12번, 묻는 질문. 자료의 성격과 무엇을 묻는지가 그래프를 정합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 결말 -->
+<section class="slide soft" id="v03-end" data-title="장관의 책상 위 한 장" data-part="③ 자료와 그래프">
+  <p class="kicker">③ 결말 · 표 백 줄보다 그림 한 장</p>
+  <h2>그래프 한 장이 군대의 위생을 바꾸었다</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>원인별로 색을 나눈 그림</h3><p>달마다의 사망자를 원인별로 색을 나눈 <b class="blank" data-n="13" data-step="1">장미 도표</b> — 병으로 죽은 병사가 훨씬 많다는 것이 한눈에 보였다.</p></div>
+    <div class="card" data-step="2"><h3>설득과 개혁</h3><p>전쟁이 끝난 뒤(1858년) 이 과정을 그려 정부와 군을 설득해 영국 군대의 위생 개혁을 이끌었다.</p></div>
+  </div>
+  <p class="note" data-step="2">과학자의 눈: 나이팅게일은 영국 왕립 통계 학회 최초의 여성 회원이 되었습니다. 실제 장미 도표는 원그래프를 달마다 조각으로 나눈 모양(극좌표 면적 그래프)입니다.</p>
+  <aside class="script">
+    <p>나이팅게일이 장관의 책상에 올린 그림입니다.</p>
+    <p data-at="1">빈칸 13번, 장미 도표. 병으로 죽은 병사가 전투로 죽은 병사보다 훨씬 많다는 것을 한눈에 보여 주었어요.</p>
+    <p data-at="2">이 그림으로 정부와 군을 설득했습니다. 자료를 알맞은 그림으로 나타내는 것도 과학 탐구의 중요한 단계입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="v03-check" data-title="확인 — 어떤 그래프일까" data-part="③ 자료와 그래프">
+  <p class="kicker">확인 · “학급 전체 학생 가운데 혈액형별 비율”</p>
+  <h2>이 자료에 알맞은 그래프는?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 선그래프</div>
+    <div class="opt wrong" data-step="1">㉡ 산점도</div>
+    <div class="opt right" data-step="1">㉢ 원그래프</div>
+  </div>
+  <p class="big center mt2" data-step="2">‘전체 가운데 ~의 비율’ → <span class="c-orange">원그래프</span></p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉢. 전체를 나눈 비율입니다.</p>
+    <p data-at="2">문장에 ‘전체 가운데’, ‘비율’이 보이면 원그래프를 떠올립니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="v03-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>무엇을 묻는지에 맞춰 고르고, 축은 정직하게</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">비율은 <b>원그래프</b>(병으로 죽은 병사 약 84%), 변화는 <b>선그래프</b>(추세)</li>
+    <li data-k="2" data-step="2">비교는 <b>막대그래프</b>, 두 변인의 관계는 <b>산점도</b></li>
+    <li data-k="3" data-step="3">세로축을 95%에서 시작하면 96%와 98%의 차이가 <b>3배</b>로 부풀려 보인다(실제 1.02배)</li>
+    <li data-k="4" data-step="4">그래프를 읽을 때는 먼저 축의 <b>시작 값</b>과 <b>눈금</b>을 확인한다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">처음 적은 첫 추리, 장관들이 한눈에 알아보게 하는 방법을 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="v03-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. ‘한 달 동안 매일 잰 식물의 키’에 알맞은 그래프는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 선그래프</div>
+        <div class="opt wrong" data-step="1">㉡ 원그래프</div>
+        <div class="opt wrong" data-step="1">㉢ 산점도</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 정직한 그래프를 만드는 방법으로 옳은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 차이가 잘 보이게 축을 몰래 자른다</div>
+        <div class="opt right" data-step="2">㉡ 세로축을 0부터 그리거나, 자른 경우 분명히 밝힌다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 시간에 따른 변화입니다.</p>
+    <p data-at="2">2번은 ㉡. 축을 자르면 반드시 밝혀야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="v03-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「장관의 책상 위 한 장」</h2>
+  <div class="cols">
+    <div class="card"><h3>그래프를 직접 바꿔 보세요</h3><p>질문 ①·②에 알맞은 그래프 찾기, 세로축 시작 값을 바꿔 정직한 그래프로 되돌리기, 여덟 가지 자료를 알맞은 그래프로 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 과학의 본성과 역사 속의 과학 탐구 (2)</h3><p>갈릴레이의 경사면 실험처럼 과학사의 대표 탐구를 직접 따라 해 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다. 칠판에서 본 84%와 3배를 학생이 직접 그래프로 확인하는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function mk(tag, at, p, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
+    function arc(cx, cy, r, a0, a1) { var x0 = cx + r * Math.sin(a0), y0 = cy - r * Math.cos(a0), x1 = cx + r * Math.sin(a1), y1 = cy - r * Math.cos(a1); return "M" + cx + " " + cy + " L" + x0.toFixed(1) + " " + y0.toFixed(1) + " A" + r + " " + r + " 0 " + (a1 - a0 > Math.PI ? 1 : 0) + " 1 " + x1.toFixed(1) + " " + y1.toFixed(1) + " Z"; }
+    /* 표지: 장미 도표를 본뜬 모양(값은 실제가 아님) */
+    var rose = document.getElementById("v03-rose"), RR = [70, 95, 120, 150, 180, 205, 190, 160, 130, 110, 90, 75];
+    RR.forEach(function (r, i) { var a0 = i / 12 * Math.PI * 2, a1 = (i + 1) / 12 * Math.PI * 2; mk("path", { d: arc(0, 0, r, a0, a1), fill: "#4dabf7", "fill-opacity": .85, stroke: "#0b1424", "stroke-width": 2 }, rose); mk("path", { d: arc(0, 0, r * 0.35, a0, a1), fill: "#ff8787", stroke: "#0b1424", "stroke-width": 2 }, rose); });
+    /* 원그래프: 단원 화면과 같은 원인별 사망자 */
+    var pg = document.getElementById("v03-pie-g"), C = [["병(감염병)", 11157, "#1971c2"], ["기타", 1365, "#f59f00"], ["전투 부상", 772, "#e8590c"]], tot = 13294, a = 0;
+    C.forEach(function (c, i) {
+      var a1 = a + c[1] / tot * Math.PI * 2; mk("path", { d: arc(260, 210, 170, a, a1), fill: c[2], stroke: "#fff", "stroke-width": 3 }, pg);
+      var lx = 480, ly = 120 + i * 70; mk("rect", { x: lx, y: ly - 22, width: 28, height: 28, rx: 6, fill: c[2] }, pg);
+      mk("text", { x: lx + 40, y: ly, "font-size": 24, "font-weight": 800, fill: "#1c3a5e" }, pg, c[0] + " " + Math.round(c[1] / tot * 100) + "%");
+      a = a1;
+    });
+    /* 선그래프: 병으로 죽은 병사 수(1854년 4월 ~ 1855년 3월) */
+    var lg = document.getElementById("v03-line-g"), MON = ["4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월", "1월", "2월", "3월"], DIS = [1, 12, 11, 359, 828, 788, 503, 844, 1725, 2761, 2120, 1205];
+    var X0 = 100, Y0 = 370, PW = 620, PH = 320; function px(i) { return X0 + i / 11 * PW; } function py(v) { return Y0 - v / 3000 * PH; }
+    mk("line", { x1: X0, y1: Y0, x2: X0 + PW + 20, y2: Y0, stroke: "#1c3a5e", "stroke-width": 3 }, lg);
+    mk("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - PH - 10, stroke: "#1c3a5e", "stroke-width": 3 }, lg);
+    [0, 1000, 2000, 3000].forEach(function (v) { mk("text", { x: X0 - 12, y: py(v) + 6, "font-size": 19, fill: "#1c3a5e", "text-anchor": "end" }, lg, v.toLocaleString()); });
+    MON.forEach(function (m, i) { if (i % 2 === 0 || i === 11) mk("text", { x: px(i), y: Y0 + 28, "font-size": 18, fill: "#1c3a5e", "text-anchor": "middle" }, lg, m); });
+    mk("text", { x: X0 + 6, y: Y0 - PH - 18, "font-size": 19, fill: "#1c3a5e" }, lg, "병으로 죽은 병사 (명)");
+    mk("text", { x: X0 + PW / 2, y: Y0 + 60, "font-size": 19, fill: "#1c3a5e", "text-anchor": "middle" }, lg, "1854년 4월 → 1855년 3월");
+    var dots = mk("g", { "data-step": "1" }, lg), path = mk("g", { "data-step": "2" }, lg), d = "";
+    DIS.forEach(function (v, i) { mk("circle", { cx: px(i), cy: py(v), r: 8, fill: "#1971c2" }, dots); d += (i ? " L" : "M") + px(i).toFixed(1) + " " + py(v).toFixed(1); });
+    mk("path", { d: d, fill: "none", stroke: "#1971c2", "stroke-width": 5 }, path);
+    var mark = mk("g", { "data-step": "3" }, lg);
+    mk("line", { x1: px(11), y1: py(1205) + 14, x2: px(11), y2: py(1205) + 44, stroke: "#2b8a3e", "stroke-width": 3 }, mark);
+    mk("text", { x: px(11), y: py(1205) + 68, "font-size": 19, "font-weight": 800, fill: "#2b8a3e", "text-anchor": "end" }, mark, "위생 개선 뒤 감소");
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

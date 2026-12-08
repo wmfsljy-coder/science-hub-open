@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 융합과학 탐구와 윤리 (융합과학 탐구 Ⅲ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .pil5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 22px; }
+  .pil5 .bk { background: #fff; border-radius: 20px; padding: 18px 18px; border-top: 10px solid var(--line); min-height: 420px; }
+  .pil5 .bk h3 { font-size: 28px; margin: 0 0 10px; letter-spacing: -.03em; }
+  .pil5 .it { font-size: 23px; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; line-height: 1.38; }
+  .pil5 .c1 { border-top-color: var(--blue); } .pil5 .c2 { border-top-color: var(--teal); } .pil5 .c3 { border-top-color: var(--violet); }
+  .pil5 .c4 { border-top-color: var(--orange); } .pil5 .c5 { border-top-color: var(--red); }
+  table.tb { border-collapse: collapse; font-size: 28px; }
+  table.tb td, table.tb th { border: 2px solid var(--line); padding: 10px 22px; text-align: center; }
+  table.tb th { background: var(--soft); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="새싹 상자 스무 개 가운데 한 상자만 유난히 크게 자라 표시된 그림과 저울">
+      <g transform="translate(150,110)">
+        <g fill="#2c3a5a">
+          <rect x="0" y="0" width="90" height="90" rx="10"/><rect x="110" y="0" width="90" height="90" rx="10"/><rect x="220" y="0" width="90" height="90" rx="10"/><rect x="330" y="0" width="90" height="90" rx="10"/><rect x="440" y="0" width="90" height="90" rx="10"/>
+          <rect x="0" y="110" width="90" height="90" rx="10"/><rect x="110" y="110" width="90" height="90" rx="10"/><rect x="220" y="110" width="90" height="90" rx="10"/><rect x="330" y="110" width="90" height="90" rx="10"/><rect x="440" y="110" width="90" height="90" rx="10"/>
+          <rect x="0" y="220" width="90" height="90" rx="10"/><rect x="110" y="220" width="90" height="90" rx="10"/><rect x="330" y="220" width="90" height="90" rx="10"/><rect x="440" y="220" width="90" height="90" rx="10"/>
+          <rect x="0" y="330" width="90" height="90" rx="10"/><rect x="110" y="330" width="90" height="90" rx="10"/><rect x="220" y="330" width="90" height="90" rx="10"/><rect x="330" y="330" width="90" height="90" rx="10"/><rect x="440" y="330" width="90" height="90" rx="10"/>
+        </g>
+        <g stroke="#69db7c" stroke-width="4"><line x1="45" y1="80" x2="45" y2="55"/><line x1="155" y1="80" x2="155" y2="60"/><line x1="265" y1="80" x2="265" y2="52"/><line x1="375" y1="80" x2="375" y2="58"/><line x1="485" y1="80" x2="485" y2="56"/></g>
+        <rect x="220" y="220" width="90" height="90" rx="10" fill="#1c3f2a" stroke="#ffd43b" stroke-width="5"/>
+        <g stroke="#69db7c" stroke-width="6"><line x1="265" y1="300" x2="265" y2="236"/></g>
+        <ellipse cx="252" cy="244" rx="14" ry="7" fill="#69db7c"/><ellipse cx="278" cy="240" rx="14" ry="7" fill="#69db7c"/>
+      </g>
+      <g transform="translate(1100,120)" stroke="#dbe7ff" stroke-width="6" fill="none">
+        <line x1="150" y1="0" x2="150" y2="300"/><line x1="0" y1="60" x2="300" y2="60"/>
+        <path d="M0 60 L-40 170 L40 170 Z"/><path d="M300 60 L260 170 L340 170 Z"/>
+        <line x1="90" y1="300" x2="210" y2="300"/>
+      </g>
+      <text x="1590" y="510" font-size="18" fill="#c9d4ee" text-anchor="end">⚠ 단순하게 그린 모식도</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">융합과학 탐구 · Ⅲ 융합과학 탐구의 전망 · 03</p>
+    <h1>융합과학 탐구와 윤리</h1>
+    <p class="sub" data-step="1">스무 번 해 보면 한 번은 된다 — 거짓말하지 않아도 속일 수 있을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 연구 윤리 위원이 되어, 잘 나온 결과만 골라 내자는 제안이 왜 위험한지 계산으로 보이고, 전기차에 숨은 윤리적 쟁점도 따져 봅니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">부제의 질문을 기억하게 하고, 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 · 첫 추리 -->
+<section class="slide soft" id="s-hook" data-title="잘 나온 한 번만 쓰면?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>여러 번 실험해 가장 잘 나온 한 번만 보고서에 쓰면?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>‘녹차 추출물이 새싹 성장을 빠르게 한다’는 가설로 경진 대회를 준비하던 모둠. 결과가 기대만큼 나오지 않자 지훈이가 말한다.</p>
+      <p class="mt"><b>“같은 실험을 스무 번 해 보자. 그중에 제일 잘 나온 한 번만 보고서에 쓰면 되잖아.”</b></p>
+      <p class="mt">모둠장: “그래도 실제로 나온 결과니까 거짓말은 아니지 않나?”</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 실제로 나온 결과이니 괜찮다</div>
+        <div class="opt">㉡ 효과가 없어도 있는 것처럼 보이게 하므로 문제가 있다</div>
+        <div class="opt">㉢ 스무 번이나 했으니 오히려 더 믿을 만하다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 이야기 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 지훈이의 제안, 거짓말은 아닌데 괜찮을까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>연구 진실성</b><span>연구의 모든 과정을 정직하고 책임 있게 하는 것</span></div>
+    <div class="card"><b>다섯 기둥</b><span>객관성 · 정직성 · 개방성 · 공정성 · 책무성</span></div>
+    <div class="card"><b>선택적 보고</b><span>원하는 결과만 골라 보고하기</span></div>
+    <div class="card"><b>전 과정 평가</b><span>만들고 쓰고 버리는 과정 전체의 영향을 따지기</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 골라 보고하기 -->
+<section class="slide" id="s-pick" data-title="골라 보고하기" data-part="① 우연한 성공">
+  <p class="kicker">① 우연한 성공 · 지훈이의 제안</p>
+  <h2>효과가 없어도 우연히 잘 자란 상자는 나온다</h2>
+  <svg viewBox="0 0 1400 330" width="1400" height="330" aria-label="녹차 효과가 없는데도 새싹 상자 스무 개의 성장이 제각각이고, 그중 하나가 우연히 가장 크게 자란 막대그래프">
+    <line x1="80" y1="290" x2="1320" y2="290" stroke="#161b28" stroke-width="3"/>
+    <g fill="#a5d8ff">
+      <rect x="100" y="150" width="44" height="140"/><rect x="160" y="170" width="44" height="120"/><rect x="220" y="140" width="44" height="150"/><rect x="280" y="180" width="44" height="110"/><rect x="340" y="160" width="44" height="130"/>
+      <rect x="400" y="145" width="44" height="145"/><rect x="460" y="175" width="44" height="115"/><rect x="520" y="155" width="44" height="135"/><rect x="580" y="165" width="44" height="125"/><rect x="640" y="150" width="44" height="140"/>
+      <rect x="700" y="185" width="44" height="105"/><rect x="760" y="158" width="44" height="132"/><rect x="820" y="168" width="44" height="122"/><rect x="940" y="152" width="44" height="138"/>
+      <rect x="1000" y="172" width="44" height="118"/><rect x="1060" y="147" width="44" height="143"/><rect x="1120" y="162" width="44" height="128"/><rect x="1180" y="178" width="44" height="112"/><rect x="1240" y="156" width="44" height="134"/>
+    </g>
+    <rect x="880" y="60" width="44" height="230" fill="#a5d8ff"/>
+    <g data-step="1"><rect x="880" y="60" width="44" height="230" fill="#f08c00"/><text x="902" y="44" font-size="26" font-weight="900" fill="#e8590c" text-anchor="middle">이것만 보고?</text></g>
+    <line x1="80" y1="150" x2="1320" y2="150" stroke="#868e96" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="1316" y="140" font-size="20" font-weight="800" fill="#5f6b80" text-anchor="end">녹차 없이 자란 보통 높이</text>
+    <text x="700" y="322" font-size="22" font-weight="800" fill="#161b28" text-anchor="middle">같은 실험 스무 번 (녹차는 사실 효과 없음)</text>
+    <text x="1395" y="22" font-size="18" fill="#7b8598" text-anchor="end">⚠ 우연한 차이를 보이려고 꾸민 막대</text>
+  </svg>
+  <p class="big center" data-step="2">원하는 결과만 골라 보고하기 = <b class="blank" data-n="1" data-step="2">선택적 보고</b></p>
+  <aside class="script">
+    <p>녹차가 사실은 아무 효과가 없다고 해 봅시다. 그래도 새싹은 상자마다 제각각 자라요.</p>
+    <p data-at="1">스무 번 하면 우연히 유난히 잘 자란 상자가 하나쯤 나옵니다. 지훈이는 이것만 보고서에 쓰자는 거예요.</p>
+    <p data-at="2">빈칸 1번, 선택적 보고. 읽는 사람은 녹차에 효과가 있다고 믿게 됩니다. 이것이 왜 문제인지 확률로 따져 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 확률 계산 -->
+<section class="slide" id="s-prob" data-title="적어도 한 번 성공처럼 보일 확률" data-part="① 우연한 성공">
+  <p class="kicker">① 우연한 성공 · 확률로 따지기</p>
+  <h2>한 번에 5%라도, n번 하면?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>효과가 없을 때 한 번의 실험이 우연히 ‘성공’처럼 보일 확률 = <b>5%</b></p>
+      <p class="mt" data-step="1">한 번이 ‘성공’처럼 보이지 않을 확률 = 1 − 0.05 = <b class="blank" data-n="2" data-step="1">0.95</b></p>
+      <p class="formula mt" data-step="2">적어도 한 번 ‘성공’ = 1 − 0.95ⁿ</p>
+    </div>
+    <div class="card" data-step="2">
+      <table class="tb">
+        <tr><th>반복 n</th><th>적어도 한 번 ‘성공’</th></tr>
+        <tr><td>1번</td><td>5.0%</td></tr>
+        <tr><td>13번</td><td>48.7%</td></tr>
+        <tr data-step="3"><td><b>14번</b></td><td><b>51.2%</b></td></tr>
+        <tr data-step="3"><td>20번</td><td>64.2%</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="big center mt2" data-step="3"><b class="blank" data-n="3" data-step="3">14</b>번 반복하면 가짜 ‘성공’이 나올 확률이 처음으로 50%를 넘는다</p>
+  <aside class="script">
+    <p>연구 윤리 선생님의 질문입니다. 한 번에 5%라면 스무 번 하면 5%일까요, 100%일까요?</p>
+    <p data-at="1">빈칸 2번, 0.95. 거꾸로 생각합니다. 한 번이 ‘성공’처럼 보이지 않을 확률이 0.95예요.</p>
+    <p data-at="2">n번 모두 아닐 확률은 0.95를 n번 곱한 값. 그래서 적어도 한 번 ‘성공’은 1에서 그 값을 뺍니다. 13번이면 48.7%.</p>
+    <p data-at="3">빈칸 3번, 14. 14번이면 처음으로 50%를 넘어요. 지훈이 계획대로 스무 번이면 64%, 가짜 성공이 나올 가능성이 더 큽니다.</p>
+  </aside>
+</section>
+
+<!-- 6 늘어나는 모양 -->
+<section class="slide" id="s-curve" data-title="늘어나지만 100%에는 닿지 않는다" data-part="① 우연한 성공">
+  <p class="kicker">① 우연한 성공 · 그래프로 보기</p>
+  <h2>늘지만 점점 천천히, 100%에는 닿지 않는다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="반복 횟수 1에서 30까지 적어도 한 번 성공처럼 보일 확률 그래프. 점점 천천히 늘어나며 14번에서 50%를 넘는다">
+    <line x1="140" y1="360" x2="1300" y2="360" stroke="#161b28" stroke-width="3"/>
+    <line x1="140" y1="360" x2="140" y2="30" stroke="#161b28" stroke-width="3"/>
+    <g font-size="20" fill="#5f6b80" text-anchor="end"><text x="130" y="366">0%</text><text x="130" y="206">50%</text><text x="130" y="46">100%</text></g>
+    <g font-size="20" fill="#5f6b80" text-anchor="middle"><text x="140" y="388">1</text><text x="500" y="388">10</text><text x="900" y="388">20</text><text x="1300" y="388">30번</text></g>
+    <line x1="140" y1="40" x2="1300" y2="40" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6 6"/>
+    <line x1="140" y1="200" x2="1300" y2="200" stroke="#e8590c" stroke-width="3" stroke-dasharray="8 6"/>
+    <path id="s6-p" d="" fill="none" stroke="#1462d8" stroke-width="6"/>
+    <g data-step="1"><circle cx="660" cy="196" r="12" fill="#e8590c"/><text x="680" y="250" font-size="24" font-weight="900" fill="#e8590c">14번 → 51.2%</text></g>
+    <g data-step="1"><circle cx="900" cy="155" r="10" fill="#1462d8"/><text x="900" y="128" font-size="24" font-weight="900" fill="#1462d8" text-anchor="middle">20번 → 64.2%</text></g>
+    <text x="1395" y="22" font-size="18" fill="#7b8598" text-anchor="end">⚠ 실험끼리 서로 영향이 없다고 둔 모형</text>
+  </svg>
+  <p class="center" data-step="2">데이터를 조작하지 않았어도 골라 보고하면 효과가 있는 것처럼 보인다 → <b class="blank" data-n="4" data-step="2">연구 진실성</b>에 어긋난다</p>
+  <aside class="script">
+    <p>단원 화면의 질문입니다. 5%씩 더해져 스무 번이면 100%일까요?</p>
+    <p data-at="1">그래프는 늘어나지만 점점 완만해지고 100%에는 닿지 않습니다. 그래도 14번이면 절반을 넘어요.</p>
+    <p data-at="2">빈칸 4번, 연구 진실성. 모둠장의 말처럼 거짓말은 아니어도, 결과를 믿을 수 없게 만듭니다.</p>
+  </aside>
+</section>
+
+<!-- 7 다섯 기둥 -->
+<section class="slide" id="s-pillars" data-title="연구 진실성의 다섯 기둥" data-part="② 다섯 기둥">
+  <p class="kicker">② 다섯 기둥 · 연구 현장의 일 나누기</p>
+  <h2>연구 진실성을 받치는 다섯 기둥</h2>
+  <div class="pil5">
+    <div class="bk c1" data-step="1"><h3>🔍 <b class="blank" data-n="5" data-step="1">객관성</b></h3>
+      <div class="it">결론을 정해 두지 않고 선입견 없이 설계</div>
+      <div class="it">측정자가 어느 쪽 새싹인지 모르게</div></div>
+    <div class="bk c2" data-step="2"><h3>🤝 <b class="blank" data-n="6" data-step="2">정직성</b></h3>
+      <div class="it">실패한 실험까지 모든 결과를 그대로 보고</div>
+      <div class="it">측정값을 바꾸거나 지어내지 않음</div></div>
+    <div class="bk c3" data-step="3"><h3>📂 <b class="blank" data-n="7" data-step="3">개방성</b></h3>
+      <div class="it">따라 해 볼 수 있게 방법·데이터 공개</div>
+      <div class="it">실험 기록장을 누구나 확인하게 보관</div></div>
+    <div class="bk c4" data-step="4"><h3>⚖️ <b class="blank" data-n="8" data-step="4">공정성</b></h3>
+      <div class="it">친한 친구라고 점수를 더 주지 않음</div>
+      <div class="it">기여한 만큼 이름을 올림</div></div>
+    <div class="bk c5" data-step="5"><h3>🛡️ <b class="blank" data-n="9" data-step="5">책무성</b></h3>
+      <div class="it">틀린 것이 밝혀지면 스스로 바로잡음</div>
+      <div class="it">과정과 결과의 타당성을 입증할 준비</div></div>
+  </div>
+  <aside class="script">
+    <p>단원 화면에서 연구 현장의 일 10가지를 다섯 기둥으로 나눠 봤어요. 하나씩 열며 먼저 학생에게 물어봅니다.</p>
+    <p data-at="1">빈칸 5번, 객관성. 측정하는 사람의 기대가 결과를 흔들지 않게 합니다.</p>
+    <p data-at="2">빈칸 6번, 정직성. 실패한 실험까지 보고하는 것이 바로 지훈이 제안의 반대예요.</p>
+    <p data-at="3">빈칸 7번, 개방성. 다른 사람이 따라 해 볼 수 있어야 합니다.</p>
+    <p data-at="4">빈칸 8번, 공정성.</p>
+    <p data-at="5">빈칸 9번, 책무성. 다섯 가운데 하나라도 무너지면 연구 결과를 믿을 수 없어요.</p>
+  </aside>
+</section>
+
+<!-- 8 골라 보고하기는 어느 기둥을 -->
+<section class="slide soft" id="s-which" data-title="선택적 보고가 무너뜨리는 기둥" data-part="② 다섯 기둥">
+  <p class="kicker">② 다섯 기둥 · 지훈이의 제안 다시 보기</p>
+  <h2>골라 보고하기는 어느 기둥을 무너뜨릴까</h2>
+  <div class="cols">
+    <div class="card"><h3>무너지는 기둥</h3><p>원하는 결론을 먼저 정하고 결과를 고름 → <b>객관성</b></p><p class="mt">실패한 열아홉 번을 숨김 → <b>정직성</b></p></div>
+    <div class="card yel" data-step="1"><h3>바로잡는 방법</h3><p>모든 시도와 결과를 기록하고 공개한다(<b>개방성</b>)</p><p class="mt">→ 다른 사람이 똑같이 해 보는 <b class="blank" data-n="10" data-step="1">재현</b>으로 검증할 수 있다</p></div>
+  </div>
+  <aside class="script">
+    <p>지훈이의 제안은 어느 기둥을 무너뜨릴까요? 모둠별로 30초 이야기하게 합니다.</p>
+    <p data-at="1">빈칸 10번, 재현. 모든 시도를 기록해 공개하면, 다른 모둠이 똑같이 해 봐서 녹차의 효과가 정말 있는지 확인할 수 있습니다. 과학은 한 번의 결과가 아니라 재현되는 결과를 믿어요.</p>
+  </aside>
+</section>
+
+<!-- 9 전기차의 숨은 배출 -->
+<section class="slide" id="s-ev" data-title="전기차의 숨은 배출" data-part="③ 전기차와 전 과정">
+  <p class="kicker">③ 전기차와 전 과정 · 환경 공학자의 질문</p>
+  <h2>달릴 때 배기가스가 없으면 늘 더 깨끗할까?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>전기차가 더 내는 것</h3>
+      <p>배터리를 만들 때 이산화 탄소가 더 나온다(이 모형에서 <b class="blank" data-n="11" data-step="1">6</b> t)</p>
+      <p class="mt" data-step="2">충전 전기를 화석 연료로 만들면 달릴 때도 간접 배출</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>1 km를 달릴 때</h3>
+      <p>휘발유차: <b>170 g</b></p>
+      <p class="mt">전기차: 0.18 kWh × 0.46 kg/kWh × (1 − 재생 에너지 비율)</p>
+      <p class="mt small">재생 에너지 0%이면 약 83 g, 40%이면 약 50 g</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>친환경 기술로 알려진 전기차에도 따져 볼 것이 있습니다.</p>
+    <p data-at="1">빈칸 11번, 6. 이 모형에서 배터리를 만들 때 이산화 탄소가 6톤 더 나온다고 둡니다.</p>
+    <p data-at="2">그리고 충전하는 전기를 무엇으로 만드느냐에 따라 1 km당 배출이 달라져요. 재생 에너지가 0%면 약 83 g, 40%면 약 50 g입니다. 휘발유차 170 g보다 적으니, 처음에 더 낸 6톤을 조금씩 갚아 나가는 셈이에요.</p>
+  </aside>
+</section>
+
+<!-- 10 이득이 되는 거리 -->
+<section class="slide" id="s-be" data-title="이득이 되기 시작하는 거리" data-part="③ 전기차와 전 과정">
+  <p class="kicker">③ 전기차와 전 과정 · 누적 배출 비교</p>
+  <h2>재생 에너지 비율에 따라 이득이 되는 거리가 달라진다</h2>
+  <svg viewBox="0 0 1400 400" width="1400" height="400" aria-label="달린 거리에 따른 누적 이산화 탄소 배출. 휘발유차는 0에서 곧게 오르고, 전기차는 6 t에서 시작해 천천히 오른다. 재생 에너지 0%이면 약 6.9만 km, 40%이면 약 5만 km에서 휘발유차보다 적어진다">
+    <line x1="140" y1="360" x2="1300" y2="360" stroke="#161b28" stroke-width="3"/>
+    <line x1="140" y1="360" x2="140" y2="30" stroke="#161b28" stroke-width="3"/>
+    <g font-size="20" fill="#5f6b80" text-anchor="end"><text x="130" y="366">0</text><text x="130" y="302">6 t</text><text x="130" y="153">20 t</text></g>
+    <g font-size="20" fill="#5f6b80" text-anchor="middle"><text x="140" y="388">0</text><text x="527" y="388">5만</text><text x="913" y="388">10만</text><text x="1300" y="388">15만 km</text></g>
+    <text x="156" y="26" font-size="22" font-weight="800" fill="#161b28">누적 이산화 탄소 배출</text>
+    <line x1="140" y1="360" x2="1300" y2="88" stroke="#e8590c" stroke-width="6"/>
+    <text x="1290" y="78" font-size="22" font-weight="900" fill="#e8590c" text-anchor="end">휘발유차</text>
+    <g data-step="1"><line x1="140" y1="296" x2="1300" y2="163.5" stroke="#868e96" stroke-width="6"/>
+      <circle cx="672" cy="235" r="11" fill="#868e96"/><text x="700" y="290" font-size="22" font-weight="900" fill="#495057">전기차 · 재생 0% → 약 6.9만 km</text></g>
+    <g data-step="2"><line x1="140" y1="296" x2="1300" y2="216.5" stroke="#0ca678" stroke-width="6"/>
+      <circle cx="526" cy="269.5" r="11" fill="#0ca678"/><text x="540" y="330" font-size="22" font-weight="900" fill="#087f5b">전기차 · 재생 40% → 약 5만 km</text></g>
+    <line x1="527" y1="350" x2="527" y2="360" stroke="#1462d8" stroke-width="4"/>
+    <text x="1395" y="22" font-size="18" fill="#7b8598" text-anchor="end">⚠ 어림값으로 단순하게 계산한 모형</text>
+  </svg>
+  <p class="center" data-step="2">5만 km 안에 휘발유차보다 이득이 되는 가장 낮은 재생 에너지 비율 ≈ <b class="blank" data-n="12" data-step="2">40</b>% (5% 단위)</p>
+  <aside class="script">
+    <p>단원 화면의 질문입니다. 재생 에너지 비율이 0%이면 전기차는 아무리 달려도 휘발유차보다 많이 낼까요?</p>
+    <p data-at="1">처음에는 6톤을 안고 출발해 더 많지만, 1 km마다 덜 내니 약 6.9만 km를 넘으면 휘발유차보다 적어집니다.</p>
+    <p data-at="2">빈칸 12번, 40. 재생 에너지가 40%면 약 5만 km 안에 이득이 됩니다. 35%면 약 5.2만 km로 아직 못 미쳐요. 충전 전기를 어떻게 만드느냐에 따라 결론이 크게 달라집니다.</p>
+  </aside>
+</section>
+
+<!-- 11 전 과정 평가와 윤리적 쟁점 -->
+<section class="slide" id="s-lca" data-title="전 과정 평가와 윤리적 쟁점" data-part="③ 전기차와 전 과정">
+  <p class="kicker">③ 전기차와 전 과정 · 만들고 쓰고 버리기까지</p>
+  <h2>좋은 기술도 과정 전체를 따져야 한다</h2>
+  <svg viewBox="0 0 1400 200" width="1400" height="200" aria-label="원료 채굴, 제조, 사용, 폐기와 재활용으로 이어지는 전 과정">
+    <defs><marker id="s11-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <g font-size="28" font-weight="900" text-anchor="middle">
+      <rect x="20" y="50" width="280" height="100" rx="18" fill="#fff4e6" stroke="#e8590c" stroke-width="4"/><text x="160" y="110" fill="#d9480f">원료 채굴</text>
+      <rect x="380" y="50" width="280" height="100" rx="18" fill="#e7f5ff" stroke="#1462d8" stroke-width="4"/><text x="520" y="110" fill="#1462d8">만들기</text>
+      <rect x="740" y="50" width="280" height="100" rx="18" fill="#e6fcf5" stroke="#0ca678" stroke-width="4"/><text x="880" y="110" fill="#087f5b">달리기(전기)</text>
+      <rect x="1100" y="50" width="280" height="100" rx="18" fill="#f3f0ff" stroke="#7048e8" stroke-width="4"/><text x="1240" y="110" fill="#5f3dc4">폐차·재활용</text>
+    </g>
+    <g stroke="#161b28" stroke-width="5"><line x1="305" y1="100" x2="372" y2="100" marker-end="url(#s11-ar)"/><line x1="665" y1="100" x2="732" y2="100" marker-end="url(#s11-ar)"/><line x1="1025" y1="100" x2="1092" y2="100" marker-end="url(#s11-ar)"/></g>
+  </svg>
+  <p class="center" data-step="1">과정 전체의 영향을 함께 따지는 방법 = <b class="blank" data-n="13" data-step="1">전 과정 평가</b></p>
+  <p class="center" data-step="2">누가 이익을 얻고 누가 부담을 지는지 묻는 <b class="blank" data-n="14" data-step="2">윤리적 쟁점</b> (예: 배터리 원료를 캐는 지역)</p>
+  <aside class="script">
+    <p>오늘 모형은 배터리 제조와 달리기만 셌어요. 실제로는 그 앞뒤가 더 있습니다.</p>
+    <p data-at="1">빈칸 13번, 전 과정 평가. 원료를 캐고, 만들고, 쓰고, 버리고 재활용하는 과정 전체를 함께 봅니다.</p>
+    <p data-at="2">빈칸 14번, 윤리적 쟁점. 깨끗한 차의 이익은 누가 누리고, 원료를 캐는 곳의 부담은 누가 지는지도 물어야 해요.</p>
+  </aside>
+</section>
+
+<!-- 12 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 거짓말하지 않아도 속일 수 있다" data-part="③ 전기차와 전 과정">
+  <p class="kicker">사건 파일 ③ 해결</p>
+  <h2>거짓말하지 않아도 속일 수 있다</h2>
+  <div class="cols">
+    <div class="card"><h3>탐구의 윤리</h3><p>한 번만 골라 보고하면 데이터를 조작하지 않아도 정직성과 객관성을 어긴다. 모든 시도와 결과를 기록하고 공개해야 재현해 검증할 수 있다.</p></div>
+    <div class="card" data-step="1"><h3>기술의 윤리</h3><p>전기차처럼 좋은 기술도 원료 채굴과 전기 생산까지 전 과정을 따지고, 이익과 부담이 누구에게 가는지 물어야 한다.</p></div>
+  </div>
+  <p class="small center mt2" data-step="2">📎 ‘우연히 성공처럼 보일 확률 5%’는 통계에서 흔히 쓰는 유의 수준이다. 전기차 계산의 값(6 t, 170 g/km, 0.18 kWh/km, 0.46 kg/kWh)은 어림값이다.</p>
+  <aside class="script">
+    <p>이야기의 결말입니다. 모둠장의 말, 거짓말은 아니지 않나에 이제 어떻게 답할까요?</p>
+    <p data-at="1">탐구 과정의 윤리와 기술이 사회에 미치는 윤리, 둘 다 융합과학 탐구에서 꼭 따져야 합니다.</p>
+    <p data-at="2">오늘 쓴 숫자들은 원리를 보이기 위한 어림값이라는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 반복하면 확률은" data-part="정리">
+  <p class="kicker">확인</p>
+  <h2>반복할수록 가짜 ‘성공’이 한 번이라도 나올 확률은?</h2>
+  <div class="card">
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 실험마다 5%이니 몇 번을 해도 5%다</div>
+      <div class="opt right" data-step="1">㉡ 늘어나지만 100%에 닿지는 않고, 점점 천천히 늘어난다</div>
+      <div class="opt wrong" data-step="1">㉢ 5%씩 더해져 20번 하면 반드시(100%) 나온다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉡입니다. 스무 번이면 100%가 아니라 64.2%예요. 첫 추리 질문으로 돌아가 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>스무 번 해 보면 한 번은 된다가 남긴 것</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>선택적 보고</b>: 1 − 0.95ⁿ, 14번이면 가짜 성공이 50%를 넘는다 → <b>연구 진실성</b>에 어긋남</li>
+    <li data-k="2" data-step="2">다섯 기둥: 객관성 · 정직성 · 개방성 · 공정성 · 책무성 — 모든 결과를 공개해 재현으로 검증</li>
+    <li data-k="3" data-step="3">전기차는 배터리 제조 6 t을 달리며 갚는다: 재생 0% 약 6.9만 km, 40% 약 5만 km</li>
+    <li data-k="4" data-step="4"><b>전 과정 평가</b>와 이익·부담을 묻는 윤리적 쟁점</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 거짓말하지 않아도 속일 수 있을까에 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 한 번에 10% 확률로 우연한 ‘성공’이 나온다면, 두 번 했을 때 적어도 한 번 ‘성공’일 확률은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 10%</div>
+        <div class="opt right" data-step="1">㉡ 19%</div>
+        <div class="opt wrong" data-step="1">㉢ 20%</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. ‘측정하는 사람이 어느 쪽 새싹인지 모르게 한다’는 어느 기둥?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 객관성</div>
+        <div class="opt wrong" data-step="2">㉡ 공정성</div>
+        <div class="opt wrong" data-step="2">㉢ 책무성</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 1 − 0.9 × 0.9 = 1 − 0.81 = 0.19입니다. 더한 20%보다 조금 작아요.</p>
+    <p data-at="2">2번은 ㉠. 측정하는 사람의 기대가 결과에 끼어들지 않게 하는 객관성입니다.</p>
+  </aside>
+</section>
+
+<!-- 16 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「스무 번 해 보면 한 번은 된다」</h2>
+  <div class="cols">
+    <div class="card"><h3>반복 횟수와 재생 에너지를 직접 바꿔 보세요</h3><p>가짜 성공이 50%를 넘는 반복 횟수를 찾고, 연구 현장의 일 10가지를 다섯 기둥으로 나누고, 전기차가 5만 km 안에 이득이 되는 재생 에너지 비율을 찾는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 반딧불이를 세는 사람들</h3><p>과학 지식이 없는 주민의 데이터가 연구에 도움이 될까요?</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다. 오늘 칠판에서 본 14번과 40%를 학생이 직접 슬라이더로 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 적어도 한 번 '성공': P = 1 − 0.95ⁿ (단원 화면과 같은 식). 가로 n 1~30 → 140~1300, 세로 0~100% → 360~40 */
+  (function () {
+    var p = document.getElementById("s6-p"), d = "";
+    for (var n = 1; n <= 30; n++) {
+      var P = 1 - Math.pow(0.95, n), X = 140 + (n - 1) * 40, Y = 360 - P * 320;
+      d += (n === 1 ? "M" : "L") + X.toFixed(1) + " " + Y.toFixed(1) + " ";
+    }
+    p.setAttribute("d", d);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

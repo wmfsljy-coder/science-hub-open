@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 현대 예술과 과학 (과학의 역사와 문화 Ⅱ 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .buckets5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 22px; }
+  .buckets5 .bk { background: #fff; border-radius: 20px; padding: 16px 16px; border-top: 10px solid var(--line); min-height: 400px; }
+  .buckets5 .bk h3 { font-size: 27px; margin: 0 0 12px; letter-spacing: -.03em; }
+  .buckets5 .it { font-size: 22px; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; line-height: 1.38; }
+  .buckets5 .b1 { border-top-color: var(--orange); } .buckets5 .b2 { border-top-color: var(--blue); } .buckets5 .b3 { border-top-color: var(--violet); } .buckets5 .b4 { border-top-color: var(--green); } .buckets5 .b5 { border-top-color: var(--red); }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="왼쪽에는 빨강·노랑·파랑 점으로 이루어진 점묘화 액자, 오른쪽에는 추를 매단 사슬이 거꾸로 매달린 모형과 그것을 뒤집은 아치">
+      <g class="gwrap">
+        <rect x="140" y="60" width="520" height="380" rx="10" fill="#2b2f3a" stroke="#c9a227" stroke-width="10"/>
+        <g id="cv-dots"></g>
+        <text x="400" y="480" font-size="22" font-weight="800" fill="#dee2e6" text-anchor="middle">점을 찍어 그린 그림</text>
+        <line x1="880" y1="70" x2="1460" y2="70" stroke="#adb5bd" stroke-width="6"/>
+        <path id="cv-chain" d="" fill="none" stroke="#ced4da" stroke-width="6" stroke-dasharray="4 6"/>
+        <g id="cv-wts" fill="#ffd43b"></g>
+        <text x="1170" y="480" font-size="22" font-weight="800" fill="#dee2e6" text-anchor="middle">거꾸로 매단 사슬</text>
+      </g>
+      <g data-step="1">
+        <path id="cv-arch" d="" fill="none" stroke="#ff922b" stroke-width="10"/>
+        <text x="1170" y="440" font-size="22" font-weight="900" fill="#ff922b" text-anchor="middle">뒤집으면 아치</text>
+      </g>
+      <text x="1560" y="510" fill="#9aa4b5" font-size="18" text-anchor="end">⚠ 두 전시실을 한 장면에 모아 단순하게 그린 그림</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학의 역사와 문화 · Ⅱ 변화하는 과학과 세계 · 02</p>
+    <h1>현대 예술과 과학</h1>
+    <p class="sub" data-step="1">점을 찍은 화가와 사슬을 매단 건축가는 무엇을 알았을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 미술관과 건축 박물관의 청소년 해설사가 되어, 그림과 건축 속에 숨은 과학 원리를 찾습니다. 학습지 빈칸 번호가 화면 번호와 같으니, 번호가 열리면 그대로 받아 적게 합니다.</p>
+    <p data-at="1">사슬을 거꾸로 매단 모양을 뒤집으면 아치가 됩니다. 왜 그런 일을 했을지 수업 끝에 다시 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="예술은 느낌으로 하는 것?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>예술가가 과학을 공부한 까닭으로 가장 알맞은 것은?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p><b>미술관의 쇠라 그림 앞</b> 가까이 가면 빨강·노랑·파랑의 작은 점들뿐인데, 몇 걸음 물러서면 강가의 햇살과 잔디가 살아난다.</p>
+      <p class="mt"><b>옆 전시실</b> 가우디가 성당을 설계할 때 쓴, 추를 매단 사슬 모형이 거꾸로 매달려 있다.</p>
+      <p class="small mt">초등학생 관람객: “화가랑 건축가가 과학을 공부했다고요? 예술은 느낌으로 하는 거 아니에요?”</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 추리는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 그림과 건물을 더 비싸게 팔려고</div>
+        <div class="opt">㉡ 빛과 힘의 원리를 알면 새로운 표현과 구조를 만들 수 있어서</div>
+        <div class="opt">㉢ 과학과 예술은 관계가 없고, 우연히 공부했을 뿐이다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 고르고, 고른 까닭을 한 문장으로 말해 보세요. 답은 오늘 수업 속에서 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리 질문입니다. 화가와 건축가가 왜 과학을 공부했을까요?</p>
+    <p data-at="1">손을 들어 고르게 하고 두세 명에게 까닭을 묻습니다. 답은 주지 않고 다음 장면으로 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>점묘법</b><span>순수한 색의 작은 점을 나란히 찍어 그리는 방법</span></div>
+    <div class="card"><b>빛의 혼합</b><span>여러 빛이 눈에서 합쳐져 새로운 색으로 보이는 것</span></div>
+    <div class="card"><b>현수선</b><span>양 끝을 잡고 늘어뜨린 사슬이 이루는 곡선</span></div>
+    <div class="card"><b>옵아트</b><span>시지각 연구를 바탕으로 착시를 이용한 미술</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>키워드 네 개를 읽어 주기만 하고 설명은 하지 않습니다. 수업 끝 정리에서 다시 나옵니다.</p>
+  </aside>
+</section>
+
+<!-- 4 점묘법 -->
+<section class="slide" id="s-dots" data-title="가까이 보면 점, 멀리 보면 색" data-part="① 점묘법">
+  <p class="kicker">① 점묘법 · 신인상주의 화가의 방법</p>
+  <h2>가까이 보면 점, 멀리서 보면 새로운 색</h2>
+  <svg viewBox="0 0 1400 370" width="1400" height="370" aria-label="빨강 점과 노랑 점이 섞여 있는 확대 그림과, 멀리서 보면 주황 한 색으로 보이는 그림">
+    <defs><marker id="dt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+    <rect x="60" y="20" width="420" height="300" rx="18" fill="#fff" stroke="#c9d1dd" stroke-width="3"/>
+    <g id="dt-near"></g>
+    <text x="270" y="356" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">가까이: 빨강 점 + 노랑 점</text>
+    <g data-step="1">
+      <line x1="520" y1="170" x2="840" y2="170" stroke="#495057" stroke-width="6" marker-end="url(#dt-arr)"/>
+      <text x="680" y="150" font-size="24" font-weight="800" fill="#495057" text-anchor="middle">몇 걸음 물러서면</text>
+      <text x="680" y="208" font-size="20" font-weight="800" fill="#7b8598" text-anchor="middle">눈이 점을 하나하나 못 가른다</text>
+      <rect x="880" y="20" width="420" height="300" rx="18" fill="#f08c00"/>
+      <text x="1090" y="356" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">멀리서: 주황으로 보인다</text>
+    </g>
+    <text x="680" y="300" font-size="18" fill="#7b8598" text-anchor="middle">⚠ 점의 크기를 크게 키워 그린 그림</text>
+  </svg>
+  <p class="big" data-step="1">순수한 색을 작은 점으로 나란히 찍는 <b class="blank" data-n="1" data-step="1">점묘법</b> — 쇠라·시냐크(1880년대, 신인상주의)</p>
+  <p class="big" data-step="2">팔레트가 아니라 보는 사람의 눈 속에서 색이 섞인다 → <b class="blank" data-n="2" data-step="2">병치 혼합</b></p>
+  <aside class="script">
+    <p>신인상주의 화가의 말입니다. “물감을 팔레트에서 섞으면 색이 탁해져. 그래서 순수한 색을 작은 점으로 나란히 찍고, 섞는 일은 보는 사람의 눈에 맡겼지.”</p>
+    <p data-at="1">빈칸 1번, 점묘법. 쇠라와 시냐크 같은 신인상주의 화가들이 1880년대에 발전시켰습니다. 이야기 제목은 ‘모네의 점’이지만, 모네 같은 인상주의 화가는 짧은 붓질로 색을 나란히 놓았다는 점도 짚어 줍니다.</p>
+    <p data-at="2">빈칸 2번, 병치 혼합. 점이 충분히 작고 멀면 눈은 점을 하나하나 구별하지 못해 두 색이 섞인 색으로 느낍니다.</p>
+  </aside>
+</section>
+
+<!-- 5 점의 비율 -->
+<section class="slide" id="s-ratio" data-title="빨강 점의 비율을 바꾸면" data-part="① 점묘법">
+  <p class="kicker">① 점묘법 · 빨강 점과 노랑 점의 비율</p>
+  <h2>빨강 점의 비율을 0%에서 100%로 늘리면?</h2>
+  <svg viewBox="0 0 1400 330" width="1400" height="330" aria-label="빨강 점의 비율이 0%일 때 노랑, 50% 부근에서 주황, 100%일 때 빨강으로 바뀌는 색 띠">
+    <defs><linearGradient id="rt-band" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fcc419"/><stop offset=".5" stop-color="#ef7a22"/><stop offset="1" stop-color="#e03131"/></linearGradient></defs>
+    <g data-step="1">
+      <rect x="120" y="60" width="1160" height="120" rx="20" fill="url(#rt-band)"/>
+    </g>
+    <g font-size="24" font-weight="900" text-anchor="middle" fill="#161b28">
+      <line x1="120" y1="196" x2="1280" y2="196" stroke="#495057" stroke-width="4"/>
+      <line x1="120" y1="186" x2="120" y2="206" stroke="#495057" stroke-width="4"/><line x1="700" y1="186" x2="700" y2="206" stroke="#495057" stroke-width="4"/><line x1="1280" y1="186" x2="1280" y2="206" stroke="#495057" stroke-width="4"/>
+      <text x="120" y="240">0%</text><text x="700" y="240">50%</text><text x="1280" y="240">100%</text>
+      <text x="700" y="290" font-size="24">빨강 점의 비율 (나머지는 노랑 점)</text>
+    </g>
+    <g data-step="2" font-size="26" font-weight="900" text-anchor="middle">
+      <text x="200" y="40" fill="#b08900">노랑</text><text x="700" y="40" fill="#d9480f">주황</text><text x="1200" y="40" fill="#c92a2a">빨강</text>
+    </g>
+    <text x="1395" y="326" font-size="18" fill="#7b8598" text-anchor="end">⚠ 멀리서 본 색을 두 점 색의 평균으로 단순화한 모형</text>
+  </svg>
+  <p class="big center" data-step="2">노랑에서 빨강 쪽으로 차츰 바뀐다 · 빨강과 노랑 점이 비슷하게 섞이면 멀리서 <b class="blank" data-n="3" data-step="2">주황</b></p>
+  <aside class="script">
+    <p>단원 화면 미션입니다. 빨강 점의 비율을 0%에서 100%까지 늘리면 멀리서 보이는 색이 어떻게 바뀔지 먼저 짐작하게 합니다.</p>
+    <p data-at="1">색은 한 번에 바뀌지 않고, 노랑에서 빨강 쪽으로 차츰 바뀝니다.</p>
+    <p data-at="2">빈칸 3번, 주황. 빨강과 노랑 점이 비슷하게 섞이면 멀리서 주황으로 보입니다. 색은 팔레트가 아니라 눈 속에서 섞였어요.</p>
+  </aside>
+</section>
+
+<!-- 6 물감과 점 -->
+<section class="slide" id="s-mix" data-title="물감으로 섞기 vs 점으로 섞기" data-part="① 점묘법">
+  <p class="kicker">① 점묘법 · 파랑과 노랑을 섞으면?</p>
+  <h2>같은 두 색이라도 섞는 방법에 따라 다르게 보인다</h2>
+  <svg viewBox="0 0 1400 340" width="1400" height="340" aria-label="왼쪽은 파랑과 노랑 물감을 섞어 초록이 된 팔레트, 오른쪽은 파랑 점과 노랑 점을 나란히 찍어 멀리서 회색빛으로 보이는 그림">
+    <g>
+      <rect x="40" y="20" width="620" height="270" rx="22" fill="#f8f9fa" stroke="#c9d1dd" stroke-width="3"/>
+      <text x="350" y="62" font-size="27" font-weight="900" fill="#161b28" text-anchor="middle">팔레트에서 물감을 섞으면</text>
+      <circle cx="170" cy="170" r="56" fill="#1c7ed6"/><text x="250" y="182" font-size="40" font-weight="900" fill="#161b28" text-anchor="middle">＋</text>
+      <circle cx="330" cy="170" r="56" fill="#fcc419"/><text x="410" y="182" font-size="40" font-weight="900" fill="#161b28" text-anchor="middle">＝</text>
+      <circle cx="520" cy="170" r="66" fill="#2f9e44" data-step="1"/>
+      <text x="520" y="272" font-size="24" font-weight="900" fill="#2b8a3e" text-anchor="middle" data-step="1">초록</text>
+    </g>
+    <g data-step="2">
+      <rect x="740" y="20" width="620" height="270" rx="22" fill="#f8f9fa" stroke="#c9d1dd" stroke-width="3"/>
+      <text x="1050" y="62" font-size="27" font-weight="900" fill="#161b28" text-anchor="middle">점을 반반 나란히 찍으면</text>
+      <g id="mx-dots"></g>
+      <text x="1100" y="182" font-size="40" font-weight="900" fill="#161b28" text-anchor="middle">→</text>
+    </g>
+    <g data-step="3">
+      <rect x="1160" y="104" width="150" height="132" rx="16" fill="#8ca178"/>
+      <text x="1235" y="272" font-size="24" font-weight="900" fill="#5c6b4a" text-anchor="middle">회색빛</text>
+    </g>
+    <text x="1395" y="334" font-size="18" fill="#7b8598" text-anchor="end">⚠ 실제 그림 속 점은 두 섞기의 중간쯤으로 보입니다</text>
+  </svg>
+  <p class="big" data-step="1">물감은 서로 빛을 흡수해 없애며 섞인다 → <b class="blank" data-n="4" data-step="1">감법 혼합</b> → 초록</p>
+  <p class="big" data-step="3">점은 각각 반사한 빛이 눈에서 합쳐진다 → 두 색의 평균 쪽, 보색인 파랑·노랑은 <b class="blank" data-n="5" data-step="3">회색빛</b></p>
+  <aside class="script">
+    <p>단원 화면의 두 번째 질문입니다. 물감으로 파랑과 노랑을 섞으면 초록이 됩니다. 그런데 점으로 반반 찍으면요?</p>
+    <p data-at="1">빈칸 4번, 감법 혼합. 물감은 서로 빛을 흡수해 없애며 섞이므로 초록이 됩니다.</p>
+    <p data-at="2">점은 섞이지 않고 나란히 있어요. 멀리서 보면 무슨 색일지 손을 들게 합니다. ‘물감처럼 초록’을 고르는 학생이 많을 거예요.</p>
+    <p data-at="3">빈칸 5번, 회색빛. 각 점이 반사한 빛이 눈에서 합쳐져 두 색의 평균 쪽으로 보입니다. 화가들은 이 차이를 알고 점의 색을 골랐어요. 과학자의 눈: 모니터처럼 빛을 내는 점은 가법 혼합이지만, 그림 속 점은 빛을 반사하므로 실제로는 가법 혼합과 감법 혼합의 중간쯤으로 보입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 사슬과 아치 -->
+<section class="slide" id="s-chain" data-title="거꾸로 매단 사슬" data-part="② 현수선 아치">
+  <p class="kicker">② 현수선 아치 · 가우디의 매달린 모형</p>
+  <h2>늘어뜨린 사슬을 뒤집으면 가장 튼튼한 아치</h2>
+  <svg viewBox="0 0 1400 380" width="1400" height="380" aria-label="왼쪽은 양 끝을 잡고 늘어뜨린 사슬로 사슬을 따라 당기는 힘이 작용하고, 오른쪽은 그것을 뒤집은 아치로 곡선을 따라 누르는 힘이 땅으로 전해진다">
+    <defs>
+      <marker id="ch-pull" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1462d8"/></marker>
+      <marker id="ch-push" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+    </defs>
+    <line x1="80" y1="40" x2="620" y2="40" stroke="#495057" stroke-width="8"/>
+    <path id="ch-hang" d="" fill="none" stroke="#868e96" stroke-width="8" stroke-dasharray="6 6"/>
+    <g id="ch-w" fill="#f59f00"></g>
+    <text x="350" y="370" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">양 끝을 잡고 늘어뜨린 사슬</text>
+    <g data-step="2">
+      <line x1="170" y1="168" x2="122" y2="96" stroke="#1462d8" stroke-width="6" marker-end="url(#ch-pull)"/>
+      <line x1="530" y1="168" x2="578" y2="96" stroke="#1462d8" stroke-width="6" marker-end="url(#ch-pull)"/>
+      <text x="350" y="120" font-size="24" font-weight="900" fill="#1462d8" text-anchor="middle">당기는 힘만 받는다</text>
+    </g>
+    <g data-step="3">
+      <line x1="780" y1="340" x2="1320" y2="340" stroke="#495057" stroke-width="8"/>
+      <path id="ch-arch" d="" fill="none" stroke="#e8590c" stroke-width="12"/>
+      <line x1="920" y1="200" x2="868" y2="286" stroke="#d9302c" stroke-width="6" marker-end="url(#ch-push)"/>
+      <line x1="1180" y1="200" x2="1232" y2="286" stroke="#d9302c" stroke-width="6" marker-end="url(#ch-push)"/>
+      <text x="1050" y="370" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">뒤집은 아치: 누르는 힘만 받는다</text>
+    </g>
+    <text x="1395" y="24" font-size="18" fill="#7b8598" text-anchor="end">⚠ 실제 모형은 여러 가닥에 추 주머니를 단 입체 그물</text>
+  </svg>
+  <p class="big" data-step="1">양 끝을 잡고 늘어뜨린 사슬이 스스로 만드는 곡선 → <b class="blank" data-n="6" data-step="1">현수선</b></p>
+  <p class="big" data-step="3">사슬은 <b class="blank" data-n="7" data-step="2">당기는 힘</b>만, 뒤집은 아치는 <b class="blank" data-n="8" data-step="3">누르는 힘</b>만 받는다 → 돌과 벽돌로 쌓기에 알맞다</p>
+  <aside class="script">
+    <p>옆 전시실, 가우디의 조수가 설명합니다. 가우디는 줄과 사슬에 작은 추를 매달아 거꾸로 늘어뜨린 모형을 썼어요.</p>
+    <p data-at="1">빈칸 6번, 현수선. 양 끝을 잡고 늘어뜨린 사슬이 스스로 안정하게 만드는 곡선입니다.</p>
+    <p data-at="2">빈칸 7번, 당기는 힘. 매달린 사슬의 고리는 서로 당기기만 합니다.</p>
+    <p data-at="3">빈칸 8번, 누르는 힘. 이 모양을 거울로 뒤집으면 힘의 방향도 뒤집혀, 아치는 곡선을 따라 누르는 힘만 받아 땅으로 전합니다. 돌과 벽돌은 누르는 힘에 강하니 잘 버팁니다. 실제 아치에는 바람·지진처럼 휘게 하는 힘도 있어 설계할 때 따져야 한다는 점도 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 현수선 계산 -->
+<section class="slide" id="s-calc" data-title="폭 20 m, 높이 10 m 아치" data-part="② 현수선 아치">
+  <p class="kicker">② 현수선 아치 · 매개변수 a 맞추기</p>
+  <h2>a가 클수록 곡선은 완만해진다</h2>
+  <svg viewBox="0 0 1400 440" width="1400" height="440" aria-label="폭 20 m인 현수선 아치 세 개. a가 5이면 높이 약 13.8 m, a가 6.2이면 약 10 m, a가 10이면 약 5.4 m">
+    <rect x="300" y="50" width="800" height="330" fill="#f8fafc" stroke="#c9d1dd" stroke-width="2"/>
+    <g stroke="#e2e8f0" stroke-width="2"><line x1="300" y1="270" x2="1100" y2="270"/><line x1="300" y1="160" x2="1100" y2="160"/></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="288" y="388">0</text><text x="288" y="278">5</text><text x="288" y="168">10</text><text x="288" y="58">15</text></g>
+    <g font-size="22" font-weight="800" fill="#5f6b80" text-anchor="middle"><text x="300" y="410">−10</text><text x="500" y="410">−5</text><text x="700" y="410">0</text><text x="900" y="410">5</text><text x="1100" y="410">10</text></g>
+    <text x="700" y="438" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">가로 위치 (m) · 폭 20 m</text>
+    <text x="230" y="215" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle" transform="rotate(-90 230 215)">높이 (m)</text>
+    <path id="cc-a10" fill="none" stroke="#868e96" stroke-width="6" d=""/>
+    <text x="1120" y="275" font-size="22" font-weight="900" fill="#495057">a = 10 → 약 5.4 m</text>
+    <g data-step="1"><path id="cc-a5" fill="none" stroke="#1462d8" stroke-width="6" d=""/>
+      <text x="1120" y="80" font-size="22" font-weight="900" fill="#1462d8">a = 5 → 약 13.8 m</text></g>
+    <g data-step="2"><path id="cc-a62" fill="none" stroke="#e8590c" stroke-width="9" d=""/>
+      <text x="1120" y="168" font-size="22" font-weight="900" fill="#d9480f">a ≈ 6.2 → 약 10.0 m</text>
+      <line x1="300" y1="160" x2="1100" y2="160" stroke="#d9302c" stroke-width="3" stroke-dasharray="10 8"/></g>
+    <text x="1395" y="24" font-size="18" fill="#7b8598" text-anchor="end">⚠ 폭 20 m·높이 10 m 는 수업용으로 정한 값</text>
+  </svg>
+  <p class="big" data-step="1">현수선 아치 높이 = a × (cosh(10 ÷ a) − 1) · a를 키우면 높이는 낮아진다</p>
+  <p class="big" data-step="2">폭 20 m, 높이 10 m(± 0.3 m) 아치 → a ≈ <b class="blank" data-n="9" data-step="2">6.2</b></p>
+  <aside class="script">
+    <p>단원 화면의 미션입니다. 폭 20 m 인 아치의 높이를 10 m 로 만들려면 곡선의 매개변수 a를 얼마로 해야 할까요? 처음 값 a = 10 이면 높이는 약 5.4 m 로 너무 낮아요.</p>
+    <p data-at="1">a를 5로 줄이면 약 13.8 m 로 너무 높습니다. a가 작을수록 가파르고 높아지고, 클수록 사슬을 팽팽하게 당긴 것처럼 납작해집니다.</p>
+    <p data-at="2">빈칸 9번, 약 6.2. 6.1 에서 6.3 사이면 높이 10 m ± 0.3 m 안에 듭니다. 가우디는 이런 계산 없이도 사슬 모형을 거꾸로 매달아 이 곡선을 찾았어요.</p>
+  </aside>
+</section>
+
+<!-- 9 과학이 바꾼 예술 -->
+<section class="slide" id="s-sort" data-title="특별전 ‘과학이 바꾼 예술’" data-part="③ 과학이 바꾼 예술">
+  <p class="kicker">③ 과학이 바꾼 예술 · 전시 설명 나누기</p>
+  <h2>새로운 과학이 새로운 표현을 열었다</h2>
+  <div class="buckets5">
+    <div class="bk b1"><h3>🎨 인상주의·점묘법</h3><div data-step="1"><div class="it">빛이 눈에 만드는 순간의 인상</div><div class="it">광학·색채 연구 → 순수한 색 점</div></div></div>
+    <div class="bk b2"><h3>🔷 <b class="blank" data-n="10" data-step="2">입체주의</b></h3><div data-step="2"><div class="it">여러 시점에서 본 모습을 한 화면에</div><div class="it">4차원 공간·비유클리드 기하학에 관심</div></div></div>
+    <div class="bk b3"><h3>🌀 <b class="blank" data-n="11" data-step="3">옵아트</b></h3><div data-step="3"><div class="it">기하학적 무늬로 움직이는 듯한 착시</div><div class="it">시지각 연구에서 영감</div></div></div>
+    <div class="bk b4"><h3>💻 디지털 아트</h3><div data-step="4"><div class="it">알고리즘과 컴퓨터로 이미지 생성</div><div class="it">인공지능이 학습한 데이터로 작품</div></div></div>
+    <div class="bk b5"><h3>🏗️ 현대 건축</h3><div data-step="5"><div class="it">거꾸로 매단 사슬 → 현수선 아치</div><div class="it">철골을 <b class="blank" data-n="12" data-step="5">삼각형</b> 트러스로 → 높은 탑</div></div></div>
+  </div>
+  <aside class="script">
+    <p>큐레이터의 부탁입니다. 특별전 ‘과학이 바꾼 예술’의 설명 10장이 섞였어요. 칸마다 열기 전에 어느 설명이 들어갈지 먼저 묻습니다.</p>
+    <p data-at="1">19세기 광학과 색채 연구가 인상주의와 신인상주의를 낳았습니다.</p>
+    <p data-at="2">빈칸 10번, 입체주의. 4차원 공간과 비유클리드 기하학 같은 새로운 공간 개념이 여러 시점을 한 화면에 담는 데 영향을 주었어요. 상대성 이론이 대중에 널리 알려진 1919년보다 입체주의가 먼저 시작되었다는 점도 짚어 줍니다.</p>
+    <p data-at="3">빈칸 11번, 옵아트. 눈과 뇌가 형태를 받아들이는 시지각 연구가 착시 미술의 재료가 되었습니다.</p>
+    <p data-at="4">컴퓨터와 알고리즘은 디지털 아트를 열었고, 인공지능 작품은 저작권 같은 새 쟁점도 낳았어요.</p>
+    <p data-at="5">빈칸 12번, 삼각형. 에펠탑처럼 삼각형으로 짠 트러스는 모양이 잘 변하지 않습니다. 힘의 원리가 아름다운 형태가 되었어요.</p>
+  </aside>
+</section>
+
+<!-- 10 결말 -->
+<section class="slide soft" id="s-end" data-title="결말 — 과학은 예술의 새 붓" data-part="③ 과학이 바꾼 예술">
+  <p class="kicker">결말 · 해설을 마치며</p>
+  <h2>과학은 예술의 새 붓</h2>
+  <div class="cols">
+    <div class="card"><h3>과학 → 예술</h3><p>광학은 점묘법을, 새로운 공간 개념은 입체주의를, 시지각 연구는 옵아트를, 컴퓨터는 디지털 아트를 열었다</p></div>
+    <div class="card" data-step="1"><h3>예술 → 사람들</h3><p>예술은 과학이 보여 준 세계를 사람들이 눈으로 느끼게 한다 · 건축에서는 힘의 원리가 아름다운 형태가 되었다</p></div>
+  </div>
+  <p class="big center mt2" data-step="2">과학은 예술에 새로운 재료와 <b class="blank" data-n="13" data-step="2">시각</b>을 준다</p>
+  <aside class="script">
+    <p>초등학생 관람객의 질문에 답해 봅시다. 예술은 느낌으로만 하는 걸까요?</p>
+    <p data-at="1">예술은 거꾸로 과학이 보여 준 세계를 사람들이 느끼게 합니다.</p>
+    <p data-at="2">빈칸 13번, 시각. 과학은 예술에 새로운 재료와 시각을 주고, 예술은 과학을 문화로 만듭니다. 이것이 오늘 성취기준의 핵심, 과학과 문화의 관련성입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 예술가가 과학을 공부한 까닭" data-part="정리">
+  <p class="kicker">확인 · 보기 고르기</p>
+  <h2>예술가가 과학을 공부한 까닭으로 가장 알맞은 것은?</h2>
+  <div class="opts" style="max-width:1200px">
+    <div class="opt wrong" data-step="1">㉠ 그림과 건물을 더 비싸게 팔려고</div>
+    <div class="opt right" data-step="1">㉡ 빛과 힘의 원리를 알면 새로운 표현과 구조를 만들 수 있어서</div>
+    <div class="opt wrong" data-step="1">㉢ 과학과 예술은 관계가 없고, 우연히 공부했을 뿐이다</div>
+  </div>
+  <p class="big mt2" data-step="1">정답 ㉡ — 눈 속에서 섞이는 색(점묘법), 누르는 힘만 받는 곡선(현수선 아치)</p>
+  <aside class="script">
+    <p>첫 추리 질문으로 돌아왔습니다. 손가락으로 답을 들게 해요.</p>
+    <p data-at="1">㉡입니다. 처음 생각이 어떻게 바뀌었는지 한 명에게 묻습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>그림과 건축 속의 과학</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>점묘법</b>: 순수한 색 점을 나란히 찍고 눈 속에서 섞는다(<b>병치 혼합</b>) · 빨강+노랑 점 → 멀리서 <b>주황</b></li>
+    <li data-k="2" data-step="2">물감은 <b>감법 혼합</b>(파랑+노랑 → 초록), 점은 반사한 빛이 눈에서 합쳐져 <b>회색빛</b></li>
+    <li data-k="3" data-step="3">늘어뜨린 사슬의 <b>현수선</b>은 <b>당기는 힘</b>만, 뒤집은 아치는 <b>누르는 힘</b>만 받는다 · 폭 20 m·높이 10 m → a ≈ 6.2</li>
+    <li data-k="4" data-step="4"><b>입체주의</b>·<b>옵아트</b>·디지털 아트·<b>삼각형</b> 트러스 → 과학은 예술에 새로운 재료와 <b>시각</b>을 준다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 점을 찍은 화가와 사슬을 매단 건축가는 무엇을 알았을까요? 한 문장으로 답하게 하고 마칩니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 빨강 점과 노랑 점에서 빨강 점의 비율을 0%에서 100%까지 늘리면, 멀리서 보이는 색은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 멀리서도 빨강 점과 노랑 점으로만 보인다</div>
+        <div class="opt right" data-step="1">㉡ 노랑에서 빨강 쪽으로 차츰 바뀐다</div>
+        <div class="opt wrong" data-step="1">㉢ 비율과 상관없이 늘 같은 색이다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 현수선의 매개변수 a를 키우면, 폭 20 m인 아치의 높이는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 높아진다</div>
+        <div class="opt wrong" data-step="2">㉡ 폭이 정해져 있으니 그대로다</div>
+        <div class="opt right" data-step="2">㉢ 낮아진다(곡선이 완만해진다)</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 점이 작고 멀면 눈이 하나하나 구별하지 못해 두 색이 섞인 색으로 느낍니다.</p>
+    <p data-at="2">2번은 ㉢. a가 10이면 약 5.4 m, 6.2면 약 10 m, 5면 약 13.8 m였어요.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 시간 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「모네의 점, 가우디의 사슬」</h2>
+  <div class="cols">
+    <div class="card"><h3>점과 사슬을 직접 맞춰 보세요</h3><p>점의 비율로 멀리서 주황을 만들고, 매개변수 a로 폭 20 m·높이 10 m 아치를 만들고, 전시 설명 10장을 다섯 작품·건축으로 나누는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 보이지 않는 적과의 싸움</h3><p>과학은 감염병과 어떻게 싸워 왔을까요? 지도 위의 점 하나가 도시를 구한 이야기로 갑니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다. 오늘 칠판에서 본 값을 학생이 직접 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var ns = "http://www.w3.org/2000/svg";
+    function dot(g, x, y, r, c) { var e = document.createElementNS(ns, "circle"); e.setAttribute("cx", x); e.setAttribute("cy", y); e.setAttribute("r", r); e.setAttribute("fill", c); g.appendChild(e); }
+    /* 점 배치는 고정 패턴(무작위 아님): 행·열 번갈아 두 색 */
+    function field(id, x0, y0, cols, rows, gap, r, c1, c2) {
+      var g = document.getElementById(id);
+      for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) dot(g, x0 + i * gap + (j % 2 ? gap / 2 : 0), y0 + j * gap, r, (i + j) % 2 ? c1 : c2);
+    }
+    /* 표지: 빨강·노랑·파랑 점 그림 */
+    var cv = document.getElementById("cv-dots"), pal = ["#e03131", "#fcc419", "#1c7ed6", "#fcc419", "#e03131", "#2f9e44"];
+    for (var j = 0; j < 11; j++) for (var i = 0; i < 15; i++) dot(cv, 182 + i * 30 + (j % 2 ? 15 : 0), 96 + j * 31, 9, pal[(i * 3 + j * 2) % 6]);
+    field("dt-near", 92, 52, 12, 8, 32, 11, "#e03131", "#fcc419");
+    field("mx-dots", 790, 104, 7, 5, 30, 10, "#1c7ed6", "#fcc419");
+    /* 현수선 y = a(cosh(x/a) − 1), 반폭 10 m */
+    function cosh(v) { return (Math.exp(v) + Math.exp(-v)) / 2; }
+    function arch(id, a, cx, base, sx, sy, up) {
+      var h = a * (cosh(10 / a) - 1), d = "";
+      for (var k = 0; k <= 80; k++) {
+        var x = -10 + k * 0.25, y = up ? h - a * (cosh(x / a) - 1) : a * (cosh(x / a) - 1);
+        d += (k ? "L" : "M") + (cx + x * sx).toFixed(1) + " " + (up ? base - y * sy : base + (y - h) * sy + h * sy).toFixed(1) + " ";
+      }
+      document.getElementById(id).setAttribute("d", d);
+    }
+    /* 늘어뜨린 사슬(아래로 처짐): y 축이 아래로 커지므로 base 에서 h 만큼 내려간 곳이 가장 낮다 */
+    function hang(id, a, cx, top, sx, sy) {
+      var h = a * (cosh(10 / a) - 1), d = "";
+      for (var k = 0; k <= 80; k++) { var x = -10 + k * 0.25, y = h - a * (cosh(x / a) - 1); d += (k ? "L" : "M") + (cx + x * sx).toFixed(1) + " " + (top + y * sy).toFixed(1) + " "; }
+      document.getElementById(id).setAttribute("d", d);
+      return h;
+    }
+    hang("cv-chain", 6.2, 1170, 70, 27, 14);
+    var wg = document.getElementById("cv-wts");
+    [-7.5, -5, -2.5, 0, 2.5, 5, 7.5].forEach(function (x) { var y = 10 - 6.2 * (cosh(x / 6.2) - 1); var e = document.createElementNS(ns, "rect"); e.setAttribute("x", (1170 + x * 27 - 9).toFixed(1)); e.setAttribute("y", (70 + y * 14 + 4).toFixed(1)); e.setAttribute("width", 18); e.setAttribute("height", 22); e.setAttribute("rx", 4); wg.appendChild(e); });
+    arch("cv-arch", 6.2, 1170, 410, 27, 14, true);
+    hang("ch-hang", 6.2, 350, 40, 26, 22);
+    var cw = document.getElementById("ch-w");
+    [-6, -3, 0, 3, 6].forEach(function (x) { var y = 10 - 6.2 * (cosh(x / 6.2) - 1); var e = document.createElementNS(ns, "rect"); e.setAttribute("x", (350 + x * 26 - 10).toFixed(1)); e.setAttribute("y", (40 + y * 22 + 4).toFixed(1)); e.setAttribute("width", 20); e.setAttribute("height", 26); e.setAttribute("rx", 5); cw.appendChild(e); });
+    arch("ch-arch", 6.2, 1050, 340, 26, 22, true);
+    /* 계산 그래프: X = 700 + x × 40, Y = 380 − 높이 × 22 */
+    arch("cc-a10", 10, 700, 380, 40, 22, true);
+    arch("cc-a5", 5, 700, 380, 40, 22, true);
+    arch("cc-a62", 6.2, 700, 380, 40, 22, true);
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

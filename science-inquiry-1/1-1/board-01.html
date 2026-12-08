@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 과학은 어떻게 지식을 만드는가 (과학탐구실험1 Ⅰ-1 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s01-quiz .opt, #s01-check .opt { font-size: 27px; padding: 14px 22px; }
+  .nos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 26px; }
+  .nos .n { background: #fff; border-radius: 22px; padding: 22px 26px; border-left: 12px solid var(--line); }
+  .nos .n h3 { font-size: 34px; margin-bottom: 8px; letter-spacing: -.02em; }
+  .nos .n p { font-size: 26px; color: var(--mute); line-height: 1.45; }
+  .nos .n.a { border-left-color: var(--blue); } .nos .n.b { border-left-color: var(--orange); } .nos .n.c { border-left-color: var(--teal); } .nos .n.d { border-left-color: var(--green); }
+  .memo { background: #fff9db; border: 3px solid #f2d36b; border-radius: 18px; padding: 22px 28px; font-size: 30px; line-height: 1.5; }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s01-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="지하 바위를 뚫고 730 km를 날아가는 중성미자">
+      <defs>
+        <linearGradient id="s01c-rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c5f66"/><stop offset="1" stop-color="#2b2d31"/></linearGradient>
+        <marker id="s01c-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffd43b"/></marker>
+      </defs>
+      <path d="M0 200 L260 150 L470 120 L640 60 L820 140 L1000 90 L1180 150 L1380 110 L1600 170 L1600 520 L0 520 Z" fill="url(#s01c-rock)"/>
+      <rect x="150" y="330" width="170" height="90" rx="14" fill="#1c7ed6"/>
+      <text x="235" y="384" fill="#fff" font-size="28" font-weight="900" text-anchor="middle">CERN</text>
+      <rect x="1280" y="330" width="210" height="90" rx="14" fill="#2f9e44"/>
+      <text x="1385" y="384" fill="#fff" font-size="28" font-weight="900" text-anchor="middle">그란사소</text>
+      <line x1="330" y1="375" x2="1265" y2="375" stroke="#ffd43b" stroke-width="5" stroke-dasharray="14 12" marker-end="url(#s01c-ar)"/>
+      <text x="800" y="355" fill="#ffd43b" font-size="30" font-weight="800" text-anchor="middle">약 730 km · 바위를 그대로 통과</text>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 땅 모양과 거리는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">과학탐구실험1 · Ⅰ 과학의 본성과 역사 속의 과학 탐구 · 01</p>
+    <h1>과학은 어떻게 지식을 만드는가</h1>
+    <p class="sub" data-step="1">‘빛보다 빠른 입자’ 소동이 남긴 것</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 2011년 ‘빛보다 빠른 중성미자’ 사건을 따라가며 과학 지식이 어떻게 만들어지고 고쳐지는지 봅니다. 학습지 빈칸 번호가 화면 번호와 같으니 번호가 열리면 받아 적게 합니다.</p>
+    <p data-at="1">부제의 ‘소동’이라는 낱말을 짚고, 끝에 이 소동이 과학의 약점이었는지 강점이었는지 묻겠다고만 말합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s01-hook" data-title="속보 — 아인슈타인이 틀렸다?" data-part="도입">
+  <p class="kicker">도입 · 2011년 9월의 속보</p>
+  <h2>“아인슈타인이 틀렸다?”</h2>
+  <div class="cols">
+    <div class="card">
+      <p>스위스 CERN에서 약 730 km 떨어진 이탈리아 그란사소 지하 실험실로 쏜 <b>중성미자</b>가 빛보다 약 <b>60 나노초</b> 먼저 도착했다는 발표.</p>
+      <p class="mt">사실이라면 “빛보다 빠른 것은 없다”는 <b class="blank" data-n="1" data-step="1">상대성 이론</b>이 흔들린다.</p>
+    </div>
+    <div class="card" data-step="2">
+      <p class="q">첫 추리</p>
+      <p>이 발표를 들은 과학자들이 <b>가장 먼저</b> 해야 할 일은 무엇일까?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>2011년 9월에 실제로 나온 발표입니다. 60 나노초는 1억분의 6초예요.</p>
+    <p data-at="1">빈칸 1번, 상대성 이론. 100년 넘게 수많은 실험을 견딘 이론이 흔들릴 수 있는 발표였습니다.</p>
+    <p data-at="2">첫 추리는 답을 주지 않습니다. 한 문장으로 적게만 하고 넘어갑니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s01-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>과학 지식은 무엇으로, 어떻게 인정받을까</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">측정과 오차</li>
+        <li data-k="②">동료 검토와 재현</li>
+        <li data-k="③">과학의 본성 네 가지</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 13번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>오늘은 세 덩어리로 갑니다. 측정과 오차, 동료 검토와 재현, 그리고 과학의 본성 네 가지입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 측정 -->
+<section class="slide" id="s01-time" data-title="60 나노초의 수수께끼" data-part="① 측정과 오차">
+  <p class="kicker">① 측정과 오차 · 얼마나 빨랐나</p>
+  <h2>빛보다 겨우 4만분의 1 빨랐다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="빛과 중성미자의 도착 시각 비교 막대">
+      <text x="0" y="60" font-size="28" font-weight="800" fill="#1c3a5e">빛</text>
+      <rect x="140" y="30" width="1000" height="46" rx="10" fill="#ffd43b"/>
+      <text x="1160" y="64" font-size="26" font-weight="800" fill="#1c3a5e">약 2.435 밀리초</text>
+      <g data-step="1">
+        <text x="0" y="160" font-size="28" font-weight="800" fill="#1c3a5e">중성미자</text>
+        <rect x="140" y="130" width="980" height="46" rx="10" fill="#4dabf7"/>
+        <line x1="1120" y1="110" x2="1120" y2="200" stroke="#e8590c" stroke-width="4"/>
+        <line x1="1140" y1="110" x2="1140" y2="200" stroke="#e8590c" stroke-width="4" stroke-dasharray="6 6"/>
+        <text x="1130" y="230" font-size="24" font-weight="800" fill="#e8590c" text-anchor="middle">60 ns 먼저</text>
+      </g>
+      <text x="1400" y="300" font-size="19" fill="#5c677d" text-anchor="end">⚠ 60 ns 차이는 눈에 보이게 크게 늘려 그렸습니다</text>
+    </svg>
+  </div>
+  <p class="big center" data-step="2">60 ns ÷ 2.435 ms ≈ <b class="blank" data-n="2" data-step="2">0.0025</b> % 빠름</p>
+  <aside class="script">
+    <p>빛은 730 km를 약 2.435 밀리초에 갑니다.</p>
+    <p data-at="1">중성미자는 그보다 60 나노초 먼저 왔다고 했어요. 막대 끝의 아주 작은 차이입니다. 그림은 보이게 하려고 크게 늘렸어요.</p>
+    <p data-at="2">나눠 보면 빈칸 2번, 약 0.0025 %. 4만분의 1쯤 빨랐다는 뜻입니다. 이렇게 작은 차이라면 무엇부터 의심해야 할까요?</p>
+  </aside>
+</section>
+
+<!-- 5 오차 -->
+<section class="slide" id="s01-err" data-title="장비의 시계가 어긋났다면" data-part="① 측정과 오차">
+  <p class="kicker">① 측정과 오차 · 시계를 의심하다</p>
+  <h2>도착 시각을 이르게 쟀다면?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>출발과 도착 시각은 GPS 신호로 맞춘 두 곳의 시계로 쟀다. 시계가 몇십 나노초만 어긋나도 결론이 바뀐다.</p>
+      <p class="mt" data-step="1">이처럼 결론을 뒤집을 수 있는 작은 틀림 = <b class="blank" data-n="3" data-step="1">측정 오차</b></p>
+      <p class="mt" data-step="2">이르게 잰 만큼 바로잡으면 비행시간이 길어지므로, 계산한 속력은 <b class="blank" data-n="4" data-step="2">느려진다</b>.</p>
+      <p class="mt" data-step="3">오차가 <b>60 ns</b>였다면 → 중성미자의 속력 = 빛의 속력</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 520 420" aria-label="오차를 바로잡을수록 계산 속력이 줄어드는 그래프">
+        <line x1="70" y1="360" x2="500" y2="360" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="70" y1="360" x2="70" y2="30" stroke="#1c3a5e" stroke-width="3"/>
+        <text x="285" y="405" font-size="20" fill="#1c3a5e" text-anchor="middle">바로잡은 오차 (ns)</text>
+        <text x="20" y="200" font-size="20" fill="#1c3a5e" text-anchor="middle" transform="rotate(-90 20 200)">계산한 속력</text>
+        <line x1="70" y1="200" x2="500" y2="200" stroke="#f59f00" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="495" y="190" font-size="20" font-weight="800" fill="#e67700" text-anchor="end">빛의 속력</text>
+        <g data-step="2"><line x1="70" y1="90" x2="470" y2="290" stroke="#1971c2" stroke-width="5"/></g>
+        <g data-step="3"><circle cx="290" cy="200" r="11" fill="#e8590c"/><text x="290" y="245" font-size="22" font-weight="900" fill="#e8590c" text-anchor="middle">60</text></g>
+        <text x="80" y="388" font-size="20" fill="#1c3a5e">0</text>
+      </svg>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 곳의 시계를 GPS로 맞췄지만 그 시계를 얼마나 믿을 수 있었을까요?</p>
+    <p data-at="1">빈칸 3번, 측정 오차. 아주 작은 오차도 놀라운 결론을 만들거나 뒤집습니다.</p>
+    <p data-at="2">도착 시각을 이르게 잰 만큼 바로잡으면 비행시간이 길어져요. 거리는 그대로니까 속력은 빈칸 4번, 느려집니다.</p>
+    <p data-at="3">오차가 딱 60 나노초였다면 중성미자도 빛과 같은 속력이 됩니다. 단원 화면에서 이 값을 직접 찾아봅니다.</p>
+  </aside>
+</section>
+
+<!-- 6 발표문 -->
+<section class="slide soft" id="s01-ask" data-title="연구팀의 발표문" data-part="② 동료 검토">
+  <p class="kicker">② 동료 검토 · 연구팀은 무엇을 부탁했나</p>
+  <h2>“우리가 찾지 못한 오류를 찾아 달라”</h2>
+  <div class="memo">“우리는 이 결과를 설명할 오류를 찾지 못했다. 다른 연구자들이 검토하고 독립적으로 측정해 주기를 요청한다.”</div>
+  <div class="cols mt2">
+    <div class="card" data-step="1"><h3>검토</h3><p>다른 과학자들이 논문과 방법을 따로 살펴보는 <b class="blank" data-n="5" data-step="1">동료 검토</b></p></div>
+    <div class="card" data-step="2"><h3>독립 측정</h3><p>다른 팀이 같은 실험을 다시 해서 같은 결과가 나오는지 보는 <b class="blank" data-n="6" data-step="2">재현</b></p></div>
+  </div>
+  <aside class="script">
+    <p>연구팀은 “빛보다 빠르다”고 선언하지 않았어요. 발표문을 함께 읽습니다.</p>
+    <p data-at="1">빈칸 5번, 동료 검토. 다른 과학자들이 따로 살펴봅니다.</p>
+    <p data-at="2">빈칸 6번, 재현. 다른 팀이 독립적으로 다시 측정해 같은 결과가 나와야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 검토자 수 -->
+<section class="slide" id="s01-review" data-title="몇 명이 보아야 걸러질까" data-part="② 동료 검토">
+  <p class="kicker">② 동료 검토 · 검토자를 늘리면</p>
+  <h2>한 명이 30%를 찾는다면, 몇 명이 필요할까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg class="bars" viewBox="0 0 760 440" aria-label="검토자 수에 따른 오류 발견 확률 막대그래프">
+        <line x1="60" y1="380" x2="750" y2="380" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="60" y1="380" x2="60" y2="30" stroke="#1c3a5e" stroke-width="3"/>
+        <line x1="60" y1="63.6" x2="750" y2="63.6" stroke="#e8590c" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="745" y="54" font-size="20" font-weight="800" fill="#e8590c" text-anchor="end">95%</text>
+        <text x="405" y="425" font-size="20" fill="#1c3a5e" text-anchor="middle">검토자 수 (명)</text>
+        <g id="s01-barg" data-step="1"></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>적어도 한 명이 찾을 확률<br><b style="font-size:40px">1 − 0.7ⁿ</b></p>
+      <p class="mt" data-step="2">5명 → 약 <b class="blank" data-n="7" data-step="2">83</b> %</p>
+      <p class="mt" data-step="3">95% 이상 → 가장 적은 수 <b class="blank" data-n="8" data-step="3">9</b> 명</p>
+      <p class="mt" data-step="4">늘수록 100%에 다가가지만 <b>닿지는 않는다</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>한 검토자가 오류를 찾을 확률을 30%라고 해 봅니다. 모두가 놓칠 확률은 0.7을 사람 수만큼 곱한 값이에요.</p>
+    <p data-at="1">막대가 처음엔 크게, 갈수록 조금씩 자랍니다.</p>
+    <p data-at="2">5명이면 0.7의 5제곱이 약 0.17이니 빈칸 7번, 약 83 %.</p>
+    <p data-at="3">8명은 약 94 %, 9명이면 약 96 %. 빈칸 8번, 9명이 가장 적은 수입니다.</p>
+    <p data-at="4">아무리 늘려도 100%는 되지 않아요. 동료 검토는 오류를 크게 줄이지만 완전히 없애지는 못합니다. 그래서 출판 뒤에도 재현이 이어집니다.</p>
+  </aside>
+</section>
+
+<!-- 8 결말 -->
+<section class="slide" id="s01-end" data-title="2012년의 정정 보도" data-part="② 동료 검토">
+  <p class="kicker">② 동료 검토 · 결말</p>
+  <h2>“빛보다 빠른 중성미자, 느슨한 케이블 때문이었다”</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>스스로 다시 점검</h3><p>시계 신호를 전하는 광섬유 <b class="blank" data-n="9" data-step="1">케이블</b>의 연결이 헐거웠던 것을 찾아냈다.</p></div>
+    <div class="card" data-step="2"><h3>다른 팀의 측정</h3><p>같은 경로로 잰 ICARUS 연구팀: 중성미자의 속력은 빛과 다르지 않았다.</p></div>
+  </div>
+  <p class="big center mt2" data-step="3">결과는 철회되고, 상대성 이론은 그대로 남았다</p>
+  <p class="note">실제로는 헐거운 케이블과 시계 장치의 작은 오차가 서로 반대로 작용해 합쳐진 결과였습니다.</p>
+  <aside class="script">
+    <p>몇 달 뒤 어떻게 되었을까요?</p>
+    <p data-at="1">연구팀이 장비를 다시 점검해 빈칸 9번, 광섬유 케이블 연결이 헐거웠던 것을 찾았습니다.</p>
+    <p data-at="2">다른 팀도 같은 경로로 재서 빛과 다르지 않다는 것을 확인했어요. 재현이 답을 준 것입니다.</p>
+    <p data-at="3">결과는 철회되었습니다. 이것이 과학의 실패일까요? 다음 장면에서 정리합니다.</p>
+  </aside>
+</section>
+
+<!-- 9 과학자의 눈 -->
+<section class="slide" id="s01-eye" data-title="과학자의 눈 — 모형의 한계" data-part="② 동료 검토">
+  <p class="kicker">② 동료 검토 · 과학자의 눈</p>
+  <h2>실제는 계산보다 조금 더 복잡했다</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <h3>원인은 하나가 아니었다</h3>
+      <svg viewBox="0 0 560 260" aria-label="서로 반대로 작용한 두 효과가 합쳐진 모습">
+        <defs><marker id="s01e-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1c3a5e"/></marker></defs>
+        <rect x="20" y="30" width="230" height="70" rx="14" fill="#ffe8cc" stroke="#e8590c" stroke-width="3"/>
+        <text x="135" y="74" font-size="24" font-weight="800" fill="#a63c00" text-anchor="middle">헐거운 케이블</text>
+        <rect x="310" y="30" width="230" height="70" rx="14" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+        <text x="425" y="74" font-size="24" font-weight="800" fill="#0b4f8a" text-anchor="middle">시계 장치 오차</text>
+        <line x1="135" y1="104" x2="265" y2="170" stroke="#1c3a5e" stroke-width="4" marker-end="url(#s01e-ar)"/>
+        <line x1="425" y1="104" x2="295" y2="170" stroke="#1c3a5e" stroke-width="4" marker-end="url(#s01e-ar)"/>
+        <rect x="170" y="176" width="220" height="64" rx="14" fill="#1c3a5e"/>
+        <text x="280" y="217" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">약 60 ns 차이</text>
+      </svg>
+      <p>서로 반대 방향으로 작용한 두 효과가 합쳐졌다.</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>동료 검토 계산은 단순한 모형</h3>
+      <p>검토자들이 서로 독립적으로, 같은 확률로 오류를 찾는다고 가정했다.</p>
+      <p class="mt">실제 학술지는 보통 <b>두세 명</b>이 검토하고, 출판 뒤에도 다른 연구팀의 재현으로 검증이 이어진다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>결말을 조금 더 들여다봅니다.</p>
+    <p data-at="1">원인은 하나가 아니었어요. 헐거운 케이블과 시계 장치의 작은 오차가 서로 반대로 작용해 합쳐진 결과였습니다.</p>
+    <p data-at="2">앞의 9명 계산도 모형이에요. 실제 학술지는 두세 명이 검토하고, 그 대신 출판 뒤에도 재현이 계속됩니다. 모형의 가정을 늘 같이 말해 주세요.</p>
+  </aside>
+</section>
+
+<!-- 10 과학의 본성 -->
+<section class="slide soft" id="s01-nos" data-title="과학의 본성 네 가지" data-part="③ 과학의 본성">
+  <p class="kicker">③ 과학의 본성 · 이 사건이 보여 준 것</p>
+  <h2>과학 지식은 이렇게 만들어진다</h2>
+  <div class="nos">
+    <div class="n a" data-step="1"><h3><b class="blank" data-n="10" data-step="1">경험적 증거</b>에 기초한다</h3><p>측정한 시간과 거리라는 증거로 주장을 세우고 따진다</p></div>
+    <div class="n b" data-step="2"><h3><b class="blank" data-n="11" data-step="2">잠정적</b> 지식이다</h3><p>새 증거가 나오면 언제든 고쳐질 수 있다</p></div>
+    <div class="n c" data-step="3"><h3><b class="blank" data-n="12" data-step="3">사회적 합의</b>를 거친다</h3><p>동료 검토와 재현을 거쳐야 인정받는다</p></div>
+    <div class="n d" data-step="4"><h3><b class="blank" data-n="13" data-step="4">다양한 방법</b>으로 탐구한다</h3><p>관측·실험·추론·계산이 함께 쓰인다</p></div>
+  </div>
+  <aside class="script">
+    <p>이 사건을 과학의 본성 네 가지로 정리합니다.</p>
+    <p data-at="1">빈칸 10번, 경험적 증거. 주장은 측정한 증거 위에 섭니다.</p>
+    <p data-at="2">빈칸 11번, 잠정적. 새 증거가 나오면 고쳐질 수 있어요. 이번에는 놀라운 결과 쪽이 고쳐졌습니다.</p>
+    <p data-at="3">빈칸 12번, 사회적 합의. 한 팀의 발표가 아니라 동료 검토와 재현을 거쳐야 지식이 됩니다.</p>
+    <p data-at="4">빈칸 13번, 다양한 방법. 이번 사건에도 측정, 장비 점검, 확률 계산, 다른 팀의 실험이 모두 쓰였어요.</p>
+  </aside>
+</section>
+
+<!-- 10 확인 -->
+<section class="slide" id="s01-check" data-title="취재 메모 나누기" data-part="③ 과학의 본성">
+  <p class="kicker">확인 · 취재 메모는 어느 본성일까</p>
+  <h2>“다른 팀이 같은 경로로 다시 재 보았다”</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 경험적 증거에 기초한다</div>
+    <div class="opt right" data-step="1">㉡ 사회적 합의(재현)를 거친다</div>
+    <div class="opt wrong" data-step="1">㉢ 과학 지식은 한번 정해지면 바뀌지 않는다</div>
+  </div>
+  <p class="big center mt2" data-step="2">㉢은 본성이 아니라 <span class="c-orange">흔한 오해</span> — 과학 지식은 잠정적이다</p>
+  <aside class="script">
+    <p>메모 한 장을 골라 어느 본성에 들어갈지 손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡. 다른 팀의 독립 측정, 즉 재현은 사회적 합의 과정입니다.</p>
+    <p data-at="2">㉢은 오개념입니다. 과학 지식은 새 증거로 고쳐질 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 11 정리 -->
+<section class="slide soft" id="s01-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>오류를 찾아 스스로 고치는 힘이 과학의 강점</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">빛보다 <b>60 ns</b> 빠르다는 발표 → 아주 작은 <b>측정 오차</b>도 결론을 뒤집을 수 있다</li>
+    <li data-k="2" data-step="2">연구팀은 선언 대신 <b>동료 검토</b>와 독립 측정(<b>재현</b>)을 요청했다</li>
+    <li data-k="3" data-step="3">검토자가 늘면 오류를 찾을 확률은 커지지만 <b>100%에 닿지 않는다</b></li>
+    <li data-k="4" data-step="4">과학 지식: <b>경험적 증거</b> · <b>잠정적</b> · <b>사회적 합의</b> · <b>다양한 방법</b></li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 먼저 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">표지의 질문, 이 소동은 과학의 약점이었나요 강점이었나요? 처음 적은 첫 추리와 비교해 한 문장으로 답하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 문제 -->
+<section class="slide" id="s01-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 도착 시각을 이르게 잰 오차를 바로잡으면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 계산한 속력이 커진다</div>
+        <div class="opt right" data-step="1">㉡ 계산한 속력이 작아진다</div>
+        <div class="opt wrong" data-step="1">㉢ 거리가 바뀌므로 알 수 없다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 동료 검토에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 검토자를 충분히 늘리면 오류를 100% 걸러 낸다</div>
+        <div class="opt right" data-step="2">㉡ 오류를 크게 줄이지만, 출판 뒤에도 재현으로 검증이 이어진다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 거리는 그대로, 비행시간이 길어지니 속력은 작아집니다.</p>
+    <p data-at="2">2번은 ㉡. 1 − 0.7ⁿ은 100%에 다가가기만 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 다음 -->
+<section class="slide dark" id="s01-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ① 「빛보다 빠른 중성미자」</h2>
+  <div class="cols">
+    <div class="card"><h3>값을 직접 찾아보세요</h3><p>속력이 빛과 같아지는 장비 오차, 오류를 95% 이상 걸러 내는 검토자 수, 취재 메모 8장 나누기 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 보름달 금성</h3><p>관찰과 증거가 세계를 보는 틀(패러다임)을 바꾼 순간들을 따라갑니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>남은 시간에는 단원 화면의 이야기 ①을 열어 미션을 하게 합니다. 칠판에서 본 60 ns, 9명을 학생이 직접 찾아내는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 검토자 수 막대: 1~10명일 때 1 − 0.7ⁿ (1단계에 한꺼번에 보인다, 움직임 없음) */
+  (function () {
+    var g = document.getElementById("s01-barg"), NS = "http://www.w3.org/2000/svg", H = 333, base = 380;
+    for (var n = 1; n <= 10; n++) {
+      var p = 1 - Math.pow(0.7, n), x = 60 + (n - 1) * 68 + 14, h = p * H;
+      var r = document.createElementNS(NS, "rect");
+      r.setAttribute("x", x); r.setAttribute("width", 44); r.setAttribute("y", (base - h).toFixed(1)); r.setAttribute("height", h.toFixed(1)); r.setAttribute("rx", 6);
+      r.setAttribute("fill", "#74c0fc");
+      g.appendChild(r);
+      var t = document.createElementNS(NS, "text");
+      t.setAttribute("x", x + 22); t.setAttribute("y", 405); t.setAttribute("font-size", 20); t.setAttribute("text-anchor", "middle"); t.setAttribute("fill", "#1c3a5e"); t.textContent = n;
+      g.appendChild(t);
+      if (n === 1) {
+        var v = document.createElementNS(NS, "text");
+        v.setAttribute("x", x + 22); v.setAttribute("y", (base - h - 8).toFixed(1)); v.setAttribute("font-size", 19); v.setAttribute("font-weight", 800); v.setAttribute("text-anchor", "middle"); v.setAttribute("fill", "#1c3a5e");
+        v.textContent = Math.round(p * 100) + "%"; g.appendChild(v);
+      }
+    }
+  })();
+</script>
+<script src="../../assets/video-links.js" defer></script>
+</body>
+</html>

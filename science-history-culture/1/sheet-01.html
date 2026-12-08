@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 인류 문명의 탄생과 과학 (과학의 역사와 문화 Ⅰ 01)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-01.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학의 역사와 문화 · Ⅰ 과학과 문명의 탄생과 통합 · 01 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 인류 문명의 탄생과 과학</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 하늘의 달력 — 범람을 알리는 별</h2>
+  <ul>
+    <li>나일강은 해마다 여름에 넘쳐 들판을 덮고, 물이 빠지면 기름진 흙이 남는다 → 범람 시기를 미리 알아야 했다.</li>
+    <li>한동안 보이지 않던 <b class="blank" data-n="1">시리우스</b>가 해 뜨기 직전 동쪽 하늘에 다시 나타날 무렵 범람이 시작되었다.</li>
+    <li>이 날을 새해로 삼아 1년을 <b class="blank" data-n="2">365</b>일로 세었다. (시리우스는 범람의 <u>신호</u>일 뿐 원인이 아니다)</li>
+  </ul>
+  <table>
+    <tr><th style="width:46%">계산</th><th>뜻</th></tr>
+    <tr><td><span class="formula">365¼일 − 365일</span></td><td>해마다 <b class="blank" data-n="3">¼</b>일씩 어긋남이 같은 쪽으로 쌓인다</td></tr>
+    <tr><td><span class="formula">30일 ÷ ¼일</span></td><td><b class="blank" data-n="4">120</b>년이면 한 달 벌어진다</td></tr>
+    <tr><td><span class="formula">365일 ÷ ¼일</span></td><td><b class="blank" data-n="5">1,460</b>년이면 한 바퀴 돌아 다시 같은 날</td></tr>
+  </table>
+  <ul>
+    <li>별과 해의 움직임으로 1년의 길이를 정한 달력 = <b class="blank" data-n="6">태양력</b> (범람 · 파종 · 수확의 세 철)</li>
+    <li>기원전 45년 율리우스력: 4년마다 하루를 더하는 <b class="blank" data-n="7">윤년</b>으로 ¼일 차이를 메웠다.</li>
+  </ul>
+
+  <h2>② 밧줄 측량 — 지워진 밭 경계 다시 긋기</h2>
+  <ul>
+    <li>같은 간격으로 매듭 12개를 지은 밧줄 고리로 땅을 잰다. 4칸 · 4칸 · 4칸이면 세 각이 모두 60°.</li>
+    <li>밭의 모서리를 <b class="blank" data-n="8">직각</b>으로 만들려면 세 변을 <b class="blank" data-n="9">3 : 4 : 5</b> 칸으로 나눈다.</li>
+    <li>까닭: <span class="formula">3² + 4² = 9 + 16 = 25 = 5²</span> → 짧은 두 변의 정사각형 넓이의 합 = 긴 변의 정사각형 넓이</li>
+    <li>범람 뒤 땅을 다시 재고 나누던 필요 → 측량과 <b class="blank" data-n="10">기하학</b>의 발달 (이집트인이 3 : 4 : 5 밧줄을 썼다는 직접 기록은 확실하지 않다)</li>
+  </ul>
+
+  <h2>③ 다른 문명들 — 그 땅의 필요가 과학을 낳았다</h2>
+  <table>
+    <tr><th style="width:20%">메소포타미아</th><td>물표 기록에서 태어난 <b class="blank" data-n="11">쐐기 문자</b>, 천문을 기록한 <b class="blank" data-n="12">60진법</b> (→ 1시간 = 60분, 원 = 360°)</td></tr>
+    <tr><th>이집트</th><td>범람 예측 → 천문학 · 태양력, 땅 다시 재기 → 측량 · 기하학, 린드 파피루스의 넓이 · 부피 계산</td></tr>
+    <tr><th>중국</th><td>천원지방 우주관, 나침반 · 종이 · 화약 · 인쇄술로 이어진 기술</td></tr>
+    <tr><th>인도</th><td>모헨조다로의 계획도시, <b class="blank" data-n="13">0</b>의 개념과 자릿값 십진법 (기원후 5~7세기 무렵)</td></tr>
+    <tr><th>마야</th><td><b class="blank" data-n="14">20진법</b> 수 체계, 천문 관측을 담은 정교한 달력</td></tr>
+  </table>
+  <ul>
+    <li>60은 2 · 3 · 4 · 5 · 6 · 10 · 12 · 15 · 20 · 30으로 모두 나누어떨어져 나누어 쓰기에 편하다. (100 ÷ 3 = 33.3…)</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 365일 달력을 240년 동안 쓰면, 시리우스의 새벽은 달력의 새해와 며칠 벌어질까? <span class="ans">→ ㉡ (240 × ¼ = 60)</span><br>
+      ㉠ 30일 &nbsp; ㉡ 60일 &nbsp; ㉢ 240일</p>
+    <p>2. 매듭 12개 밧줄 고리로 직각 삼각형을 만드는 세 변의 칸 수는? <span class="ans">→ ㉡</span><br>
+      ㉠ 4칸 · 4칸 · 4칸 &nbsp; ㉡ 3칸 · 4칸 · 5칸 &nbsp; ㉢ 2칸 · 5칸 · 5칸</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>‘필요가 과학을 낳았다’는 말이 무슨 뜻인지, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-01.html · 이야기 ① 「범람을 예언한 별」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

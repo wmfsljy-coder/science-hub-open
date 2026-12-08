@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 융합과학 탐구와 윤리 (융합과학 탐구 Ⅲ 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">융합과학 탐구 · Ⅲ 융합과학 탐구의 전망 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 융합과학 탐구와 윤리</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 우연한 성공 — 스무 번 해 보면 한 번은 된다</h2>
+  <ul>
+    <li>여러 번 실험해 원하는 결과만 골라 보고하기 = <b class="blank" data-n="1">선택적 보고</b></li>
+    <li>효과가 없을 때 한 번의 실험이 우연히 ‘성공’처럼 보일 확률 5% → 한 번이 ‘성공’처럼 보이지 않을 확률 = <b class="blank" data-n="2">0.95</b></li>
+    <li><span class="formula">적어도 한 번 ‘성공’ = 1 − 0.95ⁿ</span> : 13번 48.7%, <b class="blank" data-n="3">14</b>번 51.2%(처음 50% 넘음), 20번 64.2%</li>
+    <li>반복할수록 늘지만 점점 천천히 늘고 100%에는 닿지 않는다.</li>
+    <li>데이터를 조작하지 않았어도 골라 보고하면 효과가 있는 것처럼 보인다 → <b class="blank" data-n="4">연구 진실성</b>에 어긋남</li>
+  </ul>
+
+  <h2>② 연구 진실성의 다섯 기둥</h2>
+  <table>
+    <tr><th style="width:18%"><b class="blank" data-n="5">객관성</b></th><td>결론을 정해 두지 않고 선입견 없이 설계, 측정자가 어느 쪽인지 모르게</td></tr>
+    <tr><th><b class="blank" data-n="6">정직성</b></th><td>실패한 실험까지 모든 결과를 그대로 보고, 측정값을 바꾸거나 지어내지 않음</td></tr>
+    <tr><th><b class="blank" data-n="7">개방성</b></th><td>따라 해 볼 수 있게 방법 · 데이터 공개, 기록장 보관</td></tr>
+    <tr><th><b class="blank" data-n="8">공정성</b></th><td>친분으로 점수를 더 주지 않음, 기여한 만큼 이름을 올림</td></tr>
+    <tr><th><b class="blank" data-n="9">책무성</b></th><td>틀린 것이 밝혀지면 스스로 바로잡고 책임짐</td></tr>
+  </table>
+  <ul>
+    <li>골라 보고하기는 객관성과 정직성을 무너뜨린다. 모든 시도와 결과를 공개하면 다른 사람이 <b class="blank" data-n="10">재현</b>해 검증할 수 있다.</li>
+  </ul>
+
+  <h2>③ 전기차와 전 과정</h2>
+  <ul>
+    <li>전기차는 배터리를 만들 때 이산화 탄소가 더 나온다(이 모형에서 <b class="blank" data-n="11">6</b> t). 충전 전기를 화석 연료로 만들면 달릴 때도 간접 배출</li>
+    <li>1 km 배출: 휘발유차 170 g, 전기차 0.18 kWh × 0.46 kg/kWh × (1 − 재생 에너지 비율) → 0%이면 약 83 g</li>
+    <li>이득이 되기 시작하는 거리: 재생 0%면 약 6.9만 km, <b class="blank" data-n="12">40</b>%면 약 5만 km (5만 km 안에 이득이 되는 가장 낮은 비율)</li>
+    <li>원료 채굴 · 제조 · 사용 · 폐기까지 과정 전체를 따지는 <b class="blank" data-n="13">전 과정 평가</b></li>
+    <li>누가 이익을 얻고 누가 부담을 지는지 묻는 <b class="blank" data-n="14">윤리적 쟁점</b>이 기술 발달과 함께 생긴다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 한 번에 10% 확률로 우연한 ‘성공’이 나온다면, 두 번 했을 때 적어도 한 번 ‘성공’일 확률은? <span class="ans">→ ㉡ (1 − 0.9 × 0.9)</span><br>
+      ㉠ 10% &nbsp; ㉡ 19% &nbsp; ㉢ 20%</p>
+    <p>2. ‘측정하는 사람이 어느 쪽 새싹인지 모르게 한다’는 어느 기둥? <span class="ans">→ ㉠</span><br>
+      ㉠ 객관성 &nbsp; ㉡ 공정성 &nbsp; ㉢ 책무성</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>“실제로 나온 결과니까 거짓말은 아니지 않나?”라는 말에, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 답하세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 이야기 ③ 「스무 번 해 보면 한 번은 된다」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

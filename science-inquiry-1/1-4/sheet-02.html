@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 손전등을 이용하여 뉴턴의 프리즘 실험 구현하기 (과학탐구실험1 Ⅱ-2 02)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-02.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-02.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험1 · Ⅱ-2 과학 탐구의 과정과 절차 (2) · 02 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 손전등을 이용하여 뉴턴의 프리즘 실험 구현하기</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 빛을 펼치다</h2>
+  <ul>
+    <li>흰빛이 프리즘을 지나 여러 색으로 갈라지는 현상 = 빛의 <b class="blank" data-n="1">분산</b></li>
+    <li>색마다 유리에서 꺾이는 정도(<b class="blank" data-n="2">굴절률</b>)가 조금씩 달라 빨강은 덜, 보라는 더 꺾인다.</li>
+    <li>빛이 들어가는 각도를 줄이면(첫 면에 곧게) 색이 더 넓게 벌어지지만, 너무 곧게 비추면 두 번째 면에서 빛이 빠져나오지 못하는 <b class="blank" data-n="3">전반사</b>가 일어난다.</li>
+  </ul>
+
+  <h2>② 두 번째 프리즘</h2>
+  <table>
+    <tr><th>생각</th><th>빨강만 두 번째 프리즘에 보낼 때의 예측</th></tr>
+    <tr><td>유리가 빛을 물들인다</td><td><b class="blank" data-n="4">새로운 색</b>이 생겨야 한다</td></tr>
+    <tr><td>흰빛 속에 색이 섞여 있다(뉴턴)</td><td>꺾이기만 할 뿐 빨강 그대로 남아야 한다</td></tr>
+  </table>
+  <ul>
+    <li>결과: 빨강은 꺾이기만 할 뿐 그대로 → 더 이상 나뉘지 않는 빛 = <b class="blank" data-n="5">단색광</b></li>
+    <li>흩어진 빛 전부를 뒤집은 프리즘에 모으면(재결합) 다시 <b class="blank" data-n="6">흰빛</b>이 된다.</li>
+  </ul>
+
+  <h2>③ 탐구 단계와 결정적 실험</h2>
+  <table>
+    <tr><th style="width:18%">단계</th><th>뉴턴의 노트</th></tr>
+    <tr><td><b class="blank" data-n="7">가설</b></td><td>흰빛 속에는 여러 색의 빛이 원래 섞여 있을 것이다.</td></tr>
+    <tr><td><b class="blank" data-n="8">예측</b></td><td>가설이 옳다면 한 가지 색만 보내도 새 색이 생기지 않을 것이다.</td></tr>
+    <tr><td><b class="blank" data-n="9">결과</b></td><td>빨간빛은 두 번째 프리즘을 지나도 빨간색 그대로였다.</td></tr>
+    <tr><td><b class="blank" data-n="10">결론</b></td><td>유리가 빛에 색을 입히는 것이 아니다.</td></tr>
+  </table>
+  <ul>
+    <li>두 생각의 예측이 갈리는 실험(experimentum crucis) = <b class="blank" data-n="11">결정적 실험</b></li>
+    <li>결론: 흰빛은 <b class="blank" data-n="12">여러 색의 빛이 섞인 것</b>이다.</li>
+    <li>1672년 왕립 학회 발표 뒤 논쟁 — 유리 품질이 제각각이라 다른 사람들이 같은 결과를 얻기 어려웠다 → 실험의 <b class="blank" data-n="13">재현</b>이 중요하다.</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 프리즘에서 가장 많이 꺾이는 색은? &nbsp; 빨강 · 초록 · 보라 <span class="ans">→ 보라</span></p>
+    <p>2. ‘유리가 색을 만든다’는 생각을 무너뜨린 결과는? <span class="ans">→ ㉡</span><br>
+      ㉠ 프리즘 하나로 무지개 띠가 생겼다 &nbsp; ㉡ 빨강만 보내자 두 번째 프리즘을 지나도 빨강이었다 &nbsp; ㉢ 납 유리가 색을 더 넓게 펼쳤다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>두 번째 프리즘이 ‘결정적’이었던 까닭을 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+
+  <div class="foot"><span>칠판 강의 화면: board-02.html · 이야기 ② 「두 번째 프리즘」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

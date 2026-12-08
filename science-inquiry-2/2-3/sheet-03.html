@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 건축물 내진 설계 (과학탐구실험2 Ⅰ-2 03)</title>
+<link rel="icon" href="../../assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+</style>
+<script src="../../pwa.js" defer></script>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">과학탐구실험2 · Ⅰ-2 생활 속의 과학 탐구 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 건축물 내진 설계</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 고유 주기와 공진</h2>
+  <ul>
+    <li>피해 지도: 2층 주택·20층 아파트는 금이 조금, 4~6층 건물은 기둥이 부서진 곳이 많았다.</li>
+    <li>건물이 좌우로 한 번 흔들리는 데 걸리는 시간 → <b class="blank" data-n="1">고유 주기</b> · 모형 어림: 층수 × <b class="blank" data-n="2">0.1</b> 초 (2층 약 0.2초, 10층 약 1초)</li>
+    <li>건물의 박자가 땅의 박자(0.5초마다)와 가까울수록 흔들림이 쌓여 커진다 → <b class="blank" data-n="3">공진</b></li>
+    <li>박자가 같으면 흔들림이 약 <b class="blank" data-n="4">10</b> 배(감쇠 5 % 모형) · 박자 맞춰 밀면 점점 높이 올라가는 <b class="blank" data-n="5">그네</b>와 같다.</li>
+    <li>1985년 멕시코시티 지진: 무른 지반의 긴 흔들림 주기와 고유 주기가 맞은 6~15층 건물이 특히 많이 무너졌다.</li>
+  </ul>
+
+  <h2>② 흔들림을 줄이는 세 기술</h2>
+  <table>
+    <tr><th style="width:18%">기술</th><th style="width:20%">한마디로</th><th>방법</th></tr>
+    <tr><td><b class="blank" data-n="6">내진</b></td><td>버틴다</td><td>기둥·보·벽을 튼튼하게(보강재·두꺼운 벽) → 견디는 힘을 키운다</td></tr>
+    <tr><td><b class="blank" data-n="8">면진</b></td><td>떼어 낸다</td><td>건물과 땅 사이에 <b class="blank" data-n="7">고무</b> 받침 → 고유 주기를 <b class="blank" data-n="9">길게</b> 늘려(모형: 2초) 땅의 박자와 어긋나게 한다</td></tr>
+    <tr><td><b class="blank" data-n="10">제진</b></td><td><b class="blank" data-n="12">흡수</b>한다</td><td><b class="blank" data-n="11">댐퍼</b>가 흔들림 에너지를 받아 낸다</td></tr>
+  </table>
+  <ul><li>내진 설계는 기술 하나가 아니다: 튼튼한 내진 구조를 <b class="blank" data-n="13">기본</b>으로 하고, 필요하면 면진·제진을 더한다.</li></ul>
+
+  <h2>③ 스스로 확인</h2>
+  <div class="q"><p>1. 같은 지진에 5층 건물이 2층·20층 건물보다 크게 흔들린 까닭을 ‘고유 주기’와 ‘공진’을 넣어 쓰세요. <span class="ans">→ 5층 건물의 고유 주기(약 0.5초)가 땅이 흔들린 주기(0.5초)와 같아 공진이 일어나 흔들림이 크게 쌓였기 때문이다.</span></p><div class="write"></div></div>
+  <div class="q"><p>2. 면진 장치를 달면 건물이 땅에 덜 붙어 있어 더 흔들린다는 생각이 틀린 까닭은? <span class="ans">→ 고무 받침이 고유 주기를 길게 늘려 땅의 박자와 어긋나게 하므로 건물에 전해지는 흔들림이 크게 줄어든다.</span></p><div class="write"></div></div>
+
+<div class="foot"><span>칠판 강의 화면: board-03.html · 생활 탐구 ③ 「5층 건물만 크게 흔들렸다」</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>
