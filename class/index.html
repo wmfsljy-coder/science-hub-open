@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>반별 활동 — 교사용</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128202;</text></svg>">
-<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/theme.css?v=9d93ac89">
 <style>
   .hero { padding: 48px 30px 8px; max-width: 1180px; margin: 0 auto; }
   .hero .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-700); font-weight: 800; }
@@ -121,16 +121,16 @@
 </div>
 
 <button class="theme-toggle" id="themeToggle">라이트 모드</button>
-<script src="../assets/theme.js"></script>
+<script src="../assets/theme.js?v=f096754e"></script>
 <script src="../class-config.js"></script>
-<script src="../assets/share-config.js"></script>
+<script src="../assets/share-config.js?v=35a013be"></script>
 <script>
 /* 배포판: 우리 학교 연결 키트 — class-config.js 에 웹 앱 주소가 없으면 위에 안내를 띄움 */
 window.STH_KIT_URL = (function () { var m = /^([^.]+)\.github\.io$/i.exec(location.hostname); if (!m) return "../KIT.md"; var seg = location.pathname.split("/")[1] || ""; var repo = seg && !/^(class|records)$/.test(seg) ? seg : m[1] + ".github.io"; return "https://github.com/" + m[1] + "/" + repo + "/blob/HEAD/KIT.md"; })();
 window.STH_KIT_NOTE = '아직 연결하지 않았습니다 — <a href="../connect/">우리 반 연결하기</a> 또는 <a href="' + window.STH_KIT_URL + '">연결 키트 안내(KIT.md)</a>';
 (function () { if (window.STH_SHARE_URL) return; var h = document.querySelector(".hero h1"), p = document.createElement("p"); p.className = "kit-note"; p.setAttribute("role", "note"); p.setAttribute("data-kit", "off"); p.style.cssText = "border:2px solid var(--amber);border-radius:12px;padding:10px 14px;font-weight:800;margin:10px 0;color:var(--ink)"; p.innerHTML = window.STH_KIT_NOTE + '<br><span style="font-weight:600;font-size:13px">이 기기에서 <a href="../connect/">우리 반 연결하기</a>로 연결 시험을 하거나, 저장소 뿌리의 <code>class-config.js</code> 에 내 웹 앱 주소(STH_SHARE_URL)를 넣으면 이 화면이 열립니다.</span>'; if (h && h.parentNode) h.parentNode.insertBefore(p, h.nextSibling); })();
 </script>
-<script src="../assets/precheck-all.js"></script>
+<script src="../assets/precheck-all.js?v=26d2d8b1"></script>
 <script>
 (function () {
   "use strict";
